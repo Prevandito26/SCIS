@@ -1,0 +1,236 @@
+[type="text"],
+[type="email"],
+[type="url"],
+[type="password"],
+[type="number"],
+[type="date"],
+[type="datetime-local"],
+[type="month"],
+[type="search"],
+[type="tel"],
+[type="time"],
+[type="week"],
+[multiple],
+textarea,
+select,
+.form-control {
+  @apply bg-white border border-solid border-neutral-300 text-sm text-brand-black rounded-md placeholder:text-neutral-400 h-10 focus:ring-0 focus:border-primary;
+}
+textarea {
+  @apply h-auto min-h-[80px];
+}
+
+form {
+  @apply text-sm;
+  .bootstrap-tagsinput {
+    @apply bg-white !border !border-solid !border-neutral-300 text-sm text-brand-black !rounded-md h-auto min-h-[2.5rem] !shadow-none !py-0;
+    .tag {
+      margin-right: 2px;
+      color: white;
+      &.badge-danger {
+        background-color: #e4e4e4 !important;
+        border: 1px solid #aaa !important;
+        border-radius: 4px !important;
+        margin-right: 5px !important;
+        margin-top: 10px !important;
+        padding: 5px 5px !important;
+        white-space: normal !important;
+        line-height: 32px;
+        color: #5a5c5d !important;
+        font-family: "Source Sans Pro", sans-serif;
+        font-size: 11px !important;
+      }
+    }
+    .tag-input {
+      background-color: #e4e4e4 !important;
+      border: 1px solid #aaa !important;
+      border-radius: 4px !important;
+      margin-right: 5px !important;
+      margin-top: 10px !important;
+      padding: 5px 5px !important;
+      white-space: normal !important;
+      line-height: 32px;
+      color: #5a5c5d !important;
+      font-family: "Source Sans Pro", sans-serif;
+      font-size: 11px !important;
+    }
+  }
+}
+
+.form-group {
+  @apply flex w-full gap-x-4;
+  label {
+    @apply font-medium mb-0 py-2;
+    &[required]:after {
+      content: " *";
+      color: red;
+    }
+    &.error {
+      color: red;
+    }
+  }
+  .input-validation-error {
+    @apply border-red-500;
+  }
+  .field-validation-error {
+    @apply inline-block mt-1 text-red-600;
+  }
+  &:not(.has-error) {
+    .field-validation-error {
+      @apply hidden;
+    }
+  }
+  .input-validation-error {
+    ~ div {
+      .field-validation-error {
+        @apply !block;
+      }
+    }
+  }
+  .input-group:has(> input.input-validation-error) {
+    ~ div {
+      .field-validation-error {
+        @apply !block;
+      }
+    }
+  }
+}
+.form-group.grid {
+  display: grid;
+}
+
+select.form-control[multiple],
+select.form-control[size] {
+  /* @apply h-10; */
+}
+.form-control:disabled,
+.form-control[readonly] {
+  @apply bg-neutral-200 cursor-not-allowed;
+  //background: repeating-linear-gradient(45deg, #f9f9f9, #f9f9f9 4px, #fff 4px, #fff 8px);
+}
+.select2-container--default.select2-container--disabled .select2-selection--single {
+  @apply bg-neutral-200;
+}
+.select2-container {
+  /* @apply h-10; */
+}
+.select2-container--default .select2-selection--single {
+  @apply h-10 border border-solid border-neutral-300 rounded-md;
+}
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+  @apply py-1.5 pl-3 pr-5 text-brand-black;
+}
+.select2-container--default .select2-selection--single .select2-selection__placeholder {
+  @apply text-neutral-400 text-sm;
+}
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+  @apply top-[7px] right-1;
+}
+.select2-container .select2-search--inline .select2-search__field {
+  @apply mt-0 px-0;
+}
+.select2-container--default .select2-selection--multiple .select2-selection__rendered {
+  @apply pt-2 px-2.5;
+}
+.select2-dropdown {
+  @apply border border-solid border-neutral-300;
+}
+.select2-search--dropdown {
+  @apply p-1.5;
+}
+.select2-container--default .select2-selection--multiple {
+  @apply border border-solid border-neutral-300 rounded-md min-h-[40px];
+  .select2-search--inline .select2-search__field {
+    @apply py-0 h-auto;
+  }
+  .select2-selection__choice {
+    @apply text-[13px] mt-0 mb-1 mr-1;
+  }
+}
+.select2-container--default.select2-container--focus .select2-selection--multiple {
+  @apply border border-solid border-neutral-300;
+}
+.select2-container--default .select2-search--dropdown .select2-search__field {
+  @apply border border-solid border-neutral-300 px-2 focus:border-transparent h-9;
+}
+.select2-results {
+  @apply text-sm;
+}
+.select2-results__option {
+  @apply py-2 px-3;
+}
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+  @apply bg-primary;
+}
+.input-group-addon {
+  @apply -ml-0.5 h-10 w-10 text-xs rounded-r-md bg-primary text-white p-2 flex items-center justify-center border-primary;
+  .uil {
+    @apply text-lg;
+  }
+}
+
+.select2 ~ div .field-validation-error {
+  @apply hidden;
+}
+.input-validation-error ~ .select2 .select2-selection {
+  @apply border-red-500;
+}
+.input-validation-error ~ div .field-validation-error {
+  @apply !inline-block;
+}
+
+.easy-autocomplete.eac-plate-dark {
+  @apply font-sans;
+}
+.easy-autocomplete {
+  @apply !w-full;
+}
+.easy-autocomplete input.form-control {
+  @apply w-full border border-solid border-neutral-300 text-sm rounded-md h-10 shadow-none;
+}
+.easy-autocomplete.eac-plate-dark input.form-control {
+  @apply text-sm;
+}
+
+.btn-toggle {
+  @apply inline-flex mt-1.5;
+  .btn {
+    @apply rounded-none text-white transition-all duration-300 h-9 py-1 px-5 inline-flex items-center justify-center relative bg-[#585858] translate-y-0 shadow-none text-[13px] leading-none z-0 translate-x-0;
+    &:first-child {
+      @apply rounded-l-full;
+    }
+    &:last-child {
+      @apply rounded-r-full;
+    }
+    &.btn-default {
+      @apply bg-[#585858] translate-y-0 shadow-none text-[13px] leading-none z-0 translate-x-0;
+    }
+    &.btn-active {
+      @apply bg-primary -translate-y-1.5 text-[15px] leading-none z-10;
+      box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.25);
+      &.btn-default {
+        @apply bg-[#585858] translate-y-0 shadow-none text-[13px] leading-none z-0 translate-x-0;
+      }
+    }
+    &:first-child {
+      &.btn-active {
+        @apply translate-x-0.5;
+      }
+    }
+    &:last-child {
+      &.btn-active {
+        @apply -translate-x-0.5;
+      }
+    }
+  }
+}
+
+.search {
+  .search-input {
+    @apply rounded-full h-9;
+  }
+}
+
+.datepicker-days {
+  @apply text-[13px];
+}

@@ -1,0 +1,476 @@
+﻿@model App.Data.Domain.SPK.TrRequest
+@{
+    var rawMode = (string)ViewBag.crudMode ?? "I";
+    var qMode = (Request["mode"] ?? "").ToString();
+    if (!string.IsNullOrEmpty(qMode) && qMode.Equals("view", StringComparison.OrdinalIgnoreCase))
+    {
+        rawMode = "V";
+    }
+    var mode = "V";
+    string title = "View";
+    bool isDelete = false;
+    bool isEdit = false;
+    bool isView = true;
+
+    var rawStatus = (Model.Status ?? "").Trim();
+    bool stAppr1 = rawStatus.StartsWith("Approval 1", StringComparison.OrdinalIgnoreCase);
+    bool stAppr2 = rawStatus.StartsWith("Approval 2", StringComparison.OrdinalIgnoreCase);
+    bool stCompleted = rawStatus.Equals("Completed", StringComparison.OrdinalIgnoreCase) || rawStatus.StartsWith("Completed", StringComparison.OrdinalIgnoreCase);
+    string stAllor = (stAppr1 || stAppr2 || stCompleted) ? "Approved" : "-";
+    string stSourcing = (stAppr2 || stCompleted) ? "Approved" : "-";
+    string stLead = stCompleted ? "Approved" : "-";
+}
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<style>
+    .table td, .table th {
+        vertical-align: middle !important;
+    }
+
+    .row-editing input, .row-editing select {
+        min-width: 120px;
+    }
+
+    .hint {
+        color: #6b7280;
+        font-size: 12px;
+    }
+
+    .req {
+        color: #dc2626;
+    }
+
+    .file-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #f3f4f6;
+        border: 1px solid #e5e7eb;
+        border-radius: 999px;
+        padding: 2px 10px;
+        font-size: 12px;
+    }
+
+        .file-pill .act {
+            border: none;
+            background: transparent;
+            color: #6b7280;
+            cursor: pointer;
+        }
+
+            .file-pill .act:hover {
+                color: #ef4444;
+            }
+
+    #tblDetails {
+        table-layout: fixed;
+    }
+
+        #tblDetails .form-control {
+            width: 100%;
+        }
+
+        #tblDetails .input-sm {
+            height: 30px;
+            padding: 4px 8px;
+        }
+
+    .select2-container {
+        width: 100% !important;
+    }
+
+    .select2-selection--single {
+        height: 30px;
+    }
+
+    .select2-selection__rendered {
+        line-height: 28px;
+    }
+
+    .select2-selection__arrow {
+        height: 28px;
+    }
+
+    .select2-selection--single .select2-selection__rendered {
+        padding-left: 8px;
+        padding-right: 24px;
+    }
+
+    .table-hscroll {
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+        .table-hscroll > table {
+            min-width: 1460px;
+        }
+
+    #tblDetails th, #tblDetails td {
+        white-space: nowrap;
+    }
+
+    #attach-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+        min-height: 32px;
+        contain: layout;
+    }
+
+        #attach-list .file-pill {
+            position: relative;
+        }
+
+    .modal-actions-fixed {
+        display: none;
+    }
+
+    .view-mode input, .view-mode select, .view-mode textarea, .view-mode .select2-selection {
+        pointer-events: none !important;
+    }
+
+    .view-mode .select2-selection {
+        background: #f9fafb !important;
+    }
+
+    .view-mode button,
+    .view-mode a,
+    .view-mode [role="button"],
+    .view-mode .btn,
+    .view-mode .file-pill,
+    .view-mode .file-pill * {
+        pointer-events: none !important;
+    }
+
+    .view-mode a {
+        cursor: default !important;
+        text-decoration: none !important;
+    }
+
+    .appr-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+    .appr-card {
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 12px;
+        background: #fafafa;
+    }
+
+    .appr-stage {
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #111827;
+    }
+
+    .appr-row {
+        display: grid;
+        grid-template-columns: 90px 1fr;
+        gap: 8px;
+        font-size: 12px;
+        margin: 4px 0;
+    }
+
+        .appr-row span:first-child {
+            color: #6b7280;
+        }
+</style>
+
+<div class="form-horizontal view-mode" id="trreq-form-wrap" style="padding:10px 30px;">
+    <h4 style="margin-top:0;">@title - Request Pemasangan Accessories / Attachment</h4>
+    <hr />
+
+    @using (Html.BeginForm("TrRequestManagementView", "TrRequest", FormMethod.Post, new { id = "frmTrRequest", enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.ID)
+        @Html.HiddenFor(m => m.Attachment)
+        @Html.HiddenFor(m => m.Status)
+
+        <div class="form-group">
+            <label class="control-label col-md-3"></label>
+            <div class="col-md-9">
+                <div class="row">
+                    <div class="col-sm-6 col-md-3" style="margin-bottom:6px;">
+                        @Html.Label("Work Order Request Number", new { @class = "control-label", style = "font-weight:400;color:#6b7280;" })
+                        <div>
+                            @(Html.TextBoxFor(m => m.SPK_Number, new { @class="form-control", @readonly="readonly", placeholder="Will be generated automatically" }))
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-3" style="margin-bottom:6px;" hidden>
+                        <label for="Trading" class="control-label" style="font-weight:400;color:#6b7280;">Trading</label>
+                        <select id="Trading" name="Trading" class="form-control select2-hdr" style="max-width:180px;">
+                            <option value="">Trading</option>
+                            <option value="Yes" @(Model.Trading == "Yes" ? "selected" : "")>Yes</option>
+                            <option value="No" @(Model.Trading == "No" ? "selected" : "")>No</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row" style="margin-top:6px;">
+                    <div class="col-sm-6" style="margin-bottom:6px;">
+                        <label for="Project_Name" class="control-label" style="font-weight:400;color:#6b7280;">Project Name <span class="req">*</span></label>
+                        @Html.TextBoxFor(m => m.Project_Name, new { @class = "form-control", id = "Project_Name", placeholder = "Enter project name" })
+                    </div>
+                    <div class="col-sm-6" style="margin-bottom:6px;">
+                        <label for="Customer_Name" class="control-label" style="font-weight:400;color:#6b7280;">Customer Name</label>
+                        @Html.TextBoxFor(m => m.Customer_Name, new { @class = "form-control", id = "Customer_Name", placeholder = "Enter customer name" })
+                    </div>
+                </div>
+
+                <div class="row" style="margin-top:6px;">
+                    <div class="col-sm-4" style="margin-bottom:6px;">
+                        <label for="Type_Product" class="control-label" style="font-weight:400;color:#6b7280;">Type of Product <span class="req">*</span></label>
+                        <select id="Type_Product" name="Type_Product" class="form-control select2-hdr" required>
+                            <option value="">Type of Product</option>
+                            <option value="Machine" @(Model.Type_Product == "Machine" ? "selected" : "")>Machine</option>
+                            <option value="Engine" @(Model.Type_Product == "Engine" ? "selected" : "")>Engine</option>
+                        </select>
+                    </div>
+
+                    <div class="col-sm-4" style="margin-bottom:6px;">
+                        <label for="Start_Date" class="control-label" style="font-weight:400;color:#6b7280;">Project Start <span class="req">*</span></label>
+                        @Html.TextBox("Start_Date", Model.Start_Date.HasValue ? Model.Start_Date.Value.ToString("yyyy-MM-dd") : "", new { @class = "form-control", type = "date", required = "required", id = "Start_Date" })
+                    </div>
+
+                    <div class="col-sm-4" style="margin-bottom:6px;">
+                        <label for="End_Date" class="control-label" style="font-weight:400;color:#6b7280;">Project End <span class="req">*</span></label>
+                        @Html.TextBox("End_Date", Model.End_Date.HasValue ? Model.End_Date.Value.ToString("yyyy-MM-dd") : "", new { @class = "form-control", type = "date", required = "required", id = "End_Date" })
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-12">
+                <label class="control-label">Completion of Unit</label>
+
+                <div class="table-hscroll">
+                    <table id="tblDetails" class="table table-bordered table-striped">
+                        <colgroup>
+                            <col style="width:44px">
+                            <col style="width:220px">
+                            <col style="width:180px">
+                            <col style="width:180px">
+                            <col style="width:200px">
+                            <col style="width:200px">
+                            <col style="width:90px">
+                            <col style="width:110px">
+                            <col style="width:160px">
+                            <col style="width:220px">
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th class="text-center">#</th>
+                                <th>Vendor</th>
+                                <th>Request Type <span class="req">*</span></th>
+                                <th>Category <span class="req">*</span></th>
+                                <th>Detail Category <span class="req">*</span></th>
+                                <th>Model</th>
+                                <th>Qty <span class="req">*</span></th>
+                                <th>UOM</th>
+                                <th>SN</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-3"></label>
+            <div class="col-md-9">
+                <label for="Remarks" class="control-label" style="font-weight:400;color:#6b7280;">Remarks</label>
+                @Html.TextAreaFor(m => m.Remarks, new { @class = "form-control", id = "Remarks", placeholder = "Remarks / additional notes", rows = "3" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-3"></label>
+            <div class="col-md-9">
+                <label class="control-label" style="font-weight:400;color:#6b7280;">Attachment (PDF, Multiple)</label>
+                <div id="attach-list"></div>
+
+                <div id="approval-summary" class="appr-grid">
+                    <div class="appr-card">
+                        <div class="appr-stage">ALLOR</div>
+                        <div class="appr-row"><span>Status</span><span>@stAllor</span></div>
+                        <div class="appr-row"><span>By</span><span>@(Model.By_Allor ?? "-")</span></div>
+                        <div class="appr-row"><span>Remarks</span><span>@(Model.Remarks_Allor ?? "-")</span></div>
+                    </div>
+                    <div class="appr-card">
+                        <div class="appr-stage">SCCP Sourcing</div>
+                        <div class="appr-row"><span>Status</span><span>@stSourcing</span></div>
+                        <div class="appr-row"><span>By</span><span>@(Model.By_Sourcing ?? "-")</span></div>
+                        <div class="appr-row"><span>Remarks</span><span>@(Model.Remarks_Sourcing ?? "-")</span></div>
+                    </div>
+                    <div class="appr-card">
+                        <div class="appr-stage">Sourcing Lead</div>
+                        <div class="appr-row"><span>Status</span><span>@stLead</span></div>
+                        <div class="appr-row"><span>By</span><span>@(Model.By_Lead ?? "-")</span></div>
+                        <div class="appr-row"><span>Remarks</span><span>@(Model.Remarks_Lead ?? "-")</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+(function () {
+  var isDelete  = false;
+  var isEdit    = false;
+  var isView    = true;
+  var requestId = parseInt($("#ID").val() || "0", 10) || 0;
+
+  var $wrap = $("#trreq-form-wrap");
+  $wrap.on("click", "a,button,[role='button'],input[type='button'],input[type='submit']", function (e) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    return false;
+  });
+  $wrap.on("submit", "form", function (e) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    return false;
+  });
+
+  var tempKey = $("#TempKey").val();
+  if (!tempKey) {
+    tempKey = (Date.now().toString(36) + Math.random().toString(36).slice(2)).toUpperCase();
+    $("<input>").attr({ type: "hidden", id: "TempKey", name: "TempKey", value: tempKey }).appendTo("#frmTrRequest");
+  }
+
+  function convertHeaderSelectsToReadonlyInputs() {
+    $('.select2-hdr').each(function(){
+      var $sel = $(this), text = '';
+      if ($sel.is('select')) {
+        var $opt = $sel.find('option:selected');
+        text = ($opt.text() || '').trim();
+        if (!text) text = ($sel.val() || '').toString();
+      } else {
+        text = ($sel.val() || '').toString();
+      }
+      var name = $sel.attr('name'), id = $sel.attr('id');
+      var $input = $('<input type="text" class="form-control" readonly>')
+                    .attr('name', name + '_ro')
+                    .attr('id', (id ? id + '_ro' : undefined))
+                    .val(text);
+      $sel.replaceWith($input);
+    });
+  }
+
+  function esc(s){ return (s==null?"":String(s)).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;"); }
+  function toAsciiSemicolon(s){ return String(s || '').replace(/[；︔﹔]/g, ';'); }
+  function sanitizePartialSn(raw){ return toAsciiSemicolon(raw).replace(/[^A-Za-z0-9;]+/g, '').replace(/;{2,}/g, ';'); }
+  function normalizeSn(raw){ return sanitizePartialSn(raw).replace(/(^;|;$)/g, ''); }
+
+  var $tbody = $("#tblDetails tbody");
+  var rows = [];
+  var CAT_CACHE = {}, NAME_CACHE = {}, UOM_CACHE = {};
+
+  function renderAttachList(){
+    var attachNames = [];
+    var raw = ($("#Attachment").val() || "").trim();
+    if (!raw) raw = (@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.Attachment ?? "")));
+    (raw || "").split(";").map(function(s){ return (s||"").trim(); }).forEach(function(n){
+      if (n && attachNames.indexOf(n) < 0) attachNames.push(n);
+    });
+    var $list = $("#attach-list").empty();
+    if (!attachNames.length){ $list.append('<span class="text-muted">No attachments</span>'); return; }
+    attachNames.forEach(function(name){
+      var pill = $('<span class="file-pill"></span>');
+      var safe = $('<div>').text(name).html();
+      var aDown;
+      if (requestId>0){
+        var url = '/SPK/TrRequestAttachmentDownload/'+requestId+'?name='+encodeURIComponent(name);
+        aDown = $('<a target="_blank"></a>').attr('href', url).html('<i class="fa fa-file-pdf-o"></i> '+safe);
+      } else {
+        aDown = $('<span></span>').html('<i class="fa fa-file-pdf-o"></i> '+safe);
+      }
+      pill.append(aDown);
+      $("#attach-list").append(pill);
+    });
+  }
+
+  function rowHtml(r, i){
+    var readonly = ' readonly';
+    function inpText(cls, val, ph, extra){ return '<input type="text" class="form-control input-sm '+cls+'" value="'+esc(val||'')+'" placeholder="'+(ph||'')+'" '+(extra||'')+readonly+'>'; }
+    function inpNum (cls, val){ return '<input type="number" min="1" step="1" class="form-control input-sm '+cls+'" value="'+(val||1)+'" '+readonly+'>'; }
+    var vendorCtrl = inpText('cell-vendor-ro', r.Vendor || '', '');
+    var reqTypeCtrl= inpText('cell-reqtype-ro', r.Request_Type || '', '');
+    var catCtrl    = inpText('cell-category-ro', r.Category || '', '');
+    var detCtrl    = inpText('cell-detail-ro', r.Detail_Category || '', '');
+    var modelCtrl  = inpText('cell-model-ro', r.Model || '', '');
+    var uomInput   = '<input type="text" class="form-control input-sm cell-uom-input" value="'+esc(r.UOM||'')+'" disabled>';
+    return '' +
+      '<tr data-idx="'+i+'">' +
+        '<td class="text-center">'+(i+1)+'</td>' +
+        '<td>' + vendorCtrl + '</td>' +
+        '<td>'+ reqTypeCtrl +'</td>' +
+        '<td>'+ catCtrl +'</td>' +
+        '<td>'+ detCtrl +'</td>' +
+        '<td>'+ modelCtrl +'</td>' +
+        '<td>'+ inpNum("cell-qty", r.Qty||1) +'</td>' +
+        '<td>'+ uomInput +'</td>' +
+        '<td>'+ inpText("cell-sn", r.Serial_Number, "SN;SN;SN") +'</td>' +
+        '<td>'+ inpText("cell-notes", r.Notes, "Notes (optional)") +'</td>' +
+      '</tr>';
+  }
+
+  function render(){
+    $tbody.empty();
+    if (!rows.length){
+      $tbody.append('<tr><td colspan="10" class="text-center text-muted">No data</td></tr>');
+      return;
+    }
+    rows.forEach(function(r,i){
+      var $row = $(rowHtml(r,i));
+      $row.attr('data-init-uom', r.UOM || '');
+      $tbody.append($row);
+    });
+    $tbody.find('input,select,textarea,button').prop('disabled', true);
+  }
+
+  function fetchExistingDetails(cb){
+    if (requestId <= 0) { rows = []; if(cb) cb(); return; }
+    $.getJSON('/SPK/TrRequestDetailList/' + requestId, function (resp) {
+      var list = Array.isArray(resp) ? resp : (resp && resp.rows) || [];
+      rows = list.map(function (x) {
+        return {
+          Vendor: (x.Vendor||''),
+          Request_Type: (x.Request_Type||x.Type||''),
+          Category: (x.Category||''),
+          Detail_Category: (x.Type_Unit||''),
+          Model: (x.Model||''),
+          Qty: x.Qty||1,
+          UOM: (x.UOM||''),
+          Serial_Number: (x.Serial_Number||x.SN||''),
+          Notes: (x.Notes||'')
+        };
+      });
+      if (cb) cb();
+    }).fail(function(){ rows = []; if(cb) cb(); });
+  }
+
+  convertHeaderSelectsToReadonlyInputs();
+  renderAttachList();
+
+  (function init(){
+    if (requestId > 0) {
+      fetchExistingDetails(function(){ render(); });
+    } else {
+      render();
+    }
+    $("#frmTrRequest").find("input:not([type='hidden']),select,textarea,button").prop("disabled", true);
+  })();
+})();
+</script>

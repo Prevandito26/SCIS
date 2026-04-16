@@ -1,0 +1,33 @@
+@{
+    ViewBag.Title = "Request List";
+    Layout = "~/Views/Shared/_LayoutSPK.cshtml";
+}
+<input type="hidden" id="AllowRead" value="@ViewBag.AllowRead" />
+<input type="hidden" id="AllowCreate" value="@ViewBag.AllowCreate" />
+<input type="hidden" id="AllowUpdate" value="@ViewBag.AllowUpdate" />
+<input type="hidden" id="AllowDelete" value="@ViewBag.AllowDelete" />
+
+<div id="trappr-form-wrap">
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="toolbar">
+                <a href="@Url.Action("TrRequestManagementCreate", "TrRequest", new { spkType = "Trading" })"
+                   class="btn btn-success"
+                   data-modal="true"
+                   style="display:@(ViewBag.AllowCreate ? "inline-block" : "none"); margin-right:6px;">
+                    <i class="fa fa-plus"></i> New Trading Request
+                </a>
+                <a href="#" class="editRecord" data-modal="true" style="display:none"></a>
+            </div>
+
+            <table id="tableGrid" class="table table-striped"></table>
+        </div>
+    </div>
+
+</div>
+
+
+@section scripts{
+    <script src="~/Scripts.app/SPK/TrRequestManagement.cshtml.js"></script>
+}

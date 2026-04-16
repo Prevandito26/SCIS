@@ -1,0 +1,68 @@
+﻿@model App.Web.Models.EMCS.CiplModel
+
+<div class="wrapper">&nbsp;</div>
+<table class="table-custom" style="width:230px;">
+    <thead>
+        <tr>
+            <td class="border_left text_bold" style="width:230px;line-height:22px;border-left:1px solid black;">
+                <strong>Description of Goods :</strong>
+            </td>
+        </tr>
+    </thead>
+</table>
+
+<table class="table-custom">
+    <thead>
+        <tr>
+            <th class="text_center text_bold text_9 border_top"
+                style="text-align:center;width:5%;border-bottom: 1px solid darkgrey;">No.</th>
+            <th class="text_center text_bold text_9 border_top" style="width:15%;border-bottom: 1px solid darkgrey;">
+                Model.</th>
+            <th class="text_center text_bold text_9 border_top" style="width:10%;border-bottom: 1px solid darkgrey;">SN
+            </th>
+            <th class="text_center text_bold text_9 border_top" style="width:10%;border-bottom: 1px solid darkgrey;">ID
+                Number</th>
+            <th class="text_center text_bold text_9 border_top" style="width:5%;border-bottom: 1px solid darkgrey;">Year
+                Made</th>
+            <th class="text_center text_bold text_9 border_top" style="width:5%;border-bottom: 1px solid darkgrey;">Qty
+            </th>
+            <th class="text_center text_bold text_9 border_top" style="width:15%;border-bottom: 1px solid darkgrey;">
+                Unit Price</th>
+            <th class="text_center text_bold text_9 border_top" style="width:15%;border-bottom: 1px solid darkgrey;">
+                Extended Value</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.TemplateDetail)
+        {
+            <tr>
+                <td class="tabledata_spacing text_9 v_top text_center">@item.ItemNo</td>
+                <td class="tabledata_spacing text_9 v_top">@item.Name</td>
+                <td class="tabledata_spacing text_9 v_top text_center">@item.Sn</td>
+                <td class="tabledata_spacing text_9 v_top text_center">@item.IdNo</td>
+                <td class="tabledata_spacing text_9 v_top text_center">@item.YearMade</td>
+                <td class="tabledata_spacing text_9 v_top text_center">@item.Quantity</td>
+                <td class="tabledata_spacing text_9 v_top text_right">@item.UnitPrice</td>
+                <td class="tabledata_spacing text_9 v_top text_right">@item.ExtendedValue</td>
+            </tr>
+        }
+        @{
+            if (Model.TemplateDetail.Count <= 2)
+            {
+                int dummy = 5;
+                for (int no = 1; no <= dummy; no++)
+                {
+                    <tr>
+                        <td colspan="8" class="border_left border_right">&nbsp;</td>
+                    </tr>
+                    if (no == 5)
+                    {
+                        <tr>
+                            <td colspan="8" class="">&nbsp;</td>
+                        </tr>
+                    }
+                }
+            }
+        }
+    </tbody>
+</table>

@@ -1,0 +1,67 @@
+﻿@model App.Web.Models.InvoiceWarehouse.DashboardDocumentViewModel
+
+<section class="bg-white w-full border-b border-secondary-100 py-[19px]">
+    <div class="max-w-screen-2xl mx-auto px-4 py-0 md:px-7">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-none xl:grid-flow-col gap-6 -divide-x-4">
+            <!-- Card -->
+            <div class="bg-white border-r border-secondary-100">
+                <div class="flex items-start gap-2 md:gap-3">
+                    <img src="~/Images/InvoiceWarehouse/images/icons/edit.svg" alt="edit">
+                    <div class="flex flex-col gap-2 md:gap-3">
+                        <span class="block text-xs text-secondary-500 uppercase md:text-sm">Draft</span>
+                        <h1 class="text-[2rem] font-bold t-secondary-900">
+                            <label id="total-draft"></label>
+                        </h1>
+                    </div>
+                </div>
+            </div>
+            <!-- Card -->
+            <div class="bg-white border-r border-secondary-100">
+                <div class="flex items-start gap-2 md:gap-3">
+                    <img src="~/Images/InvoiceWarehouse/images/icons/AccessTimeFilled.svg" alt="AccessTimeFilled">
+                    <div class="flex flex-col gap-2 md:gap-3">
+                        <span class="block text-xs text-secondary-500 uppercase md:text-sm">In Progress</span>
+                        <h1 class="text-[2rem] font-bold t-secondary-900">
+                            <label id="total-inprogress"></label>
+                        </h1>
+                    </div>
+                </div>
+            </div>
+            <!-- Card -->
+            <div class="bg-white border-r border-secondary-100">
+                <div class="flex items-start gap-2 md:gap-3">
+                    <img src="~/Images/InvoiceWarehouse/images/icons/round-check.svg" alt="round check">
+                    <div class="flex flex-col gap-2 md:gap-3">
+                        <span class="block text-xs text-secondary-500 uppercase md:text-sm">Completed</span>
+                        <h1 class="text-[2rem] font-bold t-secondary-900">
+                            <label id="total-completed"></label>
+                        </h1>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white border-r border-secondary-100">
+                <div class="flex items-start gap-2 md:gap-3">
+                    <img src="~/Images/InvoiceWarehouse/images/icons/round-close.svg" alt="round close">
+                    <div class="flex flex-col gap-2 md:gap-3">
+                        <span class="block text-xs text-secondary-500 uppercase md:text-sm">Rejected</span>
+                        <h1 class="text-[2rem] font-bold t-secondary-900">
+                            <label id="total-rejected"></label>
+                        </h1>
+                    </div>
+                </div>
+            </div>
+            <!-- Card -->
+            <div class="bg-white">
+                <div class="flex items-start gap-2 md:gap-3">
+                    <img src="~/Images/InvoiceWarehouse/images/icons/round-warning.svg" alt="round warning">
+                    <div class="flex flex-col gap-2 md:gap-3">
+                        <span class="block text-xs text-secondary-500 uppercase md:text-sm">Action Needed</span>
+                        <h1 class="text-[2rem] font-bold t-secondary-900">
+                            <label id="total-actionneeded"></label>
+                        </h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

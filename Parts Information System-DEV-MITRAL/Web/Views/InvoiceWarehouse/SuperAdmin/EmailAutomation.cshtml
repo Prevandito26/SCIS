@@ -1,0 +1,168 @@
+﻿@{
+    Layout = "~/Views/InvoiceWarehouse/Shared/_Layout.cshtml";
+    int limitDay = 28;
+}
+<main class="max-w-screen-2xl mx-auto">
+    <div class="md:ml-[353px]">
+        <div class="pt-16 pb-4 md:pt-20 md:pb-32">
+            <div class="flex flex-col items-center justify-between gap-8 px-4 py-6 pb-1 md:flex-row md:px-8 md:py-8 md:pb-0">
+                <!-- title  -->
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-medium text-cloudy-120 mb-2">Email Automation &amp; Template</h2>
+                    <span class="block text-base md:text-lg text-cloudy-90">Set up what kind of files get reviewed by each roles.</span>
+                </div>
+                <button class="font-bold w-full justify-center md:w-auto text-cloudy-120 text-center bg-primary-500 border border-primary-500 rounded-lg px-5 py-2.5 inline-flex items-center focus:ring-4 focus:outline-none focus:ring-primary-700 hover:bg-primary-700 hidden" fdprocessedid="cljvd">New</button>
+            </div>
+
+            <div class="flex flex-col gap-8 px-4 py-6 md:px-8 md:py-8" id="emailautomation-list"></div>
+
+        </div>
+    </div>
+</main>
+
+<div id="drawer_email_template-id" class="fixed top-0 right-0 z-[60] h-screen overflow-y-auto transition-transform translate-x-full bg-white w-full md:w-9/12 lg:w-9/12" tabindex="-1" aria-labelledby="drawer-right-label">
+
+    <div class="bg-cloudy-20">
+        <div class="p-4 md:pb-0 md:p-6">
+
+            <div class="flex flex-row items-center md:items-start md:justify-start md:flex-col">
+
+                <!-- close -->
+                <div class="flex w-auto">
+                    <img src="/Images/InvoiceWarehouse/images/icons/close-outline.svg" alt="close outline" class="cursor-pointer hidden md:block" id="document_detail_close-id" onclick="toggleDrawer('drawer_email_template-id', 'reject')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none" class="block md:hidden" onclick="toggleDrawer('drawer_email_template-id', 'reject')">
+                        <path d="M7 21L21 7M7 7L21 21" stroke="#444950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </div>
+
+                <!-- header form -->
+                <div class="flex items-center justify-center w-full md:justify-between flex-col md:py-4 md:flex-row gap-3 md:gap-0">
+                    <h3 class="text-xl md:text-2xl font-semibold text-secondary-900">
+                        New Email Template
+                    </h3>
+                    <div class="gap-3 w-full md:w-auto hidden md:flex">
+                        <button class="w-full justify-center md:justify-start md:w-auto font-medium text-cloudy-120 text-center bg-primary-500 border border-primary-500 rounded-lg px-5 py-2.5 inline-flex items-center focus:ring-4 focus:outline-none focus:ring-primary-700 hover:bg-primary-700" onclick="SubmitData();">Update Template</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="p-3 border-b border-cloudy-140 md:pt-5 md:p-8">
+        <div class="flex flex-col md:flex-row gap-4 md:gap-8">
+            <div class="relative">
+                <label for="" class="block text-lg font-medium text-cloudy-120 mb-3">Name the template</label>
+                <input type="text" class="block w-full md:w-[575px] py-2 px-[14px] pe-10 text-gray_2-900 border border-gray-300 rounded-lg bg-white shadow-xs outline-none focus:ring-primary-500 focus:border-primary-500 read-only:text-secondary-500" id="email-name" placeholder="Reminder send hardcopy" required="">
+                <input type="hidden" id="email-id" />
+                <input type="hidden" id="email-code" />
+            </div>
+            <div class="flex flex-col justify-end">
+                <p class="font-medium text-cloudy-120">For internal use only</p>
+                <p class="text-cloudy-90">For example, “Send Hard Copy Reminder”</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="p-3 border-b border-cloudy-140 md:pt-5 md:p-8">
+        <div class="flex items-center justify-between">
+            <h3 class="text-2xl font-medium text-secondary-900">
+                Create the Email Template
+            </h3>
+            <button class="block cursor-pointer" onclick="toggleAccordion(event, 'create_template-id')">
+                <img src="/Images/InvoiceWarehouse/images/icons/down-one.svg" alt="down one">
+            </button>
+        </div>
+        <div class="flex flex-col gap-5 mt-5" id="create_template-id">
+            <div class="flex flex-col md:flex-row gap-4 md:gap-8">
+                <div class="relative">
+                    <label for="" class="block text-lg font-medium text-cloudy-120 mb-3">Email subject</label>
+                    <input type="text" id="input_email_subject" class="block w-full md:w-[575px] py-2 px-[14px] pe-10 text-gray_2-900 border border-gray-300 rounded-lg bg-white shadow-xs outline-none focus:ring-primary-500 focus:border-primary-500 read-only:text-secondary-500" placeholder="" oninput="updateCharacterCount('input_email_subject' , 'input_email_subject_count', 150)" required="">
+                    <span class="block text-sm text-cloudy-70 mt-1" id="input_email_subject_count">150 characters remaining</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-4 md:gap-8">
+                <div class="relative">
+                    <label for="" class="block text-lg font-medium text-cloudy-120 mb-3">Preview text</label>
+                    <textarea name="preview_text" id="preview_text-id" cols="50" rows="5" class="block w-full md:w-[575px] py-2 px-[14px] pe-10 text-gray_2-900 border border-gray-300 rounded-lg bg-white shadow-xs outline-none focus:ring-primary-500 focus:border-primary-500 read-only:text-secondary-500"></textarea>
+                </div>
+                <div class="flex flex-col justify-end w-[350px]">
+                    <p class="font-medium text-cloudy-120">Parameters Options</p>
+                    <p class="text-cloudy-90 mb-1">Use this to automatically get replaced by system</p>
+                    <div class="inline-flex flex-wrap gap-2" id="parametersContainer">
+                        <span class="inline-flex items-center badge badge-blue2 font-medium cursor-pointer" onclick="addQuickWord('{{TO}}')">
+                            Company Name
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="p-3 border-b border-cloudy-140 md:pt-5 md:p-8">
+        <div class="flex items-center justify-between">
+            <h3 class="text-2xl font-medium text-secondary-900">
+                Receipient and Automation
+            </h3>
+            <button class="block cursor-pointer" onclick="toggleAccordion(event, 'receipent_automation-id')">
+                <img src="/Images/InvoiceWarehouse/images/icons/down-one.svg" alt="down one">
+            </button>
+        </div>
+        <div class="flex flex-col gap-5 mt-5" id="receipent_automation-id">
+            <div class="flex flex-col md:flex-row gap-4 md:gap-8">
+                <div class="relative">
+                    <label for="" class="block text-lg font-medium text-cloudy-120">Send to</label>
+                    <div class="flex flex-row flex-wrap gap-4 pt-3" id="info-receipent"></div>
+                </div>
+            </div>
+
+            <!-- row 2 -->
+            <div class="flex flex-col items-start gap-2.5 w-full md:w-auto md:flex-row md:items-center" id="repeat-section">
+                <div class="flex items-center flex-row gap-2 w-full md:w-auto md:gap-3">
+                    <div class="flex items-center w-full md:w-auto">
+                        <label for="" class="block text-lg font-medium text-cloudy-120 flex-shrink-0">Repeat this every</label>
+                    </div>
+                </div>
+                <div class="flex items-start flex-col gap-2.5 w-full md:w-auto md:flex-row md:items-center">
+                    <div class="relative w-full">
+                        <select id="count_day-id" class="w-full md:w-[68px] rules-select" name="count_day" data-select2-id="select2-data-count_day-id" tabindex="-1" aria-hidden="true">
+                            @for (int i = 1; i <= limitDay; i++)
+                            {
+                                <option value="@i">@i</option>
+                            }
+
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="flex md:hidden px-4 py-6">
+        <button class="w-full justify-center md:justify-start md:w-auto font-bold text-cloudy-120 text-center bg-primary-500 border border-primary-500 rounded-lg px-5 py-2.5 inline-flex items-center focus:ring-4 focus:outline-none focus:ring-primary-700 hover:bg-primary-700" onclick="toggleDrawer('drawer_email_template-id', '', 'z-50')">Update Template</button>
+    </div>
+
+</div>
+
+<!-- snackbar -->
+<div class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-90 justify-center items-start pt-20 px-2 w-full md:px-0 md:inset-0 h-[calc(100%-1rem)] max-h-full" id="snackbar-id">
+    <div class="flex items-center justify-between w-[540px] gap-3 p-4 mb-4 text-sm text-white rounded-xl shadow-light_raised" role="alert" id="bg_snackbar_alert">
+        <p class="flex items-center gap-3">
+            <img src="#" alt="info" class="hidden" id="icon_snackbar_alert">
+            <span id="text_snackbar_alert"></span>
+        </p>
+        <div class="flex-shrink-0">
+            <span class="font-bold">Close in <span class="countdown_snackbar">3</span>s</span>
+        </div>
+    </div>
+</div>
+<!-- snackbar -->
+
+@Html.Partial("~/Views/InvoiceWarehouse/Modals/_ModalLoading.cshtml")
+
+@section ScriptsIW{
+    <script src="~/Scripts/tinymce/tinymce.min.js"></script>
+    <script src="~/Scripts/InvoiceWarehouse/js/superadmin/EmailAutomation.index.js"></script>
+}

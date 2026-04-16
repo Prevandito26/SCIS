@@ -1,0 +1,342 @@
+@model App.Data.Domain.Assessments
+@using System.Globalization
+
+@{
+    Layout = "~/Views/SVT/_Layout.cshtml";
+
+    List<SelectListItem> TransactionCategoryItems = new List<SelectListItem>
+    {
+        new SelectListItem { Value = "", Text = "-- SELECT --", Selected = true },
+        new SelectListItem { Value = "trade", Text = "Trade", Selected = true },
+        new SelectListItem { Value = "nonTrade", Text = "Non Trade" }
+    };
+
+    List<SelectListItem> RiskCategoryItems = new List<SelectListItem>{
+        new SelectListItem { Value = "", Text = "-- SELECT --", Selected = true }
+    };
+
+    foreach (var item in ViewBag.RiskCategories)
+    {
+        RiskCategoryItems.Add(new SelectListItem
+        {
+            Value = item.Id.ToString(),
+            Text = item.Description
+        });
+    }
+
+    List<SelectListItem> RiskAssessmentDefItems = new List<SelectListItem>{
+    new SelectListItem { Value = "", Text = "-- SELECT --", Selected = true }
+};
+
+    foreach (var item in ViewBag.RiskAssessmentDefinition)
+    {
+        if (item.risk == "item_category")
+        {
+            if (item.risk == "item_category")
+            {
+                RiskAssessmentDefItems.Add(new SelectListItem
+                {
+                    Value = item.score.ToString(),
+                    Text = item.description
+                });
+            }
+        }
+    }
+}
+
+<style>
+    .dt-layout-row:first-child {
+        margin-bottom: 10px
+    }
+
+    tr th {
+        vertical-align: middle;
+    }
+
+    tbody tr {
+        background: #eeeeee;
+    }
+
+        tbody tr .active {
+            background: #ffffff;
+        }
+
+    btn-warning {
+        background: #ff6a00
+    }
+
+    btn-default {
+        background: #4800ff
+    }
+
+    btn-success {
+        background: #4cff00
+    }
+
+    .text-center {
+        text-align: center;
+    }
+
+    td {
+        background-color: #EAEAEC !important;
+    }
+</style>
+
+@using (Html.BeginForm(null, null, FormMethod.Post, new { id = "StrategicVendorDetailsForm" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.Id)
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-warning" style="min-height:555px">
+                <div class="box-body">
+                    <div class="row" style="margin-bottom: 15px;">
+                        <div class="col-lg-3">
+                            <div class="card">
+                                <div class="card-header">
+                                    <div>
+                                        <small class="text-muted">Type</small>
+                                        <h5 class="card-title mb-0">@Model.Type</h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="card">
+                                <div class="card-header">
+                                    <div>
+                                        <small class="text-muted">Name</small>
+                                        <h5 class="card-title mb-0">@Model.Name</h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="card">
+                                <div class="card-header">
+                                    <div>
+                                        <small class="text-muted">Area</small>
+                                        <h5 class="card-title mb-0">@Model.Category</h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="card">
+                                <div class="card-header">
+                                    <div>
+                                        <small class="text-muted">Period</small>
+                                        @{
+                                            var start = Model.StartPeriodDate.ToString("dd MMM yyyy");
+                                            var end = Model.EndPeriodDate.ToString("dd MMM yyyy");
+                                        }
+                                        <h5 class="card-title mb-0">@start - @end</h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body p-0">
+                            <div class="table-responsive table-sticky-header text-nowrap">
+                                <table class="table table-bordered table-responsive" id="table-potential-vendors-details">
+                                    <thead>
+                                        <tr>
+                                            <th rowspan="2">No</th>
+                                            <th rowspan="2">Vendor Id </th>
+                                            <th rowspan="2">Vendor Name</th>
+                                            @*<th rowspan="2">Plant Id / Branch</th>*@
+                                            <th rowspan="2">Yearly <br />Transaction<br />(USD)</th>
+                                            <th rowspan="2">Category<br />Transaction</th>
+                                            <th rowspan="2">Category / Industry Code</th>
+                                            <th colspan="4" class="text-center">Vendor Performance Review</th>
+                                            @*<th colspan="2" class="text-center">Total Scoring Performance</th>*@
+                                            @*<th colspan="12" class="text-center">Risk Category Assessment</th>*@
+                                            @*<th rowspan="2">Total Score</th>*@
+                                            <th rowspan="2">Vendor Risk Category</th>
+                                            @*<th rowspan="2">Evaluation needed ?</th>*@
+                                        </tr>
+                                        <tr>
+                                            <th>Score</th>
+                                            <th>Performance<br />Evaluation<br />Date</th>
+                                            <th>VPR File</th>
+                                            <th width="150px">Result</th>
+                                            @*<th>Score</th>*@
+                                            @*<th>Remarks</th>*@
+                                            @*<th>E-Proc<br />Score</th>
+                                            <th>E-GR<br />Score</th>*@
+                                            @*<th>Safety</th>
+                                            <th>Score</th>
+                                            <th>No of Line Item</th>
+                                            <th>Line Item Description</th>
+                                            <th>Score</th>
+                                            <th>Spending Level</th>
+                                            <th>Score</th>
+                                            <th class="text-center" style="min-width: 350px">Item Category</th>
+                                            <th class="text-center">Score</th>
+                                            <th>Branch Usage</th>
+                                            <th>Usage Description</th>
+                                            <th>Score</th>*@
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @{
+                                            int idx = 1;
+                                        }
+                                        @foreach (var Vendors in Model.Vendors)
+                                        {
+                                            <tr>
+                                                @Html.HiddenFor(m => m.Vendors[idx - 1].Id)
+                                                <td class="text-center">@idx</td>
+                                                <td>@Html.TextBoxFor(m => m.Vendors[idx - 1].VendorId, new { @readonly = "readonly", @class = "form-control-plaintext", @data_index = @idx })</td>
+                                                <td>@Html.TextBoxFor(m => m.Vendors[idx - 1].Name, new { @readonly = "readonly", @class = "form-control-plaintext", style = "width: 250px" })</td>
+                                                @*<td>@Html.TextBoxFor(m => vendors.Category, new { @readonly = "readonly", @class = "form-control-plaintext" })</td>*@
+                                                @*<td class="text-end">@Html.TextBoxFor(m => Vendors.TransactionAmount, new { @readonly = "readonly", @class = "form-control-plaintext", @id = "TransactionAmount-" + @idx })</td>*@
+                                                <td class="text-end">@Vendors.TransactionAmount.ToString("N", CultureInfo.CreateSpecificCulture("en-US"))</td>
+                                                <td class="active">
+                                                    @*<select name="CategoryTrx" data-index="@idx" b class="form-select required">
+                                                        <option disabled selected>--- SELECT ---</option>
+                                                        @if (Model.Vendors[idx - 1].TransactionCategory == "trade")
+                                                        {
+                                                            <option value="trade" selected>Trade</option>
+                                                            <option value="nonTrade">Non Trade</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="trade">Trade</option>
+                                                            <option value="nonTrade">Non Trade</option>
+                                                        }
+                                                    </select>*@
+                                                    @Html.DropDownListFor(m => m.Vendors[idx-1].TransactionCategory, 
+                                                      new SelectList(TransactionCategoryItems, "Value", "Text", Model.Vendors[idx - 1].TransactionCategory), 
+                                                      new { @class = "form-select", disabled = true })
+                                                </td>
+                                                <td class="active">
+                                                    @*<select name="IndustryCode" bind-value="@Model.Vendors[idx-1].IndustryCode" data-index="@idx" class="form-select required">
+                                                        <option disabled selected>--- SELECT ---</option>
+                                                        @foreach (var category in ViewBag.RiskCategories)
+                                                        {
+                                                            if (Model.Vendors[idx - 1].IndustryCode == category.Id)
+                                                            {
+                                                                <option value="@category.Id" data-score="@category.Score" data-rank="@category.Rank" selected>@category.Description</option>
+                                                            } else
+                                                            {
+                                                                <option value="@category.Id" data-score="@category.Score" data-rank="@category.Rank">@category.Description</option>
+                                                            }
+                                                        }
+                                                    </select>*@
+                                                    @Html.DropDownListFor(m => m.Vendors[idx - 1].IndustryCode,
+                                                      new SelectList(RiskCategoryItems, "Value", "Text", Model.Vendors[idx - 1].IndustryCode),
+                                                      new { @class = "form-select IndustryCode", disabled = true })
+                                                </td>
+                                                <td class="text-end">@Html.TextBoxFor(m => m.Vendors[idx - 1].VPRScore, new { @class = "form-control-plaintext text-center px-2", @type = "number", @min = "0", @max = "4", style = "border-radius: 6px;", @id = "VPRScore-" + @idx, disabled = true })</td>
+                                                <td class="text-center">@Html.TextBoxFor(m => m.Vendors[idx - 1].VPREvaluateDate, new { type = "date", @class = "form-control text-center", formattedvalue = string.IsNullOrEmpty(Vendors.VPREvaluateDate.ToString()) ? "" : Vendors.VPREvaluateDate.Value.ToString("yyyy-MM-dd"), @id = "VPREvaluationDate-" + @idx, @readonly = true, disabled = true })</td>
+                                                @*<td>@Html.TextBoxFor(m => Vendors.VPRFile, new { @readonly = "readonly", @class = "form-control-plaintext" })</td>*@
+                                            <td class="text-center">
+                                                @if (!string.IsNullOrEmpty(Vendors.VPRFile))
+                                                {
+                                                    <a href="https://tmtgroup.sharepoint.com/@Vendors.VPRFile" target="_blank" class="btn btn-icon btn-info" dataindex="@idx">
+                                                        <i class="menu-icon tf-icons ti ti-eye"></i>
+                                                    </a>
+                                                }
+                                                @*else
+                                                {
+                                                    <button type="button" class="btn btn-white text-center btnVPRFile" dataindex="@idx">
+                                                        <i class="menu-icon tf-icons ti ti-upload"></i>
+                                                    </button>
+                                                    <span id="filename-@idx" class="row text-center mx-2 mt-1"></span>
+                                                }*@
+                                                <input type="file" id="VPRFile-@idx" class="VPRinputfile" style="display: none;" accept=".jpg,.jpeg,.png,.gif,.tif,.tiff,.webp,.bmp,.svg,.pdf,.txt"/>
+
+                                                @Html.HiddenFor(m => m.Vendors[idx - 1].VPRFile, new { id = "VPRFileValue-" + idx })
+                                            </td>
+                                            <td>@Vendors.VPRResult - @Vendors.TotPerformResult</td>
+                                                @*<td class="text-center">@Html.TextBoxFor(m => m.Vendors[idx - 1].TotPerformScore, new { @readonly = "readonly", @class = "form-control-plaintext text-center", @id = "TotPerformScore-" + @idx })</td>*@
+                                                @*<td>0</td>
+                                                <td>0</td>*@
+                                                <!--<td>@Html.TextBoxFor(m => m.Vendors[idx - 1].RCASafety, new { @readonly = "readonly", @class = "form-control-plaintext", @id = "RCASafety-" + @idx })</td>
+                                                <td class="text-center">@Html.TextBoxFor(m => m.Vendors[idx - 1].RCAScore, new { @readonly = "readonly", @class = "form-control-plaintext text-center", @id = "RCAScore-" + @idx })</td>
+                                                <td class="text-end">@Html.TextBoxFor(m => m.Vendors[idx - 1].RCAOLI, new { @readonly = "readonly", @class = "form-control-plaintext text-end", @id = "RCAFinanceData-" + @idx })</td>
+                                                <td>@Html.TextBoxFor(m => m.Vendors[idx - 1].RCAOLIDesc, new { @readonly = "readonly", @class = "form-control-plaintext", @id = "RCAOLI-" + @idx })</td>
+                                                <td class="text-center">@Html.TextBoxFor(m => m.Vendors[idx - 1].RCAOLIScore, new { @readonly = "readonly", @class = "form-control-plaintext text-center", @id = "RCAOLIScore-" + @idx })</td>
+                                                <td>@Html.TextBoxFor(m => m.Vendors[idx - 1].RCASL, new { @readonly = "readonly", @class = "form-control-plaintext", @id = "RCASL-" + @idx })</td>
+                                                <td class="text-center">@Html.TextBoxFor(m => m.Vendors[idx - 1].RCASLScore, new { @readonly = "readonly", @class = "form-control-plaintext text-center", @id = "RCASLScore-" + @idx })</td>
+                                                <td class="active">-->
+                                                    @*<select name="RCAICScore" data-index="@idx" class="form-select required">
+                                                        <option disabled selected>--- SELECT ---</option>
+                                                        @foreach (var itemCat in ViewBag.RiskAssessmentDefinition)
+                                                        {
+                                                            if (itemCat.risk == "item_category")
+                                                            {
+                                                                if (Model.Vendors[idx - 1].RCAICScore == itemCat.score)
+                                                                {
+                                                                    <option value="@itemCat.score" data-score="@itemCat.score" selected>@itemCat.description</option>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <option value="@itemCat.score" data-score="@itemCat.score">@itemCat.description</option>
+                                                                }
+                                                            }
+                                                        }
+                                                    </select>*@
+                                                    <!--@Html.DropDownListFor(m => m.Vendors[idx - 1].RCAIC,
+                                                      new SelectList(RiskAssessmentDefItems, "Value", "Text", Model.Vendors[idx - 1].RCAICScore),
+                                                      new { @class = "form-select RCAICScore", dataindex = idx, disabled = true })
+                                                </td>-->
+                                                @*<td class="text-center"><input id="ICScore-@idx" class="text-center" style="border: none" readonly disabled /></td>*@
+                                                <!--<td class="text-center">@Html.TextBoxFor(m => m.Vendors[idx - 1].RCAICScore, new { @readonly = "readonly", @class = "form-control-plaintext text-end", @id = "RCAICScore-" + @idx })</td>
+                                                <td class="text-end">@Html.TextBoxFor(m => m.Vendors[idx - 1].RCABU, new { @readonly = "readonly", @class = "form-control-plaintext text-end", @id = "RCABU-" + @idx })</td>
+                                                <td>@Html.TextBoxFor(m => m.Vendors[idx - 1].RCABUDesc, new { @readonly = "readonly", @class = "form-control-plaintext", @id = "RCABUDesc-" + @idx })</td>
+                                                <td class="text-center">@Html.TextBoxFor(m => m.Vendors[idx - 1].RCABUScore, new { @readonly = "readonly", @class = "form-control-plaintext text-center", @id = "RCABUScore-" + @idx })</td>
+                                                <td class="text-center">@Html.TextBoxFor(m => m.Vendors[idx - 1].TotalScore, new { @readonly = "readonly", @class = "form-control-plaintext text-center totalscore", @id = "TotalScore-" + @idx })</td>-->
+                                                <td>@Html.TextBoxFor(m => m.Vendors[idx - 1].RiskAssessment, new { @readonly = "readonly", @class = "form-control-plaintext", @id = "RiskAssessment-" + @idx })</td>
+                                                <!--<td id="Evaluation-@idx" class="text-center"></td>-->
+                                            </tr>
+
+                                            idx++;
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @*@Html.HiddenFor(a => a.Id)*@
+    @Html.HiddenFor(a => a.Type)
+    @Html.HiddenFor(a => a.Name)
+    @*@Html.HiddenFor(a => a.Area)
+        @Html.HiddenFor(a => a.Period)*@
+
+}
+
+@section scripts
+{
+    <script src="~/Scripts.app/svt/VendorPerformanceReviewDetailsView.js"></script>
+    <script>
+        $(".btnVPRFile").on("click", (e) => {
+            var index = e.target.getAttribute("dataindex");
+            $("#VPRFile-" + index).click();
+        })
+
+        $("tr").map((i, el) => {
+            // formatting date
+            let elDate = $("#VPREvaluationDate-" + (i + 1));
+            elDate.val(elDate.attr("formattedvalue"));
+        })
+
+
+        $(".totalscore").map((index, el) => {
+            let value = el.value;
+            index = parseInt(index) + 1;
+
+            if (parseFloat(value) >= 10) $("#Evaluation-" + index).html("<span class='badge bg-success'>Yes</span>")
+            else $("#Evaluation-" + index).html("<span class='badge bg-danger'>No</span>")
+        })
+    </script>
+
+}

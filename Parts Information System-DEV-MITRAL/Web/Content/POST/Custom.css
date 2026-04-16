@@ -1,0 +1,34 @@
+﻿/*body {
+    font-family: TT Commons;
+    font-style: normal;
+    font-weight: normal;*/
+/*    font-size: 40px;*/
+/*    line-height: 46px;*/
+    /*color: #020616;
+}*/
+.custom-border-valid {
+    border: 1px solid #FFAF10 !important;
+}
+.custom-border-invalid {
+    border: 1px solid rgb(255, 0, 0) !important;
+}
+.error-border {
+    border: 1px solid red; /* Red border */
+}
+.nav.nav-pills > li.active > a, .nav.nav-pills > li.active > a:hover {
+    border-top-color: #ff6a00 !important;
+}
+/* Custom styles for loading animation row if needed */
+.loading-animation .animate-pulse {
+    background-color: #f3f4f6;
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}

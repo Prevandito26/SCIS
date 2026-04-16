@@ -1,0 +1,952 @@
+﻿@using System.Web.Mvc
+
+<style type="text/css">
+    .line_hght {
+        padding-top: 3px;
+    }
+
+    .addon-first {
+        width: 65px;
+        text-align: left;
+    }
+
+    .box-header.with-border {
+        border-bottom: 1px solid #f4f4f4;
+    }
+
+    .box-header > .fa, .box-header > .glyphicon, .box-header > .ion, .box-header .box-title {
+        display: inline-block;
+        font-size: 14px !important;
+        font-weight: 700 !important;
+        margin: 0;
+        line-height: 1;
+    }
+
+    .box-header > .box-tools {
+        position: absolute !important;
+        right: 10px !important;
+        top: 5px !important;
+    }
+
+    .btn-box-tool {
+        padding: 5px;
+        font-size: 12px;
+        background: transparent !important;
+        color: #97a0b3;
+    }
+
+    .control-label {
+        text-transform: uppercase !important;
+    }
+
+    .form-horizontal .control-label {
+        text-align: left !important;
+        text-transform: uppercase !important;
+    }
+
+    .error {
+        display: none;
+        color: red;
+        font-weight: bold;
+    }
+
+    label.error {
+        border: none;
+        display: none !important;
+    }
+
+    .btn-form {
+        width: 100px;
+    }
+
+    /*form styles*/
+    #formRequest {
+        position: relative;
+    }
+
+    .btn-outline-warning {
+        background-image: none;
+        border-color: #ffc107;
+        color: #ffc107;
+        background-color: transparent;
+    }
+
+        .btn-outline-warning:hover {
+            color: #212529;
+            background-color: #ffc107;
+            border-color: #ffc107;
+        }
+
+        .btn-outline-warning.active {
+            color: #212529;
+            background-color: #ffc107;
+            border-color: #ffc107;
+            box-shadow: inset 0 3px 5px rgba(0,0,0,.125);
+        }
+
+    .form-group.preview .kv-file-remove.btn {
+        display: none;
+    }
+
+    #listEmail ul li {
+        display: inline-block;
+        padding: 0.5em;
+        margin: 0.2em;
+        background-color: #f39c12;
+        color: white;
+        font-size: 11px;
+        box-shadow: 0px -1px 5px -1px rgba(0, 0, 0, 0.75);
+        cursor: pointer;
+        border-radius: 0.8em;
+        animation-name: appear;
+        animation-duration: 0.4s;
+        transition: all 0.2s linear;
+    }
+
+        #listEmail ul li:hover {
+            animation-name: removeAnimation;
+            animation-duration: 0.4s;
+            animation-iteration-count: infinite;
+            animation-direction: alternate-reverse;
+            background-color: red;
+        }
+
+    #listEmail {
+        display: grid;
+    }
+
+        #listEmail ul {
+            padding-left: 0px;
+        }
+</style>
+
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+    </button>
+    <h4 class="modal-title">Requisition Form Approval</h4>
+</div>
+<div class="modal-body" style="padding-top:10px; margin-left: 10px; margin-right: 10px;">
+    <form class="form" id="formRequest">
+        <input class="hidden" type="hidden" name="ID" id="ID" value="0" />
+        <input class="hidden" type="hidden" name="KeyCustom" id="KeyCustom" />
+        <input class="hidden" type="hidden" name="formType" id="formType" placeholder="Form Type" value="I" />
+        <div class="row text-center">
+            <div class="col-md-12">
+                <div id="btn-group-refnotype" class="btn-group btn-group-toggle" data-toggle="buttons">
+                    <label class="btn btn-outline-warning btn-refnotype active">
+                        <input type="radio" name="reference" id="refSONo" value="SONo" autocomplete="off"> SO-RO NO.
+                    </label>
+                    <label class="btn btn-outline-warning btn-refnotype">
+                        <input type="radio" name="reference" id="refSTRNo" value="STRNo" autocomplete="off"> STR.
+                    </label>
+                    @*<label class="btn btn-outline-warning btn-refnotype">
+                            <input type="radio" name="reference" id="refPONo" value="PONo" autocomplete="off"> PO.
+                        </label>*@
+                    <label class="btn btn-outline-warning btn-refnotype">
+                        <input type="radio" name="reference" id="refDINo" value="DINo" autocomplete="off"> DI MANUAL.
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="row text-center" style="margin-top: 10px;">
+            <div class="row col-md-4 col-md-offset-4">
+                @*<label for="ValueType" class="control-label col-md-4 col-xs-12">REFERENCE NO</label>*@
+                <div class="input-group input-group-sm">
+                    <input type="text" class="form-control text-center" name="refNo" id="refNo">
+                    <span class="input-group-btn btn-refNo">
+                        <button type="button" class="btn btn-warning btn-flat" onclick="referenceClick()"><i class="fa fa-search"></i></button>
+                        <button type="button" class="btn btn-default btn-flat" onclick="referenceReset()">Clear</button>
+                        <button type="button" id="btnhistory" class="btn btn-default btn-flat" onclick="viewhistoryreroute()"><i class="fa fa-history"></i></button>
+                    </span>
+                </div>
+                @*<div for="refNo" id="refDate">DATE:</div>*@
+            </div>
+        </div>
+        <div class="row hidden" style="margin-top: 10px;" id="formRequisition">
+            <div class="col-lg-12">
+                <div class="row">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="box box-warning">
+                                <div class="box-header with-border">
+                                    <h4 class="box-title">REQUESTER INFO</h4>
+                                    <div class="box-tools pull-right">
+                                        <button type="button" class="btn btn-box-tool" id="btnCollapseRequestorInfo" data-widget="collapse">
+                                            <i class="fa fa-minus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="box-body">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label for="ReqName" class="control-label col-md-4 col-xs-12">Requester Name</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <input id="ReqName" name="ReqName" readonly class="form-control" placeholder="Nama pemohon pengirim unit" />
+                                                    <input id="RequestID" type="hidden" name="ReqID" class="hidden" />
+                                                    <div for="ReqName" class="error">This field is required</div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="ReqHp" class="control-label col-md-4 col-xs-12">Requester HP*</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <input class="form-control" required id="RequestHP" value="@(ViewBag.userPhone)" name="ReqHp"
+                                                           placeholder="Nomor HP pemohon pengirim unit" />
+                                                    <div for="ReqHp" class="error">This field is required</div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="Sales1ID" class="control-label col-md-4 col-xs-12">SALES 1 NAME</label>
+                                                <div class="input-group col-md-8 col-xs-12" style="font-size:7px!important">
+                                                    <select class="select2Field" id="Sales1ID" name="Sales1ID"></select>
+                                                    <input type="text" name="Sales1Name" id="Sales1Name" class="hidden" />
+                                                    <div for="Sales1ID" class="error">This field is required</div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="Sales1Hp" class="control-label col-md-4 col-xs-12">SALES HP 1</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <input class="form-control" id="Sales1Hp" value="" name="Sales1Hp"
+                                                           placeholder="Nomor HP Sales yang meminta pengiriman" />
+                                                    <div for="Sales1Hp" class="error">This field is required</div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="Sales2ID" class="control-label col-md-4 col-xs-12">SALES 2 NAME</label>
+                                                <div class="input-group col-md-8 col-xs-12" style="font-size:7px!important">
+                                                    <select class="select2Field" id="Sales2ID" name="Sales2ID"></select>
+                                                    <input type="text" name="Sales2Name" id="Sales2Name" class="hidden" />
+                                                    <div for="Sales2ID" class="error">This field is required</div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="Sales2Hp" class="control-label col-md-4 col-xs-12">SALES HP 2</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <input class="form-control" id="Sales2Hp" value="" name="Sales2Hp" placeholder="Nomor HP Sales yang menerima unit" />
+                                                    <div for="Sales2Hp" class="error">This field is required</div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="SalesEmailAdditional" class="control-label col-md-4 col-xs-12">SALES EMAIL</label>
+                                                <input type="text" name="SalesEmailAdditional" id="SalesEmailAdditional" class="hidden" />
+                                                <div id="listEmail">
+                                                    <ul>
+                                                    </ul>
+                                                    <input class="form-control" id="salesEmail" value="" name=""
+                                                           placeholder="Email Sales" />
+                                                    <label style="color:blue">*Tekan spasi untuk menambahkan email</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="box box-warning">
+                                <div class="box-header with-border">
+                                    <h4 class="box-title">CUSTOMER & DESTINATION INFO</h4>
+                                    <div class="box-tools pull-right">
+                                        <button type="button" class="btn btn-box-tool" id="btnCollapseCustomerInfo" data-widget="collapse">
+                                            <i class="fa fa-minus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="box-body">
+                                    <div class="row">
+                                        <div class="col-lg-7">
+                                            <div class="form-group" id="newcustName">
+                                                <label for="CustID" class="control-label col-md-4 col-xs-12">Customer Name</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <select id="CustID" required name="CustID" class="select2Field"></select>
+                                                    <input type="text" name="CustName" id="CustName" class="hidden" />
+                                                    <div for="CustID" class="error">This field is required</div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group" id="oldcustNamegroup" hidden="hidden">
+                                                <label for="PicName" class="control-label col-md-4 col-xs-12">Customer Name*</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <input class="form-control" id="OldCustName" name="OldCustName" />
+
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="PicName" class="control-label col-md-4 col-xs-12">Customer PIC Name*</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <input class="form-control" id="PicName" name="PicName" required placeholder="Nama PIC customer/penerima unit" />
+                                                    <div for="PicName" class="error">This field is required</div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="PicHP" class="control-label col-md-4 col-xs-12">Customer PIC HP*</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <input class="form-control" name="PicHP" id="PicHP" required placeholder="Nomor HP PIC customer/penerima unit" />
+                                                    <div for="PicHP" class="error">This field is required</div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="CustAddress" class="control-label col-md-4 col-xs-12">Destination</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <textarea name="CustAddress" id="CustAddress" class="form-control" required
+                                                              placeholder="Alamat tujuan customer/penerima unit" style="height: 109px;"></textarea>
+                                                    <label>*Lengkapi alamat dengan alamat site customer</label>
+                                                    <div for="CustAddress" class="error">This field is required</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-5">
+                                            <div class="form-group">
+                                                <label for="Kecamatan" class="control-label col-md-4 col-xs-12">Sub-District*</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <input class="form-control" id="Kecamatan" name="Kecamatan" required placeholder="Nama Kecamatan Tujuan" />
+                                                    <div for="Kecamatan" class="error">This field is required</div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="Kabupaten" class="control-label col-md-4 col-xs-12">District*</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <input class="form-control" id="Kabupaten" name="Kabupaten" required placeholder="Nama Kabupaten Tujuan" />
+                                                    <div for="Kabupaten" class="error">This field is required</div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="Province" class="control-label col-md-4 col-xs-12">Province*</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <input class="form-control" id="Province" name="Province" required placeholder="Nama Provinsi Tujuan" />
+                                                    <div for="Province" class="error">This field is required</div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="CreateDate" class="control-label col-md-4 col-xs-12">DR Create Date</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <input class="form-control" name="CreateDate" id="CreateDate" placeholder="Create DR Date" readonly />
+                                                    <div for="CreateDate" class="error">This field is required</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="box box-warning">
+                                <div class="box-header with-border">
+                                    <h4 class="box-title">MATERIAL INFO</h4>
+                                    <div class="box-tools pull-right">
+                                        <button type="button" class="btn btn-box-tool" id="btnCollapseMaterialInfo" data-widget="collapse">
+                                            <i class="fa fa-minus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="box-body">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label for="Origin" class="control-label col-md-4 col-xs-12">ORIGIN</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <input class="form-control" id="Origin" name="Origin" required placeholder="ORIGIN" />
+                                                    <div for="Origin" class="error">This field is required</div>
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="form-group col-md-4" style="padding-left: 0px; padding-right: 0px;">
+                                                    <label for="Unit">Type</label>
+                                                    <div class="radio">
+                                                        <label><input type="radio" name="unit" value="MACHINE"> MACHINE</label><br />
+                                                        <label><input type="radio" name="unit" value="ENGINE" /> ENGINE</label><br />
+                                                        <label><input type="radio" name="unit" value="FORKLIFT" /> FORKLIFT</label><br />
+                                                        @*<label><input type="radio" name="unit" value="RUE" /> RUE</label><br />*@
+                                                        <label><input type="radio" name="unit" required value="RENTAL" /> RENTAL</label><br />
+                                                        <label><input type="radio" name="unit" required value="NON CAT" /> NON CAT</label><br />
+                                                        @*<label><input type="radio" name="unit" required value="USED EQUIPMENT" /> USED EQUIPMENT</label><br />*@
+                                                        @* <label><input type="radio" name="unit" required value="ATTACHCMENT" /> ATTACHMENT</label><br />*@
+                                                        <label><input type="radio" name="unit" required value="ATTACHMENT CAT" /> ATTACHMENT CAT</label><br />
+                                                        <label><input type="radio" name="unit" required value="ATTACHMENT NON CAT" /> ATTACHMENT NON CAT</label><br />
+                                                        <label><input type="radio" name="unit" required value="UE-ASSET" /> UE-ASSET</label><br />
+                                                        <label><input type="radio" name="unit" required value="UE-STOCK" /> UE-STOCK</label><br />
+                                                    </div>
+                                                </div>
+                                                <div class="form-group col-md-8" id="section-dimension" style="padding-left: 0px; padding-right: 0px;" hidden>
+                                                    <div class="input-group col-md-12 col-xs-12">
+                                                        <div class="input-group">
+                                                            <span class="input-group-addon" style="width:70px">WEIGHT</span>
+                                                            <input id="u-weight" type="text" class="form-control" placeholder="Weight">
+                                                            <span class="input-group-addon">KG &nbsp;</span>
+                                                        </div>
+                                                        <div class="input-group">
+                                                            <span class="input-group-addon" style="width:70px">LENGHT</span>
+                                                            <input id="u-length" type="text" class="form-control u-dimension" placeholder="Length">
+                                                            <span class="input-group-addon">CM &nbsp;</span>
+                                                        </div>
+                                                        <div class="input-group">
+                                                            <span class="input-group-addon" style="width:70px">WIDTH</span>
+                                                            <input id="u-width" type="text" class="form-control u-dimension" placeholder="Width">
+                                                            <span class="input-group-addon">CM &nbsp;</span>
+                                                        </div>
+                                                        <div class="input-group">
+                                                            <span class="input-group-addon" style="width:70px">HEIGHT</span>
+                                                            <input id="u-height" type="text" class="form-control u-dimension" placeholder="Height">
+                                                            <span class="input-group-addon">CM &nbsp;</span>
+                                                        </div>
+                                                        <div class="input-group">
+                                                            <span class="input-group-addon" style="width:70px">VOL.</span>
+                                                            <input id="u-vol" type="text" class="form-control" placeholder="Vol" readonly>
+                                                            <span class="input-group-addon">CM3</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <button id="btnAccesories" name="btnAccesories" class=" btn-form btn btn-success" type="button"><i class="fa fa-check-circle"></i> Accesories</button>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <table id="tableDeliveryRequisitionUnit" class="table table-bordered"></table>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="box box-warning">
+                                <div class="box-header">
+                                    <h3 class="box-title">TERM INFO</h3>
+                                    <div class="box-tools pull-right">
+                                        <button type="button" class="btn btn-box-tool" id="btnCollapseTermInfo" data-widget="collapse">
+                                            <i class="fa fa-minus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="box-body">
+                                    <div class="row">
+                                        <div class="col-md-3 hidden">
+                                            <div class="form-group">
+                                                <label for="TermOfDelivery" class="control-label">Term Of Delivery*</label>
+                                                <div class="radio">
+                                                    <label><input name="TermOfDelivery" class="TermOfDelivery" value="DOOR TO DOOR (DTD)" type="radio" /> DOOR TO DOOR (DTD)</label><br />
+                                                    <label><input name="TermOfDelivery" class="TermOfDelivery" value="PORT TO PORT (PTP)" type="radio" /> PORT TO PORT (PTP)</label><br />
+                                                    <label><input name="TermOfDelivery" class="TermOfDelivery" value="DOOR TO PORT OR PORT TO DOOR (DTP OR PTD)" type="radio" /> DOOR TO PORT OR PORT TO DOOR (DTP OR PTD)</label><br />
+                                                    <label><input name="TermOfDelivery" class="TermOfDelivery" value="CONTAINER YARD  TO CONTAINER YARD ( CY TO CY )" type="radio" /> CONTAINER YARD  TO CONTAINER YARD ( CY TO CY )</label><br />
+                                                    <label><input name="TermOfDelivery" class="TermOfDelivery" value="OTHERS" type="radio" /> @*OTHERS*@  <input type="text" id="TODOthers" class="form-control" placeholder="OTHERS" readonly></label><br />
+                                                </div>
+                                                <div for="TermOfDelivery" class="error">This field is required</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="SupportingOfDelivery" class="control-label">Supporting Of Delivery*</label>
+                                                <div class="radio">
+                                                    <label><input name="SupportingOfDelivery" class="SupportingOfDelivery" required value="UNLOADING BY CUSTOMER" type="radio" /> UNLOADING BY CUSTOMER</label><br />
+                                                    <label><input name="SupportingOfDelivery" class="SupportingOfDelivery" required value="UNLOADING BY PTTU" type="radio" /> UNLOADING BY PTTU</label><br />
+                                                    <label><input name="SupportingOfDelivery" class="SupportingOfDelivery" required value="UNLOADING BY VENDOR" type="radio" /> UNLOADING BY VENDOR</label><br />
+                                                    <label>
+                                                        <input name="SupportingOfDelivery" class="SupportingOfDelivery"
+                                                               required value="CRANE/FORKLIFT" type="radio" /> CRANE/FORKLIFT
+                                                        <div class="input-group input-group-sm">
+                                                            <input type="text" id="SODCrane_Forklift" class="form-control"
+                                                                   placeholder="CAPACITY" readonly>
+                                                            <span class="input-group-addon">/ TON</span>
+                                                        </div>
+                                                    </label><br />
+                                                    <label><input name="SupportingOfDelivery" class="SupportingOfDelivery" required value="ESCORTED BY MECHANIC" type="radio" /> ESCORTED BY MECHANIC</label><br />
+                                                    @*<label><input name="SupportingOfDelivery" class="SupportingOfDelivery" required value="OTHERS" type="radio" /> OTHERS <input type="text" id="SODOthers" class="form-control" placeholder="OTHERS" readonly></label><br />*@
+                                                </div>
+                                                <div for="SupportingOfDelivery" class="error">This field is required</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="Incoterm" class="control-label">
+                                                    Transportation service arrangement*
+                                                </label>
+                                                <div class="checkbox">
+                                                    <label class="line_hght"><input type="checkbox" class="Incoterm" required name="Incoterm" id="FOT" value="FOT ( ON TRUCK EXCLUDE UNLOADING )" /> ON TRUCK ( EXCLUDE UNLOADING UNITS AT DESTINATION )</label><br />
+                                                    <label class="line_hght"><input type="checkbox" class="Incoterm" required name="Incoterm" id="FOB" value="FOB ( ON BOARD INCLUDE LOADING & UNLOADING )" /> ON BOARD ( INCLUDE OPERATOR UNLOADING UNITS FROM TRUCK & LOADING TO VESSEL/CARRIER )</label><br />
+                                                    <label class="line_hght"><input type="checkbox" class="Incoterm" required name="Incoterm" id="ONGROUND" value="ON GROUND ( INCLUDE UNLOADING )" /> ON GROUND ( INCLUDE OPERATOR UNLOADING UNITS FROM TRUCK TO GROUND AT DESTINATION )</label><br />
+                                                    @*<label><input type="radio" class="Incoterm" required name="Incoterm" value="FAS ( FREE ALONGSIDE SHIP)" /> FAS ( FREE ALONGSIDE SHIP)</label><br />*@
+                                                    <label class="line_hght"><input type="checkbox" class="Incoterm" required name="Incoterm" id="ONTOCONTAINER" value="ONTO CONTAINER ( INCLUDE LOADING & UNLOADING )" /> ONTO CONTAINER ( INCLUDE OPERATOR UNLOADING UNITS FROM TRUCK AND LOADING TO CONTAINER )</label><br />
+                                                    <label class="line_hght"><input type="checkbox" class="Incoterm" required name="Incoterm" id="on_pondation" value="ON PONDATION ( INCLUDE LOADING & UNLOADING )" /> ON PONDATION ( INCLUDE LIFTING TOOLS & OPERATOR UNLOADING UNITS FROM TRUCK AND LOADING ON PONDATION )</label><br />
+                                                    @*<label class="line_hght"><input type="checkbox" class="Incoterm" required name="Incoterm" id="INCTOTHER" value="OTHERS" /> <input type="text"  style="border:1px solid!important" id="INCTOthers" class="form-control" placeholder="OTHERS" readonly></label><br />*@
+                                                </div>
+                                                <div for="Incoterm" class="error">This field is required</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="Transportation" class="control-label">Transportation*</label>
+                                                <div class="radio">
+                                                    <label><input name="Transportation" id="Transportation" required value="PTTU" type="radio" /> BY PTTU</label><br />
+                                                    <label><input name="Transportation" id="Transportation" required value="Customer" type="radio" /> BY CUSTOMER</label><br />
+                                                    <label><input name="Transportation" id="Transportation" required value="OTHERS" type="radio" /> @*OTHERS*@ <input type="text" id="TransportationOthers" class="form-control" placeholder="OTHERS" readonly></label>
+                                                </div>
+                                                <div for="Transportation" class="error">This field is required</div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="IsDemob" class="control-label">Demobilization*</label>
+                                                <div class="radio">
+                                                    <label><input name="IsDemob" id="IsDemob" required value="true" type="radio" /> YES </label><br />
+                                                    <label><input name="IsDemob" id="IsDemob" required value="false" type="radio" /> NO  </label><br />
+                                                </div>
+                                                <div for="IsDemob" class="error">This field is required</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="ModaTransport" class="control-label">Moda Transport*</label>
+                                                <div class="radio">
+                                                    <label><input name="ModaTransport" required value="SEA" type="radio" /> SEA FREIGHT</label><br />
+                                                    <label><input name="ModaTransport" required value="LAND" type="radio" /> INLAND FREIGHT</label><br />
+                                                    <label><input name="ModaTransport" required value="AIR" type="radio" /> AIR FREIGHT</label><br />
+                                                    <label><input name="ModaTransport" value="DRIVE" type="radio" /> DRIVEN</label>
+                                                </div>
+                                                <div for="ModaTransport" class="error">This field is required</div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="box box-warning">
+                                <div class="box-header">
+                                    <h3 class="box-title">LEAD TIME INFO</h3>
+                                    <div class="box-tools pull-right">
+                                        <button type="button" class="btn btn-box-tool" id="btnCollapseLeadTimeInfo" data-widget="collapse">
+                                            <i class="fa fa-minus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="box-body">
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <div class="form-group">
+                                                <label for="ExpectedTimeLoading" class="control-label col-md-5 col-xs-12">Pickup Plan*</label>
+                                                <div class="input-group col-md-7 col-xs-12">
+                                                    <input class="form-control date" name="ExpectedTimeLoading" id="ExpectedTimeLoading"
+                                                           required placeholder="Pickup Plan" />
+                                                    <div for="ExpectedTimeLoading" class="error">This field is required</div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="ExpectedTimeDeparture" class="control-label col-md-5 col-xs-12">Estimate time Departure*</label>
+                                                <div class="input-group col-md-7 col-xs-12">
+                                                    <input class="form-control date" name="ExpectedTimeDeparture" id="ExpectedTimeDeparture"
+                                                           required placeholder="Expected Time Departure" />
+                                                    <div for="ExpectedTimeDeparture" class="error">This field is required</div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="PenaltyLateness" class="control-label col-md-5 col-xs-12">Penalty Lateness*</label>
+                                                <div class="input-group col-md-7 col-xs-12">
+                                                    <div class="radio">
+                                                        <label><input type="radio" name="PenaltyLateness" value="true"> YES</label> &nbsp;
+                                                        <label><input type="radio" name="PenaltyLateness" value="false"> NO</label>
+                                                    </div>
+                                                    <div for="PenaltyLateness" class="error">This field is required</div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="ExpectedTimeArrival" class="control-label col-md-5 col-xs-12">Estimate time Arrival*</label>
+                                                <div class="input-group col-md-7 col-xs-12">
+                                                    <input class="form-control date" name="ExpectedTimeArrival" id="ExpectedTimeArrival"
+                                                           required placeholder="Expected Time Arrival" />
+                                                    <div for="ExpectedTimeArrival" class="error">This field is required</div>
+                                                </div>
+                                            </div>
+                                            @*<div class="form-group">
+                                                    <label for="ActualTimeDeparture" class="control-label col-md-5 col-xs-12">Actual Time Departure*</label>
+                                                    <div class="input-group col-md-7 col-xs-12">
+                                                        <input class="form-control" id="ActualTimeDeparture" name="ActualTimeDeparture" placeholder="Actual Time Departure" readonly />
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="ActualTimeArrival" class="control-label col-md-5 col-xs-12">Actual time Arrival*</label>
+                                                    <div class="input-group col-md-7 col-xs-12">
+                                                        <input class="form-control" id="ActualTimeArrival" name="ActualTimeArrival" placeholder="Actual Time Arrival" readonly />
+                                                    </div>
+                                                </div>*@
+                                            <div class="form-group" id="RejectNoteSpace" style="display:none;">
+                                                <label for="RejectNote" class="control-label col-md-5 col-xs-12">Notes</label>
+                                                <div class="input-group col-md-7 col-xs-12">
+                                                    <textarea name="RejectNote" id="RejectNote" disabled class="form-control" placeholder="Notes"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="box box-warning">
+                                <div class="box-header">
+                                    <h3 class="box-title">SAP DOCUMENTS</h3>
+                                    <div class="box-tools pull-right">
+                                        <button type="button" class="btn btn-box-tool" id="btnCollapseSAPDocument" data-widget="collapse">
+                                            <i class="fa fa-minus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="box-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="SoNo" class="control-label col-md-4 col-xs-12">SO No*</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <input class="form-control" name="SoNo" id="SoNo" placeholder="SO Number" readonly />
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="STRNo" class="control-label col-md-4 col-xs-12">STR No*</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <input class="form-control" name="STRNo" id="STRNo" placeholder="STR Number" readonly />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="SoDate" class="control-label col-md-4 col-xs-12">SO Date*</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <input class="form-control" name="SoDate" id="SoDate" placeholder="SO Date" readonly />
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="STRDate" class="control-label col-md-4 col-xs-12">STR Date*</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <input class="form-control" name="STRDate" id="STRDate" placeholder="STR Date" readonly />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 hidden">
+                                            <div class="form-group hidden">
+                                                <label for="STONo" class="control-label col-md-4 col-xs-12">STO No*</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <input class="form-control" name="STONo" id="STONo" placeholder="STO Number" readonly />
+                                                </div>
+                                            </div>
+                                            <div class="form-group hidden">
+                                                <label for="StoDate" class="control-label col-md-4 col-xs-12">STO Date*</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <input class="form-control" name="STODate" id="STODate" placeholder="STO Date" readonly />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 hidden">
+                                            <div class="form-group">
+                                                <label for="DoNo" class="control-label col-md-4 col-xs-12">OD No*</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <input class="form-control" name="DoNo" id="DoNo" placeholder="OD Number" readonly />
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="OdDate" class="control-label col-md-4 col-xs-12">OD Date*</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <input class="form-control" name="OdDate" id="OdDate" placeholder="OD Date" readonly />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="DINo" class="control-label col-md-4 col-xs-12">DI No*</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <input class="form-control" name="DINo" id="DINo" placeholder="DI Number" readonly />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="DIDate" class="control-label col-md-4 col-xs-12">DI Date*</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <input class="form-control" name="DIDate" id="DIDate" placeholder="DI Date" readonly />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="DIDateSAP" class="control-label col-md-4 col-xs-12">DI Date SAP*</label>
+                                                <div class="input-group col-md-8 col-xs-12">
+                                                    <input class="form-control" name="DIDateSAP" id="DIDateSAP" placeholder="DI Date SAP" readonly />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="box box-warning">
+                                <div class="box-header">
+                                    <h3 class="box-title">MAIL INFO</h3>
+                                    <div class="box-tools pull-right">
+                                        <button type="button" class="btn btn-box-tool" id="btnCollapseTermInfo" data-widget="collapse">
+                                            <i class="fa fa-minus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="box-body">
+                                    <div class="row">
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="SendEmailToCkb" class="control-label">MAIl CKB</label>
+                                                <div class="checkbox sendmail">
+                                                    <label>
+                                                        <input name="SendEmailToCkbSurabaya" value="true" type="checkbox" /> MAIL TO SURABAYA
+                                                    </label><br />
+                                                    <label>
+                                                        <input name="SendEmailToCkbMakassar" value="true" type="checkbox" /> MAIL TO MAKASSAR
+                                                    </label><br />
+                                                    <label>
+                                                        <input name="SendEmailToCkbCakungStandartKit" value="true" type="checkbox" /> MAIL TO CAKUNG (OPERATION, STANDART KIT & ENGINE)
+                                                    </label><br />
+                                                    <label>
+                                                        <input name="SendEmailToCkbBalikpapan" value="true" type="checkbox" /> MAIL TO BALIKPAPAN
+                                                    </label><br />
+                                                    <label>
+                                                        <input name="SendEmailToCkbBanjarmasin" value="true" type="checkbox" /> MAIL TO BANJARMASIN
+                                                    </label><br />
+                                                    <label>
+                                                        <input name="SendEmailToCkbPontianak" value="true" type="checkbox" /> MAIL TO PONTIANAK
+                                                    </label><br />
+                                                </div>
+                                                <div for="SendEmailToCkb" class="error">This field is required</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="SendEmailToCakung" class="control-label">MAIl TU WAREHOUSE</label>
+                                                <div class="checkbox sendmail">
+                                                    <label><input name="SendEmailToCakung" value="true" type="checkbox" /> MAIL TO CAKUNG</label><br />
+                                                    <label><input name="SendEmailToBalikPapan" value="true" type="checkbox" /> MAIL TO BALIKPAPAN</label><br />
+                                                    <label><input name="SendEmailToMakasar" value="true" type="checkbox" /> MAIL TO MAKASAR</label><br />
+                                                    <label><input name="SendEmailToSurabaya" value="true" type="checkbox" /> MAIL TO SURABAYA</label><br />
+                                                    <label><input name="SendEmailToBanjarMasin" value="true" type="checkbox" /> MAIL TO BANJARMASIN</label><br />
+
+                                                </div>
+                                                <div for="SendEmailToCakung" class="error">This field is required</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="SendEmailToTUService" class="control-label">REGION</label>
+                                                <div class="radio">
+                                                    <label><input name="SendEmailToTUService" class="SendEmailToTUService" value="EAST INDONESIA" id="SendEmailToTUServiceEastIndonesia" type="radio" /> EAST INDONESIA</label><br />
+                                                    <label><input name="SendEmailToTUService" class="SendEmailToTUService" value="EAST JAVA" id="SendEmailToTUServiceEastJava" type="radio" /> EAST JAVA</label><br />
+                                                    <label><input name="SendEmailToTUService" class="SendEmailToTUService" value="NORTH KALIMANTAN" id="SendEmailToTUServiceNorthKalimantan" type="radio" /> NORTH KALIMANTAN</label><br />
+                                                    <label><input name="SendEmailToTUService" class="SendEmailToTUService" value="NORTH SUMATERA" id="SendEmailToTUServiceNorthSumatera" type="radio" /> NORTH SUMATERA</label><br />
+                                                    <label><input name="SendEmailToTUService" class="SendEmailToTUService" value="SOUTH KALIMANTAN" id="SendEmailToTUServiceSouthKalimantan" type="radio" /> SOUTH KALIMANTAN</label><br />
+                                                    <label><input name="SendEmailToTUService" class="SendEmailToTUService" value="SOUTH SUMATERA" id="SendEmailToTUServiceSouthSumatera" type="radio" /> SOUTH SUMATERA</label><br />
+                                                    <label><input name="SendEmailToTUService" class="SendEmailToTUService" value="WEST JAVA" id="SendEmailToTUServiceWestJava" type="radio" /> WEST JAVA</label><br />
+                                                    <label><input name="SendEmailToTUService" class="SendEmailToTUService" value="OTHER" id="SendEmailOther" type="radio" /> OTHER</label><br />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+
+                                                <div class="checkbox sendmail" id="SendEmailToServiceEastIndonesiaregion" style="display:none">
+                                                    <label for="SendEmailToTUService" class="control-label"><b>MAIL TO SERVICE/SCC</b></label><br />
+                                                    <label><input name="SendEmailToServiceTUAmbon" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU AMBON</label><br />
+                                                    <label><input name="SendEmailToServiceTUGorontalo" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU GORONTALO</label><br />
+                                                    <label><input name="SendEmailToServiceTUGosowong" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU GOSOWONG</label><br />
+                                                    <label><input name="SendEmailToServiceTUMerauke" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU MERAUKE</label><br />
+                                                    <label><input name="SendEmailToServiceTUSorong" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU SORONG</label><br />
+                                                    <label><input name="SendEmailToServiceTUJayapura" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU JAYAPURA</label><br />
+                                                    <label><input name="SendEmailToServiceTUKendari" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU KENDARI</label><br />
+                                                    <label><input name="SendEmailToServiceTUKualaKencana" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU KUALA KENCANA</label><br />
+                                                    <label><input name="SendEmailToServiceTUMakassar" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU MAKASSAR</label><br />
+                                                    <label><input name="SendEmailToServiceTUManokwari" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU MANOKWARI</label><br />
+                                                    <label><input name="SendEmailToServiceTUManado" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU MANADO</label><br />
+                                                    <label><input name="SendEmailToServiceTUNabire" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU NABIRE</label><br />
+                                                    <label><input name="SendEmailToServiceTUPalu" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU PALU</label><br />
+                                                    <label><input name="SendEmailToServiceTUSoroako" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU SOROAKO</label><br />
+                                                    <label><input name="SendEmailToServiceTUTernate" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU TERNATE</label><br />
+                                                    <label><input name="SendEmailToServiceTUTimika" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU TIMIKA</label><br />
+                                                </div>
+                                                <div class="checkbox sendmail" id="SendEmailToServiceEastJavaregion" style="display:none">
+                                                    <label for="SendEmailToTUService" class="control-label"><b>MAIL TO SERVICE/SCC</b></label><br />
+                                                    <label><input name="SendEmailToServiceTUBatuhijau" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU BATU HIJAU</label><br />
+                                                    <label><input name="SendEmailToServiceTUDenpasar" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU DENPASAR</label><br />
+                                                    <label><input name="SendEmailToServiceTUKupang" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU KUPANG</label><br />
+                                                    <label><input name="SendEmailToServiceTUMataram" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU MATARAM</label><br />
+                                                    <label><input name="SendEmailToServiceTUSemarang" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU SEMARANG</label><br />
+                                                    <label><input name="SendEmailToServiceTUSurabaya" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU SURABAYA</label><br />
+                                                </div>
+                                                <div class="checkbox sendmail" id="SendEmailToServiceNorthKalimantanregion" style="display:none">
+                                                    <label for="SendEmailToTUService" class="control-label"><b>MAIL TO SERVICE/SCC</b></label><br />
+                                                    <label><input name="SendEmailToServiceTUBalikpapan" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU BALIKPAPAN</label><br />
+                                                    <label><input name="SendEmailToServiceTUBengalon" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU BENGALON</label><br />
+                                                    <label><input name="SendEmailToServiceTUBontang" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU BONTANG</label><br />
+                                                    <label><input name="SendEmailToServiceTULati" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU LATI</label><br />
+                                                    <label><input name="SendEmailToServiceTUMelak" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU MELAK</label><br />
+                                                    <label><input name="SendEmailToServiceTUSamarinda" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU SAMARINDA</label><br />
+                                                    <label><input name="SendEmailToServiceTUSangatta" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU SANGATTA</label><br />
+                                                    <label><input name="SendEmailToServiceTUSepari" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU SEPARI</label><br />
+                                                    <label><input name="SendEmailToServiceTUTarakan" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU TARAKAN</label><br />
+                                                    <label><input name="SendEmailToServiceTJRedeb" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU TJ. REDEB - BERAU</label><br />
+                                                </div>
+                                                <div class="checkbox sendmail" id="SendEmailToServiceNorthSumateraregion" style="display:none">
+                                                    <label for="SendEmailToTUService" class="control-label"><b>MAIL TO SERVICE/SCC</b></label><br />
+                                                    <label><input name="SendEmailToServiceTUMedan" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU MEDAN</label><br />
+                                                    <label><input name="SendEmailToServiceTUPadang" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU PADANG</label><br />
+                                                    <label><input name="SendEmailToServiceTUPekanBaru" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU PEKANBARU</label><br />
+                                                    <label><input name="SendEmailToServiceTUBandaAceh" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU BANDA ACEH</label><br />
+                                                    <label><input name="SendEmailToServiceTUMeulaboh" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU MEULABOH</label><br />
+                                                </div>
+                                                <div class="checkbox sendmail" id="SendEmailToServiceSouthKalimantanregion" style="display:none">
+                                                    <label for="SendEmailToTUService" class="control-label"><b>MAIL TO SERVICE/SCC</b></label> <br />
+                                                    <label><input name="SendEmailToServiceTUBanjarmasin" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU BANJARMASIN</label><br />
+                                                    <label><input name="SendEmailToServiceTUBatuKajang" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU BATU KAJANG</label><br />
+                                                    <label><input name="SendEmailToServiceTUBatulicin" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU BATU LICIN</label><br />
+                                                    <label><input name="SendEmailToServiceTUMuaraTeweh" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU MUARA TEWEH</label><br />
+                                                    <label><input name="SendEmailToServiceTUPangkalanBun" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU PANGKALAN BUN</label><br />
+                                                    <label><input name="SendEmailToServiceTUPontianak" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU PONTIANAK</label><br />
+                                                    <label><input name="SendEmailToServiceTURantau" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU RANTAU</label><br />
+                                                    <label><input name="SendEmailToServiceTUSatui" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU SATUI</label><br />
+                                                    <label><input name="SendEmailToServiceTUTanjung" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU TANJUNG</label><br />
+                                                </div>
+                                                <div class="checkbox sendmail" id="SendEmailToServiceSouthSumateraregion" style="display:none">
+                                                    <label for="SendEmailToTUService" class="control-label"><b>MAIL TO SERVICE/SCC</b></label> <br />
+                                                    <label><input name="SendEmailToServiceTUBandarLampung" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU BANDAR LAMPUNG</label><br />
+                                                    <label><input name="SendEmailToServiceTUBangkaBelitung" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU BANGKA BELITUNG</label><br />
+                                                    <label><input name="SendEmailToServiceTUBengkulu" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU BENGKULU</label><br />
+                                                    <label><input name="SendEmailToServiceTUJambi" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU JAMBI</label><br />
+                                                    <label><input name="SendEmailToServiceTUPalembang" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU PALEMBANG</label><br />
+                                                    <label><input name="SendEmailToServiceTUTanjungEnim" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU TANJUNG ENIM</label><br />
+                                                    <label><input name="SendEmailToServiceTULubukLinggau" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU LUBUK LINGGAU</label><br />
+                                                    <label><input name="SendEmailToServiceTUPrabumulih" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU PRABUMULIH</label><br />
+                                                </div>
+                                                <div class="checkbox sendmail" id="SendEmailToServiceWestJavaregion" style="display:none">
+                                                    <label for="SendEmailToTUService" class="control-label"><b>MAIL TO SERVICE/SCC</b></label>
+                                                    <br />
+                                                    <label><input name="SendEmailToServiceTUBandung" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU BANDUNG</label><br />
+                                                    <label><input name="SendEmailToServiceTUBatam" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU BATAM</label><br />
+                                                    <label><input name="SendEmailToServiceTUBSD" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU BSD TANGERANG</label><br />
+                                                    <label><input name="SendEmailToServiceTUCilegon" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU CILEGON</label><br />
+                                                    <label><input name="SendEmailToServiceTUCirebon" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU CIREBON</label><br />
+                                                    <label><input name="SendEmailToServiceTUKarimun" value="true" type="checkbox" /> MAIL TO SERVICE/SCC TU KARIMUN</label><br />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 SDOC-container">
+                            <div class="box box-warning">
+                                <div class="box-header">
+                                    <h3 class="box-title">SUPPORTING DOCUMENT</h3>
+                                    <div class="box-tools pull-right">
+                                        <button type="button" class="btn btn-box-tool" id="btnCollapseTermInfo" data-widget="collapse">
+                                            <i class="fa fa-minus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="box-body">
+                                    <div class="row">
+                                        <div class="col-md-12 upload">
+                                            <div class="form-group upload">
+                                                <input id="SDOC" name="SDOC" type="file" class="file"
+                                                       data-browse-on-zone-click="false"
+                                                       data-show-preview="false"
+                                                       data-show-upload="false"
+                                                       data-allowed-file-extensions='["jpg", "png", "gif","docx","doc","xlsx","xls","pdf"]'
+                                                       data-show-caption="true"
+                                                       data-msg-placeholder="Select {files} for upload..." />
+                                            </div>
+                                            <div class="form-group upload">
+                                                <input id="SDOC1" name="SDOC1" type="file" class="file"
+                                                       data-browse-on-zone-click="false"
+                                                       data-show-preview="false"
+                                                       data-show-upload="false"
+                                                       data-allowed-file-extensions='["jpg", "png", "gif","docx","doc","xlsx","xls","pdf"]'
+                                                       data-show-caption="true"
+                                                       data-msg-placeholder="Select {files} for upload..." />
+                                            </div>
+                                            <div class="form-group upload">
+                                                <input id="SDOC2" name="SDOC2" type="file" class="file"
+                                                       data-browse-on-zone-click="false"
+                                                       data-show-preview="false"
+                                                       data-show-upload="false"
+                                                       data-allowed-file-extensions='["jpg", "png", "gif","docx","doc","xlsx","xls","pdf"]'
+                                                       data-show-caption="true"
+                                                       data-msg-placeholder="Select {files} for upload..." />
+                                                <label>*JPG/DOC/PDF/XLS (MAX 1MB/FILE)</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row preview">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <input id="SDOCPreview" name="SDOCPreview" type="file" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="box box-warning">
+                                <div class="box-header">
+                                    <h3 class="box-title">NOTES</h3>
+                                    <div class="box-tools pull-right">
+                                        <button type="button" class="btn btn-box-tool" id="btnCollapseSAPDocument" data-widget="collapse">
+                                            <i class="fa fa-minus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="box-body">
+                                    <div class="row">
+                                        <div class="col-md-12 notes">
+                                            <div class="form-group">
+                                                <textarea class="form-control"
+                                                          id="RequestNotes"
+                                                          name="RequestNotes"
+                                                          style="height:110px"
+                                                          placeholder="Type your notes here"></textarea>
+                                                <div for="RequestNotes" class="error">This field is required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="modal-footer">
+    <div class="button-action" style="text-align: left">
+        <div class="row">
+            <div class="col-sm-6">
+                <button id="ForceComplete" name="ForceComplete" class="processForm btn-form btn btn-default" type="button" style="width: 120px" hidden>
+                    <i class="fa fa-check-circle"></i> Force Complete
+                </button>
+            </div>
+            <div class="col-sm-6" style="text-align: right">
+                <button id="Reject" name="Reject" class="processForm btn-form btn btn-danger" type="button"><i class="fa fa-times"></i> Reject</button>
+                <button id="Revise" name="Revise" class="processForm btn-form btn btn-info" type="button"><i class="fa fa-reply"></i> Revise</button>
+                <button id="Approve" name="Approve" class="processForm btn-form btn btn-primary" type="button"><i class="fa fa-cog"></i> Approve</button>
+                <button id="Complete" name="Complete" class="processForm btn-form btn btn-success" type="button"><i class="fa fa-check-circle"></i> Complete</button>
+                <button id="ReRoute" name="ReRoute" class="processForm btn-form btn btn-success" type="button" disabled="disabled"><i class="fa fa-check-circle"></i>Request Re-Route</button>
+                <button name="Cancel" class="btn-form btn btn-warning action-form" onclick="hideModal();"><i class="fa fa-arrow-left"></i> Close</button>
+            </div>
+        </div>
+    </div>
+</div>

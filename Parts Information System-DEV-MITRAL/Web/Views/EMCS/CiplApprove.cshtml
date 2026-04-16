@@ -1,0 +1,347 @@
+﻿@model App.Web.Models.EMCS.CiplModel
+@{
+    Layout = "~/Views/EMCS/_Layout.cshtml";
+    ViewBag.Title = "Invoice Packing List Approve";
+    ViewBag.TypeReq = "Cipl";
+    ViewBag.IdReq = Model.Data.Id;
+    ViewBag.IdStep = Model.DataRequest.IdStep;
+}
+
+@Styles.Render("~/Content/EMCS/Wizard/WizardPoint.css")
+@* @Styles.Render("~/Content/EMCS/SweetAlert/sweetalert2.min.css") *@
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+
+<input type="hidden" name="formType" id="formType" value="CIPL" />
+
+<div class="!px-8 !pt-8 !pb-2">
+    <div>
+        @Html.Partial("~/Views/EMCS/Wizard.cshtml")
+    </div>
+
+    <div class="tab" role="tabpanel" style="box-shadow:none !important;background:none;">
+
+        <nav class="tabs tabsNav mb-8 text-base bg-white">
+            <div class="selector"></div>
+            <button type="button" data-target="#invoice" class="tabsNav--item active" role="tab"
+                    data-toggle="tab">
+                <span class="tabsNav--item-label">Detail</span>
+            </button>
+            <button type="button" data-target="#history" class="tabsNav--item" role="tab"
+                    data-toggle="tab">
+                <span class="tabsNav--item-label">History</span>
+            </button>
+            <button type="button" data-target="#problemhistory" class="tabsNav--item" role="tab"
+                    data-toggle="tab">
+                <span class="tabsNav--item-label">Problem</span>
+            </button>
+            <button type="button" data-target="#changehistory" class="tabsNav--item" role="tab"
+                    data-toggle="tab">
+                <span class="tabsNav--item-label">Change history</span>
+            </button>
+            <button type="button" data-target="#documents" class="tabsNav--item" role="tab"
+                    data-toggle="tab">
+                <span class="tabsNav--item-label">Documents</span>
+            </button>
+            <button type="button" data-target="#edipreview" class="tabsNav--item" role="tab"
+                    data-toggle="tab">
+                <span class="tabsNav--item-label">EDI Preview</span>
+            </button>
+            <button type="button" data-target="#inpreview" class="tabsNav--item" role="tab"
+                    data-toggle="tab">
+                <span class="tabsNav--item-label">Invoice Preview</span>
+            </button>
+            <button type="button" data-target="#plpreview" class="tabsNav--item" role="tab"
+                    data-toggle="tab">
+                <span class="tabsNav--item-label">PL Preview</span>
+            </button>
+        </nav>
+
+        <div class="tab-content tabs-custom pt-4">
+            <div role="tabpanel" class="tab-pane active" id="invoice">
+                @Html.Partial("CiplTabInvoice", Model)
+            </div>
+            <div role="tabpanel" class="tab-pane" id="history">
+                @Html.Partial("CiplTabHistory")
+            </div>
+            <div role="tabpanel" class="tab-pane" id="changehistory">
+                @Html.Partial("CiplTabChangeHistory")
+            </div>
+            <div role="tabpanel" class="tab-pane" id="problemhistory">
+                @Html.Partial("CiplTabProblemHistory")
+            </div>
+
+            <div role="tabpanel" class="tab-pane" id="documents">
+                @Html.Partial("CiplTabDocuments")
+            </div>
+
+            <div role="tabpanel" class="tab-pane" id="edipreview">
+                @Html.Partial("CiplTabEditPreview")
+            </div>
+
+            <div role="tabpanel" class="tab-pane" id="inpreview">
+                @Html.Partial("CiplTabInPreview")
+            </div>
+
+            <div role="tabpanel" class="tab-pane" id="plpreview">
+                @Html.Partial("CiplTabPlPreview")
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card mt-8">
+        <div class="flex justify-between items-center !p-6">
+            <div>
+                <a href="/emcs/mytask" class="inline-flex items-center gap-x-2 text-gray-500 hover:text-gray-900">
+                    <i class="fa-solid fa-backward-step"></i><span class="font-medium">Back</span>
+                </a>
+            </div>
+            <div class="flex gap-x-3">
+                <button type="button" class="btn" id="btnRevise">
+                    <i class="fa-solid fa-pen-to-square"></i><span>Revise</span>
+                </button>
+                <button type="button" class="btn" id="btnReject">
+                    <i class="fa-solid fa-xmark"></i><span>Reject</span>
+                </button>
+                <button type="button" class="btn btn-primary" id="btnApprove">
+                    <i class="fa-solid fa-paper-plane"></i><span>Approve</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div id='myModalUploadPreview' class='modal fade in'>
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title"><i class="fa fa-edit"></i>&nbsp;Preview File Document</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-group hidden">
+                    <label class="control-label col-md-3 col-xs-12">IdDocument</label>
+                    <div class="input-group col-md-9 col-xs-12">
+                        <input type="text" class="form-control" id="IdDocument" name="IdDocument">
+                    </div>
+                </div>
+                <div class="form-group hidden">
+                    <label class="control-label col-md-3 col-xs-12">Filename</label>
+                    <div class="input-group col-md-9 col-xs-12">
+                        <input type="text" class="form-control" id="Filename" name="Filename">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <iframe title="File Name Cipl File" id="framePreview" name="framePreview" src=""
+                                style="width:100%;height:800px;"></iframe>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@Html.Partial("Modal.FormProblem")
+
+@* @Scripts.Render("~/bundles/extention", "~/bundles/bootstrapEMCS", "~/bundles/jqueryval") *@
+
+@section scripts
+    {
+    <script>
+        var wizardState = @ViewBag.WizardData.Progress;
+
+        if ('@Model.Data.Category' == 'CATERPILLAR NEW EQUIPMENT') {
+            $('#InvSales').removeClass("hidden");
+            $('#PLSales').removeClass("hidden");
+        } else if ('@Model.Data.Category' == 'CATERPILLAR USED EQUIPMENT') {
+            $('#InvRUE').removeClass("hidden");
+            $('#PLRUE').removeClass("hidden");
+        } else if ('@Model.Data.Category' == 'MISCELLANEOUS') {
+            $('#InvMisc').removeClass("hidden");
+            $('#PLMisc').removeClass("hidden");
+        } else if ('@Model.Data.Category' == 'CATERPILLAR SPAREPARTS') {
+            if ('@Model.Data.CategoriItem' == 'Old Core') {
+                $('#InvOldCore').removeClass("hidden");
+                $('#PLOldCore').removeClass("hidden");
+            } else if ('@Model.Data.CategoriItem' == 'PRA' || '@Model.Data.CategoriItem' == 'SIB') {
+                $('#InvPRA-SIB').removeClass("hidden");
+                $('#PLPRA-SIB').removeClass("hidden");
+            }
+        }
+
+        var spacing = 0;
+        if ('@Model.TemplateDetail.Count' < 25)
+            spacing = ((250 / 20) - '@Model.TemplateDetail.Count') * 20;
+        $('.spacing').css("height", spacing + 'px');
+
+        //Hide button revise ketika request next step 'Request Revise Cipl'
+        $.ajax({
+            url: myApp.fullPath + "EMCS/GetCiplNextStep",
+            type: "Get",
+            async: false,
+            data: {
+                id: @Model.DataRequest.IdCipl,
+            },
+            success: function (resp) {
+                //console.log(resp.data);
+                if (resp.data == 30066 || resp.data == 30067 || resp.data == 30068) {
+                    $("#btnRevise").hide();
+                }
+            },
+            error: function (resp) {
+                swalfire.error({ title: "ERROR !", body: 'Data Error. Please Try Again !' });
+            }
+        });
+
+    </script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/Wizard/ProgressWizard.js")"></script>
+    <script src="@Url.Content("~/Content/EMCS/DropZone/dropzone.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/function.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CiplGlobal.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CiplHistory.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/ChangeHistory.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CiplDocuments.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CiplItem.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CiplProblemHistory.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CiplApprove.cshtml.js")"></script>
+    @* <script src="@Url.Content("~/Content/EMCS/SweetAlert/sweetalert2.min.js")"></script> *@
+    <script src="@Url.Content("~/Scripts.app/EMCS/Custom.js")"></script>
+
+    @Scripts.Render("~/Content/EMCS/Autocomplete/jquery.easy-autocomplete.js")
+    @Scripts.Render("~/Scripts.app/EMCS/FormProblem.cshtml.js")
+    <script>
+        $(function () {
+            load_data_tabledoc();
+            get_ciplitem_by_id();
+            get_ciplviewdocument_by_id();
+        })
+        function ReviseProblem(Status, IdRequest, Notes, statusName) {
+            $.ajax({
+                url: myApp.fullPath + "EMCS/CiplApproval",
+                type: "Post",
+                async: false,
+                data: {
+                    Status: Status,
+                    Id: IdRequest,
+                    Notes: Notes
+                },
+                success: function (resp) {
+                    // console.log(resp);
+                    switch (Status) {
+                        case  'Approve' :
+                            swalfire.success({ 
+                                title: "SUCCESS !", body: 'Data Has Been Confirmed'
+                            }).then((result) => {
+                                window.location.href = "/EMCS/MyTask";
+                            });
+                            break;
+                        case 'Reject' :
+                            swalfire.success2({ 
+                                title: "SUCCESS !", body: 'Data Has Been Rejected'
+                            }).then((result) => {
+                                window.location.href = "/EMCS/MyTask";
+                            });
+                            break;
+                        default : 
+                            swalfire.success({ 
+                                title: "SUCCESS !", body: 'Data Has Been Saved'
+                            }).then((result) => {
+                                window.location.href = "/EMCS/MyTask";
+                            });
+                    }
+                    
+                },
+                error: function (resp) {
+                    swalfire.error({ title: "ERROR !", body: 'Data Error. Please Try Again !' });
+                }
+            })
+        }
+
+        function submitProblem(statusName) {
+            var status = false;
+            var data = $("#myModalProblemContent form").serializeArray();
+            data.push({ name: "Status", value: statusName });
+            console.log(data);
+            
+            $.ajax({
+                url: myApp.fullPath + "EMCS/SaveProblemHistory",
+                type: "Post",
+                async: false,
+                data: data,
+                success: function (resp) {
+                    var result = resp.result;
+                    status = true;
+                    ReviseProblem(result.Status, result.IdRequest, result.Comment, statusName);
+                },
+                error: function (resp) {
+                    swalfire.error({ title: "ERROR !", body: 'Data Error. Please Try Again !' });
+                }
+            })
+            return status;
+        }
+
+        $("#YesRejectBtn").on("click", function () {
+            var status = $("#myModalProblemContent form").valid();
+            var StatusName = "Reject";
+            if (status) {
+                submitProblem(StatusName);
+            }
+        })
+
+        $("#YesReviseBtn").on("click", function () {
+            var status = $("#myModalProblemContent form").valid();
+            var StatusName = "Revise";
+            if (status) {
+                $("#YesReviseBtn").prop('disabled', true);
+                submitProblem(StatusName);
+            }
+        })
+
+        $("#YesApproveBtn").on("click", function () {
+            var status = $("#myModalProblemContent form").valid();
+            var StatusName = "Approve";
+            if (status) {
+                $("#YesApproveBtn").prop('disabled', true);
+                submitProblem(StatusName);
+            }
+        })
+
+    </script>
+    <script>
+        $(function () {
+            setTimeout(function () {
+                var tabs = $('.tabsNav');
+                var activeItem = tabs.find('.active');
+                var activeWidth = activeItem[0].offsetWidth;
+                $(".selector").css({
+                    "left": activeItem.position.left + "px",
+                    "width": activeWidth + "px"
+                });
+            }, 2000);
+            $(".tabsNav").on("click", "button", function (e) {
+                e.preventDefault();
+                $('.tabsNav button').removeClass("active");
+                $(this).addClass('active');
+                var href = $(this).attr('data-target').slice(1);
+                $('.tab-content .tab-pane').removeClass("active");
+                $('.tab-content #' + href).addClass("active");
+                var __this = this;
+                setTimeout( () => {
+                    var activeWidth = __this.offsetWidth;
+                    var itemPos = $(__this).position();
+                    $(".selector").css({
+                        "left": itemPos.left + "px",
+                        "width": activeWidth + "px"
+                    });
+                }, 100);
+            });
+        });
+    </script>
+}

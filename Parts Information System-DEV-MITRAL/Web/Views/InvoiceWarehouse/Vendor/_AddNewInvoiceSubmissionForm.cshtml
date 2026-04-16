@@ -1,0 +1,395 @@
+﻿@using App.Web
+@{
+    string userName = "", userType = "", userRolesMode = "", controllerName = "";
+    string isAdmin = "false";
+    string isReadOnly = "false";
+    try
+    {
+        userName = User.Identity.GetEmployeeName();
+        userType = User.Identity.GetUserType();
+        userRolesMode = (User.Identity.GetUserRolesMode() + "").ToLower();
+        //controllerName = HttpContext.Current.Request.RequestContext.RouteData.Values["controller"].ToString().ToLower().Replace("imexdata", "imex");
+
+        //if (userRolesMode.Contains(controllerName + "_read") && !User.IsInRole("Administrator"))
+        //{
+        //    isReadOnly = "true";
+        //}
+
+        //isAdmin = User.IsInRole("Administrator") ? "true" : "false";
+    }
+    catch { }
+}
+<div id="drawer_document-id" class="fixed top-0 right-0 z-60 h-screen overflow-y-auto transition-transform translate-x-full bg-white w-full md:w-4/5 lg:w-3/5" tabindex="-1" aria-labelledby="drawer-right-label">
+    <div class="p-3 pb-5 md:p-6">
+
+        <!-- close -->
+        <div class="flex justify-start">
+            <img src="~/Images/InvoiceWarehouse/images/icons/close-outline.svg" alt="close outline" class="cursor-pointer" onclick="modalConfirm('modal_confirm_document', 'z-40', 'static', 'outside')">
+        </div>
+        <!-- close -->
+        <!-- modal confirm -->
+        <div id="modal_confirm_document" tabindex="-1" class="hidden overflow-y-auto overflow-x-hidden absolute pl-2 z-50 justify-start items-start w-auto left-0 md:w-[400px] md:inset-0 h-[calc(100%-1rem)] max-h-full">
+            <div class="relative p-4 w-full max-h-full">
+                <div class="relative bg-white rounded-lg shadow">
+                    <div class="p-4 text-center">
+                        <h3 class="text-lg font-semibold text-black">
+                            Attention!
+                        </h3>
+                        <p class="text-sm text-gray_2-500 mb-5">All data might be lost when you exit the form area, Are you sure about that?</p>
+                        <button type="button" class="flex items-center justify-center w-full btn btn-primary mb-3"
+                                onclick="modalConfirm('modal_confirm_document', 'z-40', 'static', 'outside', 'clear')">
+                            Exit Form
+                        </button>
+                        <button type="button" class="flex items-center justify-center w-full btn btn-default"
+                                onclick="saveDocument('drawer_document-id', 'draft', 'modal_confirm_document')">
+                            Save as Draft
+                            <img src="~/Images/InvoiceWarehouse/images/icons/save.svg" alt="save" class="ms-2">
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- <div id="modal_confirm_document-backdrop" class="hidden bg-black/20 fixed inset-0 z-40"></div> -->
+        <!-- modal confirm -->
+        <!-- header form -->
+        <div class="flex items-center justify-between flex-col py-4 md:flex-row gap-3 md:gap-0">
+            <h3 class="text-2xl font-medium text-secondary-900" id="form_document-id">
+                New Invoice Submission Form
+            </h3>
+            <div class="flex gap-3 w-full md:w-auto">
+                <button type="button" class="flex items-center justify-center w-full md:w-auto btn btn-default" id="btnUpload" onclick="saveDocument('drawer_document-id', 'draft', 'modal_confirm_document')">
+                    Save as Draft
+                    <img src="~/Images/InvoiceWarehouse/images/icons/save.svg" alt="save" class="ms-2">
+                </button>
+                <button type="button" class="flex items-center justify-center w-full md:w-auto btn btn-primary"
+                        onclick="saveDocument('drawer_document-id', 'submit')">
+                    Submit Invoice
+                </button>
+            </div>
+        </div>
+        <!-- header form -->
+        <!-- table form -->
+        <div class="relative overflow-x-auto rounded-lg mb-5">
+            <table class="table-responsive mb-7">
+                @*<tr>
+                <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                    Document Number
+                </th>
+                <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12">
+                    <label id="document-number"></label>
+                </td>
+            </tr>*@
+                <tr>
+                    <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                        Company Name
+                    </th>
+                    <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12">
+                        @userName
+                        <input type="hidden" id="document-id" />
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                        Transaction Type
+                    </th>
+                    <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12">
+                        Service
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                        Invoice Number<span class="text-red-500">*</span>
+                    </th>
+                    <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-white w-8/12">
+                        <div class="flex items-center justify-between">
+                            <input type="text" id="invoice_number-id" class="text-sm font-medium text-secondary-900 w-full outline-none">
+                            <span class="block cursor-pointer" onclick="copyToClipboard('invoice_number-id')">
+                                <img src="~/Images/InvoiceWarehouse/images/icons/copy-paste.svg" alt="copy paste">
+                            </span>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                        Invoice Date<span class="text-red-500">*</span>
+                    </th>
+                    <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-white w-8/12">
+                        <div class="relative">
+                            <div class="absolute inset-y-0 end-0 flex items-center ps-3.5 pointer-events-none">
+                                <img src="~/Images/InvoiceWarehouse/images/icons/date-range-filled.svg" alt="date range">
+                            </div>
+                            <input type="text" class="form-control-none datepicker-flatpickr-range" id="invoice-date">
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                        Faktur Pajak Number<span class="text-red-500">*</span>
+                    </th>
+                    <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-white w-8/12">
+                        <input type="text" class="text-sm font-medium text-secondary-900 w-full outline-none" id="faktur-pajak" placeholder="___.___-__._________">
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12 rounded-bl-lg">
+                        Contract No
+                    </th>
+                    <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-white w-8/12 rounded-br-lg">
+                        <input type="text" class="text-sm font-medium text-secondary-900 w-full outline-none" id="contract-number">
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="flex items-center justify-between gap-4 mb-4">
+            <h3 class="w-full md:w-auto text-2xl font-medium text-secondary-900">
+                Goods or Services
+            </h3>
+        </div>
+        <div class="relative overflow-x-auto w-full rounded-lg mb-2">
+            <table class="table-responsive" id="goods_services-id">
+                <thead>
+                    <tr>
+                        <th scope="row" class="px-6 py-4 text-sm font-medium text-secondary-900 text-center border border-cloudy-140 md:w-96 bg-cloudy-30 rounded-tl-lg">
+                            Description
+                        </th>
+                        <th scope="row" class="px-6 py-4 text-sm font-medium text-secondary-900 text-center border border-cloudy-140 md:w-24 whitespace-nowrap bg-cloudy-30">
+                            QTY
+                        </th>
+                        <th scope="row" class="px-6 py-4 text-sm font-medium text-secondary-900 text-center border border-cloudy-140 md:w-48 bg-cloudy-30">
+                            Rate
+                        </th>
+                        <th scope="row" class="px-6 py-4 text-sm font-medium text-secondary-900 text-center border border-cloudy-140 md:w-48 bg-cloudy-30 whitespace-nowrap">
+                            Amount
+                        </th>
+                        <th scope="row" class="px-6 py-4 text-sm font-medium text-secondary-900 text-center border border-cloudy-140 md:w-24 bg-cloudy-30 whitespace-nowrap">
+                            Action
+                        </th>
+                    </tr>
+                </thead>
+                <tbody id="table-pricing-detail-data-draft"></tbody>
+                <tfoot>
+                    <tr>
+                        <th colspan="2" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 text-right border border-cloudy-140 bg-cloudy-30"></th>
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 text-right border border-cloudy-140 bg-cloudy-30 md:w-24">
+                            Total
+                        </th>
+                        <td class="px-6 py-2 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-cloudy-30 whitespace-nowrap text-right">
+                            <span id="totalamount"></span>
+                            <span id="totalamountVal" hidden></span>
+                        </td>
+                        <td class="px-3 py-2 text-sm font-medium border text-secondary-900 border-cloudy-140 bg-cloudy-30 whitespace-nowrap"></td>
+                    </tr>
+                    <tr>
+                        <th colspan="2"  class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 text-right border border-cloudy-140 bg-cloudy-30"></th>
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 text-right border border-cloudy-140 bg-cloudy-30 md:w-24">
+                            WHT <input type="number" id="whtTax" class="text-sm font-medium text-secondary-900 text-right bg-white outline-none rounded-lg w-10 pl-xl-3" 
+                                           onchange="calculate()" value="0"/>%
+                        </th>
+                        <td class="px-6 py-2 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-cloudy-30 whitespace-nowrap text-right">
+                            <span id="whtTaxLabel"></span>
+                            <span id="whtTaxVal" hidden></span>
+                        </td>
+                        <td class="px-3 py-2 text-sm font-medium border text-secondary-900 border-cloudy-140 bg-cloudy-30 whitespace-nowrap"></td>
+                    </tr>
+                    <tr>
+                        <th colspan="2" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 text-right border border-cloudy-140 bg-cloudy-30"></th>
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 text-right border border-cloudy-140 bg-cloudy-30 md:w-24 d-flex">
+                            Tax 
+                            <select class="bg-gray-50 border
+                                    border-gray-300
+                                    text-gray-900
+                                    text-sm
+                                    rounded-lg
+                                    focus:ring-blue-500
+                                    focus:border-blue-500 p-2.5
+                                    dark:bg-gray-700
+                                    dark:border-gray-600
+                                    dark:placeholder-gray-400
+                                    dark:text-white
+                                    dark:focus:ring-blue-500
+                                    dark:focus:border-blue-500
+                                    outline-none" style="width: 70px;" id="ddtaxvalue" required onchange="calculate()">
+                                <option value="1.1">1.1%</option>
+                                <option value="1.2">1.2%</option>
+                                <option value="11">11%</option>
+                                <option value="12">12%</option>
+                            </select>
+
+                        </th>
+                        <td class="px-6 py-2 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-cloudy-30 whitespace-nowrap text-right">
+                            <span id="totalamountwithtax"></span>
+                            <span id="totalamountwithtaxVal" hidden></span>
+                        </td>
+                        <td class="px-3 py-2 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-cloudy-30 whitespace-nowrap"></td>
+                    </tr>
+                    <tr>
+                        <th colspan="2" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 text-right border border-cloudy-140 bg-cloudy-30"></th>
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 text-right border border-cloudy-140 bg-cloudy-30 md:w-24">
+                            Subtotal
+                        </th>
+                        <td class="px-6 py-2 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-cloudy-30 whitespace-nowrap text-right">
+                            <span id="subtotalAmount"></span>
+                            <span id="subtotalAmountVal" hidden></span>
+                        </td>
+                        <td class="px-3 py-2 text-sm font-medium border text-secondary-900 border-cloudy-140 bg-cloudy-30 whitespace-nowrap"></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div class="flex w-full justify-center pt-2 gap-3">
+            <button type="button" class="w-full justify-center md:w-auto md:justify-center font-medium text-white text-center bg-red-500 border border-red-500 rounded-lg px-5 py-2.5 hidden items-center focus:ring-4 focus:outline-none focus:ring-gray-100 hover:bg-red-700" id="remove_goods_row-id" onclick="removeLastRow()">
+                Remove row
+            </button>
+            <button type="button" class="w-full justify-center md:w-auto md:justify-center font-medium text-cloudy-120 text-center bg-white border border-cloudy-120 rounded-lg px-5 py-2.5 inline-flex items-center focus:ring-4 focus:outline-none focus:ring-gray-100 hover:bg-gray-100" onclick="addRowGoods()">
+                Add new row
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" class="ms-2">
+                    <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM17 13H13V17H11V13H7V11H11V7H13V11H17V13Z" fill="#1A202C" />
+                </svg>
+            </button>
+        </div>
+
+    </div>
+
+    <hr class="border-[2px] mb-5 border-secondary-100">
+
+    <div class="p-3 md:p-6 pt-0">
+        <div class="relative">
+            <!-- heading -->
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-medium text-secondary-900">Supporting Files</h3>
+                <button class="block cursor-pointer" onclick="toggleAccordion(event, 'supporting_files-id')">
+                    <img src="~/Images/InvoiceWarehouse/images/icons/down-one.svg" alt="down one">
+                </button>
+            </div>
+            <!-- heading -->
+
+            <div class="block py-5" id="supporting_files-id">
+                <div class="mb-8">
+                    <label class="block text-base font-medium text-gray_natural-1300 mb-2">Invoice & Faktur Pajak<span class="text-red-8">*</span></label>
+                    <div class="relative overflow-x-auto rounded-lg mb-2 hidden" id="invoice_pajak_table-id">
+                        <table class="table-responsive">
+                            <thead>
+                                <tr class="bg-cloudy-30">
+                                    <th scope="row" class="px-6 py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 w-1 rounded-tl-lg">
+                                        No
+                                    </th>
+                                    <th scope="row" class="px-6 py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 w-6/12">
+                                        Filename
+                                    </th>
+                                    <th scope="row" class="px-6 py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left w-[200px]">
+                                        Upload Time
+                                    </th>
+                                    <th scope="row" class="px-6 py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 w-1 rounded-tr-lg whitespace-nowrap">
+                                        Action
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="flex items-center justify-center w-full">
+                        <label for="upload_invoice_pajak_input-id" id="upload_invoice_pajak-id" class="flex flex-col items-center justify-center w-full h-[150px] border border-gray-60 border-dashed rounded-lg cursor-pointer bg-gray_2-100 hover:bg-gray-100 md:h-[192px]"
+                               ondragover="handleDragOver(event)"
+                                ondrop="handleFileDrop(event, 'upload_invoice_pajak_input-id', '', 'invoice_pajak_table-id', 'upload_invoice_pajak-id', 'single')"
+                               >
+                            <div class="flex flex-col items-center justify-center pt-5 pb-6 ">
+                                <img src="~/Images/InvoiceWarehouse/images/icons/dropzone.svg" alt="dropzone" class="mb-2">
+                                <p class="mb-1 text-sm text-gray-500"><span class="font-semibold text-primary-900">Click to upload</span> or drag and drop</p>
+                                <p class="text-xs text-gray-500">Only upload in .PDF</p>
+                            </div>
+                            <input id="upload_invoice_pajak_input-id" type="file" class="hidden"  accept=".pdf" onclick="handleFileSelect('upload_invoice_pajak_input-id', '', 'invoice_pajak_table-id', 'upload_invoice_pajak-id', 'single')"/>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <label class="block text-base font-medium text-gray_natural-1300 mb-2">BAST</label>
+                    <div class="relative overflow-x-auto rounded-lg mb-2 hidden" id="bast_table-id">
+                        <table class="table-responsive">
+                            <thead>
+                                <tr class="bg-cloudy-30">
+                                    <th scope="row" class="px-6 py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 w-1 rounded-tl-lg">
+                                        No
+                                    </th>
+                                    <th scope="row" class="px-6 py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 w-6/12">
+                                        Filename
+                                    </th>
+                                    <th scope="row" class="px-6 py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left w-[200px]">
+                                        Upload Time
+                                    </th>
+                                    <th scope="row" class="px-6 py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 w-1 rounded-tr-lg whitespace-nowrap">
+                                        Action
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="flex items-center justify-center w-full">
+                        <label for="upload_bast_input-id" id="upload_bast-id" class="flex flex-col items-center justify-center w-full h-[150px] border border-gray-60 border-dashed rounded-lg cursor-pointer bg-gray_2-100 hover:bg-gray-100 md:h-[192px]"
+                               ondragover="handleDragOver(event)"
+                                 ondrop="handleFileDrop(event, 'upload_bast_input-id', '', 'bast_table-id', 'upload_bast-id', 'multiple')"
+                               >
+                            <div class="flex flex-col items-center justify-center pt-5 pb-6 ">
+                                <img src="~/Images/InvoiceWarehouse/images/icons/dropzone.svg" alt="dropzone" class="mb-2">
+                                <p class="mb-1 text-sm text-gray-500"><span class="font-semibold text-primary-900">Click to upload</span> or drag and drop</p>
+                                <p class="text-xs text-gray-500">Only upload in .PDF</p>
+                            </div>
+                            <input id="upload_bast_input-id" type="file" class="hidden" accept=".pdf" onclick="handleFileSelect('upload_bast_input-id', '', 'bast_table-id', 'upload_bast-id', 'multiple')" multiple/>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <label class="block text-base font-medium text-gray_natural-1300 mb-2">Other Documents (Optional)</label>
+                    <div class="relative overflow-x-auto rounded-lg mb-2 hidden" id="others_doc_table-id">
+                        <table class="table-responsive">
+                            <thead>
+                                <tr class="bg-cloudy-30">
+                                    <th scope="row" class="px-6 py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 w-1 rounded-tl-lg">
+                                        No
+                                    </th>
+                                    <th scope="row" class="px-6 py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 w-6/12">
+                                        Filename
+                                    </th>
+                                    <th scope="row" class="px-6 py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left w-[200px]">
+                                        Upload Time
+                                    </th>
+                                    <th scope="row" class="px-6 py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 w-1 rounded-tr-lg whitespace-nowrap">
+                                        Action
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="flex items-center justify-center w-full">
+                        <label for="upload_other_doc_input-id" id="upload_other_doc-id" class="flex flex-col items-center justify-center w-full h-[150px] border border-gray-60 border-dashed rounded-lg cursor-pointer bg-gray_2-100 hover:bg-gray-100 md:h-[192px]"
+                               ondragover="handleDragOver(event)"
+                                 ondrop="handleFileDrop(event, 'upload_other_doc_input-id', '', 'others_doc_table-id', 'upload_other_doc-id', 'multiple')"
+                               >
+                            <div class="flex flex-col items-center justify-center pt-5 pb-6 ">
+                                <img src="~/Images/InvoiceWarehouse/images/icons/dropzone.svg" alt="dropzone" class="mb-2">
+                                <p class="mb-1 text-sm text-gray-500"><span class="font-semibold text-primary-900">Click to upload</span> or drag and drop</p>
+                                <p class="text-xs text-gray-500">Only upload in .PDF or .XLSX</p>
+                            </div>
+                            <input id="upload_other_doc_input-id" type="file" class="hidden"  accept=".pdf,.xlsx" onclick="handleFileSelect('upload_other_doc_input-id', '', 'others_doc_table-id', 'upload_other_doc-id', 'multiple')" multiple/>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+</div>
+<script type="text/javascript"> 
+</script>

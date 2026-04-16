@@ -1,0 +1,19 @@
+﻿<div id="modal_alert_confirm-id" tabindex="-1" class="overflow-y-auto overflow-x-hidden fixed z-70 justify-center items-center w-auto inset-0 md:w-full h-[calc(100%-1rem)] max-h-full hidden">
+    <div class="relative p-4 w-full md:max-w-[343px] max-h-full">
+        <div class="relative bg-white rounded-lg shadow">
+            <div class="p-4 text-center">
+                <h3 class="text-lg font-semibold text-black">
+                    Attention!
+                </h3>
+                <p class="mb-5 text-sm text-gray_2-500">You are going delete your draft document.</p>
+                <input type="hidden" id="document-id-for-delete" />
+                <button type="button" class="flex items-center justify-center w-full mb-3 btn btn-primary btn-rounded" onclick="onDeleteDraftYes()">
+                    Confirm
+                </button>
+                <button type="button" class="flex items-center justify-center w-full btn btn-default btn-rounded" onclick="toggleModalDialog('modal_alert_confirm-id', 'z-60')">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

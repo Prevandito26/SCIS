@@ -1,0 +1,798 @@
+@using App.Web
+@using App.Web.Helper
+@{
+    string userName = "", userType = "", userRolesMode = "", controllerName = "";
+    string isAdmin = "false";
+    string isReadOnly = "false";
+    try
+    {
+        userName = User.Identity.GetEmployeeName();
+        userType = User.Identity.GetUserType();
+        userRolesMode = (User.Identity.GetUserRolesMode() + "").ToLower();
+        controllerName = HttpContext.Current.Request.RequestContext.RouteData.Values["controller"].ToString().ToLower().Replace("imexdata", "imex");
+
+        if (userRolesMode.Contains(controllerName + "_read") && !User.IsInRole("Administrator"))
+        {
+            isReadOnly = "true";
+        }
+
+        isAdmin = User.IsInRole("Administrator") ? "true" : "false";
+    }
+    catch { }
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <meta charset="utf-8" />
+    <meta http-equiv="cache-control" content="no-cache">
+    <meta http-equiv="expires" content="0">
+    <meta http-equiv="pragma" content="no-cache">
+    <title>.:: PT. TRAKINDO UTAMA ::.</title>
+    <link href="favicon.ico" rel="shortcut icon" type="image/x-icon" />
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style type="text/css">
+        html, body {
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+        }
+
+        .btn-box-tool {
+            padding: 5px;
+            font-size: 12px;
+            background: transparent;
+            color: #97a0b3;
+            box-shadow: inset 0px -1px 0px 0px rgba(255,255,255,.15) !important;
+        }
+
+        .fancy-collapse-panel .panel-default > .panel-heading {
+            padding: 0;
+        }
+
+        .fancy-collapse-panel .panel-heading a {
+            padding: 12px 35px 12px 15px;
+            display: inline-block;
+            width: 100%;
+            background-color: #000000;
+            color: #ffffff;
+            position: relative;
+            text-decoration: none;
+        }
+
+            .fancy-collapse-panel .panel-heading a:after {
+                font-family: "FontAwesome";
+                content: "\f147";
+                position: absolute;
+                right: 20px;
+                font-size: 20px;
+                font-weight: 400;
+                top: 50%;
+                line-height: 1;
+                margin-top: -10px;
+            }
+
+            .fancy-collapse-panel .panel-heading a.collapsed:after {
+                content: "\f196";
+            }
+
+        @@media (min-width: 768px) {
+            .modal-dialog.modal-fluid {
+                width: 96vw;
+                max-width: 1600px;
+                margin: 10px auto;
+            }
+        }
+
+        .modal-dialog.modal-fluid .modal-content {
+            max-height: 92vh;
+            overflow: auto;
+        }
+
+        .modal-dialog.modal-fluid {
+            max-width: none;
+        }
+
+        #trreq-form-wrap .section-caption,
+        #trappr-form-wrap .section-caption {
+            display: block;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+
+        #trreq-form-wrap .sub-label,
+        #trappr-form-wrap .sub-label {
+            display: block;
+            font-weight: 400;
+            color: #6b7280;
+            margin-bottom: 4px;
+        }
+
+        #trreq-form-wrap .btn-toolbar .btn + .btn,
+        #trappr-form-wrap .btn-toolbar .btn + .btn {
+            margin-left: 6px;
+        }
+
+        #trreq-form-wrap .form-group > .control-label.col-md-3:empty,
+        #trappr-form-wrap .form-group > .control-label.col-md-3:empty {
+            display: none;
+        }
+
+            #trreq-form-wrap .form-group > .control-label.col-md-3:empty + .col-md-9,
+            #trappr-form-wrap .form-group > .control-label.col-md-3:empty + .col-md-9 {
+                width: 100%;
+                float: none;
+            }
+
+        #trreq-form-wrap .form-group > .control-label.col-md-3,
+        #trappr-form-wrap .form-group > .control-label.col-md-3 {
+            padding-top: 7px;
+        }
+
+        #trappr-form-wrap {
+            --c-primary: #FFC52B;
+            --c-green: #009C50;
+            --c-sky: #00A4DE;
+            --c-blue: #27368C;
+            --c-dark: #0C1217;
+            --c-white: #FFFFFF;
+            --c-white-10: rgba(255,255,255,.10);
+            --c-danger: #DC2626;
+            --c-secondary: #7f8083;
+        }
+
+            #trappr-form-wrap .btn,
+            #trappr-form-wrap a.btn,
+            #trappr-form-wrap .btn-toolbar .btn,
+            #trappr-form-wrap .btn-group .btn {
+                border-radius: 6px;
+                border-width: 1px;
+                transition: filter .15s ease, transform .05s ease, box-shadow .15s ease;
+                text-shadow: none;
+            }
+
+                #trappr-form-wrap .btn:hover,
+                #trappr-form-wrap a.btn:hover {
+                    filter: brightness(.92);
+                }
+
+                #trappr-form-wrap .btn:active,
+                #trappr-form-wrap a.btn:active {
+                    transform: translateY(1px);
+                }
+
+                #trappr-form-wrap .btn:focus,
+                #trappr-form-wrap a.btn:focus {
+                    outline: none;
+                    box-shadow: 0 0 0 3px rgba(255,197,43,.25);
+                }
+
+                #trappr-form-wrap .btn.btn-success,
+                #trappr-form-wrap .btn-success {
+                    background: var(--c-green) !important;
+                    border-color: var(--c-green) !important;
+                    color: var(--c-white) !important;
+                }
+
+                #trappr-form-wrap .btn.btn-info,
+                #trappr-form-wrap .btn-info {
+                    background: var(--c-sky) !important;
+                    border-color: var(--c-sky) !important;
+                    color: var(--c-dark) !important;
+                }
+
+                #trappr-form-wrap .btn.btn-primary,
+                #trappr-form-wrap .btn-primary {
+                    background: var(--c-sky) !important;
+                    border-color: var(--c-sky) !important;
+                    color: var(--c-dark) !important;
+                }
+
+                #trappr-form-wrap .btn.btn-warning,
+                #trappr-form-wrap .btn-warning {
+                    background: var(--c-primary) !important;
+                    border-color: var(--c-primary) !important;
+                    color: var(--c-dark) !important;
+                }
+
+                #trappr-form-wrap .btn.btn-danger,
+                #trappr-form-wrap .btn-danger {
+                    background: var(--c-danger) !important;
+                    border-color: var(--c-danger) !important;
+                    color: var(--c-white) !important;
+                }
+
+                #trappr-form-wrap .btn.btn-default,
+                #trappr-form-wrap .btn-default {
+                    background: var(--c-secondary) !important;
+                    border-color: var(--c-secondary) !important;
+                    color: #FFFFFF !important;
+                }
+
+            #trappr-form-wrap a.btn {
+                color: inherit !important;
+            }
+
+                #trappr-form-wrap .btn[disabled],
+                #trappr-form-wrap .btn.disabled,
+                #trappr-form-wrap a.btn.disabled {
+                    opacity: .6;
+                    filter: none;
+                    transform: none;
+                    box-shadow: none;
+                    cursor: not-allowed;
+                    pointer-events: none;
+                }
+
+            #trappr-form-wrap .btn.btn-xs {
+                border-radius: 5px;
+                padding: 1px 6px;
+                line-height: 1.4;
+            }
+
+            #trappr-form-wrap .btn.btn-sm {
+                border-radius: 6px;
+            }
+
+        #approverRemarksModal .btn {
+            border-radius: 6px;
+            border-width: 1px;
+            transition: filter .15s ease, transform .05s ease, box-shadow .15s ease;
+            text-shadow: none;
+        }
+
+            #approverRemarksModal .btn:hover {
+                filter: brightness(.92);
+            }
+
+            #approverRemarksModal .btn:active {
+                transform: translateY(1px);
+            }
+
+            #approverRemarksModal .btn:focus {
+                outline: none;
+                box-shadow: 0 0 0 3px rgba(255,197,43,.25);
+            }
+
+        #approverRemarksModal .btn-primary {
+            background: var(--c-sky) !important;
+            border-color: var(--c-sky) !important;
+            color: var(--c-dark) !important;
+        }
+
+        #approverRemarksModal .btn-default {
+            background: #7f8083 !important;
+            border-color: #7f8083 !important;
+            color: #FFFFFF !important;
+        }
+
+        #approverRemarksModal .btn[disabled],
+        #approverRemarksModal .btn.disabled {
+            opacity: .6;
+            pointer-events: none;
+            box-shadow: none;
+            transform: none;
+        }
+
+        #trreq-form-wrap {
+            --c-primary: #FFC52B;
+            --c-green: #009C50;
+            --c-sky: #00A4DE;
+            --c-blue: #27368C;
+            --c-dark: #0C1217;
+            --c-white: #FFFFFF;
+            --c-white-10: rgba(255,255,255,.10);
+            --c-danger: #DC2626;
+            --c-secondary: #7f8083;
+        }
+
+            #trreq-form-wrap .btn,
+            #trreq-form-wrap a.btn,
+            #trreq-form-wrap .btn-toolbar .btn,
+            #trreq-form-wrap .btn-group .btn {
+                border-radius: 6px;
+                border-width: 1px;
+                transition: filter .15s ease, transform .05s ease, box-shadow .15s ease;
+                text-shadow: none;
+            }
+
+                #trreq-form-wrap .btn:hover,
+                #trreq-form-wrap a.btn:hover {
+                    filter: brightness(.92);
+                }
+
+                #trreq-form-wrap .btn:active,
+                #trreq-form-wrap a.btn:active {
+                    transform: translateY(1px);
+                }
+
+                #trreq-form-wrap .btn:focus,
+                #trreq-form-wrap a.btn:focus {
+                    outline: none;
+                    box-shadow: 0 0 0 3px rgba(255,197,43,.25);
+                }
+
+                #trreq-form-wrap .btn.btn-success,
+                #trreq-form-wrap .btn-success {
+                    background: var(--c-green) !important;
+                    border-color: var(--c-green) !important;
+                    color: var(--c-white) !important;
+                }
+
+                #trreq-form-wrap .btn.btn-info,
+                #trreq-form-wrap .btn-info {
+                    background: var(--c-sky) !important;
+                    border-color: var(--c-sky) !important;
+                    color: var(--c-dark) !important;
+                }
+
+                #trreq-form-wrap .btn.btn-primary,
+                #trreq-form-wrap .btn-primary {
+                    background: var(--c-sky) !important;
+                    border-color: var(--c-sky) !important;
+                    color: var(--c-dark) !important;
+                }
+
+                #trreq-form-wrap .btn.btn-warning,
+                #trreq-form-wrap .btn-warning {
+                    background: var(--c-primary) !important;
+                    border-color: var(--c-primary) !important;
+                    color: var(--c-dark) !important;
+                }
+
+                #trreq-form-wrap .btn.btn-danger,
+                #trreq-form-wrap .btn-danger {
+                    background: var(--c-danger) !important;
+                    border-color: var(--c-danger) !important;
+                    color: var(--c-white) !important;
+                }
+
+                #trreq-form-wrap .btn.btn-default,
+                #trreq-form-wrap .btn-default {
+                    background: var(--c-secondary) !important;
+                    border-color: var(--c-secondary) !important;
+                    color: var(--c-white) !important;
+                }
+
+            #trreq-form-wrap a.btn {
+                color: inherit !important;
+            }
+
+                #trreq-form-wrap .btn[disabled],
+                #trreq-form-wrap .btn.disabled,
+                #trreq-form-wrap a.btn.disabled {
+                    opacity: .6;
+                    filter: none;
+                    transform: none;
+                    box-shadow: none;
+                    cursor: not-allowed;
+                    pointer-events: none;
+                }
+
+            #trreq-form-wrap .btn.btn-xs {
+                border-radius: 5px;
+                padding: 1px 6px;
+                line-height: 1.4;
+            }
+
+            #trreq-form-wrap .btn.btn-sm {
+                border-radius: 6px;
+            }
+
+        body:not(.modal-open) .fixed-table-container,
+        body:not(.modal-open) .fixed-table-toolbar,
+        body:not(.modal-open) .fixed-table-pagination {
+            --c-primary: #FFC52B;
+            --c-green: #009C50;
+            --c-sky: #00A4DE;
+            --c-dark: #0C1217;
+            --c-white: #FFFFFF;
+            --c-danger: #DC2626;
+            --c-secondary: #7f8083;
+        }
+
+            body:not(.modal-open) .fixed-table-container .btn,
+            body:not(.modal-open) .fixed-table-toolbar .btn,
+            body:not(.modal-open) .fixed-table-container a.btn,
+            body:not(.modal-open) .fixed-table-toolbar a.btn {
+                border-radius: 6px;
+                border-width: 1px;
+                transition: filter .15s ease, transform .05s ease, box-shadow .15s ease;
+                text-shadow: none;
+            }
+
+                body:not(.modal-open) .fixed-table-container .btn:hover,
+                body:not(.modal-open) .fixed-table-toolbar .btn:hover,
+                body:not(.modal-open) .fixed-table-container a.btn:hover,
+                body:not(.modal-open) .fixed-table-toolbar a.btn:hover {
+                    filter: brightness(.92);
+                }
+
+                body:not(.modal-open) .fixed-table-container .btn:active,
+                body:not(.modal-open) .fixed-table-toolbar .btn:active,
+                body:not(.modal-open) .fixed-table-container a.btn:active,
+                body:not(.modal-open) .fixed-table-toolbar a.btn:active {
+                    transform: translateY(1px);
+                }
+
+                body:not(.modal-open) .fixed-table-container .btn:focus,
+                body:not(.modal-open) .fixed-table-toolbar .btn:focus,
+                body:not(.modal-open) .fixed-table-container a.btn:focus,
+                body:not(.modal-open) .fixed-table-toolbar a.btn:focus {
+                    outline: none;
+                    box-shadow: 0 0 0 3px rgba(255,197,43,.25);
+                }
+
+                body:not(.modal-open) .fixed-table-container .btn.btn-success,
+                body:not(.modal-open) .fixed-table-container .btn-success,
+                body:not(.modal-open) .fixed-table-toolbar .btn.btn-success,
+                body:not(.modal-open) .fixed-table-toolbar .btn-success {
+                    background: var(--c-green) !important;
+                    border-color: var(--c-green) !important;
+                    color: var(--c-white) !important;
+                }
+
+                body:not(.modal-open) .fixed-table-container .btn.btn-primary,
+                body:not(.modal-open) .fixed-table-container .btn-primary,
+                body:not(.modal-open) .fixed-table-toolbar .btn.btn-primary,
+                body:not(.modal-open) .fixed-table-toolbar .btn-primary {
+                    background: var(--c-sky) !important;
+                    border-color: var(--c-sky) !important;
+                    color: var(--c-dark) !important;
+                }
+
+                body:not(.modal-open) .fixed-table-container .btn.btn-warning,
+                body:not(.modal-open) .fixed-table-container .btn-warning,
+                body:not(.modal-open) .fixed-table-toolbar .btn.btn-warning,
+                body:not(.modal-open) .fixed-table-toolbar .btn-warning {
+                    background: var(--c-primary) !important;
+                    border-color: var(--c-primary) !important;
+                    color: var(--c-dark) !important;
+                }
+
+                body:not(.modal-open) .fixed-table-container .btn.btn-danger,
+                body:not(.modal-open) .fixed-table-container .btn-danger,
+                body:not(.modal-open) .fixed-table-toolbar .btn.btn-danger,
+                body:not(.modal-open) .fixed-table-toolbar .btn-danger {
+                    background: var(--c-danger) !important;
+                    border-color: var(--c-danger) !important;
+                    color: var(--c-white) !important;
+                }
+
+                body:not(.modal-open) .fixed-table-container .btn.btn-default,
+                body:not(.modal-open) .fixed-table-container .btn-default,
+                body:not(.modal-open) .fixed-table-toolbar .btn.btn-default,
+                body:not(.modal-open) .fixed-table-toolbar .btn-default {
+                    background: var(--c-secondary) !important;
+                    border-color: var(--c-secondary) !important;
+                    color: var(--c-white) !important;
+                }
+
+            body:not(.modal-open) .fixed-table-container .btn-group .btn + .btn {
+                margin-left: 6px;
+            }
+
+            body:not(.modal-open) .fixed-table-container .btn.btn-xs {
+                border-radius: 5px;
+                padding: 1px 6px;
+                line-height: 1.4;
+            }
+
+            body:not(.modal-open) .fixed-table-container .btn.review {
+                background: var(--c-secondary) !important;
+                border-color: var(--c-secondary) !important;
+                color: var(--c-white) !important;
+            }
+
+            body:not(.modal-open) .fixed-table-container .btn.approve {
+                background: var(--c-green) !important;
+                border-color: var(--c-green) !important;
+                color: var(--c-white) !important;
+            }
+
+            body:not(.modal-open) .fixed-table-container .btn.reject {
+                background: var(--c-danger) !important;
+                border-color: var(--c-danger) !important;
+                color: var(--c-white) !important;
+            }
+
+            body:not(.modal-open) .fixed-table-pagination .btn.dropdown-toggle,
+            body:not(.modal-open) .fixed-table-pagination .btn.dropdown-toggle:hover,
+            body:not(.modal-open) .fixed-table-pagination .btn.dropdown-toggle:active,
+            body:not(.modal-open) .fixed-table-pagination .btn.dropdown-toggle:focus {
+                background: #ffffff !important;
+                border-color: #d1d5db !important;
+                color: #374151 !important;
+                box-shadow: none !important;
+                filter: none !important;
+                transform: none !important;
+            }
+
+                body:not(.modal-open) .fixed-table-pagination .btn.dropdown-toggle .caret {
+                    color: inherit !important;
+                }
+
+            body:not(.modal-open) .fixed-table-pagination .btn-group .btn + .btn {
+                margin-left: 0 !important;
+            }
+
+        #myModalPlace .fixed-table-container .btn,
+        #myModalPlace .fixed-table-toolbar .btn,
+        #myModalPlace .fixed-table-pagination .btn,
+        #myModalPlace .fixed-table-container a.btn,
+        #myModalPlace .fixed-table-toolbar a.btn,
+        #myModalPlace .fixed-table-pagination a.btn {
+            border-radius: initial !important;
+            transition: none !important;
+            text-shadow: initial !important;
+            filter: none !important;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+        /* Jarak antara Refresh & Columns (bootstrap-table) */
+        .fixed-table-toolbar .columns.columns-right > .btn,
+        .fixed-table-toolbar .columns.columns-right > .btn-group {
+            margin-left: 6px;
+        }
+
+
+    </style>
+
+    @Styles.Render("~/Content/css")
+    @if (ViewBag.Title == "Quick" || ViewBag.Title == "Advanced")
+    {
+    @Styles.Render("~/Content/css2")
+    }
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/AppScript")
+</head>
+
+<body class="skin-black">
+    <header class="header">
+        <a href="/" class="logo">
+            <img src="~/Images/trakindo_logo.jpg" class="img-responsive" style="border:solid 2px white; width:175px;" />
+        </a>
+        <nav class="navbar navbar-static-top" role="navigation">
+            <div class="pull-right built-for-it">
+                @*<img src="~/Images/built.png" />*@
+            </div>
+        </nav>
+        <div id="pisProgress" class="progress" style="display: none">
+            <div id="pisProgressBar" class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:0%">
+                <span id="lblPisProgressBar" class="sr-only">0%</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="wrapper row-offcanvas row-offcanvas-left">
+        <div id="aass" class="xxx left-side invis" style="width:350px;">
+            <div id="menu-content-neo" class="sidebar iin" style="background-color:#000000;">
+                <div class="menu-enhance">
+                    @Html.Partial("_Menu")
+                </div>
+            </div>
+            <div id="menu-container-neo"></div>
+        </div>
+
+        <aside class="new-right-side right-side">
+            <section class="content-header">
+                @if (User.Identity.IsAuthenticated)
+                {
+                <a id="triger-menu" href="javascript:void(0);" class="navbar-btn sidebar-toggle" data-toggle="offcanvas" role="button">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </a>
+                }
+                else
+                {
+                <a class="navbar-btn sidebar-toggle" data-toggle="offcanvas" role="button" onclick="return alert('Please log-in ..!')">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </a>
+                }
+
+                <h1>Work Order Request</h1>
+
+                <ol class="breadcrumb">
+                    @if (userType == "internal")
+                    {
+                    <li>
+                        <a href="@Url.Content(" ~ /")">
+                            <i class="@(ViewBag.Title == " Quick" || ViewBag.Title=="Advanced" ? "fas fa-tachometer-alt mr-2" : "fa fa-dashboard" )"></i>
+                            Home
+                        </a>
+                    </li>
+                    <li class="active">@ViewBag.Title</li>
+                    <text>&nbsp;&nbsp;|&nbsp;&nbsp;</text>
+                    }
+
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                    if (userType == "internal")
+                    {
+                    <a href="javascript:void(0)" class="dropdown-toggle disabled" id="users" data-toggle="dropdown">
+                        <i class="fa fa-user fa-lg"></i>
+                        <span class="">@userName</span>
+                    </a>
+                    }
+                    else
+                    {
+                    <a href="#" class="dropdown-toggle" id="users" data-toggle="dropdown">
+                        <i class="fa fa-user fa-lg"></i>
+                        <span class="">@userName</span>
+                        <span class="caret"></span>
+                    </a>
+
+                    <ul class="dropdown-menu pull-right" role="menu">
+                        <li>
+                            <a href="#" onclick="return loadingPage('/change-password')"><i class="fa fa-user-secret"></i> Change Password</a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action(" SignOut", "account" , new { area="" })"><i class="fa fa-sign-out"></i>Log Off</a>
+                        </li>
+                    </ul>
+                    }
+                    }
+                    else
+                    {
+                    <a href="#" onclick="return loadingPage('/sign-in')"><i class="fa fa-user fa-lg"></i> <span class="hidden-sm"> Login</span></a>
+                    }
+                </ol>
+            </section>
+
+            <section class="content">
+                @RenderBody()
+            </section>
+        </aside>
+    </div>
+
+    <div id="myModalPlace" class="modal fade">
+        <div class="modal-dialog modal-lg modal-fluid">
+            <div id="myModalContent" class="modal-content"></div>
+        </div>
+    </div>
+
+    <script>
+        var myApp = {};
+        myApp.root = '@(Url.Content("~/"))';
+        myApp.fullPath = window.location.protocol + '//' + document.location.host + myApp.root;
+        myApp.firstMonth = '@DateTime.Today.AddMonths(-1).ToString("dd MMM yyyy")';
+        myApp.lastMonth = '@DateTime.Today.ToString("dd MMM yyyy")';
+        myApp.controller = '@controllerName';
+        myApp.isAdmin = '@isAdmin';
+        myApp.isReadOnly = '@isReadOnly';
+
+        $(function () {
+            loadingPage = function (url) {
+                $('html, body').addClass('wait');
+                $('.content').empty();
+                $('.box-title').text('');
+                $('.content').html('<div style="text-align:center;margin-top:5%;"><img class="loadingImg" src="/Content/images/ajax-loading.gif"/>&nbsp;...Loading...</div>');
+                $('.content').css('color', 'red');
+                location.replace(url);
+            }
+        });
+
+        (function addXhrProgressEvent($) {
+            var originalXhr = $.ajaxSettings.xhr;
+
+            $.ajaxSetup({
+                progress: $.noop,
+                xhr: function () {
+                    var xhr = originalXhr(), that = this;
+                    if (xhr) {
+                        if (typeof xhr.addEventListener == "function") {
+                            xhr.addEventListener("progress", function (event) {
+                                that.progress(event);
+                                if (that.global) {
+                                    var event = $.Event('ajaxProgress', event);
+                                    event.type = 'ajaxProgress';
+                                    $(document).trigger(event, [xhr]);
+                                }
+                            }, false);
+                        }
+                    }
+                    return xhr;
+                }
+            });
+        })(jQuery);
+    </script>
+
+    @if (ViewBag.Title == "Quick" || ViewBag.Title == "Advanced")
+    {
+    @Scripts.Render("~/bundles/js", "~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/extention", "~/bundles/bootstrap", "~/bundles/jqueryval")
+    }
+    else
+    {
+    @Scripts.Render("~/bundles/extention", "~/bundles/bootstrap", "~/bundles/jqueryval")
+    }
+
+    <style type="text/css">
+        .fixed-table-body {
+            max-height: 577px;
+            overflow-y: auto;
+        }
+    </style>
+
+    @RenderSection("scripts", required: false)
+
+    <script>
+        $(function () {
+            if (myApp.isReadOnly == 'true') {
+                $('#btnCreate').hide();
+                $('#btnCreateShipment').hide();
+                $(".table").bootstrapTable('hideColumn', 'action');
+                $("button:contains('New')").hide();
+                $("button:contains('Create')").hide();
+                $("button:contains('Upload')").hide();
+                $("a:contains('Upload')").hide();
+                $("a:contains('Template')").hide();
+
+                $(".dropdown-menu input").on('click', function () {
+                    $(".table").bootstrapTable('hideColumn', 'action');
+                });
+            } else if (myApp.isAdmin == 'false') {
+                $(".table").bootstrapTable('hideColumn', 'update');
+            }
+
+            window.pisProgress = $("#pisProgress");
+            window.pisProgressBar = function (value, show) {
+                if (value != undefined && show) {
+                    pisProgress.fadeIn();
+                    $('.progress-bar').text(value + '%');
+                    $('.progress-bar').css('width', value + '%').attr('aria-valuenow', value);
+                } else {
+                    pisProgress.fadeOut();
+                    setTimeout(function () {
+                        $('.progress-bar').text('0%');
+                        $('.progress-bar').css('width', '0%').attr('aria-valuenow', '0');
+                    }, 1000);
+                }
+            }
+
+            $(".box-body").collapse('show');
+            $('.box .box-header .box-tools [data-widget="collapse"]').click(function () {
+                var currentIconClass = $(this).find("i").attr("class");
+
+                if (currentIconClass === "fa fa-minus") {
+                    $(this).find("i").removeClass("fa fa-minus");
+                    $(this).find("i").addClass("fa fa-plus");
+                    $(this).parent().parent().next(".box-body").collapse('hide');
+                } else {
+                    $(this).find("i").removeClass("fa fa-plus");
+                    $(this).find("i").addClass("fa fa-minus");
+                    $(this).parent().parent().next(".box-body").collapse('show');
+                }
+
+                setInterval(function () {
+                    try {
+                        $('.modal').modal('handleUpdate');
+                    } catch (e) {
+
+                    }
+                }, 100);
+            });
+        });
+    </script>
+
+    @RenderSection("soVetting", required: false)
+
+</body>
+</html>

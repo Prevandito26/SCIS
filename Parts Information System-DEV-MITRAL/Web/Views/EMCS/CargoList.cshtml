@@ -1,0 +1,223 @@
+@{
+    Layout = "~/Views/EMCS/_Layout.cshtml";
+    ViewBag.Title = "Cargo List";
+}
+
+@using System.Web.Mvc
+
+@*@Styles.Render("~/Content/EMCS/SweetAlert/sweetalert2.min.css")*@
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+<style type="text/css">
+    .table-sticky-header .fixed-table-body {
+        max-height: 70vh;
+    }
+
+    .bootstrap-table .fixed-table-container .fixed-table-body .fixed-table-loading {
+        visibility: hidden;
+        opacity: 0;
+    }
+</style>
+@{
+    if (ViewBag.AllowDelete)
+    {
+        <input type="hidden" name="AllowDelete" id="AllowDelete" class="form-control" value="True">
+    }
+
+    if (ViewBag.AllowUpdate)
+    {
+        <input type="hidden" name="AllowUpdate" id="AllowUpdate" class="form-control" value="True">
+    }
+    if (ViewBag.IsImexUser)
+    {
+        <input type="hidden" name="IsImexUser" id="IsImexUser" class="form-control" value=true>
+    }
+    if (ViewBag.IsCKB)
+    {
+        <input type="hidden" name="IsCKB" id="IsCKB" class="form-control" value=true>
+    }
+    else
+    {
+        <input type="hidden" name="IsCKB" id="IsCKB" class="form-control" value=false>
+    }
+}
+
+<div class="!px-8 !pt-8 !pb-2">
+    <div class="flex mb-4 text-sm gap-x-3">
+        <span><a class="hover:underline" href="@Url.Content("~/EMCS/Dashboard")">Dashboard</a></span>
+        <span>|</span>
+        <span class="font-bold">@ViewBag.Title</span>
+    </div>
+    <div class="card">
+        <form role="form">
+            <div class="toolbar">
+                @{
+                    if (ViewBag.AllowCreate)
+                    {
+                        <a id="btnCreate" href="/EMCS/CargoForm"
+                           class="btn btn-primary" style="width: 117.1px; margin-right: .5em">
+                            <i class="fa-solid fa-plus text-lg"></i><span>Add New</span>
+                        </a>
+                    }
+                }
+
+                <a class="btn" href="/Download/DownloadUserGuide?menuname=Cargo" target="_blank" style="width: 117.1px;"><i class="fa fa-download" aria-hidden="true"></i>User Guide</a>
+                <div id="mySearch" class="search-bar">
+                    <input name="searchText" class="form-control" type="text" placeholder="Search...">
+                </div>
+                <div id="btnSearch" style="padding-right:2px">
+                    <a class="btn btn-secondary" data-toggle="modal" data-target="#modalFilterIndex" href="#" role="button" id="dropdownMenuLink" aria-haspopup="true" aria-expanded="false" data-offset="-310,10">
+                        <i class="fa fa-filter" aria-hidden="true" style="margin-right:5px;"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="table-responsive table-sticky-header">
+                <table class="table" data-toolbar=".toolbar" id="tableCargo"></table>
+            </div>
+        </form>
+    </div>
+    <button id="autoRefreshForEMCS" class="btn" name="autoRefreshForEMCS" hidden></button>
+</div>
+
+<!--Modal Advance Search-->
+<div class="modal fade" id="modalFilterIndex" tabindex="-1" role="dialog" aria-labelledby="modalFilterIndex" style="display: none; padding-right: 15px; backdrop-filter: blur(2.5px);" aria-modal="true">
+    <div class="modal-dialog" style="top: 22vh; left: 5vw;">
+        <div class="modal-content" style="width:900px;">
+            <div class="modal-body">
+                <div class="container" style="margin-top:10px;">
+                    <div class="row">
+                        <div class="col-sm">
+                            <label for="_ClNo">CL No</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="_ClNo" placeholder="CL No">
+                        </div>
+                        <div class="col-sm">
+                            <label for="_StuffingDateStarted">Stuffing Date (Start)</label>
+                        </div>
+                        <div class="col-sm">
+                            <div class="input-group">
+                                <input class="form-control date" id="_StuffingDateStarted" placeholder="Stuffing Date (Start)">
+                                <div class="input-group-addon cal-_StuffingDateStarted">
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="_SiNo">SI No</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="_SiNo" placeholder="SI No">
+                        </div>
+                        <div class="col-sm">
+                            <label for="_StuffingDateFinished">Stuffing Date (Finished)</label>
+                        </div>
+                        <div class="col-sm">
+                            <div class="input-group">
+                                <input class="form-control date" id="_StuffingDateFinished" placeholder="Stuffing Date (Finished)">
+                                <div class="input-group-addon cal-_StuffingDateFinished">
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="_Referrence">Referrence No</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="_Referrence" placeholder="Referrence No">
+                        </div>
+                        <div class="col-sm">
+                            <label for="_VesselFlight">Vessel / Flight</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="_VesselFlight" placeholder="Vessel / Flight">
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="_CreateDate">Date</label>
+                        </div>
+                        <div class="col-sm">
+                            <div class="input-group">
+                                <input class="form-control date" id="_CreateDate" placeholder="Date">
+                                <div class="input-group-addon cal-_CreateDate">
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm">
+                            <label for="_ETD">ETD</label>
+                        </div>
+                        <div class="col-sm">
+                            <div class="input-group">
+                                <input class="form-control date" id="_ETD" placeholder="ETD">
+                                <div class="input-group-addon cal-_ETD">
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="_PreparedBy">Prepared By</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="_PreparedBy" placeholder="Prepared By">
+                        </div>
+                        <div class="col-sm">
+                            <label for="_ETA">ETA</label>
+                        </div>
+                        <div class="col-sm">
+                            <div class="input-group">
+                                <input class="form-control date" id="_ETA" placeholder="ETA">
+                                <div class="input-group-addon cal-_ETA">
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="_Consignee">Consignee Name</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="_Consignee" placeholder="Consignee Name">
+                        </div>
+                        <div class="col-sm">
+                            <label for="_StatusViewByUser">Status</label>
+                        </div>
+                        <div class="col-sm">
+                            <select name="_StatusViewByUser" id="_StatusViewByUser">
+                                <option value=""></option>
+                                <option value="Draft">Draft</option>
+                                <option value="Need to revised by requestor">Need to revised by requestor</option>
+                                <option value="Need revision review by imex">Need revision review by imex</option>
+                                <option value="Waiting for Imex Approval">Waiting for Imex Approval</option>
+                                <option value="Waiting for BL or AWB">Waiting for BL or AWB</option>
+                                <option value="Waiting for BL or AWB approval">Waiting for BL or AWB approval</option>
+                                <option value="Waiting approval NPE">Waiting approval NPE</option>
+                                <option value="Waiting for NPE & PEB">Waiting for NPE & PEB</option>
+                                <option value="Waiting NPE & PEB approval">Waiting NPE & PEB approval</option>
+                                <option value="Finish">Finish</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" data-dismiss="modal" onclick="location.reload();">Reset</button>
+                <button class="btn btn-primary" id="btnAdvanceSearch" onclick="searchData()">Apply</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* @Scripts.Render("~/bundles/extention", "~/bundles/bootstrap", "~/bundles/jqueryval") *@
+@section scripts
+    {
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/Cargo.cshtml.js")"></script>
+    @* <script src="@Url.Content("~/Scripts.app/EMCS/Custom.js")"></script> *@
+}

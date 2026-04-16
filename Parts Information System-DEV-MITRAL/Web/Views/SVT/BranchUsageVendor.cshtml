@@ -1,0 +1,79 @@
+@{
+    Layout = "~/Views/SVT/_Layout.cshtml";
+}
+
+<input id="idVendor" value="@ViewBag.VendorId" hidden/>
+
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-bordered" id="table-branches"></table>
+    </div>
+</div>
+
+<!-- modal placeholder-->
+<div id='myModalPlace' class='modal fade in'>
+    <div class="modal-dialog modal-lg" >
+        <div class="modal-content">
+            <div id='myModalContent'></div>
+        </div>
+    </div>
+</div>
+
+@section scripts
+{
+    <script>
+        $(document).ready(() => {
+            var $table = $('#table-branches');
+            var VendorId = $("#idVendor").val();
+
+            $table.DataTable({
+                ajax: {
+                    url: '/SVT/BranchUsageVendorDatatable?VendorId=' + VendorId,
+                    type: "POST",
+                    dataType: "json",
+                },
+                language: {
+                    "lengthMenu": "Show _MENU_",
+                    "search": "",
+                },
+                layout: {
+                    topEnd: {
+                        features: [
+                            {
+                                search: {
+                                    placeholder: 'Search'
+                                },
+
+                            },
+                            {
+                                buttons: [
+                                    //{
+                                    //    className: 'btn-outline',
+                                    //    text: '<span style="vertical-align: middle;"<i class="fa fa-file-excel-o"></i> Export To Excel</span>',
+                                    //    action: function (e, dt, node, config) {
+                                    //        getAllPerformanceVendor();
+                                    //    }
+
+                                    //}
+                                ]
+                            }
+                        ]
+
+                    }
+                },
+                processing: true,
+                serverSide: true,
+                columns: [
+                    {
+                        title: 'No', className: "text-center", width: "5%",
+                        render: function (data, type, row, meta) {
+                            return meta.row + meta.settings._iDisplayStart + 1;
+                        }
+                    },
+                    { data: 'Name', title: 'Name', halign: 'center', align: 'left', sortable: true, switchable: false },
+                ],
+            })
+
+        })
+    </script>
+}

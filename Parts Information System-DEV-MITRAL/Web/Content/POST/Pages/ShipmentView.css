@@ -1,0 +1,201 @@
+﻿body {
+    background-color: #f8f9fa; /* Light grey background */
+    margin: 0;
+    padding: 0;
+}
+
+.header-container {
+    margin-top: 20px; /* Adjust this value to change the gap */
+}
+
+.header {
+    background-color: #FFAF10; /* Use the same orange color */
+    padding: 10px;
+    color: white;
+    font-weight: bold;
+    font-size: 1.25rem;
+    border-radius: 5px 5px 0 0; /* Rounded top corners */
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    /*border: 1px solid #dee2e6;*/
+    border-top: 0;
+    border-radius: 0 0 5px 5px; /* Rounded bottom corners */
+    background-color: white;
+}
+
+.info div {
+    font-size: 1rem;
+    color: #FFAF10;
+    flex: 1;
+    text-align: center; /* Center align text within each div */
+}
+
+.info div span {
+    display: block;
+    font-size: 1.25rem;
+    color: #333333;
+}
+
+
+.body-timeline {
+    
+}
+
+
+.timeline {
+    position: relative;
+    margin: 50px auto;
+    padding: 40px 0;
+    width: 1000px;
+    box-sizing: border-box;
+}
+
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    width: 2px;
+    height: 100%;
+    background: #c5c5c5;
+}
+
+
+.timeline ul {
+    margin: 0;
+    padding: 0;
+}
+
+
+.timeline ul li {
+    list-style: none;
+    position: relative;
+    width: 50%;
+    padding: 20px 40px;
+    box-sizing: border-box;
+}
+
+
+.timeline ul li:nth-child(odd) {
+    float: left;
+    text-align: right;
+    clear: both;
+}
+
+
+.timeline ul li:nth-child(even) {
+    float: right;
+    text-align: left;
+    clear: both;
+}
+
+
+.content {
+    padding-bottom: 20px;
+}
+
+
+.timeline ul li:nth-child(odd):before {
+    content: '';
+    position: absolute;
+    top: 24px;
+    right: -6px;
+    width: 10px;
+    height: 10px;
+    background: rgba(250,177,10,255);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(250,177,10,0.2);
+}
+
+
+.timeline ul li:nth-child(even):before {
+    content: '';
+    position: absolute;
+    top: 24px;
+    left: -4px;
+    width: 10px;
+    height: 10px;
+    background: rgba(250,177,10,255);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(250,177,10,0.2);
+}
+
+
+.timeline ul li h3 {
+    margin: 0;
+    padding: 0;
+    font-weight: 600;
+    color: rgba(250,177,10,255);
+}
+
+
+.timeline ul li p {
+    margin: 10px 0 0;
+    padding: 0;
+}
+
+
+.timeline ul li .time h4 {
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+}
+
+
+.timeline ul li:nth-child(odd) .time {
+    position: absolute;
+    top: 12px;
+    right: -230px;
+    margin: 0;
+    padding: 8px 16px;
+    background: rgba(250,177,10,255);
+    color: #fff;
+    border-radius: 18px;
+    box-shadow: 0 0 0 3px rgba(250,177,10,0.2);
+}
+
+
+.timeline ul li:nth-child(even) .time {
+    position: absolute;
+    top: 12px;
+    left: -230px;
+    margin: 0;
+    padding: 8px 16px;
+    background: rgba(250,177,10,255);
+    color: #fff;
+    border-radius: 18px;
+    box-shadow: 0 0 0 3px rgba(250,177,10,0.2);
+}
+
+a.nav-link.active {
+    border-top-color: orange !important;
+    border-top-width: medium !important;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+    color: black !important;
+}
+
+a:not(.active):hover {
+    border: 0;
+}
+
+a.nav-link:hover {
+    color: black;
+}
+
+a#shipment-rate-tab.nav-link.active {
+    border-left: 0;
+}
+
+a#shipment-tracking-tab.nav-link.active {
+    border-right: 0;
+}
+
+select.form-control,
+input.form-control {
+    border-color: orange;
+}

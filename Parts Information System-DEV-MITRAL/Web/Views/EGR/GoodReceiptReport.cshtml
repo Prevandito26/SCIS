@@ -1,0 +1,686 @@
+<script src="~/Scripts/Highcharts-11.2.0/js/highcharts.js"></script>
+<script src="~/Scripts/Highcharts-11.2.0/js/highcharts-more.js"></script>
+<script src="~/Scripts/Highcharts-11.2.0/js/accessibility.js"></script>
+<script type="text/javascript" src="~/Scripts/jquery.dataTables.min.js"></script>
+<link rel="stylesheet" type="text/css" href="~/Content/jquery.dataTables.min.css">
+<script src="~/Scripts/sweetalert2@11.js"></script>
+<script src="~/Scripts/loadingoverlay.min.js" type="text/javascript"></script>
+<script>
+    var Email = '@Session["Email"]';
+    var Emoji = '@Url.Content("~/Images/EGR/Emoji.png")';
+    var Emoji1 = '@Url.Content("~/Images/EGR/Emoji-1.png")';
+    var Emoji2 = '@Url.Content("~/Images/EGR/Emoji-2.png")';
+    var Emoji3 = '@Url.Content("~/Images/EGR/Emoji-3.png")';
+
+    let nonshe, she, vendorPerformance, trendPerformance, chartGrProcess;
+</script>
+<script src="~/Content/EGR/Script/GRReport.js"></script>
+<style>
+    .bootstrap-table .table thead > tr > th {
+        padding: 10px;
+        margin: 10px;
+    }
+
+    .clickable-reject {
+        color: #3c8dbc;
+        cursor: pointer;
+    }
+
+    .action-cell {
+        display: flex;
+        /*        flex-direction: column;*/
+        align-items: center;
+        /*        align: center;*/
+        justify-content: start;
+    }
+
+    .btn-row {
+        display: flex;
+        justify-content: center;
+        margin-top: 3px;
+    }
+
+    .btn-detail {
+        width: 36.6px;
+        margin: 0 2px;
+    }
+
+    .card {
+        position: relative;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        min-width: 0;
+        word-wrap: break-word;
+        background-color: #fff;
+        background-clip: border-box;
+        border: 1px solid rgba(0,0,0,.125);
+        border-radius: .25rem;
+        border-bottom: 2px solid #c1c1c1;
+        margin-bottom: 20px;
+    }
+
+    .card-title {
+        margin-bottom: .75rem;
+    }
+
+    .card-body {
+        -webkit-box-flex: 1;
+        -ms-flex: 1 1 auto;
+        flex: 1 1 auto;
+        padding: 1.25rem;
+    }
+
+    .card-header {
+        margin-left: 20px;
+        margin-right: 20px;
+        margin-bottom: 15px;
+        margin-top: 15px;
+    }
+
+    .card-footer {
+        margin-left: 20px;
+        margin-right: 20px;
+        margin-bottom: 15px;
+        margin-top: 0px;
+    }
+
+    .bg-card {
+        background-color: #f39c12 !important;
+    }
+
+    .bg-card-vs {
+        background-color: #ECF5ED !important;
+        border-bottom-color: #3E9C46;
+    }
+
+    .bg-card-s {
+        background-color: #F3F6E9 !important;
+        border-bottom-color: #86A722;
+    }
+
+    .bg-card-us {
+        background-color: #FAF7E6 !important;
+        border-bottom-color: #CDB400;
+    }
+
+    .bg-card-p {
+        background-color: #F7E9E7 !important;
+        border-bottom-color: #B1270B;
+    }
+
+    hr {
+        width: 96%;
+        border: none;
+        border-bottom: 1px solid #88888855;
+        margin-top: 0;
+        margin-left: 2%;
+    }
+
+    .text-bold {
+        font-weight: bold;
+    }
+
+    .d-flex {
+        display: flex;
+    }
+
+    .justify-content-between {
+        justify-content: space-between;
+    }
+
+    .text-white {
+        color: #fff;
+    }
+
+    .bg-white {
+        background-color: #fff;
+    }
+
+    .mt-25 {
+        margin-top: 25px;
+    }
+
+    .br-50 {
+        border-radius: 50%;
+    }
+
+    .ps-12 {
+        padding-left: 12px;
+    }
+
+    .ps-14 {
+        padding-left: 14px;
+    }
+
+    .primary-color {
+        color: #f39c12;
+    }
+
+    .btn-light-warning {
+        background-color: #FFFF;
+        border-color: #e08e0b;
+        color: #e08e0b;
+    }
+
+        .btn-light-warning:hover {
+            background-color: #e08e0b;
+            color: #FFFF;
+        }
+
+    .select2-container--default .select2-selection--multiple {
+        border: 1px solid #908F8F !important;
+        border-radius: 0px !important;
+    }
+
+        .select2-container--default
+        .select2-selection--multiple
+        .select2-selection__rendered {
+            padding: 4px 4px;
+            min-height: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            white-space: normal;
+        }
+</style>
+<!-- Tambahan Desfara -->
+<script>
+@*function LoadEmployee() {
+    return $.ajax({
+        url: '/EGR/GetDetailEmployePR2',
+        type: 'GET',
+        dataType: 'json',
+        data: {
+            email: '@Session["Email"]'
+        },
+        success: function (res) {
+            if (!res.Error) {
+                $('#dpCreatedBy2').empty().append(
+                    `<option value="${res.Employee_Name}" selected>
+                        ${res.Employee_Name}
+                     </option>`
+                );
+
+                $('#dpCreatedByValue').val(res.Employee_Name);
+            }
+        }
+    });
+}*@
+
+ // START zenitlaena
+function LoadEmployee() {
+    console.log("=== MASUK FUNGSI LoadEmployee ===");
+
+    const userRole = "@(((App.Web.Helper.CustomPrincipal)User).UserRole)";
+    console.log("UserRole:", userRole);
+
+    if (userRole.includes("E_GR_Admin") || userRole.includes("POSTVIEWER")) {
+        console.log("KONDISI: E_GR_Admin atau POSTVIEWER");
+
+        $('#dpCreatedBySelect').show();
+        $('#dpCreatedByFixed').hide();
+
+        $("#dpCreatedBySelect").select2({
+            minimumInputLength: 3,
+            dropdownPosition: 'below',
+            placeholder: "Select a User",
+            ajax: {
+                url: "/EGR/GetEGRUserList",
+                dataType: 'json',
+                delay: 1000,
+                data: function (params) {
+                    return {
+                        search: params.term
+                    };
+                },
+                processResults: function (response) {
+                    console.log("Response GetEGRUserList:", response);
+
+                    if (!response.Error && response.Data && response.Data.ListEGRUser) {
+                        let modifiedData = response.Data.ListEGRUser.map(obj => {
+                            return {
+                                id: obj.Employee_Email,
+                                text: `${obj.SAP_USER_ID} - ${obj.Employee_Name}`
+                            };
+                        });
+                        return {
+                            results: modifiedData
+                        };
+                    } else {
+                        return {
+                            results: []
+                        };
+                    }
+                },
+                cache: true
+            }
+        }).on("select2:select select2:unselect", function (e) {
+                const selectedEmails = $(this).val(); // Ambil semua email yang dipilih sebagai array
+                console.log("Selected emails:", selectedEmails);
+                $("#dpCreatedByValue").data("emails", selectedEmails || []); // Simpan array ke data attribute
+            });;
+    } else if (userRole.includes("E_GR")) {
+        console.log("KONDISI: EGR");
+
+        $('#dpCreatedBySelect').hide();
+        $('#dpCreatedByFixed').show();
+
+
+        console.log("User adalah EGR - Tampilkan textbox readonly");
+
+        const userEmail = "@(((App.Web.Helper.CustomPrincipal)User).Email)"; //
+        console.log("Email yang dikirim:", userEmail);
+
+        return $.ajax({
+            url: '/EGR/GetDetailEmployePR2',
+            type: 'GET',
+            dataType: 'json',
+            data: {
+                email: userEmail
+            },
+            success: function (res) {
+                console.log("Response dari API:", res);
+
+                if (!res.Error && res.ListEGRUser && res.ListEGRUser.length > 0) {
+
+                    const user = res.ListEGRUser[0];
+
+                    const displayText =
+                        user.SAP_USER_ID + " - " + user.Employee_Name;
+
+                    $('#dpCreatedByFixed').val(displayText);
+                    $("#dpCreatedByValue").data("emails", [userEmail]);
+
+                } else {
+                    console.error("Error dari API:", res.Message);
+                }
+            },
+            error: function (err) {
+                console.error("Error AJAX:", err);
+            }
+        });
+    } else {
+        console.log("KONDISI: Role tidak ditemukan (bukan EGR_ADMIN atau EGR)");
+    }
+}
+// END
+
+$(document).ready(function () {
+    LoadEmployee();
+
+    Swal.fire({
+        title: 'Warning',
+        text: 'Saat ini belum ada data yang ditampilkan. Data akan muncul setelah Anda melakukan pencarian atau menerapkan filter.',
+        icon: 'warning',
+        confirmButtonText: 'OK'
+    });
+});
+</script>
+
+<!-- Tambahan Desfara End -->
+
+<div class="row">
+    <div class="col-md-12">
+        <div id="purchaseRequestData" data-purchase-request-url="@Url.Action("PurchaseRequest", "EPR")" style="display: none;"></div>
+        <div class="box box-warning">
+            <form role="form">
+                <div class="box-body collapse in" aria-expanded="true">
+                    <div class="row">
+                        <strong style="margin-left: 15px; font-size: 15px;">@ViewData["Title"]</strong>
+                        <!-- Filter Section -->
+                        <div class="col-lg-12" style="margin-top: 30px; margin-bottom: 15px">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-12">Start Date&nbsp;<span style="color:red;">*</span></label>
+                                        <div class="input-group col-md-12">
+                                            <input type="date" class="form-control" id="dpStartDate" name="dpStartDate" placeholder="Select Start Date">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-12">End Date&nbsp;<span style="color:red;">*</span></label>
+                                        <div class="input-group col-md-12">
+                                            <input type="date" class="form-control" id="dpEndDate" name="dpEndDate" placeholder="Select End Date">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-12">Area</label>
+                                        <select class="form-control" multiple id="dpBusinessArea" name="dpBusinessArea" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Type to Search --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-12">Region</label>
+                                        <select class="form-control" multiple id="dpRegion" name="dpRegion" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Type to Search --</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row" style="margin-top: 15px;">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label col md-12">Plant</label>
+                                        <div class="input-group col-md-12">
+                                            <select class="form-control" multiple id="dpPlant" name="dpPlant" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                                <option value="">-- Please Type to Search --</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-12">Vendor</label>
+                                        <select class="form-control" multiple id="dpVendor" name="dpVendor" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Type to Search --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-12">Created By</label>
+                                        <select class="form-control" multiple
+                                                id="dpCreatedBySelect" name="dpCreatedBySelect" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                        </select>
+                                        <input type="text" class="form-control" id="dpCreatedByFixed" readonly style="display:none;" />
+                                        <input type="hidden" id="dpCreatedByValue" /> <!--YAFI-->
+                                    </div>
+                                </div>
+
+                                <!-- Tambahan Take Out Desfara -->
+                                <!--
+    <div class="col-md-4">
+        <div class="form-group">
+            <label class="control-label col-md-12">Year</label>
+            <div class="input-group col-md-12">
+                <select class="form-control" id="dpYear" name="dpYear" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                    <option value="">-- Please Type to Search --</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            <label class="control-label col-md-12">Month</label>
+            <div class="input-group col-md-12">
+                <select class="form-control" id="dpMonth" name="dpMonth" style="width:  0%; height: 0;" tabindex="-1" aria-hidden="true">
+                    <option value="">-- Please Type to Search --</option>
+                    <option value="1">January</option>
+                    <option value="2">February</option>
+                    <option value="3">March</option>
+                    <option value="4">April</option>
+                    <option value="5">May</option>
+                    <option value="6">June</option>
+                    <option value="7">July</option>
+                    <option value="8">August</option>
+                    <option value="9">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    -->
+                                <!-- Tambahan Take Out Desfara end -->
+                            </div>
+                            <div class="row" style="margin-top: 15px;">
+                                <div class="col-md-12 text-right">
+                                    <div class="btn-group" role="group">
+                                        <button type="button" id="btnFilter" class="btn btn-warning">
+                                            <i class="fa fa-search"></i> Search
+                                        </button>
+                                        <a href="javascript:void(0)" class="btn btn-outline-warning" id="btnReset">
+                                            <i class="fa fa-refresh"></i> Reset
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End Filter Section -->
+                        <div class="col-lg-12" style="margin-top: 30px; margin-bottom: 15px;">
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <div class="card bg-card">
+                                        <div class="card-body d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title text-bold">YTD TOTAL</h6>
+                                                <h3 class="card-text text-bold" id="ytd">0</h3>
+                                                <a href="/EGR/GoodReceiptReportDetail?search=ytd" class="text-white">Lihat Detail  &rarr;</a>
+                                            </div>
+                                            <div>
+                                                <span class="fa fa-stack fa-2x bg-white br-50 ps-12 mt-25 primary-color">
+                                                    <i class="fa fa-calendar"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="card bg-card">
+                                        <div class="card-body d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title text-bold">E-GR Completed</h6>
+                                                <h3 class="card-text text-bold" id="completed">0</h3>
+                                                <a href="/EGR/GoodReceiptReportDetail?search=completed" class="text-white">Lihat Detail  &rarr;</a>
+                                            </div>
+                                            <div>
+                                                <span class="fa fa-stack fa-2x bg-white br-50 ps-12 mt-25 primary-color">
+                                                    <i class="fa fa-check"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="card bg-card">
+                                        <div class="card-body d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title text-bold">E-GR Cancelled</h6>
+                                                <h3 class="card-text text-bold" id="canceled">0</h3>
+                                                <a href="/EGR/GoodReceiptReportDetail?search=rejected" class="text-white">Lihat Detail  &rarr;</a>
+                                            </div>
+                                            <div>
+                                                <span class="fa fa-stack fa-2x bg-white br-50 ps-14 mt-25 primary-color">
+                                                    <i class="fa fa-times"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-12" style="margin-top: 30px; margin-bottom: 15px;">
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <div class="card bg-card-vs">
+                                        <div class="card-body d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title text-bold">Very Satisfied</h6>
+                                                <h3 class="card-text text-bold" style="color: #3E9C46;" id="vsatisfied">0</h3>
+                                                <a href="/EGR/GoodReceiptReportDetail?search=ytd" class="text-bold" style="color: black;">Lihat Detail &rarr;</a>
+                                            </div>
+                                            <div class="mt-25">
+                                                <img src="@Url.Content("~/Images/EGR/Emoji.png")" height="50" width="50" alt="" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="card bg-card-s">
+                                        <div class="card-body d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title text-bold">Satisfied</h6>
+                                                <h3 class="card-text text-bold" style="color: #86A722;" id="satisfied">0</h3>
+                                                <a href="/EGR/GoodReceiptReportDetail?search=completed" class="text-bold" style="color: black;">Lihat Detail &rarr;</a>
+                                            </div>
+                                            <div class="mt-25">
+                                                <img src="@Url.Content("~/Images/EGR/Emoji-1.png")" height="50" width="50" alt="" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="card bg-card-us">
+                                        <div class="card-body d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title text-bold">Unsatisfied</h6>
+                                                <h3 class="card-text text-bold" style="color: #CDB400" id="unsatisfied">0</h3>
+                                                <a href="/EGR/GoodReceiptReportDetail?search=rejected" class="text-bold" style="color: black;">Lihat Detail &rarr;</a>
+                                            </div>
+                                            <div class="mt-25">
+                                                <img src="@Url.Content("~/Images/EGR/Emoji-2.png")" height="50" width="50" alt="" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="card bg-card-p">
+                                        <div class="card-body d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title text-bold">Poor</h6>
+                                                <h3 class="card-text text-bold" style="color: #B1270B" id="poor">0</h3>
+                                                <a href="/EGR/GoodReceiptReportDetail?search=rejected" class="text-bold" style="color: black;">Lihat Detail &rarr;</a>
+                                            </div>
+                                            <div class="mt-25">
+                                                <img src="@Url.Content("~/Images/EGR/Emoji-3.png")" height="50" width="50" alt="" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-12" style="margin-top: 30px; margin-bottom: 15px;">
+                            <div class="row" style="margin-bottom: 15px;">
+                                <div class="col-lg-3">
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <h6 class="text-bold">Lead Time GR/SA Process</h6>
+                                        </div>
+                                        <hr />
+                                        <div class="card-body">
+                                            <div id="grProcess"></div>
+                                        </div>
+                                        <hr />
+                                        <div class="card-footer">
+                                            <div class="d-flex justify-content-between">
+                                                <p id="grProcessAVG">AVG Process : 0 </p>
+                                                <p id="gr2HK">SLA 2 HK : 0% </p>
+                                                <p id="grMT2HK">SLA > 2HK : 0% </p>
+                                                <a href="/EGR/GoodReceiptReportDetail?search=ytd" class="primary-color">Lihat Detail  &rarr;</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3">
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <h6 class="text-bold">All Vendor Performance</h6>
+                                        </div>
+                                        <hr />
+                                        <div class="card-body">
+                                            <div id="vendorPerformance"></div>
+                                        </div>
+                                        <hr />
+                                        <div class="card-footer">
+                                            <div class="d-flex justify-content-between">
+                                                <p id="vendorPerformanceAVG">AVG Process : 0 </p>
+                                                <a href="/EGR/GoodReceiptReportDetail?search=ytd" class="primary-color">Lihat Detail  &rarr;</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3">
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <h6 class="text-bold">SHE Vendor Performance</h6>
+                                        </div>
+                                        <hr />
+                                        <div class="card-body">
+                                            <div id="she"></div>
+                                        </div>
+                                        <hr />
+                                        <div class="card-footer">
+                                            <div class="d-flex justify-content-between">
+                                                <p id="sheAVG">AVG Process : 0 </p>
+                                                <a href="/EGR/GoodReceiptReportDetail?search=ytd" class="primary-color">Lihat Detail  &rarr;</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3">
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <h6 class="text-bold">Non SHE Vendor Performance</h6>
+                                        </div>
+                                        <hr />
+                                        <div class="card-body">
+                                            <div id="nonshe"></div>
+                                        </div>
+                                        <hr />
+                                        <div class="card-footer">
+                                            <div class="d-flex justify-content-between">
+                                                <p id="nonsheAVG">AVG Process : 0 </p>
+                                                <a href="/EGR/GoodReceiptReportDetail?search=ytd" class="primary-color">Lihat Detail  &rarr;</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-12" style="margin-top: 30px; margin-bottom: 15px;">
+                            <div class="row" style="margin-bottom: 15px;">
+                                <div class="col-lg-6">
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <h6 class="text-bold">Lead Time GR/SA</h6>
+                                        </div>
+                                        <hr />
+                                        <div class="card-body">
+                                            <div id="trendLeadTime"></div>
+                                        </div>
+                                        <hr />
+                                        <div class="card-footer">
+                                            <div class="d-flex justify-content-between">
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <h6 class="text-bold">Performance Result</h6>
+                                        </div>
+                                        <hr />
+                                        <div class="card-body">
+                                            <div id="trendPerformance"></div>
+                                        </div>
+                                        <hr />
+                                        <div class="card-footer">
+                                            <div class="d-flex justify-content-between">
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,164 @@
+﻿@{
+    Layout = "~/Views/EMCS/_Layout.cshtml";
+    ViewBag.Title = "Receipt Goods List";
+}
+@* @Styles.Render("~/Content/EMCS/Custom.css") *@
+@*@Styles.Render("~/Content/EMCS/SweetAlert/sweetalert2.min.css")*@
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+<style type="text/css">
+    .bootstrap-table .fixed-table-container .fixed-table-body .fixed-table-loading {
+        visibility: hidden;
+        opacity: 0;
+    }
+
+    .table-sticky-header .fixed-table-body {
+        max-height: 70vh;
+    }
+</style>
+@{
+    if (ViewBag.AllowDelete)
+    {
+        <input type="hidden" name="AllowDelete" id="AllowDelete" class="form-control" value="True">
+    }
+
+    if (ViewBag.AllowUpdate)
+    {
+        <input type="hidden" name="AllowUpdate" id="AllowUpdate" class="form-control" value="True">
+    }
+    if (ViewBag.IsImexUser)
+    {
+        <input type="hidden" name="IsImexUser" id="IsImexUser" class="form-control" value=true>
+    }
+    if (ViewBag.IsCKB)
+    {
+        <input type="hidden" name="IsCKB" id="IsCKB" class="form-control" value=true>
+    }
+    else
+    {
+        <input type="hidden" name="IsCKB" id="IsCKB" class="form-control" value=false>
+    }
+}
+<div class="!px-8 !pt-8 !pb-2">
+    <div class="toolbarCipl" id="toolbar">
+        <a href="~/EMCS/CreateGR"
+           class="btn btn-primary" style="width: 117.1px;" ">
+            <i class="fa-solid fa-plus text-lg"></i><span>Add New</span>
+        </a>
+        <div id="mySearch" class="search-bar">
+            <input name="searchText" class="form-control" type="text" placeholder="Search...">
+        </div>
+        <div id="btnSearch" style="padding-right:2px">
+            <a class="btn btn-secondary" data-toggle="modal" data-target="#modalFilterIndex" href="#" role="button" id="dropdownMenuLink" aria-haspopup="true" aria-expanded="false" data-offset="-310,10">
+                <i class="fa fa-filter" aria-hidden="true" style="margin-right:5px;"></i>
+            </a>
+        </div>
+    </div>
+    <div class="card">
+        <div class="table-responsive table-sticky-header">
+            <table class="table" data-toolbar=".toolbarCipl" id="TblGoodReceive"></table>
+        </div>
+    </div>
+    <button id="autoRefreshForEMCS" class="btn" name="autoRefreshForEMCS" hidden></button>
+</div>
+
+<!--Modal Advance Search-->
+<div class="modal fade" id="modalFilterIndex" tabindex="-1" role="dialog" aria-labelledby="modalFilterIndex" style="display: none; padding-right: 15px; backdrop-filter: blur(2.5px);" aria-modal="true">
+    <div class="modal-dialog" style="top: 17vh; left: 30vw;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="container" style="margin-top:10px;">
+                    <div class="row">
+                        <div class="col-sm">
+                            <label for="GrNo">GR No</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="GrNo" placeholder="GR No">
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="PicName">PIC Name</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="PicName" placeholder="PIC Name">
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="PhoneNumber">Phone Number</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="PhoneNumber" placeholder="Phone Number">
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="NopolNumber">Nopol Number</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="NopolNumber" placeholder="Nopol Number">
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="KtpNumber">KTP Number</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="KtpNumber" placeholder="KTP Number">
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="SimNumber">SIM Number</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="SimNumber" placeholder="SIM Number">
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="EstimationTimePickup">ETP</label>
+                        </div>
+                        <div class="col-sm">
+                            <div class="input-group">
+                                <input class="form-control date" id="EstimationTimePickup" placeholder="ETP">
+                                <div class="input-group-addon cal-EstimationTimePickup">
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="Status" style="margin-right: 10px;">Status</label>
+                        </div>
+                        <div class="col-sm">
+                            <select name="Status" id="Status">
+                                <option value=""></option>
+                                <option value="Draft">Draft</option>
+                                <option value="Waiting for pickup goods approval">Waiting for pickup goods approval</option>
+                                <option value="Reject by warehouse">Reject by warehouse</option>
+                                <option value="Picked up">Picked up</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" data-dismiss="modal" onclick="location.reload();">Reset</button>
+                <button class="btn btn-primary" id="btnAdvanceSearch" onclick="searchData()">Apply</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*@Styles.Render("~/Content/EMCS/SweetAlert/sweetalert2.min.css")*@
+@section Scripts{
+    @*<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>*@
+    @*@Scripts.Render("~/Content/Post/SweetAlert/sweetalert2.min.js")*@
+    @*<script src="@Url.Content("~/Content/EMCS/SweetAlert/sweetalert2.all.min.js")"></script>*@
+
+    @*<script src="@Url.Content("~/Scripts.App/EMCS/NewPopup.cshtml.js")"></script>*@
+    <script src="@Url.Content("~/Scripts.App/EMCS/transaction/GoodsReceive.cshtml.js")"></script>
+    @* <script src="@Url.Content("~/Scripts.app/EMCS/Custom.js")"></script> *@
+}

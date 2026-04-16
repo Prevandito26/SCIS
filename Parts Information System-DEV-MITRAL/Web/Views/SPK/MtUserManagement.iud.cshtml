@@ -1,0 +1,142 @@
+@{
+    var mode = (string)ViewBag.crudMode ?? "I";
+    var title = mode == "I" ? "Create" : mode == "U" ? "Edit" : "Delete";
+    var d = ViewBag.Item as System.Collections.Generic.Dictionary<string, object>;
+    Func<string, string> val = k => d != null && d.ContainsKey(k) && d[k] != null ? d[k].ToString() : "";
+    var roles = ViewBag.RoleList as System.Collections.Generic.IEnumerable<System.Web.Mvc.SelectListItem>;
+
+    var spkTypeList = new List<System.Web.Mvc.SelectListItem>
+{
+        new System.Web.Mvc.SelectListItem { Value = "Machine", Text = "Machine", Selected = val("SPK_Type_of_Product") == "Machine" },
+        new System.Web.Mvc.SelectListItem { Value = "Engine", Text = "Engine", Selected = val("SPK_Type_of_Product") == "Engine" }
+    };
+
+    var spkDivisionList = new List<System.Web.Mvc.SelectListItem>
+{
+        new System.Web.Mvc.SelectListItem { Value = "PP", Text = "PP", Selected = val("SPK_Division") == "PP" },
+        new System.Web.Mvc.SelectListItem { Value = "PWS", Text = "PWS", Selected = val("SPK_Division") == "PWS" },
+        new System.Web.Mvc.SelectListItem { Value = "RUE", Text = "RUE", Selected = val("SPK_Division") == "RUE" }
+    };
+}
+@using (Html.BeginForm(
+    "MtUserManagement" + (mode == "I" ? "Create" : mode == "U" ? "Edit" : "Delete"),
+    "MtUser",
+    FormMethod.Post,
+    new { id = "frmMtUser" }))
+{
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="Employee_Id" value="@val("Employee_Id")" />
+    <div class="form-horizontal">
+        <h4>@title - User</h4>
+        <hr />
+
+        <div class="form-group">
+            <label class="control-label col-sm-2 col-md-2">Email</label>
+            <div class="col-sm-10 col-md-10">
+                @if (mode == "I")
+                {
+                    <select id="Email" name="Email" class="form-control" style="width:100%"></select>
+                }
+                else
+                {
+                    @Html.TextBox("Email", val("Email"), new { @class = "form-control", @readonly = "readonly" })
+                }
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-sm-2 col-md-2">Role</label>
+            <div class="col-sm-10 col-md-10">
+                @if (mode == "D")
+                {
+                    @Html.TextBox("Employee_Role", val("Employee_Role"), new { @class = "form-control", @readonly = "readonly" })
+                }
+                else
+                {
+                    @Html.DropDownList("Employee_Role", roles, new { @class = "form-control" })
+                }
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-sm-2 col-md-2">Work Order Request Type of Product</label>
+            <div class="col-sm-10 col-md-10">
+                @if (mode == "D")
+                {
+                    @Html.TextBox("SPK_Type_of_Product", val("SPK_Type_of_Product"), new { @class = "form-control", @readonly = "readonly" })
+                }
+                else
+                {
+                    @Html.DropDownList("SPK_Type_of_Product", spkTypeList, "-- Select Type --", new { @class = "form-control" })
+                }
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-sm-2 col-md-2">Work Order Request Division</label>
+            <div class="col-sm-10 col-md-10">
+                @if (mode == "D")
+                {
+                    @Html.TextBox("SPK_Division", val("SPK_Division"), new { @class = "form-control", @readonly = "readonly" })
+                }
+                else
+                {
+                    @Html.DropDownList("SPK_Division", spkDivisionList, "-- Select Division --", new { @class = "form-control" })
+                }
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-sm-2 col-md-2">Employee Name</label>
+            <div class="col-sm-10 col-md-10">
+                @Html.TextBox("Employee_Name", val("Employee_Name"), new { @class = "form-control", @readonly = "readonly" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-sm-2 col-md-2">Position</label>
+            <div class="col-sm-10 col-md-10">
+                @Html.TextBox("Position_Name", val("Position_Name"), new { @class = "form-control", @readonly = "readonly" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-sm-2 col-md-2">Department</label>
+            <div class="col-sm-10 col-md-10">
+                @Html.TextBox("Department_Name", val("Department_Name"), new { @class = "form-control", @readonly = "readonly" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-sm-2 col-md-2">Division</label>
+            <div class="col-sm-10 col-md-10">
+                @Html.TextBox("Division_Name", val("Division_Name"), new { @class = "form-control", @readonly = "readonly" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-sm-2 col-md-2">Location</label>
+            <div class="col-sm-10 col-md-10">
+                @Html.TextBox("Location_Name", val("Location_Name"), new { @class = "form-control", @readonly = "readonly" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-sm-offset-2 col-sm-10 col-md-offset-2 col-md-10">
+                @if (mode == "D")
+                {
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                }
+                else if (mode == "U")
+                {
+                    <button type="submit" class="btn btn-primary">Save</button>
+                }
+                else
+                {
+                    <button type="submit" class="btn btn-success">Create</button>
+                }
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+}

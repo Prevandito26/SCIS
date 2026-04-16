@@ -1,0 +1,317 @@
+﻿
+@{
+    ViewBag.Title = "ShipmentView";
+    Layout = "~/Views/Post/_Layout.cshtml";
+}
+
+@section styles{
+    @Styles.Render("~/Content/POST/Pages/ShipmentNew.css")
+}
+
+<div id="section-searchParameter" class="page-header row no-gutters py-4" style="margin-top: 90px; background-color: white">
+
+</div>
+<!--<div class="card">
+    <div class="card-header">-->
+        <!-- Navbar kecil -->
+        <!--<ul class="nav nav-tabs card-header-tabs">
+            <li class="nav-item">
+                <a class="nav-link active" id="commentTab" href="javascript:void(0);" onclick="showCommentForm()">Shipment Rate</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="attachmentTab" href="javascript:void(0);" onclick="showAttachmentForm()">Shipment Tracking</a>
+            </li>
+        </ul>
+    </div>
+    <div class="card-body">-->
+        <!-- Konten yang berubah -->
+        <!--<div id="commentForm" style="display: block;">
+            <div class="form-row">
+                <div class="form-group col">
+                    <label>Delivery Point <span style="color: red;">&#42;</span></label>
+                    <select class="form-control select2" name="devPo" id="select2DeliveryPoint" data-select2-id="select2DeliveryPoint"></select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col">
+                    <label>Destination <span style="color: red;">&#42;</span></label>
+                    <select class="form-control select2" name="dest" id="select2Destination" data-select2-id="select2Destination"></select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-10">
+                    <label>Weight <span style="color: red;">&#42;</span></label>
+                    <input type="number" class="form-control border border-warning" placeholder="Weight" id="weight" min="1">
+                </div>
+                <div class="form-group col-2">
+                    <label>&nbsp;</label>
+                    <select class="form-control select2" name="uom" id="select2UOM" data-select2-id="select2UOM"></select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col">
+                    <label>Service Type <span style="color: red;">&#42;</span></label>
+                    <select class="form-control select2" name="servTyp" id="select2ServiceType" data-select2-id="select2ServiceType"></select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-12">
+                    <button type="button" id="btn-calculate" class="btn btn-warning btn-block" onclick="ValidateForm();">Calculate Estimate Time and Cost Delivery</button>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-12 text-center">
+                    <a href="javascript:void(0);" class="text-secondary" onclick="ReCalculate(event);">Re-Calculate</a>
+                </div>
+            </div>
+            <div class="row justify-content-center mt-3">
+                <table id="table-shipRate" class="table table-bordered table-striped" style="background:white; display: none;"></table>
+            </div>
+            <div class="row" id="loading-spin-rate" style="display: none;">
+                <div class="col text-center mt-3">
+                    <i class="fa fa-spinner fa-spin fa-fw fa-2x"></i>
+                </div>
+            </div>
+        </div>
+        <div id="attachmentForm" style="display: none;">
+            <div class="form-row">
+                <div class="form-group col-3">
+                    <label>&nbsp;</label>
+                    <select class="form-control select2" name="shipTrac" id="select2ShipTrac" data-select2-id="select2ShipTrac"></select>
+                </div>
+                <div class="form-group col-9">
+                    <label>&nbsp;</label>
+                    <input type="text" class="form-control border border-warning" id="shipTracNo" placeholder="Tracking Number">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-12">
+                    <button type="submit" id="btn-trac" class="btn btn-warning btn-block" onclick="ShowShipmentTracking();">Track Delivery</button>
+                </div>
+            </div>
+            <div class="container header-container mt-3" style="display: none;" id="shipmentTracking">
+                <div class="header">
+                    History Delivery CKB
+                </div>
+                <div class="container mt-3">
+                    <div class="row">
+                        <div class="col d-flex justify-content-between info text-center">
+                            <div>
+                                Manifest Number
+                                <span id="manNo"></span>
+                            </div>
+                            <div>
+                                Origin
+                                <span id="origin"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col d-flex justify-content-between info text-center">
+                            <div>
+                                Shipment Number
+                                <span id="shipNo"></span>
+                            </div>
+                            <div>
+                                Destination
+                                <span id="dest"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col d-flex justify-content-between info text-center">
+                            <div>
+                                DA Number
+                                <span id="daNo"></span>
+                            </div>
+                            <div>
+                                Customer
+                                <span id="cust"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col d-flex justify-content-between info text-center">
+                            <div>
+                                Service
+                                <span id="service"></span>
+                            </div>
+                            <div>
+                                Moda - Unit Moda
+                                <span id="moda"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="container body-timeline">
+                        <div class="timeline">
+                            <ul id="timeline-ul">
+                                <div style="clear: both;"></div>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="display: none;" id="loading-spin">
+                <div class="col text-center mt-3">
+                    <i class="fa fa-spinner fa-spin fa-fw fa-2x"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>-->
+<div class="p-5" style="background-color: white;">
+    <div class="border rounded overflow-hidden">
+        <ul class="nav nav-tabs nav-justified" id="shipment-tab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <a class="nav-link active text-muted font-weight-bold" id="shipment-rate-tab" data-toggle="tab" href="#shipment-rate-tab-pane" role="tab">Shipment Rate</a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link text-muted font-weight-bold" id="shipment-tracking-tab" data-toggle="tab" href="#shipment-tracking-tab-pane" role="tab">Shipment Tracking</a>
+            </li>
+        </ul>
+        <div class="tab-content px-5 pt-5 pb-3" id="shipment-tab-content">
+            <div class="tab-pane fade show active" id="shipment-rate-tab-pane" role="tabpanel">
+                <div class="form-row">
+                    <div class="form-group col">
+                        <label>Delivery Point <span style="color: red;">&#42;</span></label>
+                        <select class="form-control select2" name="devPo" id="select2DeliveryPoint" data-select2-id="select2DeliveryPoint"></select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col">
+                        <label>Destination <span style="color: red;">&#42;</span></label>
+                        <select class="form-control select2" name="dest" id="select2Destination" data-select2-id="select2Destination"></select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-10">
+                        <label>Weight <span style="color: red;">&#42;</span></label>
+                        <input type="number" class="form-control border border-warning" placeholder="Weight" id="weight" min="1">
+                    </div>
+                    <div class="form-group col-2">
+                        <label>&nbsp;</label>
+                        <select class="form-control select2" name="uom" id="select2UOM" data-select2-id="select2UOM"></select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col">
+                        <label>Service Type <span style="color: red;">&#42;</span></label>
+                        <select class="form-control select2" name="servTyp" id="select2ServiceType" data-select2-id="select2ServiceType"></select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-12">
+                        <button type="button" id="btn-calculate" class="btn btn-warning btn-block" onclick="ValidateForm();">Calculate Estimate Time and Cost Delivery</button>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-12 text-center">
+                        <a href="javascript:void(0);" class="text-secondary" onclick="ReCalculate(event);">Re-Calculate</a>
+                    </div>
+                </div>
+                <div class="row justify-content-center mt-3">
+                    <table id="table-shipRate" class="table table-bordered table-striped" style="background:white; display: none;"></table>
+                </div>
+                <div class="row" id="loading-spin-rate" style="display: none;">
+                    <div class="col text-center mt-3">
+                        <i class="fa fa-spinner fa-spin fa-fw fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="shipment-tracking-tab-pane" role="tabpanel">
+                <div class="form-row">
+                    <div class="form-group col-3">
+                        <label>&nbsp;</label>
+                        <select class="form-control select2" name="shipTrac" id="select2ShipTrac" data-select2-id="select2ShipTrac"></select>
+                    </div>
+                    <div class="form-group col-9">
+                        <label>&nbsp;</label>
+                        <input type="text" class="form-control border border-warning" id="shipTracNo" placeholder="Tracking Number">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-12">
+                        <button type="submit" id="btn-trac" class="btn btn-warning btn-block" onclick="ShowShipmentTracking();">Track Delivery</button>
+                    </div>
+                </div>
+                <div class="container header-container mt-3" style="display: none;" id="shipmentTracking">
+                    <div class="header">
+                        History Delivery CKB
+                    </div>
+                    <div class="container mt-3">
+                        <div class="row">
+                            <div class="col d-flex justify-content-between info text-center">
+                                <div>
+                                    Manifest Number
+                                    <span id="manNo"></span>
+                                </div>
+                                <div>
+                                    Origin
+                                    <span id="origin"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col d-flex justify-content-between info text-center">
+                                <div>
+                                    Shipment Number
+                                    <span id="shipNo"></span>
+                                </div>
+                                <div>
+                                    Destination
+                                    <span id="dest"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col d-flex justify-content-between info text-center">
+                                <div>
+                                    DA Number
+                                    <span id="daNo"></span>
+                                </div>
+                                <div>
+                                    Customer
+                                    <span id="cust"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col d-flex justify-content-between info text-center">
+                                <div>
+                                    Service
+                                    <span id="service"></span>
+                                </div>
+                                <div>
+                                    Moda - Unit Moda
+                                    <span id="moda"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline">
+                            <ul id="timeline-ul">
+                                <div style="clear: both;"></div>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" style="display: none;" id="loading-spin">
+                    <div class="col text-center mt-3">
+                        <i class="fa fa-spinner fa-spin fa-fw fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<link href="~/Content/POST/bootstrap-table.min.css" rel="stylesheet" />
+<script src="~/Scripts/bootstrap-table.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+@section scripts{
+    <script src="~/Scripts.app/POST/ShipmentV1.js" type="text/javascript"></script>
+}
+
+

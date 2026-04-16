@@ -1,0 +1,414 @@
+<script src="~/Scripts/Highcharts-11.2.0/js/highcharts.js"></script>
+<script src="~/Scripts/Highcharts-11.2.0/js/highcharts-more.js"></script>
+<script type="text/javascript" src="~/Scripts/jquery.dataTables.min.js"></script>
+<link rel="stylesheet" type="text/css" href="~/Content/jquery.dataTables.min.css">
+<script src="~/Scripts/sweetalert2@11.js"></script>
+<script src="~/Content/EPR/Script/ViewReport.js"></script>
+<script src="~/Scripts/loadingoverlay.min.js" type="text/javascript"></script>
+<script>
+    
+</script>
+<style>
+    .bootstrap-table .table thead > tr > th {
+        padding: 10px;
+        margin: 10px;
+    }
+
+    .clickable-reject {
+        color: #3c8dbc;
+        cursor: pointer;
+    }
+
+    .action-cell {
+        display: flex;
+        /*        flex-direction: column;*/
+        align-items: center;
+        /*        align: center;*/
+        justify-content: start;
+    }
+
+    .btn-row {
+        display: flex;
+        justify-content: center;
+        margin-top: 3px;
+    }
+
+    .btn-detail {
+        width: 36.6px;
+        margin: 0 2px;
+    }
+
+    .card {
+        position: relative;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        min-width: 0;
+        word-wrap: break-word;
+        background-color: #fff;
+        background-clip: border-box;
+        border: 1px solid rgba(0,0,0,.125);
+        border-radius: .25rem;
+    }
+
+    .card-title {
+        margin-bottom: .75rem;
+    }
+
+    .card-body {
+        -webkit-box-flex: 1;
+        -ms-flex: 1 1 auto;
+        flex: 1 1 auto;
+        padding: 1.25rem;
+    }
+
+    .card-header {
+        margin-left: 20px;
+        margin-right: 20px;
+        margin-bottom: 15px;
+        margin-top: 15px;
+    }
+    .card-footer {
+        margin-left: 20px;
+        margin-right: 20px;
+        margin-bottom: 15px;
+        margin-top: 0px;
+    }
+
+    .bg-card {
+        background-color: #f39c12 !important;
+    }
+
+    hr {
+        width: 96%;
+        border: none;
+        border-bottom: 1px solid #88888855;
+        margin-top: 0;
+        margin-left: 2%;
+    }
+
+    .text-bold {
+        font-weight: bold;
+    }
+
+    .d-flex {
+        display: flex;
+    }
+
+    .justify-content-between {
+        justify-content: space-between;
+    }
+
+    .text-white {
+        color: #fff;
+    }
+
+    .bg-white {
+        background-color: #fff;
+    }
+
+    .mt-25 {
+        margin-top: 25px;
+    }
+
+    .br-50 {
+        border-radius: 50%;
+    }
+
+    .ps-12 {
+        padding-left: 12px;
+    }
+
+    .ps-14 {
+        padding-left: 14px;
+    }
+
+    .primary-color {
+        color: #f39c12;
+    }
+</style>
+<div class="row">
+    <div class="col-md-12">
+        <div id="purchaseRequestData" data-purchase-request-url="@Url.Action("PurchaseRequest", "EPR")" style="display: none;"></div>
+        <div class="box box-warning">
+            <form role="form">
+                <div class="box-body collapse in" aria-expanded="true">
+                    <div class="row">
+                        <strong style="margin-left: 15px; font-size: 15px;">@ViewData["Title"]</strong>
+                        <div class="col-lg-12" style="margin-top: 30px; margin-bottom: 15px;">
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <div class="card bg-card">
+                                        <div class="card-body d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title text-bold">YTD TOTAL</h6>
+                                                <h3 class="card-text text-bold" id="ytd">0</h3>
+                                                <a href="/EPR/DetailReportPr?search=ytd" class="text-white">Lihat Detail >></a>
+                                            </div>
+                                            <div>
+                                                <span class="fa fa-stack fa-2x bg-white br-50 ps-12 mt-25 primary-color">
+                                                    <i class="fa fa-calendar"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="card bg-card">
+                                        <div class="card-body d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title text-bold">In-process</h6>
+                                                <h3 class="card-text text-bold" id="inprocess">0</h3>
+                                                <a href="/EPR/DetailReportPr?search=inprocess" class="text-white">Lihat Detail >></a>
+                                            </div>
+                                            <div>
+                                                <span class="fa fa-stack fa-2x bg-white br-50 ps-12 mt-25 primary-color">
+                                                    <i class="fa fa-hourglass-start"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="card bg-card">
+                                        <div class="card-body d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title text-bold">E-PR Rejected</h6>
+                                                <h3 class="card-text text-bold" id="rejected">0</h3>
+                                                <a href="/EPR/DetailReportPr?search=rejected" class="text-white">Lihat Detail >></a>
+                                            </div>
+                                            <div>
+                                                <span class="fa fa-stack fa-2x bg-white br-50 ps-14 mt-25 primary-color">
+                                                    <i class="fa fa-times"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="card bg-card">
+                                        <div class="card-body d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title text-bold">E-PR Completed</h6>
+                                                <h3 class="card-text text-bold" id="completed">0</h3>
+                                                <a href="/EPR/DetailReportPr?search=completed" class="text-white">Lihat Detail >></a>
+                                            </div>
+                                            <div>
+                                                <span class="fa fa-stack fa-2x bg-white br-50 ps-12 mt-25 primary-color">
+                                                    <i class="fa fa-check"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-12" style="margin-top: 30px; margin-bottom: 15px;">
+                            <div class="row" style="margin-bottom: 15px;">
+                                <div class="col-lg-3">
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <h6 class="text-bold">Lead Time PR Process<br /> (PR Submit - Final Approval)</h6>
+                                        </div>
+                                        <hr />
+                                        <div class="card-body">
+                                            <div id="prProcess"></div>
+                                        </div>
+                                        <hr />
+                                        <div class="card-footer">
+                                            <div class="d-flex justify-content-between">
+                                                <p id="prProcessAVG">AVG Process : 0 </p>
+                                                <p id="SLA2HKProcess">SLA 2HK: _% </p>
+                                                <a href="/EPR/DetailReportPr" class="primary-color">Lihat Detail >></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3">
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <h6 class="text-bold">Lead Time Superior Approval</h6>
+                                        </div>
+                                        <hr />
+                                        <div class="card-body">
+                                            <div id="superiorApproval"></div>
+                                        </div>
+                                        <hr />
+                                        <div class="card-footer">
+                                            <div class="d-flex justify-content-between">
+                                                <p id="superiorApprovalAVG">AVG Process : 0 </p>
+                                                <p id="SLA2HKsuperiorApproval">SLA 2HK: _% </p>
+                                                <a href="/EPR/DetailReportPr" class="primary-color">Lihat Detail >></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3">
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <h6 class="text-bold">Lead Time Approver 1</h6>
+                                        </div>
+                                        <hr />
+                                        <div class="card-body">
+                                            <div id="l1"></div>
+                                        </div>
+                                        <hr />
+                                        <div class="card-footer">
+                                            <div class="d-flex justify-content-between">
+                                                <p id="lv1AVG">AVG Process : 0 </p>
+                                                <p id="SLA2HKlv1">SLA 2HK: _% </p>
+                                                <a href="/EPR/DetailReportPr" class="primary-color">Lihat Detail >></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3">
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <h6 class="text-bold">Lead Time Approver 2</h6>
+                                        </div>
+                                        <hr />
+                                        <div class="card-body">
+                                            <div id="l2"></div>
+                                        </div>
+                                        <hr />
+                                        <div class="card-footer">
+                                            <div class="d-flex justify-content-between">
+                                                <p id="lv2AVG">AVG Process : 0 </p>
+                                                <p id="SLA2HKlv2">SLA 2HK: _% </p>
+                                                <a href="/EPR/DetailReportPr" class="primary-color">Lihat Detail >></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-bottom: 15px;">
+                                <div class="col-lg-3">
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <h6 class="text-bold">Lead Time Approver 3</h6>
+                                        </div>
+                                        <hr />
+                                        <div class="card-body">
+                                            <div id="l3"></div>
+                                        </div>
+                                        <hr />
+                                        <div class="card-footer">
+                                            <div class="d-flex justify-content-between">
+                                                <p id="lv3AVG">AVG Process : 0 </p>
+                                                <p id="SLA2HKlv3">SLA 2HK: _% </p>
+                                                <a href="/EPR/DetailReportPr" class="primary-color">Lihat Detail >></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3">
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <h6 class="text-bold">Lead Time Approver 4</h6>
+                                        </div>
+                                        <hr />
+                                        <div class="card-body">
+                                            <div id="l4"></div>
+                                        </div>
+                                        <hr />
+                                        <div class="card-footer">
+                                            <div class="d-flex justify-content-between">
+                                                <p id="lv4AVG">AVG Process : 0 </p>
+                                                <p id="SLA2HKlv4">SLA 2HK: _% </p>
+                                                <a href="/EPR/DetailReportPr" class="primary-color">Lihat Detail >></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3">
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <h6 class="text-bold">Lead Time Approver 5</h6>
+                                        </div>
+                                        <hr />
+                                        <div class="card-body">
+                                            <div id="l5"></div>
+                                        </div>
+                                        <hr />
+                                        <div class="card-footer">
+                                            <div class="d-flex justify-content-between">
+                                                <p id="lv5AVG">AVG Process : 0 </p>
+                                                <p id="SLA2HKlv5">SLA 2HK: _% </p>
+                                                <a href="/EPR/DetailReportPr" class="primary-color">Lihat Detail >></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3">
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <h6 class="text-bold">Lead Time Approver 6</h6>
+                                        </div>
+                                        <hr />
+                                        <div class="card-body">
+                                            <div id="l6"></div>
+                                        </div>
+                                        <hr />
+                                        <div class="card-footer">
+                                            <div class="d-flex justify-content-between">
+                                                <p id="lv6AVG">AVG Process : 0 </p>
+                                                <p id="SLA2HKlv6">SLA 2HK: _% </p>
+                                                <a href="/EPR/DetailReportPr" class="primary-color">Lihat Detail >></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-bottom: 15px;">
+                                <div class="col-lg-3">
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <h6 class="text-bold">Lead Time Approver 7</h6>
+                                        </div>
+                                        <hr />
+                                        <div class="card-body">
+                                            <div id="l7"></div>
+                                        </div>
+                                        <hr />
+                                        <div class="card-footer">
+                                            <div class="d-flex justify-content-between">
+                                                <p id="lv7AVG">AVG Process : 0 </p>
+                                                <p id="SLA2HKlv7">SLA 2HK: _% </p>
+                                                <a href="/EPR/DetailReportPr" class="primary-color">Lihat Detail >></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3">
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <h6 class="text-bold">Meet SLA 2 HK</h6>
+                                        </div>
+                                        <hr />
+                                        <div class="card-body">
+                                            <div id="sla"></div>
+                                        </div>
+                                        <hr />
+                                        <div class="card-footer">
+                                            <div class="d-flex justify-content-between">
+                                                @*<p id="slaAVG">AVG Process : 0 </p>*@
+                                                <p id="SLA2HK">SLA 2HK: _% </p>
+                                                <a href="/EPR/DetailReportPr" class="primary-color">Lihat Detail >></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,727 @@
+﻿@{
+    Layout = "~/Views/EMCS/_Layout.cshtml";
+    ViewBag.Title = "Dashboard";
+}
+@* @Styles.Render("~/Content/EMCS/Custom.css") *@
+@* @Styles.Render("~/Content/EMCS/Dashboard.css?id=" + DateTime.Now.ToString("yyyyMMddhhmmtt")) *@
+
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+<div id="dashboard-content" class="!px-8 !pt-8 !pb-2 transition-all duration-300">
+    <div class="card-status w-full !mb-5">
+        @* <!-- Cards Summary --> *@
+        <div class="grid grid-cols-4 gap-x-5">
+            <div class="card-summary card overflow-visible">
+                <div class="flex w-full p-3 gap-x-2.5">
+                    <div class="icon-container icon-blue w-14 h-14 flex items-center justify-center rounded-full text-white text-[28px] leading-none flex-none -rotate-45">
+                        <span style="font-family: sans-serif; font-size: 32px;">&#x2708;</span>
+                    </div>
+                    <div class="flex-auto">
+                        <div class="flex justify-between">
+                            <h4 class="text-[13px] font-bold uppercase text-slate-500 dark:text-white pt-1">Export Today</h4>
+                            <!-- <div class="-mr-2">
+                              <button class="dropdown-toggle dropdown-caret-none text-slate-500 hover:text-slate-900 dark:text-white/70 dark:hover:text-white" type="button"
+                                data-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                              <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuButton">
+                                <div class="input-group col-lg-12 col-xs-12">
+                                  <input type="text" class="form-control date" id="date1-export-type" name="dateCipl"
+                                    placeholder="Start Date" autocomplete="off" />
+                                </div>
+                                <div class="input-group col-lg-12 col-xs-12">
+                                  <input type="text" class="form-control date" id="date2-export-type" name="dateCipl"
+                                    placeholder="End Date" autocomplete="off" />
+                                </div>
+                                <button type="submit" class="btn btn-success btn-round btn-sm ml-3" id="btn-export-type">
+                                  <i class="fa fa-search"></i> Filter
+                                </button>
+                              </div>
+                            </div> -->
+                        </div>
+                        <div id="slider-export-today" class="relative">
+                            <div class="loading-spinner mt-1 absolute" role="status">
+                                <div class="[&>svg]:w-5 [&>svg]:h-5 [&>svg]:text-gray-200 [&>svg]:animate-spin [&>svg]:dark:text-gray-600 [&>svg]:fill-amber-400">
+                                    @Html.Raw(File.ReadAllText(Server.MapPath("~/Content/Assets/img/spinner.svg")))
+                                </div>
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="summary-dropdown-hover" id="dropdown-export-today">
+                                <div class="summary-content text-brand-black dark:text-white">
+                                    <div id="summary-export-today"></div>
+                                </div>
+                                <ul id="ul-export-today" class="summary-hover-ul"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-summary card overflow-visible">
+                <div class="flex w-full p-3 gap-x-2.5">
+                    <div class="icon-container icon-green w-14 h-14 flex items-center justify-center rounded-full text-white text-[26px] leading-none flex-none">
+                        <i class="fa fa-balance-scale" aria-hidden="true"></i>
+                    </div>
+                    <div class="flex-auto">
+                        <div class="flex justify-between">
+                            <h4 class="text-[13px] font-bold uppercase text-slate-500 dark:text-white pt-1">Total Weight</h4>
+                            <!-- <div class="-mr-2">
+                              <button class="dropdown-toggle dropdown-caret-none text-slate-500 hover:text-slate-900 dark:text-white/70 dark:hover:text-white" type="button"
+                                data-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                              <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuButton">
+                                <form class="form-horizontal" id="form-net-weight">
+                                  <div class="input-group col-lg-12 col-xs-12">
+                                    <input type="text" class="form-control date" id="date1-net-weight" name="dateCipl"
+                                      placeholder="Start Date" autocomplete="off" />
+                                    <div class="input-group-addon cal" style="background: #00c0ef; border-color: #00acd6">
+                                      <i class="fa fa-calendar" style="color: #ffffff"></i>
+                                    </div>
+                                  </div>
+                                  <div class="input-group col-lg-12 col-xs-12">
+                                    <input type="text" class="form-control date" id="date2-net-weight" name="dateCipl"
+                                      placeholder="End Date" autocomplete="off" />
+                                    <div class="input-group-addon cal" style="background: #00c0ef; border-color: #00acd6">
+                                      <i class="fa fa-calendar" style="color: #ffffff"></i>
+                                    </div>
+                                  </div>
+                                  <button type="submit" class="btn btn-success btn-sm" id="btn-net-weight" style="width: 100%">
+                                    <i class="fa fa-search"></i>&nbsp;Filter
+                                  </button>
+                                </form>
+                              </div>
+                            </div> -->
+                        </div>
+                        <div id="slider-net-weight" class="relative">
+                            <div class="loading-spinner mt-1 absolute" role="status">
+                                <div class="[&>svg]:w-5 [&>svg]:h-5 [&>svg]:text-gray-200 [&>svg]:animate-spin [&>svg]:dark:text-gray-600 [&>svg]:fill-amber-400">
+                                    @Html.Raw(File.ReadAllText(Server.MapPath("~/Content/Assets/img/spinner.svg")))
+                                </div>
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="summary-dropdown-hover" id="dropdown-net-weight">
+                                <div class="summary-content text-brand-black dark:text-white">
+                                    <div id="summary-net-weight"></div>
+                                </div>
+                                <ul id="ul-net-weight" class="summary-hover-ul"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-summary card overflow-visible">
+                <div class="flex w-full p-3 gap-x-2.5">
+                    <div class="icon-container icon-yellow w-14 h-14 flex items-center justify-center rounded-full text-white text-[26px] leading-none flex-none">
+                        <i class="fa fa-line-chart" aria-hidden="true"></i>
+                    </div>
+                    <div class="flex-auto">
+                        <div class="flex justify-between">
+                            <h4 class="text-[13px] font-bold uppercase text-slate-500 dark:text-white pt-1">Exchange Rate</h4>
+                            <!-- <div class="-mr-2">
+                              <button class="dropdown-toggle dropdown-caret-none text-slate-500 hover:text-slate-900 dark:text-white/70 dark:hover:text-white" type="button"
+                                data-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                              <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuButton">
+                                <form class="form-horizontal" id="form-export-value">
+                                  <div class="input-group col-lg-12 col-xs-12">
+                                    <input type="text" class="form-control year" id="date1-export-value" name="dateCipl"
+                                      placeholder="Start Date" autocomplete="off" />
+                                    <div class="input-group-addon cal" style="background: #00c0ef; border-color: #00acd6">
+                                      <i class="fa fa-calendar" style="color: #ffffff"></i>
+                                    </div>
+                                  </div>
+                                  <div class="input-group col-lg-12 col-xs-12">
+                                    <input type="text" class="form-control date" id="date2-export-value" name="dateCipl"
+                                      placeholder="End Date" autocomplete="off" />
+                                    <div class="input-group-addon cal" style="background: #00c0ef; border-color: #00acd6">
+                                      <i class="fa fa-calendar" style="color: #ffffff"></i>
+                                    </div>
+                                  </div>
+                                  <button type="submit" class="btn btn-success btn-sm" id="btn-total-export" style="width: 100%">
+                                    <i class="fa fa-search"></i>&nbsp;Filter
+                                  </button>
+                                </form>
+                              </div>
+                            </div> -->
+                        </div>
+                        <div id="slider-exchange-rate" class="relative">
+                            <div class="loading-spinner mt-1 absolute" role="status">
+                                <div class="[&>svg]:w-5 [&>svg]:h-5 [&>svg]:text-gray-200 [&>svg]:animate-spin [&>svg]:dark:text-gray-600 [&>svg]:fill-amber-400">
+                                    @Html.Raw(File.ReadAllText(Server.MapPath("~/Content/Assets/img/spinner.svg")))
+                                </div>
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="summary-dropdown-hover" id="dropdown-exchange-rate">
+                                <div class="summary-content text-brand-black dark:text-white">
+                                    <div id="summary-exchange-rate"></div>
+                                </div>
+                                <ul id="ul-exchange-rate" class="summary-hover-ul"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-summary card overflow-visible">
+                <div class="flex w-full p-3 gap-x-2.5">
+                    <div class="icon-container icon-red w-14 h-14 flex items-center justify-center rounded-full text-white text-[26px] leading-none flex-none">
+                        <i class="fa fa-usd" aria-hidden="true"></i>
+                    </div>
+                    <div class="flex-auto">
+                        <div class="flex justify-between">
+                            <h4 class="text-[13px] font-bold uppercase text-slate-500 dark:text-white pt-1">Export Value</h4>
+                            <!-- <div class="-mr-2">
+                              <button class="dropdown-toggle dropdown-caret-none text-slate-500 hover:text-slate-900 dark:text-white/70 dark:hover:text-white" type="button"
+                                data-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                              <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuButton">
+                                <form class="form-horizontal" id="form-export-value">
+                                  <div class="input-group col-lg-12 col-xs-12">
+                                    <input type="text" class="form-control year" id="date1-export-value" name="dateCipl"
+                                      placeholder="Start Date" autocomplete="off" />
+                                    <div class="input-group-addon cal" style="background: #00c0ef; border-color: #00acd6">
+                                      <i class="fa fa-calendar" style="color: #ffffff"></i>
+                                    </div>
+                                  </div>
+                                  <div class="input-group col-lg-12 col-xs-12">
+                                    <input type="text" class="form-control date" id="date2-export-value" name="dateCipl"
+                                      placeholder="End Date" autocomplete="off" />
+                                    <div class="input-group-addon cal" style="background: #00c0ef; border-color: #00acd6">
+                                      <i class="fa fa-calendar" style="color: #ffffff"></i>
+                                    </div>
+                                  </div>
+                                  <button type="submit" class="btn btn-success btn-sm" id="btn-total-export" style="width: 100%">
+                                    <i class="fa fa-search"></i>&nbsp;Filter
+                                  </button>
+                                </form>
+                              </div>
+                            </div> -->
+                        </div>
+                        <div id="slider-export-value" class="relative">
+                            <div class="loading-spinner mt-1 absolute" role="status">
+                                <div class="[&>svg]:w-5 [&>svg]:h-5 [&>svg]:text-gray-200 [&>svg]:animate-spin [&>svg]:dark:text-gray-600 [&>svg]:fill-amber-400">
+                                    @Html.Raw(File.ReadAllText(Server.MapPath("~/Content/Assets/img/spinner.svg")))
+                                </div>
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <div class="summary-dropdown-hover" id="dropdown-export-value">
+                                <div class="summary-content text-brand-black dark:text-white">
+                                    <div id="summary-export-value"></div>
+                                </div>
+                                <ul id="ul-export-value" class="summary-hover-ul"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="grid grid-cols-12 gap-x-5">
+
+        <div class="col-span-9">
+
+            @* <!-- Map --> *@
+            <div id="map-card" class="card w-full bg-white relative h-[620px] pb-[80px] dark:!bg-gray-800">
+                <div id="outstanding-carousel-ticker"
+                     class="absolute w-full left-0 right-0 bottom-0 z-10 bg-slate-200/80 separator-border !p-4 h-20 dark:bg-gray-700 dark:border-gray-600">
+                    <div id="outstanding-carousel-header" class="mb-[3px] mt-[3px]">
+                        <div class="grid grid-cols-7 gap-x-1">
+                            <div class="text-xs uppercase font-semibold text-slate-400 dark:text-white/80 ticker-header-cipl col-span-2">CIPL</div>
+                            <div class="text-xs uppercase font-semibold text-slate-400 dark:text-white/80 ticker-header-branch">BRANCH</div>
+                            <div class="text-xs uppercase font-semibold text-slate-400 dark:text-white/80">ETD</div>
+                            <div class="text-xs uppercase font-semibold text-slate-400 dark:text-white/80">ETA</div>
+                            <div class="text-xs uppercase font-semibold text-slate-400 dark:text-white/80">DEST PORT</div>
+                            <div class="text-xs uppercase font-semibold text-slate-400 dark:text-white/80">STATUS</div>
+                        </div>
+                    </div>
+                    <div id="outstanding-carousel" class="carousel vertical slide" data-ride="carousel" data-interval="5000">
+                        <div class="carousel-inner">
+                        </div>
+                    </div>
+                </div>
+                <div class="h-full relative">
+                    <div class="dashboardhighcharts active h-full relative">
+                        <div class="absolute w-full top-0 left-0 right-0 z-10">
+                            <div class="flex justify-between items-center px-3 pt-3">
+                                <div id="btn-map-switch" style="width: 25%">
+                                    <div class="selector"></div>
+                                    <label id="btn-branch-container-map" class="switch--item active" style="width: 50%;">
+                                        <input type="radio" name="options" id="branch-container-map" checked> Branch
+                                    </label>
+                                    <label id="btn-port-container-map" class="switch--item" style="width: 50%;">
+                                        <input type="radio" name="options" id="port-container-map"> Port
+                                    </label>
+                                    <input id="map-category" type="hidden" name="map-category" value="Branch">
+                                </div>
+                                @* <div id="btn-map-toggle" class="btn-group-toggle" data-toggle="buttons">
+                                    <label id="btn-branch-container" class="btn active">
+                                    <input type="radio" name="options" id="branch-container-map" checked> Branch
+                                    </label>
+                                    <label id="btn-port-container" class="btn">
+                                    <input type="radio" name="options" id="port-container-map"> Port
+                                    </label>
+                                    </div> *@
+                                <div class="ml-6">
+                                    <button class="w-10 h-10 bg-slate-200 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-300 dark:text-white dark:bg-gray-600 dark:hover:bg-gray-500"
+                                            onclick="openFullscreen();">
+                                        <i class="uil uil-expand-alt"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-full h-full relative">
+                            <div id="map-loader" class="w-full h-full flex items-center justify-center">
+                                <div role="status">
+                                    <div class="[&>svg]:w-8 [&>svg]:h-8 [&>svg]:text-gray-200 [&>svg]:animate-spin [&>svg]:dark:text-gray-600 [&>svg]:fill-amber-400">
+                                        @Html.Raw(File.ReadAllText(Server.MapPath("~/Content/Assets/img/spinner.svg")))
+                                    </div>
+                                    <span class="sr-only">Loading...</span>
+                                </div>
+                            </div>
+                            <div id="map-title"
+                                 class="absolute top-[72px] z-10 w-full text-center uppercase text-base tracking-tight font-bold text-brand-black dark:text-white"></div>
+                            <div id="container-map" class="h-full w-full flex justify-center items-center"></div>
+                        </div>
+                    </div>
+                    <div class="dashboardVideoTrakindo h-full">
+                        <iframe title="Trakindo TV" id="iframe-trakindo-video" frameborder="0" allowfullscreen="true"
+                                name="video_play" scrolling="no"></iframe>
+                        <button id="btn-video-trakindo-close" type="button"
+                                class="text-white text-2xl leading-none absolute right-4 top-4 z-20">
+                            <i class="fa-solid fa-xmark-circle"></i>
+                        </button>
+                    </div>
+                    <div class="dashboardTv h-full">
+                        <button id="btn-tv-close" type="button"
+                                class="text-white text-2xl leading-none absolute right-4 top-4 z-20">
+                            <i class="fa-solid fa-xmark-circle"></i>
+                        </button>
+                        <iframe title="TV" id="iframe-tv" frameborder="0" allowfullscreen="true" name="video_play"
+                                scrolling="no"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            @* <!-- Outstanding, Problem, Visit --> *@
+            <div class="total-cards grid grid-cols-3 gap-x-5 mt-[1.25rem]">
+                <div class="total-outstanding card">
+                    <div class="flex items-center justify-between p-3">
+                        <div class="mr-auto">
+                            <h4 class="text-sm font-bold uppercase text-slate-500 dark:text-white pt-1">Outstanding</h4>
+                            <div class="info-box-number text-lg font-semibold relative h-[28px]">
+                                <div class="loading-spinner mt-1 absolute" role="status">
+                                    <div class="[&>svg]:w-5 [&>svg]:h-5 [&>svg]:text-gray-200 [&>svg]:animate-spin [&>svg]:dark:text-gray-600 [&>svg]:fill-amber-400">
+                                        @Html.Raw(File.ReadAllText(Server.MapPath("~/Content/Assets/img/spinner.svg")))
+                                    </div>
+                                    <span class="sr-only">Loading...</span>
+                                </div>
+                                <span class="total-card-counter text-brand-black dark:text-white" data-count="0">0</span>
+                            </div>
+                        </div>
+                        <div class="ml-auto">
+                            <i class="uil uil-invoice text-slate-300 dark:text-white/40 text-6xl leading-none"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="total-problem card">
+                    <div class="flex items-center justify-between p-3">
+                        <div class="mr-auto">
+                            <h4 class="text-sm font-bold uppercase text-slate-500 dark:text-white pt-1">Total Problem</h4>
+                            <div class="info-box-number text-lg font-semibold relative h-[28px]">
+                                <div class="loading-spinner mt-1 absolute" role="status">
+                                    <div class="[&>svg]:w-5 [&>svg]:h-5 [&>svg]:text-gray-200 [&>svg]:animate-spin [&>svg]:dark:text-gray-600 [&>svg]:fill-amber-400">
+                                        @Html.Raw(File.ReadAllText(Server.MapPath("~/Content/Assets/img/spinner.svg")))
+                                    </div>
+                                    <span class="sr-only">Loading...</span>
+                                </div>
+                                <span class="total-card-counter text-brand-black dark:text-white" data-count="0">0</span>
+                            </div>
+                        </div>
+                        <div class="ml-auto">
+                            <i class="uil uil-exclamation-triangle text-slate-300 dark:text-white/40 text-6xl leading-none"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="total-visit card">
+                    <div class="flex items-center justify-between p-3">
+                        <div class="mr-auto">
+                            <h4 class="text-sm font-bold uppercase text-slate-500 dark:text-white pt-1">Total Visit</h4>
+                            <div class="info-box-number text-lg font-semibold relative h-[28px]">
+                                <div class="loading-spinner mt-1 absolute" role="status">
+                                    <div class="[&>svg]:w-5 [&>svg]:h-5 [&>svg]:text-gray-200 [&>svg]:animate-spin [&>svg]:dark:text-gray-600 [&>svg]:fill-amber-400">
+                                        @Html.Raw(File.ReadAllText(Server.MapPath("~/Content/Assets/img/spinner.svg")))
+                                    </div>
+                                    <span class="sr-only">Loading...</span>
+                                </div>
+                                <span class="total-card-counter text-brand-black dark:text-white" data-count="0">0</span>
+                            </div>
+                        </div>
+                        <div class="ml-auto">
+                            <i class="uil uil-user-location text-slate-300 dark:text-white/40 text-6xl leading-none"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="side-graph col-span-3">
+
+            @* <!-- Shipment --> *@
+            <div id="shipment-card" class="card mb-6 h-[426px]">
+                <div class="!pt-4 !px-4 !pb-3">
+                    <h3 class="text-sm font-bold uppercase text-slate-500 dark:text-white">Total Shipment</h3>
+                </div>
+                <div class="flex gap-x-2 !py-1 !px-4 w-full items-center border-t border-solid border-slate-200 dark:border-gray-600">
+                    <div class="graph-container w-[82px] flex-none">
+                        <div id="cat-parts" class="aspect-square flex items-center justify-center">
+                            <div role="status">
+                                <div class="[&>svg]:mr-2 [&>svg]:w-8 [&>svg]:h-8 [&>svg]:text-gray-200 [&>svg]:animate-spin [&>svg]:dark:text-gray-600 [&>svg]:fill-amber-400">
+                                    @Html.Raw(File.ReadAllText(Server.MapPath("~/Content/Assets/img/spinner.svg")))
+                                </div>
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grow">
+                        <h4 class="font-bold text-brand-black dark:text-white">CAT Parts</h4>
+                    </div>
+                </div>
+                <div class="flex gap-x-2 !py-1 !px-4 w-full items-center border-t border-solid border-slate-200 dark:border-gray-600">
+                    <div class="graph-container w-[82px] flex-none">
+                        <div id="cat-machine" class="aspect-square flex items-center justify-center">
+                            <div role="status">
+                                <div class="[&>svg]:mr-2 [&>svg]:w-8 [&>svg]:h-8 [&>svg]:text-gray-200 [&>svg]:animate-spin [&>svg]:dark:text-gray-600 [&>svg]:fill-amber-400">
+                                    @Html.Raw(File.ReadAllText(Server.MapPath("~/Content/Assets/img/spinner.svg")))
+                                </div>
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grow">
+                        <h4 class="font-bold text-brand-black dark:text-white">CAT Machine</h4>
+                    </div>
+                </div>
+                <div class="flex gap-x-2 !py-1 !px-4 w-full items-center border-t border-solid border-slate-200 dark:border-gray-600">
+                    <div class="graph-container w-[82px] flex-none">
+                        <div id="cat-engine" class="aspect-square flex items-center justify-center">
+                            <div role="status">
+                                <div class="[&>svg]:mr-2 [&>svg]:w-8 [&>svg]:h-8 [&>svg]:text-gray-200 [&>svg]:animate-spin [&>svg]:dark:text-gray-600 [&>svg]:fill-amber-400">
+                                    @Html.Raw(File.ReadAllText(Server.MapPath("~/Content/Assets/img/spinner.svg")))
+                                </div>
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grow">
+                        <h4 class="font-bold text-brand-black dark:text-white">CAT Engine</h4>
+                    </div>
+                </div>
+                <div class="flex gap-x-2 !py-1 !px-4 w-full items-center border-t border-solid border-slate-200 dark:border-gray-600">
+                    <div class="graph-container w-[82px] flex-none">
+                        <div id="cat-forklift" class="aspect-square flex items-center justify-center">
+                            <div role="status">
+                                <div class="[&>svg]:mr-2 [&>svg]:w-8 [&>svg]:h-8 [&>svg]:text-gray-200 [&>svg]:animate-spin [&>svg]:dark:text-gray-600 [&>svg]:fill-amber-400">
+                                    @Html.Raw(File.ReadAllText(Server.MapPath("~/Content/Assets/img/spinner.svg")))
+                                </div>
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grow">
+                        <h4 class="font-bold text-brand-black dark:text-white">CAT Forklift</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div id="graph-card" class="card transition duration-300 h-[286px]">
+                <div id="cardDataCarousel" class="carousel slide" data-ride="carousel" data-interval="false">
+                    <div class="carousel-inner">
+                        @* <!-- Export Cycle Steps --> *@
+                        <div class="carousel-item active">
+                            <div class="!pt-4 !pl-4 !pr-20 !pb-2">
+                                <h3 class="text-sm font-bold uppercase text-slate-500 dark:text-white">Export Cycle Steps</h3>
+                            </div>
+                            <div class="!pt-4 !pb-6 !px-4 w-full min-h-[240px]">
+                                <div id="cycle-steps" class="flex flex-col gap-y-4 !pt-2">
+                                    <div class="loading-spinner" role="status">
+                                        <div class="w-full flex items-center justify-center">
+                                            <div class="[&>svg]:w-8 [&>svg]:h-8 [&>svg]:text-gray-200 [&>svg]:animate-spin [&>svg]:dark:text-gray-600 [&>svg]:fill-amber-400">
+                                                @Html.Raw(File.ReadAllText(Server.MapPath("~/Content/Assets/img/spinner.svg")))
+                                            </div>
+                                            <span class="sr-only">Loading...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        @* <!-- Export Biggest Commodities --> *@
+                        <div class="carousel-item">
+                            <div class="!pt-4 !pl-4 !pr-20 !pb-2">
+                                <h3 class="text-sm font-bold uppercase text-slate-500 dark:text-white">5 Biggest Commodities</h3>
+                            </div>
+                            <div class="w-full min-h-[240px]">
+                                <div id="export-biggest-commodities" class="flex flex-col gap-y-4">
+                                    <div class="loading-spinner p-4" role="status">
+                                        <div class="w-full flex items-center justify-center">
+                                            <div class="[&>svg]:w-8 [&>svg]:h-8 [&>svg]:text-gray-200 [&>svg]:animate-spin [&>svg]:dark:text-gray-600 [&>svg]:fill-amber-400">
+                                                @Html.Raw(File.ReadAllText(Server.MapPath("~/Content/Assets/img/spinner.svg")))
+                                            </div>
+                                            <span class="sr-only">Loading...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        @* <!-- Export By Category --> *@
+                        <div class="carousel-item">
+                            <div class="!pt-4 !pl-4 !pr-20 !pb-2">
+                                <h3 class="text-sm font-bold uppercase text-slate-500 dark:text-white">Export By Category</h3>
+                            </div>
+                            <div class="w-full min-h-[240px]">
+                                <div id="export-by-category" class="flex flex-col gap-y-4">
+                                    <div class="loading-spinner p-4" role="status">
+                                        <div class="w-full flex items-center justify-center">
+                                            <div class="[&>svg]:w-8 [&>svg]:h-8 [&>svg]:text-gray-200 [&>svg]:animate-spin [&>svg]:dark:text-gray-600 [&>svg]:fill-amber-400">
+                                                @Html.Raw(File.ReadAllText(Server.MapPath("~/Content/Assets/img/spinner.svg")))
+                                            </div>
+                                            <span class="sr-only">Loading...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        @* <!-- Export Sales vs Non Sales --> *@
+                        <div class="carousel-item">
+                            <div class="!pt-4 !pl-4 !pr-20 !pb-2">
+                                <h3 class="text-sm font-bold uppercase text-slate-500 dark:text-white">Sales vs Non Sales</h3>
+                            </div>
+                            <div class="w-full min-h-[240px]">
+                                <div id="export-sales-vs-nonsales" class="flex flex-col gap-y-4">
+                                    <div class="loading-spinner p-4" role="status">
+                                        <div class="w-full flex items-center justify-center">
+                                            <div class="[&>svg]:w-8 [&>svg]:h-8 [&>svg]:text-gray-200 [&>svg]:animate-spin [&>svg]:dark:text-gray-600 [&>svg]:fill-amber-400">
+                                                @Html.Raw(File.ReadAllText(Server.MapPath("~/Content/Assets/img/spinner.svg")))
+                                            </div>
+                                            <span class="sr-only">Loading...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-control absolute right-0 top-0 !pt-3 !pb-2 !px-3 bg-white flex gap-x-1 dark:!bg-gray-800">
+                        <a class="flex w-6 h-6 items-center justify-center rounded-full text-slate-600 bg-slate-200 hover:bg-slate-300"
+                           href="#cardDataCarousel" role="button" data-slide="prev">
+                            <span aria-hidden="true"><i class="uil uil-angle-left"></i></span>
+                            <span class="sr-only">Previous</span>
+                        </a>
+                        <a class="flex w-6 h-6 items-center justify-center rounded-full text-slate-600 bg-slate-200 hover:bg-slate-300"
+                           href="#cardDataCarousel" role="button" data-slide="next">
+                            <span aria-hidden="true"><i class="uil uil-angle-right"></i></span>
+                            <span class="sr-only">Next</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<div class="bottom-toolbar fixed bottom-0 right-0 h-[52px] w-[184px] -mr-[152px] bg-[#CBD5E1] dark:bg-gray-800 shadow rounded-l-full flex items-center justify-start z-[60] transition-all duration-500 ease-in-out hover:-mr-0 hover:shadow-lg">
+    <button class="p-[10px] text-[20px] leading-none text-brand-black dark:text-white"><i class="uil uil-angle-left"></i></button>
+    <div class="flex gap-x-2 items-center">
+        <button id="btn-video-trakindo"
+                class="btn-non-active w-10 h-10 leading-none bg-black text-white flex items-center justify-center rounded-full transition hover:bg-primary"
+                type="button">
+            <i class="uil uil-video text-xl leading-none"></i>
+        </button>
+        <button id="btn-tv"
+                class="btn-non-active w-10 h-10 leading-none bg-black text-white flex items-center justify-center rounded-full transition hover:bg-primary"
+                type="button">
+            <i class="uil uil-tv-retro text-xl leading-none"></i>
+        </button>
+        <button id="btn-fullscreen" onclick="openFullscreen();"
+                class="btn-non-active w-10 h-10 leading-none bg-black text-white flex items-center justify-center rounded-full transition hover:bg-primary"
+                type="button">
+            <i class="uil uil-focus text-lg leading-none"></i>
+        </button>
+    </div>
+</div>
+
+<div class="map-popup">
+    <div class="map-popup-inner">
+        <div class="map-popup-data relative">
+            <div class="map-popup-data--card">
+                <div class="map-popup-data--header">
+                    <div class="flex gap-1.5 items-center">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16.37 12.79C16.2479 12.7415 16.1174 12.7174 15.9859 12.7192C15.8545 12.7211 15.7247 12.7488 15.604 12.8008C15.4833 12.8528 15.374 12.9281 15.2824 13.0223C15.1908 13.1166 15.1186 13.2279 15.07 13.35C15.0214 13.4722 14.9974 13.6027 14.9992 13.7341C15.001 13.8655 15.0288 13.9953 15.0808 14.116C15.1328 14.2367 15.208 14.346 15.3023 14.4377C15.3965 14.5293 15.5079 14.6015 15.63 14.65C17.09 15.23 18 16.13 18 17C18 18.42 15.54 20 12 20C8.46 20 6 18.42 6 17C6 16.13 6.91 15.23 8.37 14.65C8.61665 14.5519 8.81422 14.3598 8.91924 14.116C9.02426 13.8722 9.02813 13.5967 8.93 13.35C8.83187 13.1034 8.63978 12.9058 8.39598 12.8008C8.15218 12.6958 7.87665 12.6919 7.63 12.79C5.36 13.69 4 15.26 4 17C4 19.8 7.51 22 12 22C16.49 22 20 19.8 20 17C20 15.26 18.64 13.69 16.37 12.79ZM11 9.86004V17C11 17.2653 11.1054 17.5196 11.2929 17.7072C11.4804 17.8947 11.7348 18 12 18C12.2652 18 12.5196 17.8947 12.7071 17.7072C12.8946 17.5196 13 17.2653 13 17V9.86004C13.9427 9.61665 14.7642 9.03782 15.3106 8.23204C15.857 7.42626 16.0908 6.44886 15.9681 5.48304C15.8454 4.51723 15.3747 3.62931 14.6442 2.98572C13.9137 2.34213 12.9736 1.98706 12 1.98706C11.0264 1.98706 10.0863 2.34213 9.35577 2.98572C8.62526 3.62931 8.15456 4.51723 8.03188 5.48304C7.90921 6.44886 8.14299 7.42626 8.6894 8.23204C9.23581 9.03782 10.0573 9.61665 11 9.86004ZM12 4.00004C12.3956 4.00004 12.7822 4.11734 13.1111 4.3371C13.44 4.55687 13.6964 4.86922 13.8478 5.23468C13.9991 5.60013 14.0387 6.00226 13.9616 6.39022C13.8844 6.77819 13.6939 7.13455 13.4142 7.41426C13.1345 7.69396 12.7781 7.88444 12.3902 7.96161C12.0022 8.03878 11.6001 7.99918 11.2346 7.8478C10.8692 7.69643 10.5568 7.44008 10.3371 7.11118C10.1173 6.78229 10 6.39561 10 6.00004C10 5.46961 10.2107 4.9609 10.5858 4.58583C10.9609 4.21076 11.4696 4.00004 12 4.00004Z"
+                                  fill="#73768D"></path>
+                        </svg>
+                        <h4 id="map-popup-province">Jawa Barat</h4>
+                    </div>
+                    <button id="map-popup-close"
+                            class="map-popup-close w-6 h-6 flex justify-center items-center rounded-full bg-white text-brand-black leading-none text-xl"
+                            type="button">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="map-popup-data--content">
+                    <div class="map-popup-data--table-container">
+                        <table class="table map-popup-data--table">
+                            <thead>
+                                <tr>
+                                    <th class="ticker-header-cipl">CIPL</th>
+                                    <th>PIC</th>
+                                    <th class="ticker-header-branch">BRANCH</th>
+                                </tr>
+                            </thead>
+                            <tbody class="map-popup-data--table-data">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="map-popup-image"><img src="/Images/EMCS/Dashboard/map-jawa-barat.png"></div>
+    </div>
+</div>
+
+<div class="map-outstanding-popup">
+    <!-- <div class="absolute top-10 left-10">
+      <div class="flex gap-x-4 items-center">
+        <a href="./" class="inline-block">
+          <img src="~/Images/trakindo_logo.jpg" class="rounded-none border-white border-2 w-32 h-auto" />
+        </a>
+        <span class="text-white text-lg font-bold">Export Monitoring</span>
+      </div>
+    </div> -->
+    <div class="w-full flex justify-between items-end px-8 border-b border-white/20 border-solid">
+        <div class="flex gap-x-4 items-center py-4">
+            <a href="./" class="inline-block flex-none">
+                <img src="~/Images/trakindo_logo.jpg" class="rounded-none border-white border-2 w-32 h-auto" />
+            </a>
+            <span class="text-white text-lg font-bold whitespace-nowrap">Export Monitoring</span>
+        </div>
+        <div class="map-outstanding-popup--card-header">
+            @* <div class="flex">
+                <label for="" class="text-white text-lg inline-block py-4 px-6 border-b-2 border-white font-bold -mb-0.5" onclick="setActiveMapOutstandingPopup('Branch', true)">
+                    <input type="radio" name="options" id="branch-outstanding-map" class="opacity-0 !invisible hidden" checked>Branch
+                </label>
+                <label for="" class="text-white text-lg inline-block py-4 px-6 -mb-0.5" onclick="setActiveMapOutstandingPopup('Port', true)">
+                    <input type="radio" name="options" id="port-outstanding-map" class="opacity-0 !invisible hidden">Port
+                </label>
+                
+            </div> *@
+            <div id="btn-map-outstanding-switch" class="mx-auto ">
+              <div class="selector"></div>
+              <label id="btn-branch-outstanding-map" class="switch--item active" onclick="setActiveMapOutstandingPopup('Branch', true)">
+                <input type="radio" name="options" id="branch-outstanding-map" checked> Branch
+              </label>
+              <label id="btn-port-outstanding-map" class="switch--item" onclick="setActiveMapOutstandingPopup('Port', true)">
+                <input type="radio" name="options" id="port-outstanding-map"> Port
+              </label>
+              <input id="map-outstanding-category" type="hidden" name="map-outstanding-category" value="Branch">
+            </div>
+        </div>
+        <button id="map-outstanding-popup--close" class="map-outstanding-popup--close z-20 my-4" type="button">
+            <i class="fa-xs fa-solid fa-xmark"></i>
+        </button>
+    </div>
+    <div class="map-outstanding-popup--inner relative z-10">
+        <div class="h-full w-full flex relative items-center">
+            <div class="map-outstanding-popup--mapbg h-full w-full absolute inset-0">
+                <div id="map-popup-map" class="h-full w-full flex justify-center items-center"></div>
+            </div>
+            <div class="map-outstanding-popup--card">
+                <div class="map-outstanding-popup--card-content">
+
+                    @* <table class="table map-outstanding-popup--table">
+                          <thead>
+                            <tr>
+                              <th>No CIPL</th>
+                              <th>Branch</th>
+                              <th>Loading Port</th>
+                              <th>Destination Port</th>
+                              <th>ETD</th>
+                              <th>ETA</th>
+                              <th>Status</th>
+                            </tr>
+                          </thead>
+                          <tbody class="map-outstanding-popup--table-data">
+                          </tbody>
+                        </table> *@
+
+                    <div class="map-outstanding-popup--ticker"> 
+                        <div class="map-outstanding-popup--ticker-header">
+                            <div>
+                                <div class="ticker-header-cipl">No CIPL</div>
+                                <div class="ticker-header-branch">Branch</div>
+                                <div>Loading Port</div>
+                                <div>Destination Port</div>
+                                <div>ETD</div>
+                                <div>ETA</div>
+                                <div>Status</div>
+                            </div>
+                        </div>
+                        <div class="map-outstanding-popup--ticker-data">
+                            <div></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    @* <script src="@Url.Content("~/Scripts.app/EMCS/breaking-news/breaking-news-ticker.min.js")"></script> *@
+    @* <script src="@Url.Content("~/Scripts.app/EMCS/breaking-news/jquery.jConveyorTicker.min.js")"></script> *@
+    <script src="@Url.Content("~/Scripts.app/EMCS/highcharts/proj4.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/highcharts/highchart.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/highcharts/highcharts-3d.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/highcharts/no-data-to-display.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/highcharts/highcharts-more.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/highcharts/map.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/highcharts/data.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/highcharts/id-all.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/function.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/jquery-easy-ticker/jquery.easy-ticker.min.js")"></script>
+    @* <script src="@Url.Content("~/Scripts.app/EMCS/circliful/jquery.circliful.js")"></script> *@
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/circliful/2.0.17/circliful.js"
+            integrity="sha512-+CsxiXgqKXUueZY9CEOkQY9lis7X/UlvKs3MEbfrnltNWG2gAFA4gqVSV0Vj9XSppV9t0rG5nBdVCn77NueoNQ=="
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/anime/anime.min.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/Dashboard.cshtml.js?id="+DateTime.Now.ToString("yyyyMMddhhmmtt"))"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/typing/jquery.typer.js")"></script>
+
+    <script>
+        /* Get the documentElement (<html>) to display the page in fullscreen */
+        var elem = document.documentElement;
+
+        /* View in fullscreen */
+        function openFullscreen() {
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen();
+            } else if (elem.webkitRequestFullscreen) { /* Safari */
+                elem.webkitRequestFullscreen();
+            } else if (elem.msRequestFullscreen) { /* IE11 */
+                elem.msRequestFullscreen();
+            }
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            } else if (document.webkitExitFullscreen) { /* Safari */
+                document.webkitExitFullscreen();
+            } else if (document.msExitFullscreen) { /* IE11 */
+                document.msExitFullscreen();
+            }
+        }
+
+        /* Close fullscreen */
+        function closeFullscreen() {
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            } else if (document.webkitExitFullscreen) { /* Safari */
+                document.webkitExitFullscreen();
+            } else if (document.msExitFullscreen) { /* IE11 */
+                document.msExitFullscreen();
+            }
+        }
+    </script>
+}

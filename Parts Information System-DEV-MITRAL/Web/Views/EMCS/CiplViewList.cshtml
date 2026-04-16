@@ -1,0 +1,88 @@
+﻿@model App.Web.Models.EMCS.CiplModel
+@{
+    Layout = "~/Views/EMCS/_Layout.cshtml";
+    ViewBag.Title = "Invoice Packing List View";
+}
+
+@* @Styles.Render("~/Content/EMCS/Custom.css") *@
+@Styles.Render("~/Content/EMCS/Wizard/WizardPoint.css")
+@Styles.Render("~/Content/EMCS/dropzone.css")
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+
+@using System.Web.Mvc
+<div class="!px-8 !pt-8 !pb-2">
+    @*<div class="col-md-12 slideRight">
+        @Html.Partial("~/Views/EMCS/Wizard.cshtml")
+        </div>*@
+    <div>
+        <div class="toolbar">
+            <div class="fa-pull-left pb-3" id="mySearch">
+                <input name="searchText" class="form-control" type="text" placeholder="Search...">
+            </div>
+        </div>
+        <div class="card">
+            <div class="table-responsive table-sticky-header">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>CIPL No</th>
+                            <th>Category</th>
+                            <th>Shipping Method</th>
+                            <th>Forwader</th>
+                            <th>Consignee</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts
+    {
+    <script src="@Url.Content("~/Scripts.app/EMCS/function.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/Cipl.cshtml.js")"></script>
+    <script>
+        var wizardState = 0;
+
+        @*if ('@Model.data.Category' == 'CATERPILLAR NEW EQUIPMENT') {
+        $('#InvSales').removeClass("hidden");
+        $('#PLSales').removeClass("hidden");
+        } else if ('@Model.data.Category' == 'CATERPILLAR USED EQUIPMENT') {
+        $('#InvRUE').removeClass("hidden");
+        $('#PLRUE').removeClass("hidden");
+        } else if ('@Model.data.Category' == 'CATERPILLAR SPAREPARTS') {
+        if ('@Model.data.CategoriItem' == 'Old Core') {
+        $('#InvOldCore').removeClass("hidden");
+        $('#PLOldCore').removeClass("hidden");
+        } else if ('@Model.data.CategoriItem' == 'PRA' || '@Model.data.CategoriItem' == 'SIB') {
+        $('#InvPRA-SIB').removeClass("hidden");
+        $('#PLPRA-SIB').removeClass("hidden");
+        }
+        }*@
+
+    </script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/Wizard/ProgressWizard.js")"></script>
+    <script src="@Url.Content("~/Content/EMCS/DropZone/dropzone.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/function.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CiplHistory.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CiplDocuments.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CiplItem.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CiplProblemHistory.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CiplGlobal.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/Custom.js")"></script>
+    @*<script src="@Url.Content("~/Scripts.app/EMCS/transaction/CiplEdit.cshtml.js")"></script>*@
+}

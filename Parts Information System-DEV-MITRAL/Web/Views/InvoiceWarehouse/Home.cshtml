@@ -1,0 +1,559 @@
+@model App.Web.Models.InvoiceWarehouse.DashboardDocumentViewModel
+@using App.Web
+@{
+    Layout = "~/Views/InvoiceWarehouse/Shared/_Layout.cshtml";
+    string userName = "", userType = "", userRolesMode = "", controllerName = "", userRoles = "", userRole = "";
+    string isAdmin = "false";
+    string isReadOnly = "false";
+    try
+    {
+        userName = User.Identity.GetEmployeeName();
+        userType = User.Identity.GetUserType();
+        userRolesMode = (User.Identity.GetUserRolesMode() + "").ToLower();
+        userRoles = User.Identity.GetUserRoles();
+        if (userRoles.Contains("IW_Vendor"))
+        {
+            userRole = "Vendor Warehouse";
+        }
+        else if (userRoles.Contains("IW_Warehouse_PIC"))
+        {
+            userRole = "Warehouse PIC";
+        }
+        else if (userRoles.Contains("IW_Yard_Leader"))
+        {
+            userRole = "Yard Leader";
+        }
+        else if (userRoles.Contains("IW_Warehouse_Manager"))
+        {
+            userRole = "Warehouse Manager";
+        }
+        else if (userRoles.Contains("IW_Division_Head"))
+        {
+            userRole = "Division Head";
+        }
+        else if (userRoles.Contains("IW_Chief_BOD"))
+        {
+            userRole = "Chief_BOD";
+        }
+        ViewData["CurrentUserRole"] = userRole;
+
+    }
+    catch { }
+}
+
+<main class="pt-[8rem] md:pt-[5.25rem]">
+
+    @if (userRoles.Contains("IW_Vendor"))
+    {
+        <!-- Card status -->
+        @Html.Partial("~/Views/InvoiceWarehouse/Vendor/_DashboardSummary.cshtml")
+        <!-- Card status -->
+        <!-- Table section -->
+        @Html.Partial("~/Views/InvoiceWarehouse/Vendor/_FilterFormDashboard.cshtml")
+        <!-- Table section -->
+
+        <!-- Document Form -->
+        @Html.Partial("~/Views/InvoiceWarehouse/Vendor/_AddNewInvoiceSubmissionForm.cshtml")
+        <!-- Document Form -->
+        <!-- Document Detail -->
+        @Html.Partial("~/Views/InvoiceWarehouse/Vendor/_DocumentDetail.cshtml")
+        <!-- Document Detail -->
+    }
+    else if (userRoles.Contains("IW_Warehouse_PIC") ||
+        userRoles.Contains("IW_Yard_Leader") ||
+        userRoles.Contains("IW_Division_Head") ||
+        userRoles.Contains("IW_Warehouse_Manager") || userRoles.Contains("IW_Chief_BOD"))
+    {
+        <!-- Card status -->
+        @Html.Partial("~/Views/InvoiceWarehouse/WarehousePic/_DashboardSummaryWarehousePIC.cshtml")
+        <!-- Card status -->
+
+        <!-- Table section -->
+        @Html.Partial("~/Views/InvoiceWarehouse/WarehousePic/_FilterFormDashboardWarehousePic.cshtml")
+        <!-- Table section -->
+    }
+
+
+</main>
+
+<!-- snackbar -->
+<div class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-90 justify-center items-start pt-20 px-2 w-full md:px-0 md:inset-0 h-[calc(100%-1rem)] max-h-full" id="snackbar-id">
+    <div class="flex items-center justify-between w-[540px] gap-3 p-4 mb-4 text-sm text-white rounded-xl shadow-light_raised" role="alert" id="bg_snackbar_alert">
+        <p class="flex items-center gap-3">
+            <img src="#" alt="info" class="hidden" id="icon_snackbar_alert">
+            <span id="text_snackbar_alert"></span>
+        </p>
+        <div class="flex-shrink-0">
+            <span class="font-bold">Close in <span class="countdown_snackbar">3</span>s</span>
+        </div>
+    </div>
+</div>
+<!-- snackbar -->
+<!-- modal status -->
+@Html.Partial("~/Views/InvoiceWarehouse/Modals/_ModalStatus.cshtml")
+<!-- modal status -->
+<!-- modal status revise file -->
+@Html.Partial("~/Views/InvoiceWarehouse/Modals/_ModalStatusReviseFile.cshtml")
+<!-- modal status revise file -->
+<!-- modal status revise upload file -->
+<div id="modal_status_revise_upload-id" tabindex="-1" class="hidden overflow-y-auto overflow-x-hidden fixed z-70 justify-center items-center w-auto inset-0 md:w-full h-[calc(100%-1rem)] max-h-full">
+    <div class="relative p-2 md:p-4 w-full md:max-w-3xl max-h-full">
+        <div class="relative bg-white rounded-lg shadow">
+            <div class="p-4 text-center">
+                <div class="flex items-start justify-between mb-3">
+                    <div class="flex items-center">
+                        <h3 class="text-sm font-medium text-black">
+                            Upload your files here.
+                        </h3>
+                    </div>
+                </div>
+                <div class="flex items-center justify-center w-full mb-3" id="upload_files_revise-id">
+                    <label class="flex flex-col items-center justify-center w-full h-[150px] border border-gray-60 border-dashed rounded-lg cursor-pointer bg-gray_2-100 hover:bg-gray-100 md:h-[192px]"
+                           onclick="handleFileSelectRevisionNote('upload_files_revise_input-id', 'upload_files_revise_btn-id', 'upload_files_revise_table-id', 'upload_files_revise-id')"
+                           ondragover="handleDragOver(event)"
+                           ondrop="handleFileDropRevisionFile(event,'single')">
+                        <div class="flex flex-col items-center justify-center pt-5 pb-6 ">
+                            <img src="~/Images/InvoiceWarehouse/images/icons/dropzone.svg" alt="dropzone" class="mb-2">
+                            <p class="mb-1 text-sm text-gray-500"><span class="font-semibold text-primary-900">Click to upload</span> or drag and drop</p>
+                            <p class="text-xs text-gray-500">Only upload in .PDF</p>
+                        </div>
+                        <input id="upload_files_revise_input-id" type="file" class="hidden" accept=".pdf" />
+                    </label>
+                </div>
+
+                <!-- table upload revise -->
+                <div class="relative overflow-x-auto rounded-lg mb-3 hidden" id="upload_files_revise_table-id">
+                    <table class="w-full text-sm text-left rtl:text-right border-separate border-spacing-0">
+                        <thead>
+                            <tr class="bg-cloudy-30">
+                                <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-center w-1 rounded-tl-lg">
+                                    No
+                                </th>
+                                <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 w-3/12">
+                                    Filename
+                                </th>
+                                <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left whitespace-nowrap">
+                                    Upload Time
+                                </th>
+                                <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left whitespace-nowrap">
+                                    Action
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <!-- table upload revise -->
+
+                <button type="button" class="block w-full text-cloudy-120 bg-primary-500 hover:bg-primary-700 border border-primary-500 whitespace-nowrap rounded text-sm font-medium px-5 py-2.5 ring-default disabled:cursor-not-allowed disabled:bg-yellow-20 disabled:text-cloudy-70 disabled:border-yellow-20"
+                        id="upload_files_revise_btn-id" disabled onclick="onSubmitFileRevisionNote()">
+                    Submit Files
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- modal status revise upload file -->
+<!-- modal status revise hardcopy -->
+<div id="modal_status_hardcopy-id" tabindex="-1" class="hidden overflow-y-auto overflow-x-hidden fixed z-70 justify-center items-center w-auto inset-0 md:w-full h-[calc(100%-1rem)] max-h-full">
+    <div class="relative p-2 md:p-4 w-full md:max-w-3xl max-h-full">
+        <div class="relative bg-white rounded-lg shadow">
+            <!-- header -->
+            <div class="flex items-center p-2 h-16 md:p-4" style="background-image: url('/Images/InvoiceWarehouse/images/bg/BG Oren.png'); background-size: cover;">
+                <button onclick="toggleModalDialog('modal_status_hardcopy-id')">
+                    <img src="~/Images/InvoiceWarehouse/images/icons/heroicons-outline_x.svg" class="w-5 md:w-auto" alt="outline x">
+                </button>
+                <div class="flex justify-center w-full">
+                    <h2 class="text-md md:text-xl font-medium text-secondary-900">Hard Copy Documents Submission Form</h2>
+                </div>
+            </div>
+            <!-- header -->
+            <!-- content -->
+            <div class="text-base font-medium">
+                <div class="flex tabs" id="sendhardcopy-tab">
+                    <button class="tab-list-2 active-tab-2" data-sendhardcopy-id="1" onclick="openTabContent('expedition-id', this)">Send via Expedition</button>
+                    <button class="tab-list-2" data-sendhardcopy-id="2" onclick="openTabContent('courier-id', this)">Send via Self-Courier</button>
+                </div>
+            </div>
+
+            <div class="px-3 py-2 md:px-6 md:py-4">
+                <div class="flex items-start justify-start p-3 rounded-lg text-cloudy-110 bg-warning_bg_general border border-warning_b_general gap-3 mb-5">
+                    <img src="~/Images/InvoiceWarehouse/images/icons/warning-orange.svg" alt="warning orange">
+                    <div class="flex flex-col">
+                        <span class="block text-sm font-bold">Please fill out this form after you send the hard copy documents!</span>
+                        <span class="block text-xs">Send your hard copy documents to Trakindo HO. More information <span class="underline cursor-pointer">click here</span></span>
+                    </div>
+                </div>
+
+                <div id="expedition-id" class="tab-content">
+                    <form id="form_expedition-id" onsubmit="handleSubmitSendHardCopy(event)">
+                        <div class="mb-1">
+                            <div class="grid md:grid-cols-2 md:gap-6">
+                                <div class="mb-5">
+                                    <label for="awb_number" class="label-control">Enter AWB Number<span class="text-red-500">*</span></label>
+                                    <input type="text" id="awb_number" name="awb_number" class="form-control form-rounded" placeholder="AWB Number Here" required>
+                                </div>
+                                <div class="mb-5">
+                                    <label for="recipent_name" class="label-control">Enter Recipent Name<span class="text-red-500">*</span></label>
+                                    <input type="text" id="recipent_name" name="recipent_name" class="form-control form-rounded" placeholder="Aldo Farado" required>
+                                </div>
+                            </div>
+                            <div class="grid md:grid-cols-2 md:gap-6">
+                                <div class="mb-5">
+                                    <label for="expedition_service-id" class="label-control">Expedition Service<span class="text-red-500">*</span></label>
+                                    <select id="expedition_select-id" style="width: 100%;" name="expedition_select" required>
+                                        <option value="post" data-image="/Images/InvoiceWarehouse/images/post.png">Kantor Pos</option>
+                                        <option value="jnt" data-image="/Images/InvoiceWarehouse/images/jnt.png">JNT</option>
+                                        <option value="jne" data-image="/Images/InvoiceWarehouse/images/jne.png">JNE</option>
+                                    </select>
+                                </div>
+                                <div class="mb-5">
+                                    <label for="delivery_date" class="label-control">Delivery Date<span class="text-red-500">*</span></label>
+                                    <input type="text" id="delivery_date" name="delivery_date" class="form-control form-rounded datepicker-flatpickr-custom" placeholder="Select Date">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="block text-sm font-medium text-black mb-2">Invoices Sent</h3>
+                            <div class="relative overflow-x-auto rounded-lg shadow-one mb-4">
+                                <table class="table-responsive" id="table-hardcopy">
+                                    <thead>
+                                        <tr class="bg-cloudy-30">
+                                            <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 w-1 rounded-tl-lg">
+                                                No
+                                            </th>
+                                            <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 w-4/12">
+                                                Invoice Number
+                                            </th>
+                                            <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left">
+                                                Invoice Date
+                                            </th>
+                                            <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left">
+                                                Document Number
+                                            </th>
+                                            <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left">
+                                                Amount
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="table-hardcopy-data"></tbody>
+                                </table>
+                            </div>
+                            <div class="flex items-start flex-col-reverse md:items-center md:flex-row gap-4 mb-5">
+                                <button type="button" class="flex items-center justify-start btn-sm btn-default font-semibold"
+                                        onclick="onShowModalChooseSendHardCopy()">
+                                    <img src="~/Images/InvoiceWarehouse/images/icons/add-doc.svg" alt="add doc" class="me-2">
+                                    Choose Invoice(s)
+                                </button>
+                                <p class="text-sm text-secondary-900 italic">Sending more than 1 Invoice's Hard Copy? Add it here as well</p>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <button type="button">
+                                        <img src="~/Images/InvoiceWarehouse/images/icons/question-mark-filled.svg" alt="question mark">
+                                    </button>
+                                    <span class="text-sm text-gray_2-500 ms-2 cursor-pointer underline" onclick="toggleModalDialog('modal_q_send_doc-id', 'z-80', 'static', 'inline');">How to Send? Read more.</span>
+                                </div>
+                                <button type="submit" class="flex items-center btn-lg btn-primary btn-p-lg">
+                                    Submit
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="courier-id" class="tab-content hidden">
+                    <form id="form_self_courier-id" onsubmit="handleSubmitSendHardCopy(event)">
+                        <div class="mb-1">
+                            <div class="grid md:grid-cols-2 md:gap-6">
+                                <div class="mb-5">
+                                    <label for="courier_name" class="label-control">Enter Courier Name<span class="text-red-500">*</span></label>
+                                    <input type="text" id="courier_name" class="form-control form-rounded" placeholder="Courier name" required>
+                                </div>
+                                <div class="mb-5">
+                                    <label for="recipent_name_c" class="label-control">Enter Recipent Name<span class="text-red-500">*</span></label>
+                                    <input type="text" id="recipent_name_c" class="form-control form-rounded" placeholder="Aldo Farado" required>
+                                </div>
+                            </div>
+                            <div class="grid md:grid-cols-2 md:gap-6">
+                                <div>
+                                </div>
+                                <div class="mb-5">
+                                    <label for="delivery_date_c" class="label-control">Delivery Date<span class="text-red-500">*</span></label>
+                                    <input type="text" id="delivery_date_c" class="form-control form-rounded datepicker-flatpickr-custom" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="block text-sm font-medium text-black mb-2">Invoices Sent</h3>
+                            <div class="relative overflow-x-auto rounded-lg shadow-one mb-4">
+                                <table class="table-responsive">
+                                    <thead>
+                                        <tr class="bg-cloudy-30">
+                                            <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 w-1 rounded-tl-lg">
+                                                No
+                                            </th>
+                                            <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 w-4/12">
+                                                Invoice Number
+                                            </th>
+                                            <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left">
+                                                Invoice Date
+                                            </th>
+                                            <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left">
+                                                Document Number
+                                            </th>
+                                            <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left">
+                                                Amount
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="table-hardcopy-data"></tbody>
+                                </table>
+                            </div>
+                            <div class="flex items-start flex-col-reverse md:items-center md:flex-row gap-4 mb-5">
+                                <button type="button" class="flex items-center justify-start btn-sm btn-default font-semibold"
+                                        onclick="onShowModalChooseSendHardCopy()">
+                                    <img src="~/Images/InvoiceWarehouse/images/icons/add-doc.svg" alt="add doc" class="me-2">
+                                    Choose Invoice(s)
+                                </button>
+                                <p class="text-sm text-secondary-900 italic">Sending more than 1 Invoice's Hard Copy? Add it here as well</p>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <button type="button">
+                                        <img src="~/Images/InvoiceWarehouse/images/icons/question-mark-filled.svg" alt="question mark">
+                                    </button>
+                                    <span class="text-sm text-gray_2-500 ms-2 cursor-pointer underline" onclick="toggleModalDialog('modal_q_send_doc-id', 'z-80', 'static', 'inline');">How to Send? Read more.</span>
+                                </div>
+                                <button type="submit" class="flex items-center btn-lg btn-primary btn-p-lg">
+                                    Submit
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+            <!-- content -->
+        </div>
+    </div>
+</div>
+<!-- modal status revise hardcopy -->
+<!-- modal q send document -->
+<div id="modal_q_send_doc-id" tabindex="-1" class="hidden overflow-y-auto overflow-x-hidden fixed z-90 justify-center items-center w-auto inset-0 md:w-full h-[calc(100%-1rem)] max-h-full">
+    <div class="relative p-4 md:p-10 w-full md:max-w-3xl max-h-full">
+        <div class="relative bg-white rounded-lg shadow">
+            <!-- header -->
+            <div class="flex items-center p-2 h-16 md:p-4" style="background-image: url('/Images/InvoiceWarehouse/images/bg/BG Oren.png'); background-size: cover;">
+                <button onclick="toggleModalDialog('modal_q_send_doc-id', 'z-50', 'static', 'inline')">
+                    <img src="~/Images/InvoiceWarehouse/images/icons/heroicons-outline_x.svg" alt="outline x">
+                </button>
+                <div class="flex justify-center w-full">
+                    <h2 class="text-md md:text-xl font-medium text-secondary-900">How to Send Hard Copy Documents</h2>
+                </div>
+            </div>
+            <!-- header -->
+            <!-- content -->
+            <div class="px-3 pb-2 md:px-5 md:pb-4">
+                <div class="bg-cloudy-10 p-2 max-h-96 custom-scrollbar overflow-auto mb-5">
+                    <p>
+                        Mohon dapat mengirimkan berkas tagihan yang sudah disubmit di T-POP maksimal tanggal 25 bulan berjalan.
+                    </p>
+                    <p>
+                        Jika tanggal 25 jatuh pada hari libur atau Sabtu-Minggu, maka berkas tagihan dilterima pada hari kerja sebelumnya
+                    </p>
+                    <p>--</p>
+                    <p>Please send the hard copy invoice which has been submitted in T-POP maximum on the 25 of the current month.</p>
+                    <p>If the 25th falls on a holiday or Saturday-Sunday, hard copy invoice must be received on the previous working day</p>
+                </div>
+                <div class="flex items-center justify-center mb-1">
+                    <button class="flex items-center justify-center w-4 h-4 bg-cloudy-130 rounded-full">
+                        <img src="~/Images/InvoiceWarehouse/images/icons/question-mark-filled.svg" alt="question mark">
+                    </button>
+                    <div class="flex items-center text-sm text-gray_2-500 gap-1">
+                        <p class="ms-2 pointer-events-none"><span class="font-medium">Need Help?</span> Contact us through</p>
+                        <a href="mailto:ahmad.d.amalyani@trakindo.co.id,novizari.putriati@trakindo.co.id">
+                            <img src="~/Images/InvoiceWarehouse/images/icons/MailFilled.svg" alt="mail">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- content -->
+        </div>
+    </div>
+</div>
+<!-- modal q send document -->
+<!-- modal choose invoice -->
+<div id="modal_choose_invoice-id" tabindex="-1" class="hidden overflow-y-auto overflow-x-hidden fixed z-90 justify-center items-center w-auto inset-0 md:w-full h-[calc(100%-1rem)] max-h-full">
+    <div class="relative p-4 md:p-10 w-full md:max-w-3xl max-h-full">
+
+        <!-- header -->
+        <div class="flex items-center justify-end mb-1.5">
+            <button class="w-6 h-6 rounded bg-white p-0.5" onclick="toggleModalDialog('modal_choose_invoice-id', 'z-80', 'static', 'inline')">
+                <img src="~/Images/InvoiceWarehouse/images/icons/heroicons-outline_x.svg" alt="outline x">
+            </button>
+        </div>
+        <!-- header -->
+
+        <div class="relative bg-white rounded-lg shadow">
+            <!-- content -->
+            <div class="px-3 py-2 md:px-5 md:py-4">
+                <div class="relative overflow-auto rounded-lg shadow-one mb-4">
+                    <table class="table-responsive" id="table-hardcopy-select">
+                        <thead>
+                            <tr class="bg-cloudy-30">
+                                <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-center rounded-tl-lg">
+                                    Select
+                                </th>
+                                <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 w-4/12">
+                                    Invoice Number
+                                </th>
+                                <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left">
+                                    Invoice Date
+                                </th>
+                                <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left">
+                                    Document Number
+                                </th>
+                                <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left rounded-tr-lg">
+                                    Amount
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-hardcopy-select-data"></tbody>
+                    </table>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center text-sm font-medium">
+                        <span class="text-cloudy-80"><span class="text-cloudy-130" id="invoice_selected-id">1</span> Invoices(s) Selected</span>
+                    </div>
+                    <button type="submit" class="flex items-center btn-lg btn-primary btn-p-lg"
+                            onclick="onSelectedInvoices()">
+                        Select Invoices
+                    </button>
+                </div>
+
+            </div>
+            <!-- content -->
+        </div>
+    </div>
+</div>
+<!-- modal choose invoice -->
+@Html.Partial("~/Views/InvoiceWarehouse/Modals/_ModalPreviewPdf.cshtml")
+
+@Html.Partial("~/Views/InvoiceWarehouse/Modals/_ModalLoading.cshtml")
+
+<!-- modal log history -->
+<!--<div id="modal_history-id" tabindex="-1" class="hidden overflow-y-auto overflow-x-hidden fixed z-70 justify-center items-center w-auto inset-0 md:w-full h-[calc(100%-1rem)] max-h-full">
+    <div class="relative p-2 md:p-4 w-full md:max-w-3xl max-h-full">
+
+        <div class="relative bg-white rounded-xl shadow h-[370px] md:h-[565px]">-->
+
+            <!-- header -->
+            <!--<div class="flex items-center justify-end px-4 py-2 bg-cloudy-20 rounded-tl-xl rounded-tr-xl">
+                <button onclick="toggleModalDialog('modal_history-id')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 20 20" fill="none">
+                        <path d="M5 15L15 5M5 5L15 15" stroke="#7D8085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>-->
+            <!-- header -->
+            <!-- content -->
+            <!--<div class="text-base font-medium">
+                <div class="flex tabs">
+                    <button class="tab-list-2 active-tab-2" onclick="openTabContent('approval_list-id', this)">Approval List</button>
+                    <button class="tab-list-2" onclick="openTabContent('log_history-id', this)">Log History</button>
+                </div>
+            </div>
+
+            <div class="px-2 py-4 md:px-6 md:py-5">
+
+                <div id="approval_list-id" class="tab-content">
+                    <div class="relative overflow-x-auto max-h-[264px] md:max-h-[434px] custom-scrollbar overflow-y-auto rounded-lg shadow-one mb-0 md:mb-4">
+                        <table class="table-responsive">
+                            <thead>
+                                <tr class="bg-cloudy-30">
+                                    <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 rounded-tl-lg whitespace-nowrap">
+                                        Invoice Number
+                                    </th>
+                                    <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 whitespace-nowrap">
+                                        Invoice Date
+                                    </th>
+                                    <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left whitespace-nowrap">
+                                        Status
+                                    </th>
+                                    <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left whitespace-nowrap">
+                                        Last Update
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-history-data"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="log_history-id" class="tab-content hidden">-->
+                    <!-- list log -->
+                    <!--<div class="relative overflow-x-auto max-h-[264px] md:max-h-[434px] custom-scrollbar min-w-full rounded-lg shadow-one px-3 py-2 md:px-5 md:py-6 border border-secondary-100">-->
+                        <!-- card  -->
+                        <!--<div class="flex flex-col md:flex-row justify-between md:min-w-[420px] gap-3 text-sm text-gray_2-500 py-2 md:py-4 border-b border-cloudy-20 last:border-b-0">
+                            <div class="flex gap-3 order-2 md:order-1">
+                                <img src="/Images/InvoiceWarehouse/images/avatar-2.jpeg" class="w-12 h-12 rounded-full object-cover object-top flex-shrink-0" alt="avatar">
+                                <div class="flex-1">
+                                    <div class="flex flex-col">
+                                        <span class="inline-flex items-center text-base font-medium text-gray-700">BoboiBoy<span class="text-sm font-normal text-gray_2-500 ms-2">Vendor</span></span>
+                                        <span class="block mb-3 whitespace-nowrap">Add file to <span class="text-primary-500 font-medium">Submission Form</span></span>
+                                        <div class="flex items-center gap-3">
+                                            <img src="/Images/InvoiceWarehouse/images/icons/_File upload icon.svg" alt="icon file upload">
+                                            <div class="flex flex-col">
+                                                <span class="block font-medium text-gray-700 whitespace-nowrap">Submission Form.pdf</span>
+                                                <span>720 KB</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="block order-1 md:order-2">17/04/2023</span>
+                        </div>-->
+                        <!-- card  -->
+                        <!--<div class="flex flex-col md:flex-row justify-between md:min-w-[420px] gap-3 text-sm text-gray_2-500 py-2 md:py-4 border-b border-cloudy-20 last:border-b-0">
+                            <div class="flex gap-3 order-2 md:order-1">
+                                <img src="/Images/InvoiceWarehouse/images/avatar-2.jpeg" class="w-12 h-12 rounded-full object-cover object-top flex-shrink-0" alt="avatar">
+                                <div class="flex-1">
+                                    <div class="flex flex-col">
+                                        <span class="inline-flex items-center text-base font-medium text-gray-700">BoboiBoy<span class="text-sm font-normal text-gray_2-500 ms-2">Vendor</span></span>
+                                        <span class="block mb-3">
+                                            Add file to
+                                            <span class="text-primary-500 font-medium">Send Hard Copy</span>
+                                            <span class="text-gray_2-500 font-medium">via</span>
+                                            <span class="text-secondary-900 font-medium">Self-Courier</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="block order-1 md:order-2">17/04/2023</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>-->
+            <!-- content -->
+        <!--</div>
+    </div>
+</div>-->
+<!-- modal log history -->
+@Html.Partial("~/Views/InvoiceWarehouse/Modals/_ModalHistory.cshtml")
+@Html.Partial("~/Views/InvoiceWarehouse/Modals/_ModalAlertConfirm.cshtml")
+@Html.Partial("~/Views/InvoiceWarehouse/Modals/_ModalInstruction.cshtml")
+
+<script src="~/Scripts/InvoiceWarehouse/js/jquery-3.7.1.min.js"></script>
+@section ScriptsIW{
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+    <script type="text/javascript">
+    const currentRole = '@userRole';
+    </script>
+    <script src="~/Scripts/InvoiceWarehouse/js/Vendor/InvoiceWarehouse.Index.js"></script>
+    <script src="~/Scripts/InvoiceWarehouse/js/Vendor/InvoiceWarehouse.New.js"></script>
+}

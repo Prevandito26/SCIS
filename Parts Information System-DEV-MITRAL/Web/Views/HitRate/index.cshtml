@@ -1,0 +1,808 @@
+<script src="~/Scripts/Highcharts-11.2.0/js/highcharts.js"></script>
+<script src="~/Scripts/Highcharts-11.2.0/js/highcharts-more.js"></script>
+<script src="~/Scripts/Highcharts-11.2.0/js/accessibility.js"></script>
+<script type="text/javascript" src="~/Scripts/jquery.dataTables.min.js"></script>
+<link rel="stylesheet" type="text/css" href="~/Content/jquery.dataTables.min.css">
+<script src="~/Scripts/sweetalert2@11.js"></script>
+<script src="~/Scripts/loadingoverlay.min.js" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery-table2excel/dist/jquery.table2excel.min.js"></script>
+<script>
+    var Email = '@Session["Email"]';
+    let barChart;
+
+    function getTopEmployee(year, month, area, businessarea, module) {
+        $.ajax({
+            url: '/HR/GetTopEmployee',
+            type: 'POST',
+            dataType: 'json',
+            data: { year: year, month: month, area: area, busbusinessarea: businessarea, module: module, selectTop: '5' },
+            success: function (data) {
+                var html = '';
+                $.each(data, function (key, value) {
+                    html += `<tr>
+                <td style="text-align: center !important; padding: 10px !important;">` + value.No + `</td>
+                <td style="text-align: center !important; padding: 10px !important;">` + value.Name + `</td>
+                <td style="text-align: center !important; padding: 10px !important;">` + value.Total + `</td>
+                <td style="text-align: center !important; padding: 10px !important;">` + value.Contribution + `%</td>
+            </tr>`
+                })
+                $('#bodyTopEmployee').html(html);
+            },
+            error: function (error) {
+                console.log(error);
+            }
+        });
+    }
+
+    function getTopEmployeeExport(year, month, area, businessarea, module) {
+        $.ajax({
+            url: '/HR/GetTopEmployee',
+            type: 'POST',
+            dataType: 'json',
+            data: { year: year, month: month, area: area, busbusinessarea: businessarea, module: module, selectTop: '' },
+            success: function (data) {
+                var html = '';
+                $.each(data, function (key, value) {
+                    html += `<tr>
+                        <td style="text-align: center !important; padding: 10px !important;">` + value.No + `</td>
+                        <td style="text-align: center !important; padding: 10px !important;">` + value.Name + `</td>
+                        <td style="text-align: center !important; padding: 10px !important;">` + value.Division_Name + `</td>
+                        <td style="text-align: center !important; padding: 10px !important;">` + value.Location_Name + `</td>
+                        <td style="text-align: center !important; padding: 10px !important;">` + value.Department_Name + `</td>
+                        <td style="text-align: center !important; padding: 10px !important;">` + value.Position_Name + `</td>
+                        <td style="text-align: center !important; padding: 10px !important;">` + value.Total + `</td>
+                        <td style="text-align: center !important; padding: 10px !important;">` + value.Contribution + `%</td>
+                    </tr>`
+                })
+                $('#bodyHit').html(html);
+            },
+            error: function (error) {
+                console.log(error);
+            }
+        });
+    }
+
+    function getHitRateCard(year, month, area, businessarea, module) {
+        $.ajax({
+            url: '/HR/GetHitRateCard',
+            type: 'POST',
+            dataType: 'json',
+            data: { year: year, month: month, area: area, busbusinessarea: businessarea, module: module },
+            success: function (data) {
+                $.each(data, function (key, value) {
+                    $('#nov').html(value.NumberofVisit);
+                    $('#hu').html(value.HolderUtilizationTotal);
+                    $('#vwr').html((Math.round(value.EmployeeHaveRequest * 100) / 100));
+                    $('#vwnr').html((Math.round(value.EmployeeHaveNoRequest * 100) / 100));
+                })
+            },
+            error: function (error) {
+                console.log(error);
+            }
+        });
+    }
+
+    function getHitRateChart(year, area, businessarea, module) {
+        var months = ["January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"];
+        var series = [
+            {
+                name: 'Employee Visits',
+                colorByPoint: true,
+                data: []
+            }
+        ]
+        $.ajax({
+            url: '/HR/GetHitRateChart',
+            type: 'POST',
+            dataType: 'json',
+            data: { year: year, area: area, busbusinessarea: businessarea, module: module },
+            success: function (data) {
+                $.each(data, function (key, value) {
+                    series[0].data.push({
+                        name: months[value.Month - 1],
+                        y: value.Total,
+                        color: "#F7A100"
+                    })
+                })
+                while (barChart.series.length > 0) {
+                    barChart.series[0].remove(false);
+                }
+
+                barChart.addSeries(series[0], false);
+
+                barChart.redraw();
+            },
+            error: function (error) {
+                console.log(error);
+            }
+        });
+    }
+
+    $(document).ready(function () {
+        $(document).ajaxStart(function () {
+            $.LoadingOverlay("show", {
+                image: "",
+                fontawesome: "fa fa-circle-o-notch fa-spin",
+                fontawesomeAutoResize: true,
+                fontawesomeResizeFactor: 0.5,
+            });
+        });
+
+        $(document).ajaxStop(function () {
+            $.LoadingOverlay("hide");
+        });
+
+        var date = new Date();
+        var currentMonth = date.getMonth() + 1;
+        var year = date.getFullYear();
+
+        // Get the current year
+        var currentYear = date.getFullYear();
+
+        // Get the select element
+        var selectElement = document.getElementById("dpYear");
+
+        //// Loop from 2018 until the current year and add options
+        for (i = 2018; i <= currentYear; i++) {
+            $("#dpYear").append('<option value="' + i + '">' + i + '</option>')
+        }
+
+        $("#dpBusinessArea").select2({
+            //minimumInputLength: 3,
+            placeholder: "Select Business Area",
+            ajax: {
+                url: "/HR/GetBusinessArea",
+                dataType: 'json',
+                delay: 1000,
+                data: function (params) {
+                    return {
+                        search: params.term, // search term
+                        area: $('#dpArea').val().join(',')
+                    };
+                },
+                processResults: function (data) {
+                    // Transforms the top-level key of the response object from 'items' to 'results'
+                    return {
+                        results: data.result
+                    };
+                },
+                cache: true
+            },
+        });
+
+        $("#dpArea").select2({
+            //minimumInputLength: 3,
+            placeholder: "Select Area",
+            ajax: {
+                url: "/HR/GetArea",
+                dataType: 'json',
+                delay: 1000,
+                data: function (params) {
+                    return {
+                        search: params.term, // search term
+                    };
+                },
+                processResults: function (data) {
+                    // Transforms the top-level key of the response object from 'items' to 'results'
+                    return {
+                        results: data.result
+                    };
+                },
+                cache: true
+            },
+        });
+
+        $("#dpMonth").select2({
+            placeholder: "Select a Month"
+        });
+
+        $("#dpYear").select2({
+            placeholder: "Select a Year"
+        });
+
+        $("#dpModule").select2({
+            placeholder: "Select a Year"
+        });
+
+        //$("#dpMonth").val(currentMonth).trigger('change');
+
+        $("#dpYear").val(currentYear).trigger('change');
+
+        // Create the chart
+        barChart = Highcharts.chart('container', {
+            chart: {
+                type: 'column'
+            },
+            title: {
+                align: 'left',
+                text: ''
+            },
+            subtitle: {
+                align: 'left',
+                text: ''
+            },
+            accessibility: {
+                announceNewData: {
+                    enabled: true
+                }
+            },
+            xAxis: {
+                type: 'category',
+                labels: {
+                    style: {
+                        fontSize: '12px' // X-axis labels font size
+                    }
+                },
+            },
+            yAxis: {
+                title: {
+                    text: 'Total Employee Visits'
+                },
+                style: {
+                    fontSize: '11px' // X-axis title font size
+                }
+
+            },
+            legend: {
+                enabled: false
+            },
+            plotOptions: {
+                series: {
+                    borderWidth: 0,
+                    dataLabels: {
+                        enabled: true,
+                        format: '{point.y}',
+                        style: {
+                            fontSize: '10px' // X-axis title font size
+                        }
+                    }
+                }
+            },
+
+            tooltip: {
+                headerFormat: '<span style="font-size:12px">{series.name}</span><br>',
+                pointFormat: '<span style="color:{point.color}; font-size:11px">{point.name}: <b>{point.y}</b> of total</span>' +
+                    '<br/>'
+            },
+
+            series: [
+                {
+                    name: 'Employee Visits',
+                    colorByPoint: true,
+                    data: [
+                        {
+                            name: 'January',
+                            y: 0,
+                        },
+                        {
+                            name: 'February',
+                            y: 0,
+                        },
+                        {
+                            name: 'March',
+                            y: 0,
+                        },
+                        {
+                            name: 'April',
+                            y: 0,
+                        },
+                        {
+                            name: 'May',
+                            y: 0,
+                        },
+                        {
+                            name: 'June',
+                            y: 0,
+                        },
+                        {
+                            name: 'July',
+                            y: 0,
+                        },
+                        {
+                            name: 'August',
+                            y: 0,
+                        },
+                        {
+                            name: 'September',
+                            y: 0,
+                        },
+                        {
+                            name: 'October',
+                            y: 0,
+                        },
+                        {
+                            name: 'November',
+                            y: 0,
+                        },
+                        {
+                            name: 'December',
+                            y: 0,
+                        }
+                    ]
+                }
+            ],
+        });
+
+        var Year = parseInt($("#dpYear").val());
+        var Month = parseInt($("#dpMonth").val());
+        var Area = ($("#dpArea").val()) ?? "";
+        var BusinessArea = ($("#dpBusinessArea").val()) ?? "";
+        var Module = $("#dpModule").val();
+
+        if (Module == 'EPR') {
+            $("#titleVWR").html("PR")
+        } else if (Module == 'ESM') {
+            $("#titleVWR").html("SM")
+        } else if (Module == 'EMM') {
+            $("#titleVWR").html("MM")
+        } else if (Module == 'EGR') {
+            $("#titleVWR").html("GR")
+        } else {
+            $("#titleVWR").html("Request")
+        }
+
+        getHitRateChart(Year, Area, BusinessArea, Module)
+        getHitRateCard(Year, Month, Area, BusinessArea, Module)
+        getTopEmployee(Year, Month, Area, BusinessArea, Module)
+        getTopEmployeeExport(Year, Month, Area, BusinessArea, Module)
+
+        $('#btnFilter').on('click', function () {
+            var Year = parseInt($("#dpYear").val());
+            var Month = parseInt($("#dpMonth").val());
+            var Area = ($("#dpArea").val()) ?? "";
+            var BusinessArea = ($("#dpBusinessArea").val()) ?? "";
+            var Module = $("#dpModule").val();
+
+            if (Module == 'EPR') {
+                $("#titleVWR").html("PR")
+            } else if (Module == 'ESM') {
+                $("#titleVWR").html("SM")
+            } else if (Module == 'EMM') {
+                $("#titleVWR").html("MM")
+            } else if (Module == 'EGR') {
+                $("#titleVWR").html("GR")
+            } else {
+                $("#titleVWR").html("Request")
+            }
+
+            getHitRateChart(Year, Area, BusinessArea, Module)
+            getHitRateCard(Year, Month, Area, BusinessArea, Module)
+            getTopEmployee(Year, Month, Area, BusinessArea, Module)
+            getTopEmployeeExport(Year, Month, Area, BusinessArea, Module)
+        })
+
+        $('#btnReset').on('click', function () {
+            $("#dpArea").val(null).trigger('change');
+            $("#dpBusinessArea").val(null).trigger('change');
+            $("#dpMonth").val(0).trigger('change');
+            $("#dpYear").val(currentYear).trigger('change');
+            $("#dpModule").val("All").trigger('change');
+            $("#titleVWR").html("Request")
+
+            var Year = parseInt($("#dpYear").val());
+            var Month = parseInt($("#dpMonth").val());
+            var Area = ($("#dpArea").val()) ?? "";
+            var BusinessArea = ($("#dpBusinessArea").val()) ?? "";
+            var Module = $("#dpModule").val();
+
+            if (Module == 'EPR') {
+                $("#titleVWR").html("PR")
+            } else if (Module == 'ESM') {
+                $("#titleVWR").html("SM")
+            } else if (Module == 'EMM') {
+                $("#titleVWR").html("MM")
+            } else if (Module == 'EGR') {
+                $("#titleVWR").html("GR")
+            } else {
+                $("#titleVWR").html("Request")
+            }
+
+            getHitRateChart(Year, Area, BusinessArea, Module)
+            getHitRateCard(Year, Month, Area, BusinessArea, Module)
+            getTopEmployee(Year, Month, Area, BusinessArea, Module)
+            getTopEmployeeExport(Year, Month, Area, BusinessArea, Module)
+        })
+
+        $("#btnExport").click(function (e) {
+            $("#tableHit").table2excel({
+                name: "Worksheet Name",
+                filename: "HitRate Employee" //do not include extension
+            });
+        });
+
+
+    });
+</script>
+@*<script src="~/Content/EGR/Script/GRReport.js"></script>*@
+<style>
+    .bootstrap-table .table thead > tr > th {
+        padding: 10px;
+        margin: 10px;
+    }
+
+    .clickable-reject {
+        color: #3c8dbc;
+        cursor: pointer;
+    }
+
+    .action-cell {
+        display: flex;
+        /*        flex-direction: column;*/
+        align-items: center;
+        /*        align: center;*/
+        justify-content: start;
+    }
+
+    .btn-row {
+        display: flex;
+        justify-content: center;
+        margin-top: 3px;
+    }
+
+    .btn-detail {
+        width: 36.6px;
+        margin: 0 2px;
+    }
+
+    .card {
+        position: relative;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        min-width: 0;
+        word-wrap: break-word;
+        background-color: #fff;
+        background-clip: border-box;
+        border: 1px solid rgba(0,0,0,.125);
+        border-radius: .25rem;
+        border-bottom: 2px solid #c1c1c1;
+        margin-bottom: 20px;
+    }
+
+    .card-title {
+        margin-bottom: .75rem;
+    }
+
+    .card-body {
+        -webkit-box-flex: 1;
+        -ms-flex: 1 1 auto;
+        flex: 1 1 auto;
+        padding: 1.25rem;
+    }
+
+    .card-header {
+        margin-left: 20px;
+        margin-right: 20px;
+        margin-bottom: 15px;
+        margin-top: 15px;
+    }
+
+    .card-footer {
+        margin-left: 20px;
+        margin-right: 20px;
+        margin-bottom: 15px;
+        margin-top: 0px;
+    }
+
+    .bg-card {
+        background-color: #f39c12 !important;
+    }
+
+    .bg-card-vs {
+        background-color: #ECF5ED !important;
+        border-bottom-color: #3E9C46;
+    }
+
+    .bg-card-s {
+        background-color: #F3F6E9 !important;
+        border-bottom-color: #86A722;
+    }
+
+    .bg-card-us {
+        background-color: #FAF7E6 !important;
+        border-bottom-color: #CDB400;
+    }
+
+    .bg-card-p {
+        background-color: #F7E9E7 !important;
+        border-bottom-color: #B1270B;
+    }
+
+    hr {
+        width: 96%;
+        border: none;
+        border-bottom: 1px solid #88888855;
+        margin-top: 0;
+        margin-left: 2%;
+    }
+
+    .text-bold {
+        font-weight: bold;
+    }
+
+    .d-flex {
+        display: flex;
+    }
+
+    .justify-content-between {
+        justify-content: space-between;
+    }
+
+    .text-white {
+        color: #fff;
+    }
+
+    .bg-white {
+        background-color: #fff;
+    }
+
+    .mt-25 {
+        margin-top: 25px;
+    }
+
+    .br-50 {
+        border-radius: 50%;
+    }
+
+    .ps-12 {
+        padding-left: 12px;
+    }
+
+    .ps-14 {
+        padding-left: 14px;
+    }
+
+    .primary-color {
+        color: #f39c12;
+    }
+
+    .btn-light-warning {
+        background-color: #FFFF;
+        border-color: #e08e0b;
+        color: #e08e0b;
+    }
+
+    .btn-light-warning:hover {
+        background-color: #e08e0b;
+        color: #FFFF;
+    }
+
+    .select2-container--default .select2-selection--multiple {
+        border: 1px solid #908F8F !important;
+        border-radius: 0px !important;
+    }
+
+</style>
+<div class="row">
+    <div class="col-md-12">
+        <div class="box box-warning">
+            <form role="form">
+                <div class="box-body collapse in" aria-expanded="true">
+                    <div class="row">
+                        <strong style="margin-left: 15px; font-size: 15px;">@ViewData["Title"]</strong>
+                        <div class="col-lg-12" style="margin-top: 30px; margin-bottom: 15px;">
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="control-label col-md-12">Area</label>
+                                    <div class="input-group col-md-12">
+                                        <select class="form-control" multiple id="dpArea" name="dpArea" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Type to Search --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="control-label col-md-12">Business Area</label>
+                                    <div class="input-group col-md-12">
+                                        <select class="form-control" multiple id="dpBusinessArea" name="dpBusinessArea" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Type to Search --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="control-label col-md-12">Month</label>
+                                    <div class="input-group col-md-12">
+                                        <select class="form-control" id="dpMonth" name="dpMonth" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                            <option value="0">-- Please Type to Search --</option>
+                                            <option value="1">January</option>
+                                            <option value="2">February</option>
+                                            <option value="3">March</option>
+                                            <option value="4">April</option>
+                                            <option value="5">May</option>
+                                            <option value="6">June</option>
+                                            <option value="7">July</option>
+                                            <option value="8">August</option>
+                                            <option value="9">September</option>
+                                            <option value="10">October</option>
+                                            <option value="11">November</option>
+                                            <option value="12">December</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="control-label col-md-12">Year</label>
+                                    <div class="input-group col-md-12">
+                                        <select class="form-control" id="dpYear" name="dpYear" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Type to Search --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="control-label col-md-12">Module</label>
+                                    <div class="input-group col-md-12">
+                                        <select class="form-control" id="dpModule" name="dpModule" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                            <option value="All" selected>All Modul</option>
+                                            <option value="EMM">E-MM</option>
+                                            <option value="ESM">E-SM</option>
+                                            <option value="EPR">E-PR</option>
+                                            <option value="EGR">E-GR</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-2" style="margin-top: 28px;">
+                                <button type="button" id="btnFilter" class="btn btn-warning"><i class="fa fa-search"> Search</i></button>
+                                <a href="javascript:void(0)" class="btn btn-light-warning" id="btnReset">
+                                    Reset
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-lg-12" style="margin-top: 30px;">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <h6 class="text-bold">Employee Hit Rate</h6>
+                                        </div>
+                                        <hr />
+                                        <div class="card-body">
+                                            <div id="container"></div>
+                                        </div>
+                                        <hr />
+                                        <div class="card-footer">
+                                            <div class="d-flex justify-content-between">
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="display: none;">
+                            <table id="tableHit">
+                                <thead>
+                                    <tr>
+                                        <th style="text-align: center !important; padding: 10px !important;">No.</th>
+                                        <th style="text-align: center !important; padding: 10px !important;">Name</th>
+                                        <th style="text-align: center !important; padding: 10px !important;">Division</th>
+                                        <th style="text-align: center !important; padding: 10px !important;">Location</th>
+                                        <th style="text-align: center !important; padding: 10px !important;">Department</th>
+                                        <th style="text-align: center !important; padding: 10px !important;">Position</th>
+                                        <th style="text-align: center !important; padding: 10px !important;">Hit Count</th>
+                                        <th style="text-align: center !important; padding: 10px !important;">Contribution</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bodyHit"></tbody>
+                            </table>
+                        </div>
+                        <div class="col-lg-12" style="margin-bottom: 15px;">
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <div class="card bg-card">
+                                        <div class="card-body d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title text-bold text-white">Number of Visit</h6>
+                                                <h3 class="card-text text-bold text-white"><span id="nov">0</span></h3>
+                                                @*<a href="/EPR/DetailReportPr?search=ytd" class="text-white">Details  &rarr;</a>*@
+                                            </div>
+                                            <div>
+                                                <span class="fa fa-stack fa-2x bg-white br-50 ps-12 mt-25 primary-color">
+                                                    <i class="fa fa-calendar"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="card bg-card">
+                                        <div class="card-body d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title text-bold text-white">Holder Utilization</h6>
+                                                <h3 class="card-text text-bold text-white"><span id="hu">0</span>%</h3>
+                                                @*<a href="/EPR/DetailReportPr?search=completed" class="text-white">Lihat Detail  &rarr;</a>*@
+                                            </div>
+                                            <div>
+                                                <span class="fa fa-stack fa-2x bg-white br-50 ps-14 mt-25 primary-color">
+                                                    <i class="fa fa-cog"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="card bg-card">
+                                        <div class="card-body d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title text-bold text-white">History Employee Visit With <span id="titleVWR">Request</span></h6>
+                                                <h3 class="card-text text-bold text-white"><span id="vwr">0</span>%</h3>
+                                                @*<a href="/EPR/DetailReportPr?search=rejected" class="text-white">Lihat Detail  &rarr;</a>*@
+                                            </div>
+                                            <div>
+                                                <span class="fa fa-stack fa-2x bg-white br-50 ps-12 mt-25 primary-color">
+                                                    <i class="fa fa-check"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="card bg-card">
+                                        <div class="card-body d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title text-bold text-white">History Employee Visit Without <span id="titleVWR">Request</span></h6>
+                                                <h3 class="card-text text-bold text-white"><span id="vwnr">0</span>%</h3>
+                                                @*<a href="/EPR/DetailReportPr?search=rejected" class="text-white">Lihat Detail  &rarr;</a>*@
+                                            </div>
+                                            <div>
+                                                <span class="fa fa-stack fa-2x bg-white br-50 ps-14 mt-25 primary-color">
+                                                    <i class="fa fa-times"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <h2>Top 5 Employee Hit Rate</h2>
+                            </div>
+                            <div class="col-lg-12">
+                                <button type="button" id="btnExport" class="btn btn-success"><i class="fa fa-save"> Export</i></button>
+                                <div class="bootstrap-table" style="margin-top: 20px;">
+                                    <div class="fixed-table-container" style="padding-bottom: 0px; border: none;">
+                                        <div class="fixed-table-header" style="display: none;">
+                                            <table></table>
+                                        </div>
+                                        <div class="">
+                                            <div class="fixed-table-loading" style="top: 42px; color: rgb(255, 0, 0); display: none;"><img class="loadingImg" src="/Content/images/ajax-loading.gif">&nbsp;Loading, please wait...</div>
+                                            <table id="tableTopEmployee" class="bootstrap-table table table-bordered table-hover table-striped compact" style="width:100%!important;">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="text-align: center !important;">No. </th>
+                                                        <th style="text-align: center !important;">Employee Name</th>
+                                                        <th style="text-align: center !important;">Hit Count</th>
+                                                        <th style="text-align: center !important;">Contribution (%)</th>
+                                                </thead>
+                                                <tbody id="bodyTopEmployee">
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="fixed-table-footer" style="display: none;">
+                                            <table style="table-layout:fixed">
+                                                <tbody>
+                                                    <tr></tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

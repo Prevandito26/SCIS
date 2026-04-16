@@ -1,0 +1,22 @@
+@{
+    Layout = "~/Views/SVT/_Layout.cshtml";
+}
+
+<div class="card">
+    @*<div class="box box-warning" style="min-height:555px">*@
+        <div class="card-body p-0">
+            @*<div class="toolbar">
+                <div class="fa-pull-left pb-3" id="mySearch">
+                    <input name="searchText" class="form-control" type="text" placeholder="Search...">
+                </div>*@
+            @*<div class="table-responsive table-sticky-header">*@
+                <table class="table table-bordered" id="table-performance-vendors"></table>
+            @*</div>*@
+        @*</div>*@
+    </div>
+</div>
+
+@section scripts
+{
+    <script src="~/Scripts.app/svt/VendorPerformanceReview.js"></script>
+}

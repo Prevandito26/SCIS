@@ -1,0 +1,860 @@
+@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_LayoutSPK.cshtml";
+}
+<input type="hidden" id="AllowRead" value="@ViewBag.AllowRead" />
+<input type="hidden" id="AllowCreate" value="@ViewBag.AllowCreate" />
+<input type="hidden" id="AllowUpdate" value="@ViewBag.AllowUpdate" />
+<input type="hidden" id="AllowDelete" value="@ViewBag.AllowDelete" />
+<input type="hidden" id="UserRole" value="@ViewBag.UserRole" />
+
+<style>
+    :root {
+        --h-list: 280px;
+        --h-row2: 360px;
+        --radius: 12px;
+        --card-shadow: 0 6px 20px rgba(2,6,23,.06);
+        --border: #e5e7eb;
+        --muted: #6b7280;
+        --ink: #0f172a;
+        --mid-min: 300px
+    }
+
+    body {
+        background: #f8fafc
+    }
+
+    .page-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 6px 0 10px;
+        gap: 12px
+    }
+
+    .page-title {
+        font-weight: 700;
+        font-size: 18px;
+        color: var(--ink);
+        letter-spacing: .2px
+    }
+
+    .card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--card-shadow);
+        animation: fi .25s ease both
+    }
+
+    .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 14px;
+        border-bottom: 1px solid #eef2f7
+    }
+
+    .card-title {
+        margin: 0;
+        font-weight: 600;
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 15px
+    }
+
+        .card-title i {
+            color: #f59e0b
+        }
+
+    .count-badge {
+        background: #111827;
+        color: #fff;
+        border-radius: 999px;
+        padding: 2px 8px;
+        font-size: 11px;
+        margin-left: 6px;
+        font-weight: 600
+    }
+
+    .card-body {
+        padding: 0
+    }
+
+    .list-scroll {
+        height: var(--h-list);
+        overflow: auto;
+        scrollbar-gutter: stable
+    }
+
+        .list-scroll::-webkit-scrollbar {
+            height: 8px;
+            width: 8px
+        }
+
+        .list-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 999px
+        }
+
+        .list-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px
+        }
+
+        .list-scroll:hover::-webkit-scrollbar-thumb {
+            background: #94a3b8
+        }
+
+    .item {
+        display: grid;
+        grid-template-columns: minmax(0,1fr) minmax(var(--mid-min),40vw) minmax(0,1fr);
+        gap: 10px;
+        align-items: center;
+        padding: 10px 12px;
+        border-bottom: 1px solid #f1f5f9;
+        transition: background-color .15s ease,transform .06s ease;
+        animation: fi .2s ease both
+    }
+
+        .item[data-click="1"] {
+            cursor: pointer;
+        }
+
+        .item:last-child {
+            border-bottom: 0
+        }
+
+        .item:hover {
+            background: #f8fafc
+        }
+
+        .item:active {
+            transform: scale(.998)
+        }
+
+    .item-left {
+        min-width: 0;
+        justify-self: start
+    }
+
+    .item-title {
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 13px
+    }
+
+    .item-sub {
+        color: var(--muted);
+        font-size: 12px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis
+    }
+
+    .item-mid {
+        justify-self: center;
+        text-align: center;
+        color: #334155;
+        font-size: 12px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis
+    }
+
+    .item-right {
+        justify-self: end
+    }
+
+    .pill.completed-wos {
+        background: #f0fdfa;
+        color: #0f766e;
+        border-color: #5eead4;
+    }
+
+    .l-donewos {
+        background: #14b8a6
+    }
+
+
+    .pill {
+        font-size: 11px;
+        border-radius: 999px;
+        padding: 5px 8px;
+        white-space: nowrap;
+        min-width: 96px;
+        text-align: center;
+        border: 1px solid transparent;
+        font-weight: 600
+    }
+
+        .pill.waiting {
+            background: #fff7ed;
+            color: #9a3412;
+            border-color: #fdba74
+        }
+
+        .pill.progress {
+            background: #eef2ff;
+            color: #3730a3;
+            border-color: #c7d2fe
+        }
+
+        .pill.completed {
+            background: #ecfdf5;
+            color: #065f46;
+            border-color: #6ee7b7
+        }
+
+        .pill.revise {
+            background: #f5f3ff;
+            color: #6d28d9;
+            border-color: #ddd6fe
+        }
+
+        .pill.reject {
+            background: #fef2f2;
+            color: #991b1b;
+            border-color: #fca5a5
+        }
+
+        .pill.draft {
+            background: #eff6ff;
+            color: #1e3a8a;
+            border-color: #93c5fd
+        }
+
+        .pill.approve {
+            background: #ecfdf5;
+            color: #065f46;
+            border-color: #6ee7b7
+        }
+
+    .row-match {
+        display: flex;
+        flex-wrap: wrap
+    }
+
+        .row-match > [class*="col-"] {
+            display: flex
+        }
+
+        .row-match .card {
+            display: flex;
+            flex: 1 1 auto;
+            height: var(--h-row2)
+        }
+
+    .block-pad {
+        padding: 10px 12px;
+        display: flex;
+        flex-direction: column
+    }
+
+    .surface {
+        border: 1px dashed #e5e7eb;
+        border-radius: 10px;
+        background: #fafafa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #9ca3af;
+        min-height: 0
+    }
+
+    #barPlaceholder {
+        flex: 1;
+        min-height: 0
+    }
+
+    .surface canvas {
+        width: 100% !important;
+        height: 100% !important
+    }
+
+    .meta-row {
+        display: grid;
+        grid-template-rows: 1fr 1fr;
+        gap: 10px;
+        min-height: 0
+    }
+
+    .meta-section {
+        display: flex;
+        flex-direction: column;
+        min-height: 0
+    }
+
+    .meta-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px
+    }
+
+    .meta-total {
+        font-weight: 700;
+        color: var(--ink)
+    }
+
+    .surface.sm {
+        flex: 1;
+        min-height: 0
+    }
+
+    .meta-legend {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 6px;
+        font-size: 12px
+    }
+
+    .legend-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        margin-right: 6px;
+        vertical-align: middle
+    }
+
+    .l-wait {
+        background: #f59e0b
+    }
+
+    .l-prog {
+        background: #6366f1
+    }
+
+    .l-done {
+        background: #22c55e
+    }
+
+    .l-revise {
+        background: #a855f7
+    }
+
+    .l-reject {
+        background: #ef4444
+    }
+
+    .l-draft {
+        background: #94a3b8
+    }
+
+    a, button, select {
+        outline: none
+    }
+
+    :focus-visible {
+        outline: 2px solid #94a3b8;
+        outline-offset: 2px;
+        border-radius: 8px
+    }
+
+    .skel {
+        display: grid;
+        grid-template-columns: minmax(0,1fr) minmax(var(--mid-min),40vw) minmax(0,1fr);
+        gap: 10px;
+        align-items: center;
+        padding: 10px 12px
+    }
+
+        .skel .bar {
+            height: 10px;
+            border-radius: 999px;
+            background: linear-gradient(90deg,#e5e7eb 0%,#f3f4f6 50%,#e5e7eb 100%);
+            background-size: 200% 100%;
+            animation: sh 1.2s infinite
+        }
+
+            .skel .bar.l {
+                width: 50%
+            }
+
+            .skel .bar.m {
+                width: 30%
+            }
+
+    @@keyframes sh {
+        0% {
+            background-position: 200% 0
+        }
+
+        100% {
+            background-position: -200% 0
+        }
+    }
+
+    @@keyframes fi {
+        from {
+            opacity: 0;
+            transform: translateY(2px)
+        }
+
+        to {
+            opacity: 1;
+            transform: none
+        }
+    }
+
+    @@media (max-width:991px) {
+        .item {
+            grid-template-columns: 1fr 1fr
+        }
+
+        .item-left {
+            grid-column: 1/2
+        }
+
+        .item-mid {
+            grid-column: 1/3;
+            justify-self: center;
+            text-align: center
+        }
+
+        .item-right {
+            grid-column: 2/3;
+            justify-self: end
+        }
+
+        .skel {
+            grid-template-columns: 1fr 1fr
+        }
+    }
+</style>
+
+<div class="page-head">
+    <div class="page-title">Dashboard</div>
+    <div>
+        <select id="sortOrder" class="form-control input-sm" style="display:inline-block;width:auto;min-width:180px">
+            <option value="desc">Older to Newer</option>
+            <option value="asc">Newer to Older</option>
+        </select>
+    </div>
+</div>
+
+<div id="rowTop" class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title"><i class="fa fa-clipboard"></i> My Task <span class="count-badge" id="taskCount">0</span></h4>
+                <a href="#" id="seeMoreTask" class="small">See more</a>
+            </div>
+            <div class="card-body"><div class="list-scroll" id="taskList"></div></div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title"><i class="fa fa-clock-o"></i> My History <span class="count-badge" id="historyCount">0</span></h4>
+                <a href="#" id="seeMoreHistory" class="small">See more</a>
+            </div>
+            <div class="card-body"><div class="list-scroll" id="historyList"></div></div>
+        </div>
+    </div>
+</div>
+
+<div id="rowCharts" class="row row-match" style="margin-top:10px">
+    <div class="col-md-8">
+        <div class="card block-pad">
+            <div class="meta-header"><span class="page-title" style="font-size:14px;font-weight:600;color:#0f172a">This Year</span></div>
+            <div class="surface" id="barPlaceholder"><canvas id="barChart"></canvas></div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card block-pad">
+            <div class="meta-row">
+                <div class="meta-section">
+                    <div class="meta-header"><span>Approval</span><span class="meta-total" id="kpiTotal">0</span></div>
+                    <div class="surface sm"><canvas id="donutApproval"></canvas></div>
+                    <div class="meta-legend">
+                        <span><i class="legend-dot l-wait"></i>Waiting Approval</span>
+                        <span><i class="legend-dot l-prog"></i>On Progress</span>
+                        <span><i class="legend-dot l-done"></i>SPK Completed</span>
+                        <span><i class="legend-dot l-donewos"></i>Complete</span>
+                        <span><i class="legend-dot l-revise"></i>Revised</span>
+                        <span><i class="legend-dot l-reject"></i>Rejected</span>
+                        <span><i class="legend-dot l-draft"></i>Draft</span>
+                    </div>
+                </div>
+                <div class="meta-section">
+                    <div class="meta-header"><span>Application</span><span class="meta-total" id="appTotal">0</span></div>
+                    <div class="surface sm"><canvas id="donutApplication"></canvas></div>
+                    <div class="meta-legend" id="appLegend"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+        (function () {
+            function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+            function layoutHeights() {
+                var vh = Math.max(document.documentElement.clientHeight, window.innerHeight || 0);
+                var head = document.querySelector('.page-head');
+                var row1 = document.getElementById('rowTop');
+                var headH = head ? head.offsetHeight : 0;
+                var row1H = row1 ? row1.offsetHeight : 0;
+                var gaps = 16;
+                var available = vh - headH - row1H - gaps;
+                var row2H = clamp(available, 280, 480);
+                document.documentElement.style.setProperty('--h-row2', row2H + 'px');
+                var targetRow1 = Math.round(vh * 0.45);
+                var extra = row1H - targetRow1;
+                var hList = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--h-list')) || 280;
+                if (extra > 0) {
+                    var newList = clamp(hList - extra / 2, 220, 340);
+                    document.documentElement.style.setProperty('--h-list', newList + 'px');
+                    setTimeout(function () {
+                        var row1b = document.getElementById('rowTop');
+                        var row1Hb = row1b ? row1b.offsetHeight : row1H;
+                        var avail2 = vh - headH - row1Hb - gaps;
+                        document.documentElement.style.setProperty('--h-row2', clamp(avail2, 280, 480) + 'px');
+                    }, 0);
+                }
+            }
+            window.addEventListener('resize', layoutHeights);
+            window.addEventListener('load', layoutHeights);
+            layoutHeights();
+        })();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script>
+        Chart.defaults.font.family = "'Inter','Segoe UI',Arial,sans-serif";
+        Chart.defaults.color = "#334155";
+    </script>
+    <script>
+        (function () {
+            if (window.__SPK_DASH_INIT__) return;
+            window.__SPK_DASH_INIT__ = true;
+
+            var _task = [], _hist = [], _summary = null;
+            var charts = { bar: null, donutAppr: null, donutApp: null };
+
+            var BUCKETS = ['Waiting Approval', 'On Progress', 'SPK Completed', 'Complete', 'Revised', 'Rejected', 'Draft'];
+            var COLORS = {
+                'Waiting Approval': '#f59e0b',
+                'On Progress': '#6366f1',
+                'SPK Completed': '#22c55e',
+                'Complete': '#14b8a6',
+                'Revised': '#a855f7',
+                'Rejected': '#ef4444',
+                'Draft': '#94a3b8'
+            };
+
+
+
+            function escapeHtml(s) {
+                return String(s || '').replace(/[&<>"']/g, function (m) {
+                    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]);
+                });
+            }
+
+            function normalizeDisplayStatus(raw) {
+                if (!raw) return '-';
+                var s = String(raw).trim();
+                if (/^Draft$/i.test(s)) return 'Draft';
+                if (/^Revised$/i.test(s)) return 'Revised';
+                if (/^Rejected$/i.test(s)) return 'Rejected';
+                if (/^Approval\s*3/i.test(s)) return 'Completed';
+                if (/^Approval(\s+\d+)?$/i.test(s)) return 'On Progress';
+                if (/^Verified$/i.test(s)) return 'On Progress';
+                if (/^Submitted$/i.test(s)) return 'Waiting Approval';
+                if (/^Waiting Approval$/i.test(s)) return 'Waiting Approval';
+                if (/^Complete Without SPK$/i.test(s)) return 'Complete';
+                if (/^SPK Completed$/i.test(s)) return 'SPK Completed';
+                if (/^Completed/i.test(s)) return 'SPK Completed';
+
+                return s;
+            }
+
+            function pillClassFromStatus(status) {
+                var s = String(status || '').toLowerCase().trim();
+                if (s.indexOf('approval') === 0 || s === 'on progress' || s === 'verified') return 'progress';
+                if (s === 'submitted' || s === 'waiting approval' || s.indexOf('waiting') === 0) return 'waiting';
+                if (s === 'revised') return 'revise';
+                if (s === 'rejected' || s.indexOf('reject') === 0) return 'reject';
+                if (s === 'draft') return 'draft';
+                if (s.indexOf('spk completed') === 0 || s.indexOf('completed') === 0 || s === 'completed') return 'completed';
+                if (s === 'complete') return 'completed-wos';
+                return 'neutral';
+            }
+
+            function itemHtml(x, forceWaiting) {
+                var text = x.Status || normalizeDisplayStatus(x.StatusRaw || x.Status);
+                var css = (x.StatusCss && String(x.StatusCss)) || pillClassFromStatus(x.StatusRaw || x.Status);
+                if (forceWaiting && /^waiting/i.test(text)) css = 'waiting';
+                return [
+                    '<div class="item" data-click="1">',
+                    '<div class="item-left">',
+                    '<div class="item-title">', escapeHtml(x.SPK_Number || '-'), '</div>',
+                    '<div class="item-sub">', escapeHtml(x.Project_Name || ''), '</div>',
+                    '</div>',
+                    '<div class="item-mid">', escapeHtml(x.Type_Product || '-'), '</div>',
+                    '<div class="item-right"><span class="pill ', css, '">', escapeHtml(text || ''), '</span></div>',
+                    '</div>'
+                ].join('');
+            }
+
+            function render(listId, countId, arr, forceWaiting) {
+                var el = document.getElementById(listId), cnt = document.getElementById(countId);
+                if (!el || !cnt) return;
+                if (!arr || !arr.length) { el.innerHTML = '<div class="item"><em>No data</em></div>'; cnt.innerText = '0'; return; }
+                el.innerHTML = arr.map(function (it) { return itemHtml(it, forceWaiting); }).join('');
+                cnt.innerText = arr.length;
+            }
+
+            function setLoading(id) {
+                var el = document.getElementById(id);
+                if (!el) return;
+                var html = '';
+                for (var i = 0; i < 6; i++) {
+                    html += '<div class="skel"><div class="item-left"><div class="bar l"></div><div class="bar m" style="margin-top:6px"></div></div><div class="item-mid"><div class="bar m"></div></div><div class="item-right"><div class="bar m" style="width:64px"></div></div></div>';
+                }
+                el.innerHTML = html;
+            }
+
+            function setError(id, msg) { var el = document.getElementById(id); if (el) el.innerHTML = '<div class="item"><em>' + escapeHtml(msg || 'Error') + '</em></div>'; }
+
+            function destroyCharts() {
+                Object.keys(charts).forEach(function (k) { if (charts[k]) { charts[k].destroy(); charts[k] = null; } });
+            }
+
+            function stackByTypeProduct(rows) {
+                var map = {};
+                rows.forEach(function (r) {
+                    var type = r.Type_Product || '(Unknown)';
+                    var st = normalizeDisplayStatus(r.StatusRaw || r.Status);
+                    if (BUCKETS.indexOf(st) === -1) return;
+                    var o = map[type] || (map[type] = { total: 0 });
+                    o[st] = (o[st] || 0) + 1;
+                    o.total++;
+                });
+                var entries = Object.keys(map).map(function (k) { return { key: k, val: map[k] }; })
+                    .sort(function (a, b) { return b.val.total - a.val.total; }).slice(0, 6);
+                var labels = entries.map(function (e) { return e.key; });
+                var stacks = {};
+                BUCKETS.forEach(function (b) { stacks[b] = entries.map(function (e) { return e.val[b] || 0; }); });
+                return { labels: labels, stacks: stacks };
+            }
+
+            function topTypeProductPie(rows, topN) {
+                var count = {};
+                rows.forEach(function (r) {
+                    var k = r.Type_Product || '(Unknown)';
+                    count[k] = (count[k] || 0) + 1;
+                });
+                var sorted = Object.keys(count).map(function (k) { return { k: k, v: count[k] }; })
+                    .sort(function (a, b) { return b.v - a.v; });
+                var n = topN || 5;
+                var top = sorted.slice(0, n);
+                var others = sorted.slice(n).reduce(function (acc, x) { return acc + x.v; }, 0);
+                if (others > 0) top.push({ k: 'Other', v: others });
+                return top;
+            }
+
+            function drawBar(allRows) {
+                var agg = stackByTypeProduct(allRows);
+                var ctx = document.getElementById('barChart').getContext('2d');
+                var datasets = BUCKETS.map(function (b) {
+                    return {
+                        label: b,
+                        data: agg.stacks[b],
+                        backgroundColor: COLORS[b],
+                        stack: 's',
+                        borderRadius: 6,
+                        borderSkipped: false
+                    };
+                });
+                charts.bar = new Chart(ctx, {
+                    type: 'bar',
+                    data: { labels: agg.labels, datasets: datasets },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: { stacked: true, grid: { display: false }, ticks: { maxRotation: 0, minRotation: 0 } },
+                            y: { stacked: true, beginAtZero: true, grid: { color: 'rgba(148,163,184,.25)' } }
+                        },
+                        plugins: {
+                            legend: { position: 'bottom', labels: { usePointStyle: true, pointStyle: 'rectRounded' } },
+                            tooltip: { mode: 'index', intersect: false }
+                        }
+                    }
+                });
+            }
+
+            function drawApprovalDonutFromSummary(sum) {
+                var ctx = document.getElementById('donutApproval').getContext('2d');
+                var labels = BUCKETS;
+                var data = [
+                    sum.WaitingApproval || 0,
+                    sum.OnProgress || 0,
+                    sum.Completed || 0,
+                    sum.CompletedWithoutSpk || 0,
+                    sum.Revised || 0,
+                    sum.Reject || 0,
+                    sum.Draft || 0
+                ];
+
+                charts.donutAppr = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: { labels: labels, datasets: [{ data: data, backgroundColor: labels.map(function (l) { return COLORS[l]; }), borderWidth: 0 }] },
+                    options: { responsive: true, maintainAspectRatio: false, cutout: '64%', plugins: { legend: { display: false } } }
+                });
+                document.getElementById('kpiTotal').innerText = (sum.Total != null) ? sum.Total : data.reduce(function (a, b) { return a + b; }, 0);
+            }
+
+            function drawApprovalDonutFromRows(rows) {
+                var counts = {
+                    'Waiting Approval': 0,
+                    'On Progress': 0,
+                    'SPK Completed': 0,
+                    'Complete': 0,
+                    'Revised': 0,
+                    'Rejected': 0,
+                    'Draft': 0
+                };
+
+
+                rows.forEach(function (r) {
+                    var st = normalizeDisplayStatus(r.StatusRaw || r.Status);
+                    if (counts.hasOwnProperty(st)) counts[st]++;
+                });
+                drawApprovalDonutFromSummary({
+                    WaitingApproval: counts['Waiting Approval'],
+                    OnProgress: counts['On Progress'],
+                    Completed: counts['SPK Completed'],
+                    CompletedWithoutSpk: counts['Complete'],
+                    Revised: counts['Revised'],
+                    Reject: counts['Rejected'],
+                    Draft: counts['Draft'],
+                    Total: Object.keys(counts).reduce(function (a, k) { return a + counts[k]; }, 0)
+                });
+
+            }
+
+            function drawApplicationDonut(rows) {
+                var ctx = document.getElementById('donutApplication').getContext('2d');
+                var top = topTypeProductPie(rows, 5);
+                var labels = top.map(function (x) { return x.k; });
+                var data = top.map(function (x) { return x.v; });
+                var palette = ['#22c55e', '#f59e0b', '#6366f1', '#ef4444', '#0ea5e9', '#64748b'];
+                charts.donutApp = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: { labels: labels, datasets: [{ data: data, backgroundColor: palette.slice(0, labels.length), borderWidth: 0 }] },
+                    options: { responsive: true, maintainAspectRatio: false, cutout: '64%', plugins: { legend: { display: false } } }
+                });
+                var total = data.reduce(function (a, b) { return a + b; }, 0);
+                document.getElementById('appTotal').innerText = total;
+                var leg = document.getElementById('appLegend');
+                leg.innerHTML = labels.map(function (lbl, idx) {
+                    var color = palette[idx];
+                    return '<span><i class="legend-dot" style="background:' + color + '"></i>' + escapeHtml(lbl) + '</span>';
+                }).join('');
+            }
+
+            function renderAllCharts() {
+                destroyCharts();
+                var all = (_task || []).concat(_hist || []);
+                drawBar(all);
+                if (_summary) drawApprovalDonutFromSummary(_summary); else drawApprovalDonutFromRows(all);
+                drawApplicationDonut(all);
+            }
+
+            function loadTask() {
+                setLoading('taskList');
+                return $.getJSON('/SPK/DashboardMyTask', { order: $('#sortOrder').val() })
+                    .done(function (arr) { _task = arr || []; render('taskList', 'taskCount', _task, true); })
+                    .fail(function (x) {
+                        setError('taskList', 'Gagal memuat My Task (' + x.status + ')');
+                        _task = []; render('taskList', 'taskCount', _task, true);
+                    });
+            }
+
+            function loadHistory() {
+                setLoading('historyList');
+                return $.getJSON('/SPK/DashboardMyHistory', { order: $('#sortOrder').val() })
+                    .done(function (arr) { _hist = arr || []; render('historyList', 'historyCount', _hist, false); })
+                    .fail(function (x) {
+                        setError('historyList', 'Gagal memuat My History (' + x.status + ')');
+                        _hist = []; render('historyList', 'historyCount', _hist, false);
+                    });
+            }
+
+            function loadSummary() {
+                return $.getJSON('/SPK/DashboardSummary')
+                    .done(function (s) {
+                        _summary = s || null;
+                        if (s) {
+                            if ($('#kpiDraft').length) $('#kpiDraft').text(s.Draft || 0);
+                            if ($('#kpiWaiting').length) $('#kpiWaiting').text(s.WaitingApproval || 0);
+                            if ($('#kpiProgress').length) $('#kpiProgress').text(s.OnProgress || 0);
+                            if ($('#kpiCompleted').length) $('#kpiCompleted').text(s.Completed || 0);
+                            if ($('#kpiRevised').length) $('#kpiRevised').text(s.Revised || 0);
+                            if ($('#kpiReject').length) $('#kpiReject').text(s.Reject || 0);
+                            if ($('#kpiTotal').length) $('#kpiTotal').text(s.Total || 0);
+                        }
+                    })
+                    .fail(function () { _summary = null; });
+            }
+
+            $(function () {
+                function getUserRole() {
+                    return String($('#UserRole').val() || '').trim().toLowerCase();
+                }
+
+                function isRequesterRole(role) {
+                    return role === '' || role === 'requester' || role === 'unknown';
+                }
+
+                function taskUrl() {
+                    return isRequesterRole(getUserRole()) ? '/SPK/TrRequestManagement' : '/SPK/TrApproverManagement';
+                }
+
+                function historyUrl() {
+                    return isRequesterRole(getUserRole()) ? '/SPK/TrRequestTradingHistory' : '/SPK/TrReviewTradingHistory';
+                }
+
+                function bindNavigation() {
+                    var tUrl = taskUrl();
+                    var hUrl = historyUrl();
+
+                    $('#seeMoreTask').off('click.dashboardNav').on('click.dashboardNav', function (e) {
+                        e.preventDefault();
+                        window.location.href = tUrl;
+                    });
+
+                    $('#seeMoreHistory').off('click.dashboardNav').on('click.dashboardNav', function (e) {
+                        e.preventDefault();
+                        window.location.href = hUrl;
+                    });
+
+                    $('#taskList').off('click.dashboardNav').on('click.dashboardNav', '.item[data-click="1"]', function () {
+                        window.location.href = tUrl;
+                    });
+
+                    $('#historyList').off('click.dashboardNav').on('click.dashboardNav', '.item[data-click="1"]', function () {
+                        window.location.href = hUrl;
+                    });
+                }
+
+                function reloadAll() {
+                    $.when(loadTask(), loadHistory(), loadSummary()).always(renderAllCharts);
+                }
+                bindNavigation();
+                $('#sortOrder').on('change', reloadAll);
+                reloadAll();
+            });
+        })();
+    </script>
+}

@@ -1,0 +1,16 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace App.Data.DTO.PR
+{
+    public class UOMDTO
+    {
+        public long Id { get; set; }
+        public string MSEHI { get; set; }
+        public string TEXT { get; set; }
+    }
+}

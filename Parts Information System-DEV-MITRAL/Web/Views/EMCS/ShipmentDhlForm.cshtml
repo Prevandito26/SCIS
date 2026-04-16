@@ -1,0 +1,572 @@
+﻿@model App.Web.Models.EMCS.CargoFormModel
+@{
+    ViewBag.Title = "Shipment DHL Form";
+    Layout = "~/Views/EMCS/_Layout.cshtml";
+    var title = ViewBag.AwbId == 0 ? "Add" : "Update";
+}
+
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+<style>
+    .error {
+        color: red;
+        border-color: red;
+    }
+
+    label .input-validation-error {
+        border: none;
+        display: none !important;
+    }
+
+    .table-sticky-header .fixed-table-body {
+        max-height: 80vh;
+    }
+</style>
+
+<form id="formRequest">
+
+    <div class="!px-8 !pt-8 !pb-2">
+        <div class="flex mb-4 text-sm gap-x-3">
+            <span><a class="hover:underline" href="@Url.Content(" ~ /EMCS/Dashboard")">Dashboard</a></span>
+            <span>|</span>
+            <span class="font-bold">@ViewBag.Title</span>
+        </div>
+        <div class="card mb-8">
+            <div class="p-0">
+                <input type="hidden" id="AwbId" value="0" />
+                <input type="hidden" id="inpCrudMode" value="@ViewBag.crudMode" />
+                <div class="form-group hide">
+                    <button type="button" class="btn btnDownLoadLabel" id="btnDownLoadLabel"
+                            href="~/download/DownloadShipmentReceipt/@ViewBag.AwbId" style="display: none;">
+                        <i class="fa-solid fa-circle-info"></i>&nbsp;
+                        Download Label
+                    </button>
+                    <button type="button" class="btn btnDownLoadPdf" id="btnDownLoadPdf" style="display:none;">
+                        <i class="fa-solid fa-circle-info"></i>&nbsp; Download Pdf
+                    </button>
+                    <a class="btn" id="aDownloadPdf" href="~/download/DownloadShipmentReceipt/@ViewBag.AwbId"
+                       style="display: none;">
+                        <i class="fa fa-file-pdf-o"></i>
+                        Download Pdf
+                    </a>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    <a class="btn" href="~/download/DownloadPl/23390"
+                       style="background-color: transparent;border:none;display: none;">
+                        <i class="fa fa-file-pdf-o"></i> -
+                    </a>
+                </div>
+                <fieldset class="flex flex-wrap lg:!flex-nowrap gap-x-10 p-6">
+                    <div class="w-1/2">
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">
+                                Cipl No <span class="text-danger">*</span>
+                            </label>
+                            <div class="w-full md:w-2/3">
+                                <select id="inpCipl" class="select2" multiple="multiple" style="width:100%;" required
+                                        name="inpCipl"></select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">
+                                Account Number <span class="text-danger">*</span>
+                            </label>
+                            <div class="input-group w-full md:w-2/3">
+                                <select class="select2" id="inpAccountNumber" required>
+                                    <option></option>
+                                </select>
+                            </div>
+                        </div>
+                        <label class="control-label font-bold"><em>Recipient</em></label>
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">Person Name</label>
+                            <div class="input-group w-full md:w-2/3">
+                                <input type="text" value="" class="form-control" placeholder="Person Name (Recipient)"
+                                       id="inpRPersonName" name="inpRPersonName" disabled>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">Company Name</label>
+                            <div class="input-group w-full md:w-2/3">
+                                <input type="text" value="" class="form-control" placeholder="Company Name (Recipient)"
+                                       id="inpRCompanyName" name="inpRCompanyName" disabled>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">Phone Number</label>
+                            <div class="input-group w-full md:w-2/3">
+                                <input type="text" value="" class="form-control" placeholder="Phone Number (Recipient)"
+                                       id="inpRPhoneNumber" name="inpRPhoneNumber" disabled>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">Email</label>
+                            <div class="input-group w-full md:w-2/3">
+                                <input type="text" value="" class="form-control" placeholder="Email (Recipient)"
+                                       id="inpREmail" name="inpREmail" disabled>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">
+                                Streetlines (45
+                                character)
+                            </label>
+                            <div class="input-group w-full md:w-2/3">
+                                <textarea type="text" class="form-control" id="inpRAddress" name="inpRAddress"
+                                          placeholder="Address (Recipient)" maxlength="45"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">Country</label>
+                            <div class="input-group w-full md:w-2/3">
+                                <select class="select2" id="inpRCountry" name="inpRCountry" required></select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">City</label>
+                            <div class="input-group w-full md:w-2/3">
+                                <input type="text" value="" class="form-control" placeholder="City (Recipient)"
+                                       id="inpRCity" name="inpRCity">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">Postal Code</label>
+                            <div class="input-group w-full md:w-2/3">
+                                <input type="text" value="" class="form-control" placeholder="Postal Code (Recipient)"
+                                       id="inpRPostalCode" name="inpRPostalCode">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-1/2">
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">AWB No</label>
+                            <div class="input-group w-full md:w-2/3">
+                                <input type="text" value="" class="form-control" placeholder="AWB No" id="inpAwbNo"
+                                       name="inpAwbNo" disabled>
+                            </div>
+                        </div>
+                        <label class="control-label font-bold"><em>Shipper</em></label>
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">Person Name</label>
+                            <div class="input-group w-full md:w-2/3">
+                                <input type="text" value="" class="form-control" placeholder="Person Name (Shipper)"
+                                       id="inpSPersonName" name="inpSPersonName">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">Company Name</label>
+                            <div class="input-group w-full md:w-2/3">
+                                <input type="text" value="" class="form-control" placeholder="Company Name (Shipper)"
+                                       id="inpSCompanyName" name="inpSCompanyName">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">Phone Number</label>
+                            <div class="input-group w-full md:w-2/3">
+                                <input type="text" value="" class="form-control" placeholder="Phone Number (Shipper)"
+                                       id="inpSPhoneNumber" name="inpSPhoneNumber">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">Email</label>
+                            <div class="input-group w-full md:w-2/3">
+                                <input type="text" value="" class="form-control" placeholder="Email (Shipper)"
+                                       id="inpSEmail" name="inpSEmail">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">
+                                Streetlines (45
+                                character)
+                            </label>
+                            <div class="input-group w-full md:w-2/3">
+                                <textarea type="text" class="form-control" id="inpSAddress" name="inpSAddress"
+                                          placeholder="Address (Shipper)" maxlength="45"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">Country</label>
+                            <div class="input-group w-full md:w-2/3">
+                                <select class="select2" id="inpSCountry" required>
+                                    <option></option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">City</label>
+                            <div class="input-group w-full md:w-2/3">
+                                <input type="text" value="" class="form-control" placeholder="City (Shipper)"
+                                       id="inpSCity" name="inpSCity">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">Postal Code</label>
+                            <div class="input-group w-full md:w-2/3">
+                                <input type="text" value="" class="form-control" placeholder="Postal Code (Shipper)"
+                                       id="inpSPostalCode" name="inpSPostalCode">
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="mt-4 mb-0 separator-border"></div>
+
+                <div class="divtableCl">
+                    <div class="toolbar">
+                        <a class="btn btn-primary linkCreateCipl" data-modal="myModalPlace" data-toggle="modal"
+                           data-target="" href="/EMCS/CreateDhlCiplItem/0" style="display:none;">
+                            <i class="fa fa-plus-circle"></i> Create Cipl
+                        </a>
+                        <button type="button" class="btn btn-primary btnAddCIPL" id="btnAddCIPL" disabled>
+                            <i class="fa fa-plus-circle"></i> Generate Cipl Item
+                        </button>
+                    </div>
+                    <div class="table-responsive table-sticky-header">
+                        <table class="table table-bordered" id="tableShipmentDhlForm"></table>
+                    </div>
+                </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-lg-4 col-xs-4">Person Name</label>
+                                        <div class="input-group col-lg-8 col-xs-8">
+                                            <input type="text" value="" class="form-control" placeholder="Person Name (Shipper)" id="inpSPersonName" name="inpSPersonName">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-lg-4 col-xs-4">Company Name</label>
+                                        <div class="input-group col-lg-8 col-xs-8">
+                                            <input type="text" value="" class="form-control" placeholder="Company Name (Shipper)" id="inpSCompanyName" name="inpSCompanyName">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-lg-4 col-xs-4">Phone Number</label>
+                                        <div class="input-group col-lg-8 col-xs-8">
+                                            <input type="text" value="" class="form-control" placeholder="Phone Number (Shipper)" id="inpSPhoneNumber" name="inpSPhoneNumber">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-lg-4 col-xs-4">Email</label>
+                                        <div class="input-group col-lg-8 col-xs-8">
+                                            <input type="text" value="" class="form-control" placeholder="Email (Shipper)" id="inpSEmail" name="inpSEmail">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-lg-4 col-xs-4">Streetlines (45 character)</label>
+                                        <div class="input-group col-lg-8 col-xs-8">
+                                            <textarea type="text" class="form-control" id="inpSAddress" name="inpSAddress" placeholder="Address (Shipper)" maxlength="45"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-lg-4 col-xs-4">Country</label>
+                                        <div class="input-group col-lg-8 col-xs-8">
+                                            <select class="select2" id="inpSCountry" required>
+                                                <option></option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-lg-4 col-xs-4">City</label>
+                                        <div class="input-group col-lg-8 col-xs-8">
+                                            <input type="text" value="" class="form-control" placeholder="City (Shipper)" id="inpSCity" name="inpSCity">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-lg-4 col-xs-4">Postal Code</label>
+                                        <div class="input-group col-lg-8 col-xs-8">
+                                            <input type="text" value="" class="form-control" placeholder="Postal Code (Shipper)" id="inpSPostalCode" name="inpSPostalCode">
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                <fieldset class="flex flex-wrap lg:!flex-nowrap gap-x-10 p-6">
+                    <div class="lg:w-1/2">
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">Payment Info</label>
+                            <div class="input-group w-full md:w-2/3">
+                                <input type="text" class="form-control text-right" id="inpPaymentInfo"
+                                       name="inpPaymentInfo" placeholder="Payment Info" disabled>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">Currency</label>
+                            <div class="input-group w-full md:w-2/3">
+                                <input type="text" class="form-control text-right" id="inpCurrency" name="inpCurrency"
+                                       placeholder="Currency" disabled>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">Description</label>
+                            <div class="input-group w-full md:w-2/3">
+                                <input type="text" class="form-control text-right" id="inpDescription"
+                                       name="inpDescription" placeholder="Description" disabled>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2">
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">Total Quantity</label>
+                            <div class="input-group w-full md:w-2/3">
+                                <input type="text" class="form-control text-right" id="inpTotalQuantity"
+                                       name="inpTotalQuantity" placeholder="Total Quantity" disabled>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">Total Unit Price</label>
+                            <div class="input-group w-full md:w-2/3">
+                                <input type="text" class="form-control text-right decimal" id="inpTotalUnitPrice"
+                                       name="inpTotalUnitPrice" placeholder="Total Unit Price" disabled>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full md:w-1/3">Total Package / Collies</label>
+                            <div class="input-group w-full md:w-2/3">
+                                <input type="text" class="form-control text-right" id="inpTotalPackage"
+                                       name="inpTotalPackage" placeholder="Total Package / Collies" disabled>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="p-6">
+                    <div class="md:w-full">
+                        <div class="form-group">
+                            <label class="control-label">
+                                Shipment info same as shipper ?
+                                <span class="text-danger">*</span>
+                            </label>
+                            <div class="input-group w-full md:w-1/3">
+                                <div id="div-radio-pic" class="btn-toggle">
+                                    <span class="btn btn-default btn-sm notactive-pic picSameShipper"
+                                          id="picSameShipper" data-toggle="picchange" data-value="L"
+                                          data-active="btn-active" data-notactive-notify="btn-default">
+                                        Same
+                                        As Shipper
+                                    </span>
+                                    <span class="btn btn-default btn-sm notactive-pic picDifferentShipper"
+                                          id="picDifferentShipper" data-toggle="picchange" data-value="D"
+                                          data-active="btn-active" data-notactive-notify="btn-default">Different</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full flex gap-x-10">
+                        <div class="md:w-1/2">
+                            <div class="form-group">
+                                <label class="control-label w-full md:w-1/3">
+                                    Pickup PIC Name <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group w-full md:w-2/3">
+                                    <input type="text" class="form-control required" id="inpPickupPICName"
+                                           name="inpPickupPICName" placeholder="Pickup PIC Name">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label w-full md:w-1/3">
+                                    Pickup Address <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group w-full md:w-2/3">
+                                    <textarea type="text" class="form-control" id="inpPickupAddress"
+                                              name="inpPickupAddress" placeholder="Pickup Address"></textarea>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label w-full md:w-1/3">
+                                    Phone Number PIC <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group w-full md:w-2/3">
+                                    <input type="text" class="form-control required" id="inpPhoneNumberPIC"
+                                           name="inpPhoneNumberPIC" placeholder="Phone Number PIC">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label w-full md:w-1/3">
+                                    Email PIC <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group w-full md:w-2/3">
+                                    <input type="text" class="form-control required" id="inpEmailPIC" name="inpEmailPIC"
+                                           placeholder="Email PIC ">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label w-full md:w-1/3">
+                                    Special Pickup Instruction <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group w-full md:w-2/3">
+                                    <textarea type="text" class="form-control" id="inpSpecialPickupInstruction"
+                                              name="inpSpecialPickupInstruction"
+                                              placeholder="Special Pickup Instruction"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="md:w-1/2">
+                            <div class="form-group">
+                                <label class="control-label w-full md:w-1/3">
+                                    Date / Time Pickup <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group w-full md:w-2/3">
+                                    <input class="form-control date required" id="inpDateTimePickup"
+                                           name="inpDateTimePickup" placeholder="Date / Time Pickup "
+                                           style="background:white;" disabled>
+                                    <div class="input-group-addon calFlightCl">
+                                        <i class="fa fa-calendar" style="color:#FFFFFF;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label w-full md:w-1/3">
+                                    Pickup Location Close Time <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group w-full md:w-2/3">
+                                    @*<input class="form-control date required" id="inpPickupLocationCloseTime"
+                                             name="inpPickupLocationCloseTime" placeholder="Pickup Location Close Time"
+                                             readonly="readonly" style="background:white;">
+                                    <div class="input-group-addon calArrivalCl"
+                                         style="background:#00C0EF;border-color:#00ACD6;">
+                                        <i class="fa fa-calendar" style="color:#FFFFFF;"></i>
+                                    </div>*@
+                                    <input type="text" class="form-control" id="inpPickupLocationCloseTime"
+                                           name="inpPickupLocationCloseTime" placeholder="HH:MM">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label w-full md:w-1/3">Pickup Location</label>
+                                <div class="input-group w-full md:w-2/3">
+                                    <input type="text" class="form-control" id="inpPickupLocation"
+                                           name="inpPickupLocation" placeholder="Pickup Location">
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="md:w-full text-right">
+                        @*<a class="btn btn-warning" id="btnCheckRate" style="min-width:120px;"
+                             onclick="check_rate()"><i class="fa-solid fa-circle-info"></i>&nbsp;Check Rate</a>*@
+                        <button type="button" class="btn btnCheckRate" id="btnCheckRate">
+                            <i class="fa-solid fa-circle-info"></i> Check Rate
+                        </button>
+                    </div>
+                </fieldset>
+
+                <div class="md:w-full" id="RequestRate">
+                </div>
+                <div class="mt-0 mb-0 separator-border"></div>
+                <div class="flex justify-between items-center p-6">
+                    <div>
+                        <a href="~/EMCS/ShipmentDhlList"
+                           class="inline-flex items-center gap-x-2 text-gray-500 hover:text-gray-900">
+                            <i class="fa-solid fa-backward-step"></i><span class="font-medium">Back</span>
+                        </a>
+                    </div>
+                    <div class="flex gap-x-5">
+                        <button class="btn btnSaveShipment" id="btnSaveShipment" value="Draft">
+                            <i class="fa-solid fa-floppy-disk"></i><span class="font-medium">Save as Draft</span>
+                        </button>
+                        <button type="button" class="btn btn-primary btnSubmitShipment" id="btnSubmitShipment"
+                                value="Submit">
+                            <i class="fa-solid fa-paper-plane"></i><span>Submit</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<div id="ModalUpdatePackages" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-lg" id="div-modalUpdatePackages">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Edit Data</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <form id="FormReference">
+                <div class="modal-body">
+                    <div class="flex gap-x-4" id="formeditreference">
+                        <div class="md:w-1/2" id="div-column1">
+                            <div class="form-group flex flex-col hide">
+                                <label class="control-label w-full">Id Packages</label>
+                                <div class="input-group w-full">
+                                    <input type="text" class="form-control" id="IdPackages" name="IdPackages" disabled>
+                                </div>
+                            </div>
+                            <div class="form-group flex flex-col" id="div-PackagesInsured">
+                                <label class="control-label w-full">Insured</label>
+                                <div class="input-group w-full">
+                                    <input type="text" class="form-control decimal" id="PackagesInsured"
+                                           name="PackagesInsured">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="md:w-1/2" id="div-column2">
+                            <div class="form-group flex flex-col" id="div-CustReferences">
+                                <label class="control-label w-full">Customer Reference</label>
+                                <div class="input-group w-full">
+                                    <input type="text" class="form-control" id="CustReferences" name="CustReferences">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary btnUpdatePackages" data-dismiss="modal"
+                            id="btnUpdatePackages" style="min-width:120px;">
+                        <i class="fa fa-pencil"></i> Update
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="myModalPlace" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div id='myModalContent'>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Modal Loader-->
+<div id="myModalLoader" class="modal fade">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body" style="text-align:center;">
+                <strong style="font-size:26px;">Loading </strong>
+                <div class="spinner-grow" role="status">
+                    <span class="sr-only">Loading...</span>
+                </div>
+                <div class="spinner-grow" role="status">
+                    <span class="sr-only">Loading...</span>
+                </div>
+                <div class="spinner-grow" role="status">
+                    <span class="sr-only">Loading...</span>
+                </div>
+                <div class="spinner-grow" role="status">
+                    <span class="sr-only">Loading...</span>
+                </div>
+                <div class="spinner-grow" role="status">
+                    <span class="sr-only">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* @Styles.Render("~/Content/EMCS/SweetAlert/sweetalert2.min.css") *@
+
+<link href="~/Content/POST/bootstrap-table.min.css" rel="stylesheet">
+<script src="~/Scripts/bootstrap-table.min.js"></script>
+
+<script type="text/javascript">
+    var AwbId = "@ViewBag.AwbId";
+</script>
+
+@section scripts
+    {
+    @* @Scripts.Render("~/Content/EMCS/SweetAlert/sweetalert2.min.js") *@
+    @Scripts.Render("~/Scripts.app/EMCS/function.cshtml.js")
+    @Scripts.Render("~/Scripts.app/EMCS/transaction/ShipmentDhlForm.cshtml.js")
+}

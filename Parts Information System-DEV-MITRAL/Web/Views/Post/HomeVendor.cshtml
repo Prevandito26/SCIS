@@ -1,0 +1,345 @@
+@using App.Web
+@{
+    ViewBag.Title = "_Layout";
+    Layout = "~/Views/Post/_Layout.cshtml";
+    int unixTimestamp = (int)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1, 0, 0, 0, 0))).TotalSeconds;
+    string Role = "";
+    Role = User.Identity.GetUserRoles();
+    string baseUrl = "";
+    baseUrl = string.Format("{0}://{1}{2}", Request.Url.Scheme, Request.Url.Authority, Url.Content("~"));
+    var link = baseUrl + "/Content/POST/Manual/Surat Edaran Vendor.pdf";
+    if (Role.Contains("POSTVENDOR"))
+    {
+        ViewBag.TabDefault = ViewBag.TabDefault;
+    }
+    var BaseUrl = ViewBag.BaseUrl;
+    var FullBaseUrl = BaseUrl + "/POST/";
+    var spinnerIcon = @"<svg class='svg-inline--fa fa-spinner fa-w-14 text-white fa-pulse' aria-hidden='true' focusable='false' data-prefix='fa' data-icon='spinner' role='img' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='currentColor' d='M304 48c0 26.51-21.49 48-48 48s-48-21.49-48-48 21.49-48 48-48 48 21.49 48 48zm-48 368c-26.51 0-48 21.49-48 48s21.49 48 48 48 48-21.49 48-48-21.49-48-48-48zm208-208c-26.51 0-48 21.49-48 48s21.49 48 48 48 48-21.49 48-48-21.49-48-48-48zM96 256c0-26.51-21.49-48-48-48S0 229.49 0 256s21.49 48 48 48 48-21.49 48-48zm12.922 99.078c-26.51 0-48 21.49-48 48s21.49 48 48 48 48-21.49 48-48c0-26.509-21.491-48-48-48zm294.156 0c-26.51 0-48 21.49-48 48s21.49 48 48 48 48-21.49 48-48c0-26.509-21.49-48-48-48zM108.922 60.922c-26.51 0-48 21.49-48 48s21.49 48 48 48 48-21.49 48-48-21.491-48-48-48z'></path></svg>";
+
+}
+
+@{ViewBag.Title = "Home Vendor";}
+
+<style type="text/css">
+    .fontbold {
+        font-family: Calibri;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 17px;
+        letter-spacing: 0em;
+        text-align: left;
+    }
+
+    .fontnormal {
+        font-family: Calibri;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 17px;
+        letter-spacing: 0em;
+        text-align: left;
+    }
+
+    .displaymid {
+        position: absolute;
+        top: 40%; /* position the top  edge of the element at the middle of the parent */
+        left: 50%; /* position the left edge of the element at the middle of the parent */
+        transform: translate(-50%, -50%);
+        border: 1px solid #BFBFBF;
+        background-color: white;
+        box-shadow: 1px 1px 2px #aaaaaa;
+    }
+
+    .fonthardcopy {
+        height: 456px;
+        width: 614px;
+        left: 421px;
+        top: 146px;
+        border-radius: 1 px;
+    }
+</style>
+<input type="hidden" id="BaseUrl" name="BaseUrl" value="@(FullBaseUrl)" />
+
+@*<div id="idpopUpHardCopyInvoice1" >
+        <div class="displaymid" style="margin-top: 57px;">
+
+            <div>
+                <div class="modal-body mx-3" >
+                    <div style="margin-top:2px;">
+
+                        <div class="row fontbold" style="font-size : 16px">
+                            <label> Pengiriman Hardcopy Invoice/Invoice asli </label>
+                        </div>
+                        <br />
+                        <div class="row fontnormal">
+                            <label>Dear Bapak/Ibu Rekanan</label>
+                        </div>
+                        <br />
+                        <div class="row fontnormal">
+                            <label>
+                                Dengan ini kami informasikan seluruh Rekanan <b>WAJIB</b> mengisi data/proses pengiriman hardcopy invoice di POST  setelah meng-upload softcopy invoice di POST. Jika hardcopy invoice dan supporting document yang lengkap belum kami terima setelah tanggal 25 setiap bulannya, dan Bapak/Ibu tidak melakukan pengisian data informasi pengiriman invoice di POST, maka pembayaran akan tertunda 2 bulan berikutnya.
+                            </label>
+                        </div>
+                        <br />
+                        <div class="row fontnormal">
+                            <label>Silakan segera di update dan di akses menu/feature <b>“Submit Hardcopy Invoice“</b> yang ada di POST setelah pengiriman hard copy invoice dilakukan : </label>
+                            <br />
+                            <img src="~/Images/hardcopyinvoice.png" />
+                        </div>
+                        <br />
+                        <div class="row fontnormal">
+                            <label>Per 01 February 2022, Bapak / Ibu Rekanan akan menerima email Reminder ke alamat email Perusahaan Bapak/Ibu yang terdaftar di system kami jika Hardcopy invoice belum dikirim dan belum mengupdate informasi “submit hardcopy invoice” di POST.</label>
+                        </div>
+                        <br />
+                        <div class="row fontnormal">
+                            <label>Terima Kasih untuk perhatiannya.</label>
+                        </div>
+                        <br />
+                        <div class="row fontbold" style="font-size : 16px">
+                            <label>PT Trakindo Utama - Supplier & Procurement </label>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3" style="padding-left:50%">
+                            <button class="btn btn-succes" onclick="SavePopUpHardCopy()">Continue</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>*@
+
+@*<div id="idpopUpPPN">
+        <div class="displaymid" style="margin-top: 57px;">
+            <div>
+                <div class="modal-body mx-3">
+                    <div style="margin-top:2px;">
+
+                        <div class="row fontbold" style="font-size : 16px">
+                            <label> Perubahan PPN. </label>
+                        </div>
+                        <br />
+                        <div class="row fontnormal">
+                            <label>
+                                Sehubungan dengan adanya kenaikan tarif Pajak Pertambahan Nilai (PPN) yang dimuat dalam UU HPP terkait perubahan tarif PPN dari 10 % menjadi 11 % yang berlaku mulai 1 April 2022, dengan ini PT Trakindo Utama memberitahukan kepada seluruh Rekanan yang bekerjasama  agar menjalankan proses administrasi sesuai dengan peraturan pajak yang berlaku.
+                            </label>
+                        </div>
+                        <br />
+                        <div class="row fontnormal">
+                            <label>
+                                Untuk itu penerbitan invoice dan Faktur Pajak untuk PT Trakindo Utama agar mengikuti aturan sebagai berikut :
+                            </label>
+                        </div>
+                        <br />
+                        <div class="row fontnormal">
+                            <label>•	Invoice dan Faktur Pajak dengan tanggal dokumen sebelum tanggal 1 April 2022 menggunakan tarif PPN 10% </label>
+                        </div>
+                        <br />
+                        <div class="row fontnormal">
+                            <label>•	Invoice dan Faktur Pajak dengan tanggal dokumen setelah tanggal 1 April 2022 menggunakan tarif PPN 11%</label>
+                        </div>
+                        <br />
+                        <div class="row fontnormal">
+                            <label>•	Tanggal Faktur Pajak mengacu pada tanggal BAST/Surat Jalan di tandatangani PT Trakindo Utama </label>
+                        </div>
+                        <br />
+                        <div class="row fontnormal">
+                            <label>Terima Kasih untuk perhatiannya </label>
+                        </div>
+                        <br />
+                        <div class="row fontbold" style="font-size : 16px">
+                            <label>PT Trakindo Utama – PPH & PPN Mgmt. & Operation  </label>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3" style="padding-left:50%">
+                            <button class="btn btn-succes" onclick="SavePopUpPPN()">Continue</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>*@
+<div id="idpopUpImage">
+        <div class="displaymid" style="margin-top: 100px;">
+
+            <div>
+                @*<button type="button" onclick="SavePopUpHome()" class="btn btn-default" style="float :right">X</button>*@
+
+                <img src="~/Images/display.png" style="width: 100%" />
+                <br />
+                <div class="col-md-3" style="padding-left:40%">
+                    <button class="btn btn-success" onclick="SavePopUpHome()">Continue</button>
+                </div>
+                <br />
+            </div>
+            @*<br />
+            <div class="row">
+                    <div class="col-md-3" style="padding-left:45%">
+                        <button class="btn btn-succes" onclick="SavePopUpHome()">Continue</button>
+                    </div>
+            </div>*@
+        </div>
+    </div>
+
+@*<div id="idpopUp">
+    <div class="displaymid" style="margin-top: 54px;">
+
+        <div>
+            <div class="modal-body mx-3">
+                <div style="margin-top:2px;">
+
+                    <div class="row fontnormal">
+                        <label> Jakarta, 03-Maret-2025 </label>
+                    </div>
+
+                    <div class="row fontnormal">
+                        <label>NO: 058/TAX/FIN-HO/III/2025</label>
+                    </div>
+                    <br />
+                    <div class="row fontnormal">
+                        <label>Perihal: Penerimaan Faktur Pajak</label>
+                    </div>
+                    <br />
+                    <div class="row fontnormal">
+                        <label>
+                            Kepada
+                        </label>
+                    </div>
+                    <div class="row fontnormal">
+                        <label>
+                            Seluruh Rekanan PT TRAKINDO UTAMA
+                        </label>
+                    </div>
+                    <div class="row fontnormal">
+                        <label>
+                            Dengan Hormat,
+                        </label>
+                    </div>
+
+                    <div class="row fontnormal">
+                        <label>
+                            Sehubungan dengan adanya beberapa aturan pajak terbaru, dengan ini Kami informasikan terkait ketentuan
+                        </label>
+                    </div>
+
+                    <div class="row fontnormal">
+                        <label>
+                            Penerimaan Faktur Pajak yang diterbitkan oleh rekanan untuk PT. TRAKINDO UTAMA
+                        </label>
+                        <br />
+                    </div>
+                    <div class="row fontnormal">
+                        <label>
+                            untuk informasi detailnya silakan klik tautan berikut:
+                            <br />
+                            <br />
+                            <a href="@link" target="_blank"><u><b>Surat edaran peraturan penerimaan Faktur Pajak terbaru PT. TRAKINDO UTAMA.</b></u></a>
+                        </label>
+                    </div>
+                    <div class="row fontnormal">
+                        <label>Demikian informasi yang dapat kami sampaikan.</label>
+                    </div>
+                    <div class="row fontnormal">
+                        <label>Terima Kasih</label>
+                    </div>
+                    <br />
+                    <div class="row fontbold" style="font-size : 16px">
+                        <label>PT Trakindo Utama - Supplier & Procurement </label>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3" style="padding-left:50%">
+                            <button class="btn btn-succes" onclick="SavePopUpHome()">Continue</button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>*@
+
+<div id="idhome">
+    <div class="navbar tab fixed-top flex-column navbar-expand container-fluid flex-lg-row bd-navbar" style="margin-top: 54px;">
+        <div class="navbar-nav-scroll">
+            <ul class="navbar-nav bd-navbar-nav flex-row">
+                <li class="nav-item">
+                    <a class="nav-link showTab @((ViewBag.TabDefault == 0) ? "active" : "")" data-content="tabIncoming" href="javascript:void(0);" data-toggle="tab">PO Incoming <span class="badge badge-warning" id="po-incoming-count">@Html.Raw(spinnerIcon)</span></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link showTab @((ViewBag.TabDefault == 1) ? "active" : "")" data-content="tabInprocess" href="javascript:void(0);" data-toggle="tab">PO In-Progress <span class="badge badge-primary" id="po-inprogress-count">@Html.Raw(spinnerIcon)</span></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link showTab @((ViewBag.TabDefault == 2) ? "active" : "")" data-content="tabDone" href="javascript:void(0);" data-toggle="tab">PO Complete <span class="badge badge-success" id="po-complete-count">@Html.Raw(spinnerIcon)</span></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link showTab @((ViewBag.TabDefault == 3) ? "active" : "")" data-content="tabReject" href="javascript:void(0);" data-toggle="tab">PO Reject <span class="badge badge-danger" id="po-reject-count">@Html.Raw(spinnerIcon)</span></a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="row" style="margin-top:110px;">
+        <div class="tab-content" style="width:100%;">
+            <!-- Section Tab First -->
+            @Html.Partial("~/Views/Post/NavSearch.cshtml")
+            <div role="tabpanel" class="tab-pane fade @((ViewBag.TabDefault == 0) ? "show active" : "")" id="tabIncoming" data-tab="0" onclick="clearSearchHeader()">
+                <div style="margin-top:10px;" data-scrollbar>
+                    <table id="table-po" data-classes="table-borderless" class="table table-striped" style="background:white;"></table>
+                    <hr />
+                </div>
+            </div>
+            <!-- Section Tab Second -->
+            <div role="tabpanel" class="tab-pane fade @((ViewBag.TabDefault == 1) ? "show active" : "")" id="tabInprocess" data-tab="1" onclick="clearSearchHeader()">
+                <div style="margin-top:10px;" data-scrollbar>
+                    <table id="table-inprogress" data-classes="table-borderless" class="table table-striped" style="background:white;"></table>
+                    <hr />
+                </div>
+            </div>
+            <!-- Section Tab Third -->
+            <div role="tabpanel" class="tab-pane fade @((ViewBag.TabDefault == 2) ? "show active" : "")" id="tabDone" data-tab="2" onclick="clearSearchHeader()">
+                <div style="margin-top:10px;" data-scrollbar>
+                    <table id="table-done" data-classes="table-borderless" class="table table-striped" style="background:white;"></table>
+                    <hr />
+                </div>
+            </div>
+            <!-- Section Tab Third -->
+            <div role="tabpanel" class="tab-pane fade @((ViewBag.TabDefault == 3) ? "show active" : "")" id="tabReject" data-tab="3" onclick="clearSearchHeader()">
+                <div style="margin-top:10px;" data-scrollbar>
+                    <table id="table-reject" data-classes="table-borderless" class="table table-striped" style="background:white;"></table>
+                    <hr />
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@Html.Partial("~/Views/Post/ModalVendorAccess.cshtml")
+@Html.Partial("~/Views/Post/ModalUploadPO.cshtml")
+@Html.Partial("~/Views/Post/ModalViewInv.cshtml")
+@Html.Partial("~/Views/Post/ModalViewBast.cshtml")
+@Html.Partial("~/Views/Post/ModalComment.cshtml")
+@Html.Partial("~/Views/Post/ModalHistory.cshtml")
+
+@*<link href="https://unpkg.com/bootstrap-table@1.17.1/dist/bootstrap-table.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/bootstrap-table@1.17.1/dist/bootstrap-table.min.js"></script>*@
+<link href="~/Content/POST/bootstrap-table.min.css" rel="stylesheet" />
+<script src="~/Scripts/bootstrap-table.min.js"></script>
+@section scripts{
+    <script src="~/Scripts.app/POST/Custom.js?_id=@(unixTimestamp)"></script>
+    <script>
+        var landingPage = @ViewBag.LandingPage;
+    </script>
+    <script src="~/Scripts.app/POST/VendorHome.js?_id=@(unixTimestamp)"></script>
+    <script src="~/Scripts/tinymce/tinymce.min.js"></script>
+    @*<script src="~/Scripts/tinymce/tiny_mce.js"></script>*@
+    @*<script src="~/Scripts.app/POST/DataVendorHome.js"></script>*@
+    <script src="~/Scripts.app/POST/Comment.js?_id=@(unixTimestamp)"></script>
+
+}

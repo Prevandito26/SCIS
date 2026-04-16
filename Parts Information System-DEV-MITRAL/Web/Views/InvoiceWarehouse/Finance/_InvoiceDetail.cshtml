@@ -1,0 +1,286 @@
+﻿<div id="drawer_invoice_detail-id" class="fixed top-0 right-0 z-60 h-screen overflow-y-auto transition-transform translate-x-full bg-white w-full md:w-4/5 lg:w-3/5" tabindex="-1" aria-labelledby="drawer-right-label">
+    <div class="p-3 md:p-6 pb-0">
+
+        <!-- close -->
+        <div class="flex items-start justify-start mb-2 md:mb-4">
+            <img src="/Images/InvoiceWarehouse/images/icons/close-outline.svg" alt="close outline" class="cursor-pointer hidden md:block" id="document_detail_close-id" onclick="toggleDrawer('drawer_invoice_detail-id')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 16 16" fill="none" class="cursor-pointer md:hidden" onclick="toggleDrawer('drawer_invoice_detail-id')">
+                <path d="M1 15L15 1M1 1L15 15" stroke="#444950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </div>
+        <!-- close -->
+
+        <div class="flex flex-col justify-between gap-4 md:flex-row">
+            <!-- header form -->
+            <div class="flex flex-1 items-center text-center justify-between y-4 md:flex-row gap-3 md:gap-0 flex-row mb-4">
+                <h3 class="flex text-xl md:text-2xl font-medium text-secondary-900">
+                    Detail Invoice Submission
+                </h3>
+                <button type="button" class="flex items-center justify-center w-auto shadow-xs border-gray-300 md:shadow-none text-sm font-medium rounded-lg px-2 py-2 md:px-5 md:py-2.5 text-cloudy-120 bg-white border md:border-[#1A202C] hover:bg-gray-100  whitespace-nowrap" id="history_button-id" >
+                    <span class="hidden md:block">Log History</span>
+                    <img src="~/Images/InvoiceWarehouse/images/icons/history-filled.svg" alt="history filled" class="ms-0 md:ms-2">
+                </button>
+            </div>
+            
+            <!-- header form -->
+        </div>
+
+        <!-- table form -->
+        <div class="mb-7">
+            <div class="relative overflow-x-auto rounded-lg shadow-one">
+                <table class="table-responsive">
+                    <tr>
+                        <th scope="row" class="w-4/12 px-3 py-3 text-sm font-medium border rounded-tl-lg md:px-6 md:py-4 text-gray_2-900 border-cloudy-140 bg-cloudy-30">
+                            Invoice Number
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12">
+                            <div class="flex items-center justify-between">
+                                <span id="invoice_number-detail-id"></span>
+                                <span class="block cursor-pointer" onclick="copyToClipboard('invoice_number-detail-id')">
+                                    <img src="/Images/InvoiceWarehouse/images/icons/copy-paste.svg" alt="copy paste">
+                                </span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="w-4/12 px-3 py-3 text-sm font-medium border  md:px-6 md:py-4 text-secondary-900 border-cloudy-140 bg-cloudy-30">
+                            Document Number
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12 rounded-tr-lg">
+                            <div class="flex items-center justify-between">
+                                <span id="doc_number-detail-id"></span>
+                                <span id="documentId" hidden></span>
+                                <span class="block cursor-pointer" onclick="copyToClipboard('doc_number-detail-id')">
+                                    <img src="/Images/InvoiceWarehouse/images/icons/copy-paste.svg" alt="copy paste">
+                                </span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                            Company Name
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12">
+                            <span id="company_number-detail-id"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                            Transaction Type
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12">
+                            Service
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                            Faktur Pajak Number
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12">
+                            <span id="fakturpajak_number-detail-id"></span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                            Invoice Date
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12">
+                            <span id="invoice_date-detail-id"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                            Contract No
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12">
+                            <span id="contract_number-detail-id"></span>
+                        </td>
+                    </tr>
+                    <tr id="detail_status-id">
+                        <th scope="row" class="px-3 py-2 md:px-6 md:py-2 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                            Status
+                        </th>
+                        <td class="px-3 py-2 md:px-6 md:py-2 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12 whitespace-nowrap">
+                            <div class="flex items-center justify-between" id="status_detail-id">
+                                <div class="flex items-center">
+                                    <div class="flex items-center justify-center rounded-full h-10 w-10 me-3" id="status_detail_icon-id"></div>
+                                    <div class="flex flex-col">
+                                        <span class="text-secondary-900" id="status_detail_name-id"></span>
+                                        <span class="text-gray_2-500 font-normal" id="status_detail_name_file-id"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    @*<tr>
+                        <th scope="row" class="px-3 py-2 md:px-6 md:py-2 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                            GL Account
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12">
+                            <span id="glAccount"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="px-3 py-2 md:px-6 md:py-2 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12 rounded-bl-lg">
+                            Cost Center
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12 rounded-br-lg">
+                            <div class="flex items-center justify-between">
+                                <span id="costCenterId"></span>
+                                <span class="block cursor-pointer" onclick="copyToClipboard('cost-detail-id')">
+                                    <img src="/Images/InvoiceWarehouse/images/icons/copy-paste.svg" alt="copy paste">
+                                </span>
+                            </div>
+                        </td>
+                    </tr>*@
+                </table>
+            </div>
+        </div>
+
+        <div class="mb-7">
+            <div class="relative overflow-x-auto rounded-lg shadow-one">
+                <table class="table-responsive">
+                    <tr>
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12 rounded-tl-lg">
+                            Submitted Date
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12 rounded-tr-lg">
+                            <div class="flex items-center justify-between">
+                                <span id="submit_date-id"></span>
+                                <span class="block cursor-pointer" onclick="copyToClipboard('submit_date-id')">
+                                    <img src="/Images/InvoiceWarehouse/images/icons/copy-paste.svg" alt="copy paste">
+                                </span>
+                            </div>
+                        </td>
+                    </tr>
+                    @*<tr>
+                        <th scope="row" class="px-3 py-2 md:px-6 md:py-2 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                            IO Number
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12">
+                            <span id="ioNumber"></span>
+
+                        </td>
+                    </tr>*@
+                    <tr>
+                        <th scope="row" class="px-3 py-2 md:px-6 md:py-2 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                            Clearing Date
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12">
+                            <span id="clearingDate"></span>
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="px-3 py-2 md:px-6 md:py-2 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12 rounded-bl-lg">
+                            Clearing Number
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12 rounded-br-lg">
+                            <div class="flex items-center justify-between">
+                                <span id="clearingNumber"></span>
+                                <span class="block cursor-pointer" onclick="copyToClipboard('clearing_number-id')">
+                                    <img src="/Images/InvoiceWarehouse/images/icons/copy-paste.svg" alt="copy paste">
+                                </span>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="mb-10">
+            <div class="relative overflow-x-auto rounded-lg shadow-one">
+                <table class="table-responsive">
+                    <thead>
+                        <tr>
+                            <th scope="row" class="w-4/12 px-6 py-4 text-sm font-medium border rounded-tl-lg text-secondary-900 border-cloudy-140 bg-cloudy-30">
+                                Description
+                            </th>
+                            <th scope="row" class="w-8/12 px-6 py-4 text-sm font-medium border text-secondary-900 border-cloudy-140 bg-cloudy-30 whitespace-nowrap">
+                                IO Number
+                            </th>
+                            <th scope="row" class="w-8/12 px-6 py-4 text-sm font-medium border text-secondary-900 border-cloudy-140 bg-cloudy-30 whitespace-nowrap">
+                                Gl Account<span class="text-red-500">*</span>
+                            </th>
+                            <th scope="row" class="w-8/12 px-6 py-4 text-sm font-medium border text-secondary-900 border-cloudy-140 bg-cloudy-30 whitespace-nowrap">
+                                Cost Center<span class="text-red-500">*</span>
+                            </th>
+                            <th scope="row" class="w-1/12 px-6 py-4 text-sm font-medium border text-secondary-900 border-cloudy-140 bg-cloudy-30">
+                                QTY
+                            </th>
+                            <th scope="row" class="w-4/12 px-6 py-4 text-sm font-medium border text-secondary-900 border-cloudy-140 bg-cloudy-30">
+                                Rate
+                            </th>
+                            <th scope="row" class="w-4/12 px-6 py-4 text-sm font-medium border text-secondary-900 border-cloudy-140 bg-cloudy-30 rounded-tr-lg ">
+                                Amount
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-detail-price">
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th scope="row" class="w-4/12 px-6 py-4 text-sm font-medium text-right border  text-secondary-900 border-cloudy-140 bg-cloudy-30" colspan="6">
+                                Total
+                            </th>
+                            <td class="w-8/12 px-6 py-2 text-sm font-medium border text-secondary-900 border-cloudy-140 bg-cloudy-10 whitespace-nowrap">
+                                <span id="totalamount"></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="w-4/12 px-6 py-4 text-sm font-medium text-right border rounded-bl-lg text-secondary-900 border-cloudy-140 bg-cloudy-30" colspan="6">
+                                Total inc. Tax(<span id="taxvalue"></span>%)
+                            </th>
+                            <td class="w-8/12 px-6 py-2 text-sm font-medium border text-secondary-900 border-cloudy-140 bg-cloudy-10 whitespace-nowrap">
+                                <span id="totalamountwithtax"></span>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+        <div class="relative">
+            <!-- heading -->
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-medium text-secondary-900">Supporting Files</h3>
+                <button class="inline-flex items-center justify-center text-sm md:text-base text-secondary-900 cursor-pointer hover:underline">
+                    <img src="/Images/InvoiceWarehouse/images/icons/FileDownloadFilled.svg" class="me-2" alt="FileDownloadFilled">
+                    Download All Files
+                </button>
+            </div>
+            <!-- heading -->
+            <div class="space-y-3" id="table-detail-supporting-files">
+            </div>
+            <div class="block pt-5" id="supporting_files_list-id">
+            <div class="relative overflow-x-auto rounded-lg mb-2">
+                <table class="w-full text-sm text-left rtl:text-right border-separate border-spacing-0">
+                    <thead>
+                        <tr class="bg-cloudy-30">
+                            <th scope="row" class="px-6 py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 w-1 rounded-tl-lg">
+                                No
+                            </th>
+                            <th scope="row" class="px-6 py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 w-6/12">
+                                Filename
+                            </th>
+                            <th scope="row" class="px-6 py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left whitespace-nowra">
+                                Type
+                            </th>
+                            <th scope="row" class="px-6 py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 text-center w-1 whitespace-nowrap">
+                                Action
+                            </th>
+                            <th scope="row" class="px-6 py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left rounded-tr-lg whitespace-nowra">
+                                Decision
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-supporting-files-data"></tbody>
+                </table>
+            </div>
+        </div>
+        </div>
+        <!-- table form -->
+    </div>
+
+</div>

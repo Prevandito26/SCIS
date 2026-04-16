@@ -1,0 +1,1286 @@
+﻿@using App.Web
+@{
+    ViewBag.Title = "DashboardWarehousePIC";
+    Layout = "~/Views/InvoiceWarehouse/Shared/_Layout.cshtml";
+    var userRoles = User.Identity.GetUserRoles();
+}
+
+
+<main class="pt-[8rem] md:pt-[5.25rem]">
+    <!-- Card status -->
+    <section class="bg-white w-full border-b border-secondary-100 py-[19px]">
+        <div class="max-w-screen-2xl mx-auto px-4 py-0 md:px-7">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-none xl:grid-flow-col gap-6">
+                <!-- Card -->
+                <div class="bg-white border-r border-secondary-100">
+                    <div class="flex items-start gap-2 md:gap-3">
+                        <img src="/Images/InvoiceWarehouse/images/icons/time-filled.svg" alt="time filled">
+                        <div class="flex flex-col gap-2 md:gap-3">
+                            <span class="block text-xs text-secondary-500 uppercase md:text-sm">Need Verification</span>
+                            <h1 class="text-[2rem] font-bold t-secondary-900">1</h1>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card -->
+                <div class="bg-white border-r border-secondary-100">
+                    <div class="flex items-start gap-2 md:gap-3">
+                        <img src="/Images/InvoiceWarehouse/images/icons/AccessTimeFilled.svg" alt="AccessTimeFilled">
+                        <div class="flex flex-col gap-2 md:gap-3">
+                            <span class="block text-xs text-secondary-500 uppercase md:text-sm">Waiting for Revision</span>
+                            <h1 class="text-[2rem] font-bold t-secondary-900">0</h1>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card -->
+                <div class="bg-white border-r border-secondary-100">
+                    <div class="flex items-start gap-2 md:gap-3">
+                        <img src="/Images/InvoiceWarehouse/images/icons/AccessTimeFilledApproval.svg" alt="AccessTimeFilled">
+                        <div class="flex flex-col gap-2 md:gap-3">
+                            <span class="block text-xs text-secondary-500 uppercase md:text-sm">Waiting for Approval</span>
+                            <h1 class="text-[2rem] font-bold t-secondary-900">0</h1>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card -->
+                <div class="bg-white border-r border-secondary-100">
+                    <div class="flex items-start gap-2 md:gap-3">
+                        <img src="/Images/InvoiceWarehouse/images/icons/AccessTimeFilledSubmitted.svg" alt="AccessTimeFilled">
+                        <div class="flex flex-col gap-2 md:gap-3">
+                            <span class="block text-xs text-secondary-500 uppercase md:text-sm">Submitted to Finance</span>
+                            <h1 class="text-[2rem] font-bold t-secondary-900">0</h1>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card -->
+                @*<div class="bg-white">
+                    <div class="flex items-start gap-2 md:gap-3">
+                        <img src="/Images/InvoiceWarehouse/images/icons/round-close.svg" alt="round close">
+                        <div class="flex flex-col gap-2 md:gap-3">
+                            <span class="block text-xs text-secondary-500 uppercase md:text-sm">Rejected</span>
+                            <h1 class="text-[2rem] font-bold t-secondary-900">1</h1>
+                        </div>
+                    </div>
+                </div>*@
+            </div>
+        </div>
+    </section>
+    <!-- Card status -->
+    <!-- Table section -->
+    <section class="py-4">
+        <div class="max-w-screen-2xl mx-auto px-4 py-0 md:px-7">
+
+            <!-- Filter table -->
+            <!-- Filter data -->
+            <div class="flex flex-col flex-wrap items-start justify-between pb-1 md:items-center md:flex-row">
+
+                <!-- Filter status -->
+                <div class="flex w-full md:w-auto pb-4 md:pb-0">
+                    <ul class="flex-wrap text-base font-medium tabs hidden md:flex">
+                        <li class="py-1 md:py-4">
+                            <span class="inline-block tab-list active-tab" onclick="openTab(this)">All Documents</span>
+                        </li>
+                        <li class="py-1 md:py-4">
+                            <span class="inline-block tab-list" onclick="openTab(this)">Need Verification</span>
+                        </li>
+                        <li class="py-1 md:py-4">
+                            <span class="inline-block tab-list" onclick="openTab(this)">Waiting for Revision</span>
+                        </li>
+                        <li class="py-1 md:py-4">
+                            <span class="inline-block tab-list" onclick="openTab(this)">Waiting for Approval</span>
+                        </li>
+                        <li class="py-1 md:py-4">
+                            <span class="inline-block tab-list" onclick="openTab(this)">Submitted to Finance</span>
+                        </li>
+                        @*<li class="py-1 md:py-4">
+                            <span class="inline-block tab-list" onclick="openTab(this)">Rejected</span>
+                        </li>*@
+                    </ul>
+
+                    <div class="flex w-full md:hidden">
+                        <select id="status_filter-id" style="width: 100%;" name="short_by" required>
+                            <option value="draft">Draft</option>
+                            <option value="verification">Need Verification</option>
+                            <option value="revision">Waiting for Revision</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- Filter status -->
+
+                <div class="flex justify-between items-center w-full gap-4 pb-5 md:pb-0 md:justify-center md:w-auto md:mb-0">
+                    <!--  Date rate filter -->
+                    <div class="relative flex items-center order-2 md:order-1">
+                        <button class="ring-default p-[10px] border border-gray-300 rounded-lg shadow-xs md:border-none md:rounded-none md:px-0 md:py-4 md:shadow-none" onclick="openDropdown(event, 'filterDateRate-id', 'bottom-end', 'fixed', false)">
+                            <img src="/Images/InvoiceWarehouse/images/icons/filter.svg" class="w-6 h-6" alt="filter">
+                        </button>
+
+                        <!-- Open date rate -->
+                        <div class="relative hidden z-60 px-2 w-full sm::w-[21rem] md:w-[325px] md:px-0" id="filterDateRate-id">
+                            <div class="flex justify-end mb-2 -mt-[45px] md:-mt-10">
+                                <button class="h-[43px] w-[43px] me-[71px] md:me-0 md:h-6 md:w-6 bg-white rounded" onclick="openDropdown(event, 'filterDateRate-id', 'bottom-end', 'fixed')">
+                                    <img src="/Images/InvoiceWarehouse/images/icons/close.svg" class="w-full" alt="filter">
+                                </button>
+                            </div>
+                            <div class="w-full bg-white rounded-lg p-4 overflow-y-auto max-h-[550px]">
+                                <h3 class="text-lg font-medium text-gray_2-900">Filter by</h3>
+
+                                <!-- badges -->
+                                <div class="flex flex-wrap flex-row gap-3 pt-3 badges">
+                                    <label class="warning inline-flex items-center badge badge-warning cursor-pointer font-medium">
+                                        <input type="checkbox" class="hidden" name="status" value="verification" checked onchange="toggleDotVisibility(this)">
+                                        <span class="dot-filter-badge w-1.5 h-1.5 rounded-full me-1.5 bg-warning-500"></span>
+                                        Need Verification
+                                    </label>
+                                    <label class="blue inline-flex items-center badge badge-blue cursor-pointer font-medium">
+                                        <input type="checkbox" class="hidden" name="status" value="waiting_revision" checked onchange="toggleDotVisibility(this)">
+                                        <span class="dot-filter-badge w-1.5 h-1.5 rounded-full me-1.5 bg-blue_2-500"></span>
+                                        Waiting for Revision
+                                    </label>
+                                    <label class="warning inline-flex items-center badge badge-warning cursor-pointer font-medium">
+                                        <input type="checkbox" class="hidden" name="status" value="waiting_approval" checked onchange="toggleDotVisibility(this)">
+                                        <span class="dot-filter-badge w-1.5 h-1.5 rounded-full me-1.5 bg-warning-500"></span>
+                                        Waiting for Approval
+                                    </label>
+                                    <label class="blue inline-flex items-center badge badge-blue cursor-pointer font-medium">
+                                        <input type="checkbox" class="hidden" name="status" value="waiting_approval" checked onchange="toggleDotVisibility(this)">
+                                        <span class="dot-filter-badge w-1.5 h-1.5 rounded-full me-1.5 bg-blue_2-500"></span>
+                                        Submitted to Finance
+                                    </label>
+                                    <label class="error inline-flex items-center badge badge-error cursor-pointer font-medium">
+                                        <input type="checkbox" class="hidden" name="status" value="rejected" checked onchange="toggleDotVisibility(this)">
+                                        <span class="dot-filter-badge w-1.5 h-1.5 rounded-full me-1.5 bg-error-500"></span>
+                                        Rejected
+                                    </label>
+                                </div>
+                                <!-- badges -->
+                                <!-- invoice date -->
+                                <div class="pt-3">
+                                    <h3 class="text-lg font-medium text-gray_2-900">Invoice Date</h3>
+                                    <div class="flex flex-row flex-nowrap pt-3 gap-3">
+                                        <div class="w-full">
+                                            <label for="from" class="label-control-lg">From</label>
+                                            <div class="relative">
+                                                <div class="absolute inset-y-0 right-[10px] flex items-center ps-3.5 pointer-events-none">
+                                                    <img src="/Images/InvoiceWarehouse/images/icons/date-range-filled-gray.svg" alt="date range gray">
+                                                </div>
+                                                <input type="text" id="from" class="form-control datepicker-flatpickr-range" placeholder="00/00">
+                                            </div>
+                                        </div>
+                                        <div class="w-full">
+                                            <label for="to" class="label-control-lg">To</label>
+                                            <div class="relative">
+                                                <div class="absolute inset-y-0 right-[10px] flex items-center ps-3.5 pointer-events-none">
+                                                    <img src="/Images/InvoiceWarehouse/images/icons/date-range-filled-gray.svg" alt="date range gray">
+                                                </div>
+                                                <input type="text" id="to" class="form-control datepicker-flatpickr-range" placeholder="00/00">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- invoice date -->
+                                <!-- rate -->
+                                <div class="pt-3 pb-3">
+                                    <h3 class="text-lg font-medium text-gray_2-900 mb-3">Rate</h3>
+                                    <div>
+                                        <select class="" id="rate_field-id" style="width: 100%;" name="rate" required>
+                                            <option value=""></option>
+                                            <option value="1000000-5000000">Rp 0 - Rp 5.000.000</option>
+                                            <option value="5000000-20000000">Rp 5.000.000 - Rp 20.000.000</option>
+                                            <option value="20000000-100000000">Rp 20.000.000 - Rp 100.000.000</option>
+                                            <option value="100000000-500000000">Rp 100.000.000 - Rp 500.000.000</option>
+                                            <option value="500000000-1000000000">> Rp 500.000.000</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <!-- rate -->
+
+                                <button type="button" class="flex items-center justify-center w-full btn-lg btn-primary"
+                                        onclick="openDropdown(event, 'filterDateRate-id', 'bottom-end', 'fixed')">
+                                    Apply
+                                </button>
+
+                            </div>
+                        </div>
+                        <div class="hidden opacity-25 fixed inset-0 z-30 bg-black" id="filterDateRate-id-backdrop"></div>
+                        <!-- Open date rate -->
+                    </div>
+                    <!--  Date rate filter -->
+                    <!--  Sortby filter -->
+                    <div class="relative flex items-center order-3 md:order-2">
+                        <button class="ring-default p-[10px] border border-gray-300 rounded-lg shadow-xs md:border-none md:rounded-none md:px-0 md:py-4 md:shadow-none" onclick="openDropdown(event, 'filterSortby-id', 'bottom-end', 'fixed', false)">
+                            <img src="/Images/InvoiceWarehouse/images/icons/sort-amount.svg" class="h-6 w-6" alt="search">
+                        </button>
+
+                        <!-- Open sortby -->
+                        <div class="relative hidden z-60 w-64" id="filterSortby-id">
+                            <div class="flex justify-end mb-2 -mt-[45px] md:-mt-10">
+                                <button class="h-[43px] w-[43px] me-[1px] md:me-0 md:h-6 md:w-6 bg-white rounded" onclick="openDropdown(event, 'filterSortby-id', 'bottom-end', 'fixed')">
+                                    <img src="/Images/InvoiceWarehouse/images/icons/close.svg" class="w-full" alt="filter">
+                                </button>
+                            </div>
+                            <div class="w-full bg-white rounded-lg p-4">
+                                <h3 class="text-lg font-medium text-gray_2-900">Sorty by</h3>
+                                <ul class="flex flex-col space-y-1 pt-3 pb-3">
+                                    <li>
+                                        <div class="w-full px-4 py-3 rounded-lg border border-cloudy-0">
+                                            <label class="flex items-center gap-4 cursor-pointer">
+                                                <input type="radio" name="sortby" class="w-5 h-5 border border-gray-300 rounded-full checked:bg-yellow-30 checked:border-[2.5px] checked:border-primary-300" />
+                                                <span class="label-checkbox whitespace-nowrap">Oldest Document</span>
+                                            </label>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="w-full px-4 py-3 rounded-lg border border-cloudy-0">
+                                            <label class="flex items-center gap-4 cursor-pointer">
+                                                <input type="radio" name="sortby" class="w-5 h-5 border border-gray-300 rounded-full checked:bg-yellow-30 checked:border-[2.5px] checked:border-primary-300" />
+                                                <span class="label-checkbox whitespace-nowrap">Status Document</span>
+                                            </label>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="w-full px-4 py-3 rounded-lg border border-cloudy-0">
+                                            <label class="flex items-center gap-4 cursor-pointer">
+                                                <input type="radio" name="sortby" class="w-5 h-5 border border-gray-300 rounded-full checked:bg-yellow-30 checked:border-[2.5px] checked:border-primary-300" />
+                                                <span class="label-checkbox whitespace-nowrap">Lowest Total Amount</span>
+                                            </label>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="w-full px-4 py-3 rounded-lg border border-cloudy-0">
+                                            <label class="flex items-center gap-4 cursor-pointer">
+                                                <input type="radio" name="sortby" class="w-5 h-5 border border-gray-300 rounded-full checked:bg-yellow-30 checked:border-[2.5px] checked:border-primary-300" />
+                                                <span class="label-checkbox whitespace-nowrap">Highest Total Amount</span>
+                                            </label>
+                                        </div>
+                                    </li>
+                                </ul>
+                                <button type="button" class="flex items-center justify-center w-full btn-lg btn-primary"
+                                        onclick="openDropdown(event, 'filterSortby-id', 'bottom-end', 'fixed')">
+                                    Apply
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Open sortby -->
+                    </div>
+                    <!--  Sortby filter -->
+                    <!-- Search filter -->
+                    <div class="flex flex-1 items-start md:flex-auto md:items-center md:order-2">
+                        <div class="block relative w-full md:w-auto md:hidden" id="searchCon-id">
+                            <input type="search" class="form-control-search w-full md:w-[240px]" id="search_input_vendor" placeholder="Search">
+                            <button class="absolute inset-y-0 left-0 md:right-0 md:left-auto flex items-center ps-2 pe-0 md:ps-0 md:pe-2 cursor-pointer" id="searchClose-id" onclick="toggleSearch()">
+                                <img src="/Images/InvoiceWarehouse/images/icons/search.svg" class="w-full" alt="search">
+                            </button>
+                        </div>
+                        <button id="searchIcon-id" onclick="toggleSearch()" class="hidden md:block ring-default">
+                            <img src="/Images/InvoiceWarehouse/images/icons/search.svg" class="w-full" alt="search">
+                        </button>
+                    </div>
+                    <!-- Search filter -->
+
+                </div>
+            </div>
+            <!-- Filter data -->
+            <!-- Filter table -->
+            <div class="relative overflow-x-auto">
+                <!-- Table -->
+                <table id="warehouseTable" class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Action</th>
+                            <th>Status</th>
+                            <th>Last Update</th>
+                            <th>Document No.</th>
+                            <th>Contract No.</th>
+                            <th>Invoice No.</th>
+                            <th>Issued Date</th>
+                            <!-- <th>Transaction Type</th> -->
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1.</td>
+                            <td>
+                                <div class="flex items-center justify-center gap-2">
+                                    <a href="/src/pages/warehouse_pic/invoice_request.html" class="flex items-center justify-center w-6 h-6 rounded shadow-one bg-gray-60 cursor-pointer">
+                                        <img src="/Images/InvoiceWarehouse/images/icons/mdi_edit_white.svg" alt="edit">
+                                    </a>
+                                </div>
+                            </td>
+                            <td class="whitespace-nowrap">
+                                <label class="inline-flex items-center badge badge-warning font-medium">
+                                    <span class="dot-filter-badge w-1.5 h-1.5 rounded-full me-1.5 bg-warning-500"></span>
+                                    Need Verification
+                                </label>
+                            </td>
+                            <td>22/02/2023 1:45PM</td>
+                            <td>DOC-004/010457</td>
+                            <td>ASD/AE/23-2023</td>
+                            <td>VI 231011 - 01/R01</td>
+                            <td>31/08/2023</td>
+                            <!-- <td>Service</td> -->
+                            <td>Rp120.211.553</td>
+                        </tr>
+                        <tr>
+                            <td>2.</td>
+                            <td>
+                                <div class="flex items-center justify-center gap-2">
+                                    <a href="/src/pages/warehouse_pic/invoice_request.html" class="flex items-center justify-center w-6 h-6 rounded shadow-one bg-blue-90 cursor-pointer">
+                                        <img src="/Images/InvoiceWarehouse/images/icons/RemoveRedEyeFilled.svg" alt="eye">
+                                    </a>
+                                </div>
+                            </td>
+                            <td class="whitespace-nowrap">
+                                <label class="inline-flex items-center badge badge-error font-medium">
+                                    <span class="dot-filter-badge w-1.5 h-1.5 rounded-full me-1.5 bg-error-500"></span>
+                                    Rejected
+                                </label>
+                            </td>
+                            <td>22/02/2023 1:45PM</td>
+                            <td>DOC-004/010457</td>
+                            <td>ASD/AE/23-2023</td>
+                            <td>VI 231011 - 01/R01</td>
+                            <td>31/08/2023</td>
+                            <!-- <td>Service</td> -->
+                            <td>Rp120.211.553</td>
+                        </tr>
+                        <tr>
+                            <td>3.</td>
+                            <td>
+                                <div class="flex items-center justify-center gap-2">
+                                    <a href="/src/pages/warehouse_pic/invoice_request.html" class="flex items-center justify-center w-6 h-6 rounded shadow-one bg-blue-90 cursor-pointer">
+                                        <img src="/Images/InvoiceWarehouse/images/icons/RemoveRedEyeFilled.svg" alt="eye">
+                                    </a>
+                                </div>
+                            </td>
+                            <td class="whitespace-nowrap">
+                                <label class="inline-flex items-center badge badge-blue font-medium">
+                                    <span class="dot-filter-badge w-1.5 h-1.5 rounded-full me-1.5 bg-blue_2-500"></span>
+                                    Waiting for Revision
+                                </label>
+                            </td>
+                            <td>22/02/2023 1:45PM</td>
+                            <td>DOC-004/010457</td>
+                            <td>ASD/AE/23-2023</td>
+                            <td>VI 231011 - 01/R01</td>
+                            <td>31/08/2023</td>
+                            <!-- <td>Service</td> -->
+                            <td>Rp120.211.553</td>
+                        </tr>
+                        <tr>
+                            <td>4.</td>
+                            <td>
+                                <div class="flex items-center justify-center gap-2">
+                                    <a href="/src/pages/warehouse_pic/invoice_request.html" class="flex items-center justify-center w-6 h-6 rounded shadow-one bg-blue-90 cursor-pointer">
+                                        <img src="/Images/InvoiceWarehouse/images/icons/RemoveRedEyeFilled.svg" alt="eye">
+                                    </a>
+                                </div>
+                            </td>
+                            <td class="whitespace-nowrap">
+                                <label class="inline-flex items-center badge badge-warning font-medium">
+                                    <span class="dot-filter-badge w-1.5 h-1.5 rounded-full me-1.5 bg-warning-500"></span>
+                                    Waiting for Approval
+                                </label>
+                            </td>
+                            <td>22/02/2023 1:45PM</td>
+                            <td>DOC-004/010457</td>
+                            <td>ASD/AE/23-2023</td>
+                            <td>VI 231011 - 01/R01</td>
+                            <td>31/08/2023</td>
+                            <!-- <td>Service</td> -->
+                            <td>Rp120.211.553</td>
+                        </tr>
+                        <tr>
+                            <td>5.</td>
+                            <td>
+                                <div class="flex items-center justify-center gap-2">
+                                    <a href="/src/pages/warehouse_pic/invoice_request.html" class="flex items-center justify-center w-6 h-6 rounded shadow-one bg-blue-90 cursor-pointer">
+                                        <img src="/Images/InvoiceWarehouse/images/icons/RemoveRedEyeFilled.svg" alt="eye">
+                                    </a>
+                                </div>
+                            </td>
+                            <td class="whitespace-nowrap">
+                                <label class="inline-flex items-center badge badge-blue font-medium">
+                                    <span class="dot-filter-badge w-1.5 h-1.5 rounded-full me-1.5 bg-blue_2-500"></span>
+                                    Submitted to Finance
+                                </label>
+                            </td>
+                            <td>22/02/2023 1:45PM</td>
+                            <td>DOC-004/010457</td>
+                            <td>ASD/AE/23-2023</td>
+                            <td>VI 231011 - 01/R01</td>
+                            <td>31/08/2023</td>
+                            <!-- <td>Service</td> -->
+                            <td>Rp120.211.553</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <!-- Table -->
+            </div>
+        </div>
+    </section>
+    <!-- Filter table -->
+    <!-- Document Detail -->
+    <div id="drawer_document_detail-id" class="fixed top-0 right-0 z-60 h-screen overflow-y-auto transition-transform translate-x-full bg-white w-full md:w-4/5 lg:w-3/5" tabindex="-1" aria-labelledby="drawer-right-label">
+        <div class="p-3 md:p-6 pb-0">
+
+            <!-- close -->
+            <div class="flex items-start justify-start mb-2 md:mb-4">
+                <img src="/Images/InvoiceWarehouse/images/icons/close-outline.svg" alt="close outline" class="cursor-pointer hidden md:block" id="document_detail_close-id" onclick="toggleDrawer('drawer_document_detail-id', 'reject')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 16 16" fill="none" class="cursor-pointer md:hidden" onclick="toggleDrawer('drawer_document_detail-id', 'reject')">
+                    <path d="M1 15L15 1M1 1L15 15" stroke="#444950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+            <!-- close -->
+
+            <div class="flex flex-col justify-between gap-4 md:flex-row">
+                <!-- header form -->
+                <div class="flex flex-1 items-center text-center justify-between y-4 md:flex-row gap-3 md:gap-0 flex-row mb-0 md:mb-4">
+                    <h3 class="flex text-xl md:text-2xl font-medium text-secondary-900">
+                        Invoice Detail
+                    </h3>
+                    <button type="button" class="flex items-center justify-center w-auto shadow-xs border-gray-300 md:shadow-none text-sm font-medium rounded-lg px-2 py-2 md:px-5 md:py-2.5 text-cloudy-120 bg-white border md:border-[#1A202C] hover:bg-gray-100  whitespace-nowrap">
+                        <span class="hidden md:block">Log History</span>
+                        <img src="/Images/InvoiceWarehouse/images/icons/history-filled.svg" alt="history filled" class="ms-0 md:ms-2">
+                    </button>
+                </div>
+                <div class="w-full md:w-auto">
+                    <button type="button" class="flex items-center w-full mb-4 md:mb-0 md:w-auto justify-center text-sm font-semibold rounded-lg px-5 py-2.5 whitespace-nowrap text-cloudy-120 bg-primary-500 border border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-700 hover:bg-primary-700 hover:border-primary-700 disabled:cursor-not-allowed disabled:bg-yellow-20 disabled:text-cloudy-70 disabled:border-yellow-20" id="resubmit_button-id">
+                        Resubmit Document
+                        <img src="/Images/InvoiceWarehouse/images/icons/ph_warning-fill.svg" alt="ph warning" class="ms-2">
+                    </button>
+                </div>
+                <!-- header form -->
+            </div>
+
+            <!-- table form -->
+            <div class="relative overflow-x-auto rounded-lg mb-5">
+                <table class="table-responsive mb-7">
+                    <tr>
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                            Company Name
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12">
+                            PT. Maju Jaya Abadi
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                            Transaction Type
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12">
+                            Service
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                            Invoice Number
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12">
+                            <div class="flex items-center justify-between">
+                                <span id="invoice_number-detail-id">VI 231011 - 01/R01</span>
+                                <span class="block cursor-pointer" onclick="copyToClipboard('invoice_number-detail-id')">
+                                    <img src="/Images/InvoiceWarehouse/images/icons/copy-paste.svg" alt="copy paste">
+                                </span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                            Invoice Date
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12">
+                            24/04/2023
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                            Faktur Pajak Number
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12">
+                            000.000-00.00000000
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                            Contract No
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12">
+                            SN-004
+                        </td>
+                    </tr>
+                    <tr id="detail_lastupdate-id">
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                            Last Update
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12">
+                            22/02/2023 1:45PM
+                        </td>
+                    </tr>
+                    <tr id="detail_status-id">
+                        <th scope="row" class="px-3 py-2 md:px-6 md:py-2 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12 rounded-bl-lg">
+                            Status
+                        </th>
+                        <td class="px-3 py-2 md:px-6 md:py-2 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12 whitespace-nowrap rounded-br-lg">
+                            <div class="flex items-center justify-between" id="status_detail-id">
+                                <div class="flex items-center">
+                                    <div class="flex items-center justify-center rounded-full h-10 w-10 me-3" id="status_detail_icon-id"></div>
+                                    <div class="flex flex-col">
+                                        <span class="text-secondary-900" id="status_detail_name-id"></span>
+                                        <span class="text-gray_2-500 font-normal" id="status_detail_name_file-id"></span>
+                                    </div>
+                                </div>
+                                <button class="hidden flex-shrink-0">
+                                    <img src="/Images/InvoiceWarehouse/images/icons/fi_chevron-right.svg" alt="chevron">
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr id="detail_date-id" class="hidden">
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                            Clearing Date
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12">
+                            Waiting from Finance
+                        </td>
+                    </tr>
+                    <tr id="detail_number-id" class="hidden">
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12 rounded-bl-lg">
+                            Clearing Number
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12 rounded-br-lg">
+                            <div class="flex items-center justify-between">
+                                <span id="clearing_number-detail-id">Waiting from Finance</span>
+                                <span class="block cursor-pointer" onclick="copyToClipboard('clearing_number-detail-id')">
+                                    <img src="/Images/InvoiceWarehouse/images/icons/copy-paste.svg" alt="copy paste">
+                                </span>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="relative overflow-x-auto rounded-lg mb-5">
+                <table class="table-responsive">
+                    <thead>
+                        <tr>
+                            <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-cloudy-30 w-4/12 rounded-tl-lg">
+                                Description
+                            </th>
+                            <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-cloudy-30 w-1/12">
+                                QTY
+                            </th>
+                            <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                                Rate
+                            </th>
+                            <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-cloudy-30 w-4/12 rounded-tr-lg">
+                                Amount
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-cloudy-10 w-8/12">
+                                TEST ABC
+                            </td>
+                            <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-cloudy-10 whitespace-nowrap w-1/12">
+                                20
+                            </td>
+                            <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 text-right border border-cloudy-140 bg-cloudy-10 w-8/12">
+                                Rp1.500.000
+                            </td>
+                            <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 text-right border border-cloudy-140 bg-cloudy-10 w-8/12 whitespace-nowrap">
+                                Rp. 30.000.000
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                    <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 text-right border border-cloudy-140 bg-cloudy-30 w-4/12 rounded-bl-lg" colspan="3">
+                        Total
+                    </th>
+                    <td class="px-6 py-2 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-cloudy-10 w-8/12 rounded-br-lg whitespace-nowrap">
+                        Rp. 30.000.000
+                    </td>
+                    </tfoot>
+                </table>
+            </div>
+            <!-- table form -->
+        </div>
+
+        <div class="p-3 md:p-6 pt-6">
+            <div class="relative">
+                <!-- heading -->
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xl font-medium text-secondary-900">Supporting Files</h3>
+                    <button class="block cursor-pointer" onclick="toggleAccordion(event, 'supporting_files_list-id')">
+                        <img src="/Images/InvoiceWarehouse/images/icons/down-one.svg" alt="down one">
+                    </button>
+                </div>
+                <!-- heading -->
+
+                <div class="block pt-5" id="supporting_files_list-id">
+                    <div class="relative overflow-x-auto rounded-lg mb-2">
+                        <table class="w-full text-sm text-left rtl:text-right border-separate border-spacing-0">
+                            <thead>
+                                <tr class="bg-cloudy-30">
+                                    <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 w-1 rounded-tl-lg">
+                                        No
+                                    </th>
+                                    <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 w-6/12">
+                                        Filename
+                                    </th>
+                                    <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left whitespace-nowra">
+                                        Type
+                                    </th>
+                                    <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 text-center w-1 whitespace-nowrap">
+                                        Action
+                                    </th>
+                                    <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left rounded-tr-lg whitespace-nowra">
+                                        Decision
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-cloudy-10">
+                                        1
+                                    </td>
+                                    <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-cloudy-10 whitespace-nowrap">
+                                        Invoice For Transaction ABXY 2023 Update
+                                    </td>
+                                    <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 text-left border border-cloudy-140 bg-cloudy-10 whitespace-nowrap">
+                                        Invoice
+                                    </td>
+                                    <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 text-right border border-cloudy-140 whitespace-nowrap" id="detail_action1-id">
+                                        <div class="flex items-center justify-center gap-2">
+                                            <div class="flex items-center justify-center w-6 h-6 rounded shadow-one bg-blue-90 cursor-pointer"
+                                                 onclick="toggleModalDialog('modal_preview_pdf-id', 'z-60')">
+                                                <img src="/Images/InvoiceWarehouse/images/icons/RemoveRedEyeFilled.svg" alt="eye">
+                                            </div>
+                                            <div class="flex items-center justify-center w-6 h-6 rounded shadow-one bg-cloudy-90 cursor-pointer"
+                                                 onclick=" toggleSnackbar('snackbar-id', 'download');">
+                                                <img src="/Images/InvoiceWarehouse/images/icons/download.svg" alt="download">
+                                            </div>
+                                            <div class="flex items-center justify-center w-6 h-6 rounded shadow-one bg-orange-90/20">
+                                                <img src="/Images/InvoiceWarehouse/images/icons/wrench.svg" alt="wrench">
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 text-left border border-cloudy-140 bg-cloudy-10 whitespace-nowrap" id="detail_decision1-id">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-sm font-medium inline-flex items-center px-3 py-1 rounded-2xl"></span>
+                                            <div class="hidden flex-shrink-0">
+                                                <img src="/Images/InvoiceWarehouse/images/icons/fi_chevron-right.svg" alt="chevron">
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-cloudy-10 rounded-bl-lg">
+                                        2
+                                    </td>
+                                    <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-cloudy-10 whitespace-nowrap">
+                                        BAST For Transaction ABXY 2023 Update
+                                    </td>
+                                    <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 text-left border border-cloudy-140 bg-cloudy-10 whitespace-nowrap">
+                                        BAST
+                                    </td>
+                                    <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 text-right border border-cloudy-140 whitespace-nowrap" id="detail_action2-id">
+                                        <div class="flex items-center justify-center gap-2">
+                                            <div class="flex items-center justify-center w-6 h-6 rounded shadow-one bg-blue-90 cursor-pointer"
+                                                 onclick="toggleModalDialog('modal_preview_pdf-id', 'z-60')">
+                                                <img src="/Images/InvoiceWarehouse/images/icons/RemoveRedEyeFilled.svg" alt="eye">
+                                            </div>
+                                            <div class="flex items-center justify-center w-6 h-6 rounded shadow-one bg-cloudy-90 cursor-pointer"
+                                                 onclick=" toggleSnackbar('snackbar-id', 'download', 'z-70');">
+                                                <img src="/Images/InvoiceWarehouse/images/icons/download.svg" alt="download">
+                                            </div>
+                                            <div class="flex items-center justify-center w-6 h-6 rounded shadow-one bg-orange-90/20">
+                                                <img src="/Images/InvoiceWarehouse/images/icons/wrench.svg" alt="wrench">
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 text-left border border-cloudy-140 bg-cloudy-10 rounded-br-lg whitespace-nowrap" id="detail_decision2-id">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-sm font-medium inline-flex items-center px-3 py-1 rounded-2xl"></span>
+                                            <div class="hidden flex-shrink-0">
+                                                <img src="/Images/InvoiceWarehouse/images/icons/fi_chevron-right.svg" alt="chevron">
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Document Detail -->
+
+</main>
+
+<!-- snackbar -->
+<div class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-90 justify-center items-start pt-20 px-2 w-full md:px-0 md:inset-0 h-[calc(100%-1rem)] max-h-full" id="snackbar-id">
+    <div class="flex items-center justify-between w-[540px] gap-3 p-4 mb-4 text-sm text-white rounded-xl shadow-light_raised" role="alert" id="bg_snackbar_alert">
+        <p class="flex items-center gap-3">
+            <img src="#" alt="info" class="hidden" id="icon_snackbar_alert">
+            <span id="text_snackbar_alert"></span>
+        </p>
+        <div class="flex-shrink-0">
+            <span class="font-bold">Close in <span class="countdown_snackbar">3</span>s</span>
+        </div>
+    </div>
+</div>
+<!-- snackbar -->
+<!-- modal status -->
+<div id="modal_status-id" tabindex="-1" class="hidden overflow-y-auto overflow-x-hidden fixed z-70 justify-center items-center w-auto inset-0 md:w-full h-[calc(100%-1rem)] max-h-full">
+    <div class="relative p-2 md:p-4 w-full md:max-w-3xl max-h-full">
+        <div class="relative bg-white rounded-lg shadow">
+            <div class="p-4 text-center">
+                <div class="flex items-start justify-between mb-5">
+                    <div class="flex items-center">
+                        <img src="/Images/InvoiceWarehouse/images/icons/note_blue.svg" class="me-3" alt="note icon" id="note_icon-id">
+                        <h3 class="text-base font-semibold text-gray_2-900" id="note_title-id"></h3>
+                    </div>
+                    <button class="focus:ring-primary-500 focus:border-primary-500" onclick="toggleModalDialog('modal_status-id')">
+                        <img src="/Images/InvoiceWarehouse/images/icons/CloseFilled.svg" alt="CloseFilled">
+                    </button>
+                </div>
+                <form id="form_note-id">
+                    <textarea name="note" id="note_text-id" rows="6" class="block form-control mb-4" placeholder="Insert revision explanation here..." oninput="checkInput(event, 'note_btn-id')"></textarea>
+                    <input type="hidden" id="status_value-id" placeholder="...">
+                    <div class="flex justify-end w-full">
+                        <button type="button" class="block btn btn-primary" id="note_btn-id" onclick="submitNote('modal_status-id', 'form_note-id')" disabled>
+                            Save Notes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- modal status -->
+<!-- modal status revise file -->
+<div id="modal_status_revise-id" tabindex="-1" class="hidden overflow-y-auto overflow-x-hidden fixed z-70 justify-center items-center w-auto inset-0 md:w-full h-[calc(100%-1rem)] max-h-full">
+    <div class="relative p-2 md:p-4 w-full md:max-w-3xl max-h-full">
+        <div class="relative bg-white rounded-lg shadow">
+            <div class="p-4 text-center">
+                <div class="flex items-start justify-between mb-5">
+                    <div class="flex items-center">
+                        <img src="/Images/InvoiceWarehouse/images/icons/note_draft.svg" class="me-3" alt="note icon">
+                        <h3 class="text-lg font-medium text-gray_2-900">
+                            Revision Notes
+                        </h3>
+                    </div>
+                    <button class="focus:ring-primary-500 focus:border-primary-500" onclick="toggleModalDialog('modal_status_revise-id')">
+                        <img src="/Images/InvoiceWarehouse/images/icons/CloseFilled.svg" alt="CloseFilled">
+                    </button>
+                </div>
+                <textarea rows="6" class="block p-2.5 mb-2 w-full text-sm text-black rounded border border-secondary-100 focus:ring-primary-500 focus:border-primary-500" placeholder="..." disabled>Upload the most updated files BAST for this invoice, thank you.</textarea>
+                <div class="flex flex-col items-start justify-start gap-3 md:items-center md:justify-between md:flex-row">
+                    <div class="flex items-center">
+                        <button class="flex items-center justify-center w-4 h-4 bg-cloudy-130 rounded-full" onclick="toggle('question_revise-id')">
+                            <img src="/Images/InvoiceWarehouse/images/icons/question-mark-filled.svg" alt="question mark">
+                        </button>
+                        <div class="hidden items-center text-xs text-gray_2-500 gap-1" id="question_revise-id">
+                            <p class="ms-2 pointer-events-none">Need Help? Contact us through</p>
+                            <a href="https://wa.me/" target="_blank" rel="noopener noreferrer">
+                                <img src="/Images/InvoiceWarehouse/images/icons/whatsapp.png" class="w-[14px] h-[14px]" alt="whatsapp">
+                            </a>
+                            <span class="pointer-events-none">or</span>
+                            <a href="mailto:">
+                                <img src="/Images/InvoiceWarehouse/images/icons/MailFilled.svg" alt="mail">
+                            </a>
+                        </div>
+                    </div>
+                    <button type="button" class="block w-full text-cloudy-120 bg-primary-500 hover:bg-primary-700 border border-primary-500 whitespace-nowrap rounded text-sm font-bold px-5 py-2.5 md:w-auto ring-default"
+                            onclick="toggleModalDialog('modal_status_revise-id');toggleModalDialog('modal_status_revise_upload-id', 'z-40', 'static', 'inline');">
+                        Upload Files
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- modal status revise file -->
+<!-- modal status revise upload file -->
+<div id="modal_status_revise_upload-id" tabindex="-1" class="hidden overflow-y-auto overflow-x-hidden fixed z-70 justify-center items-center w-auto inset-0 md:w-full h-[calc(100%-1rem)] max-h-full">
+    <div class="relative p-2 md:p-4 w-full md:max-w-3xl max-h-full">
+        <div class="relative bg-white rounded-lg shadow">
+            <div class="p-4 text-center">
+                <div class="flex items-start justify-between mb-3">
+                    <div class="flex items-center">
+                        <h3 class="text-sm font-medium text-black">
+                            Upload your files here.
+                        </h3>
+                    </div>
+                </div>
+                <div class="flex items-center justify-center w-full mb-3" id="upload_files_revise-id">
+                    <label class="flex flex-col items-center justify-center w-full h-[150px] border border-gray-60 border-dashed rounded-lg cursor-pointer bg-gray_2-100 hover:bg-gray-100 md:h-[192px]"
+                           onclick="handleFileSelect('upload_files_revise_input-id', 'upload_files_revise_btn-id', 'upload_files_revise_table-id', 'upload_files_revise-id')">
+                        <div class="flex flex-col items-center justify-center pt-5 pb-6 ">
+                            <img src="/Images/InvoiceWarehouse/images/icons/dropzone.svg" alt="dropzone" class="mb-2">
+                            <p class="mb-1 text-sm text-gray-500"><span class="font-semibold text-primary-900">Click to upload</span> or drag and drop</p>
+                            <p class="text-xs text-gray-500">Only upload in .PDF or .XLSX</p>
+                        </div>
+                        <input id="upload_files_revise_input-id" type="file" class="hidden" accept=".pdf" />
+                    </label>
+                </div>
+
+                <!-- table upload revise -->
+                <div class="relative overflow-x-auto rounded-lg mb-3 hidden" id="upload_files_revise_table-id">
+                    <table class="w-full text-sm text-left rtl:text-right border-separate border-spacing-0">
+                        <thead>
+                            <tr class="bg-cloudy-30">
+                                <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-center w-1 rounded-tl-lg">
+                                    No
+                                </th>
+                                <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 w-3/12">
+                                    Filename
+                                </th>
+                                <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left whitespace-nowrap">
+                                    Upload Time
+                                </th>
+                                <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left whitespace-nowrap">
+                                    Action
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-cloudy-10 text-center w-1 rounded-bl-lg">
+                                    1
+                                </td>
+                                <td class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-cloudy-10 whitespace-nowrap">
+                                    Invoice For Transaction ABXY 2023 Update
+                                </td>
+                                <td class="px-3 py-3 text-sm text-secondary-900 border border-cloudy-140 bg-cloudy-10 whitespace-nowrap">
+                                    24/02/2023 - 15:00:00
+                                </td>
+                                <td class="px-3 py-3 text-sm font-medium text-secondary-900 text-left border border-cloudy-140 bg-cloudy-10 rounded-br-lg whitespace-nowrap">
+                                    <div class="flex items-center justify-start gap-2">
+                                        <div class="flex items-center justify-center w-6 h-6 rounded shadow-one bg-blue-90 cursor-pointer">
+                                            <img src="/Images/InvoiceWarehouse/images/icons/RemoveRedEyeFilled.svg" alt="eye">
+                                        </div>
+                                        <div class="flex items-center justify-center w-6 h-6 rounded shadow-one bg-red-90 cursor-pointer"
+                                             onclick="handleDeleteFile('upload_files_revise_input-id', 'upload_files_revise_btn-id', 'upload_files_revise_table-id', 'upload_files_revise-id')">
+                                            <img src="/Images/InvoiceWarehouse/images/icons/material-symbols_delete.svg" alt="delete">
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- table upload revise -->
+
+                <button type="button" class="block w-full text-cloudy-120 bg-primary-500 hover:bg-primary-700 border border-primary-500 whitespace-nowrap rounded text-sm font-medium px-5 py-2.5 ring-default disabled:cursor-not-allowed disabled:bg-yellow-20 disabled:text-cloudy-70 disabled:border-yellow-20"
+                        id="upload_files_revise_btn-id" disabled>
+                    Submit Files
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- modal status revise upload file -->
+<!-- modal status revise hardcopy -->
+<div id="modal_status_hardcopy-id" tabindex="-1" class="hidden overflow-y-auto overflow-x-hidden fixed z-70 justify-center items-center w-auto inset-0 md:w-full h-[calc(100%-1rem)] max-h-full">
+    z-70
+    <div class="relative p-2 md:p-4 w-full md:max-w-3xl max-h-full">
+        <div class="relative bg-white rounded-lg shadow">
+            <!-- header -->
+            <div class="flex items-center p-2 h-16 md:p-4" style="background-image: url('/Images/InvoiceWarehouse/images/bg/BG Oren.png'); background-size: cover;">
+                <button onclick="toggleModalDialog('modal_status_hardcopy-id')">
+                    <img src="/Images/InvoiceWarehouse/images/icons/heroicons-outline_x.svg" class="w-5 md:w-auto" alt="outline x">
+                </button>
+                <div class="flex justify-center w-full">
+                    <h2 class="text-md md:text-xl font-medium text-secondary-900">Hard Copy Documents Submission Form</h2>
+                </div>
+            </div>
+            <!-- header -->
+            <!-- content -->
+            <div class="text-base font-medium">
+                <div class="flex tabs">
+                    <button class="tab-list-2 active-tab-2" onclick="openTabContent('expedition-id', this)">Send via Expedition</button>
+                    <button class="tab-list-2" onclick="openTabContent('courier-id', this)">Send via Self-Courier</button>
+                </div>
+            </div>
+
+            <div class="px-3 py-2 md:px-6 md:py-4">
+                <div class="flex items-start justify-start p-3 rounded-lg text-cloudy-110 bg-warning_bg_general border border-warning_b_general gap-3 mb-5">
+                    <img src="/Images/InvoiceWarehouse/images/icons/warning-orange.svg" alt="warning orange">
+                    <div class="flex flex-col">
+                        <span class="block text-sm font-bold">Please fill out this form after you send the hard copy documents!</span>
+                        <span class="block text-xs">Send your hard copy documents to Trakindo HO. More information <span class="underline cursor-pointer">click here</span></span>
+                    </div>
+                </div>
+
+                <div id="expedition-id" class="tab-content">
+                    <form id="form_expedition-id" onsubmit="event.preventDefault();">
+                        <div class="mb-1">
+                            <div class="grid md:grid-cols-2 md:gap-6">
+                                <div class="mb-5">
+                                    <label for="awb_number" class="label-control">Enter AWB Number<span class="text-red-500">*</span></label>
+                                    <input type="text" id="awb_number" class="form-control form-rounded" placeholder="AWB Number Here" required>
+                                </div>
+                                <div class="mb-5">
+                                    <label for="recipent_name" class="label-control">Enter Recipent Name<span class="text-red-500">*</span></label>
+                                    <input type="text" id="recipent_name" class="form-control form-rounded" placeholder="Aldo Farado" required>
+                                </div>
+                            </div>
+                            <div class="grid md:grid-cols-2 md:gap-6">
+                                <div class="mb-5">
+                                    <label for="expedition_service-id" class="label-control">Expedition Service<span class="text-red-500">*</span></label>
+                                    <select id="expedition_select-id" style="width: 100%;" name="state" required>
+                                        <option value=""></option>
+                                        <option value="jnt" data-image="/Images/InvoiceWarehouse/images/jnt.png">JNTs</option>
+                                        <option value="post" data-image="/Images/InvoiceWarehouse/images/post.png">Kantor Pos</option>
+                                        <option value="jnt" data-image="/Images/InvoiceWarehouse/images/jnt.png">JNT</option>
+                                        <option value="jne" data-image="/Images/InvoiceWarehouse/images/jne.png">JNE</option>
+                                        <option value="jne" data-image="/Images/InvoiceWarehouse/images/jne.png">JNE</option>
+                                        <option value="jne" data-image="/Images/InvoiceWarehouse/images/jne.png">JNE</option>
+                                        <option value="jne" data-image="/Images/InvoiceWarehouse/images/jne.png">JNE</option>
+                                    </select>
+                                </div>
+                                <div class="mb-5">
+                                    <label for="delivery_date" class="label-control">Delivery Date<span class="text-red-500">*</span></label>
+                                    <input type="text" id="delivery_date" class="form-control form-rounded datepicker-flatpickr-custom" placeholder="Select Date">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="block text-sm font-medium text-black mb-2">Invoices Sent</h3>
+                            <div class="relative overflow-x-auto rounded-lg shadow-one mb-4">
+                                <table class="table-responsive">
+                                    <thead>
+                                        <tr class="bg-cloudy-30">
+                                            <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 w-1 rounded-tl-lg">
+                                                No
+                                            </th>
+                                            <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 w-4/12">
+                                                Invoice Number
+                                            </th>
+                                            <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left">
+                                                Invoice Date
+                                            </th>
+                                            <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left">
+                                                Document Number
+                                            </th>
+                                            <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left">
+                                                Amount
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 rounded-bl-lg">
+                                                1
+                                            </td>
+                                            <td class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 whitespace-nowrap">
+                                                009.23.33077279
+                                            </td>
+                                            <td class="px-3 py-3 text-sm font-medium text-secondary-900 text-left border border-cloudy-140">
+                                                24/03/2023
+                                            </td>
+                                            <td class="px-3 py-3 text-sm font-medium text-secondary-900 text-left border border-cloudy-140">
+                                                POST/20230/1
+                                            </td>
+                                            <td class="px-3 py-3 text-sm font-medium text-secondary-900 text-left border border-cloudy-140 whitespace-nowrap rounded-br-lg">
+                                                Rp. 720.000
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="flex items-start flex-col-reverse md:items-center md:flex-row gap-4 mb-5">
+                                <button type="button" class="flex items-center justify-start btn-sm btn-default font-semibold"
+                                        onclick="toggleModalDialog('modal_choose_invoice-id', 'z-50', 'static', 'inline');">
+                                    <img src="/Images/InvoiceWarehouse/images/icons/add-doc.svg" alt="add doc" class="me-2">
+                                    Choose Invoice(s)
+                                </button>
+                                <p class="text-sm text-secondary-900 italic">Sending more than 1 Invoice’s Hard Copy? Add it here as well</p>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <button>
+                                        <img src="/Images/InvoiceWarehouse/images/icons/question-mark-filled.svg" alt="question mark">
+                                    </button>
+                                    <span class="text-sm text-gray_2-500 ms-2 cursor-pointer underline" onclick="toggleModalDialog('modal_q_send_doc-id', 'z-50', 'static', 'inline');">How to Send? Read more.</span>
+                                </div>
+                                <button type="submit" class="flex items-center btn-lg btn-primary btn-p-lg"
+                                        onclick="handleSubmitHardcopy(this, 'form_expedition-id')">
+                                    Submit
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="courier-id" class="tab-content hidden">
+                    <form id="form_self_courier-id" onsubmit="event.preventDefault();">
+                        <div class="mb-1">
+                            <div class="grid md:grid-cols-2 md:gap-6">
+                                <div class="mb-5">
+                                    <label for="courier_name" class="label-control">Enter Courier Name<span class="text-red-500">*</span></label>
+                                    <input type="text" id="courier_name" class="form-control form-rounded" placeholder="Courier name" required>
+                                </div>
+                                <div class="mb-5">
+                                    <label for="recipent_name_c" class="label-control">Enter Recipent Name<span class="text-red-500">*</span></label>
+                                    <input type="text" id="recipent_name_c" class="form-control form-rounded" placeholder="Aldo Farado" required>
+                                </div>
+                            </div>
+                            <div class="grid md:grid-cols-2 md:gap-6">
+                                <div>
+                                </div>
+                                <div class="mb-5">
+                                    <label for="delivery_date_c" class="label-control">Delivery Date<span class="text-red-500">*</span></label>
+                                    <input type="text" id="delivery_date_c" class="form-control form-rounded datepicker-flatpickr-custom" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="block text-sm font-medium text-black mb-2">Invoices Sent</h3>
+                            <div class="relative overflow-x-auto rounded-lg shadow-one mb-4">
+                                <table class="table-responsive">
+                                    <thead>
+                                        <tr class="bg-cloudy-30">
+                                            <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 w-1 rounded-tl-lg">
+                                                No
+                                            </th>
+                                            <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 w-4/12">
+                                                Invoice Number
+                                            </th>
+                                            <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left">
+                                                Invoice Date
+                                            </th>
+                                            <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left">
+                                                Document Number
+                                            </th>
+                                            <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left">
+                                                Amount
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 rounded-bl-lg">
+                                                1
+                                            </td>
+                                            <td class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 whitespace-nowrap">
+                                                009.23.33077279
+                                            </td>
+                                            <td class="px-3 py-3 text-sm font-medium text-secondary-900 text-left border border-cloudy-140">
+                                                24/03/2023
+                                            </td>
+                                            <td class="px-3 py-3 text-sm font-medium text-secondary-900 text-left border border-cloudy-140">
+                                                POST/20230/1
+                                            </td>
+                                            <td class="px-3 py-3 text-sm font-medium text-secondary-900 text-left border border-cloudy-140 whitespace-nowrap rounded-br-lg">
+                                                Rp. 720.000
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="flex items-start flex-col-reverse md:items-center md:flex-row gap-4 mb-5">
+                                <button type="button" class="flex items-center justify-start btn-sm btn-default font-semibold"
+                                        onclick="toggleModalDialog('modal_choose_invoice-id', 'z-50', 'static', 'inline');">
+                                    <img src="/Images/InvoiceWarehouse/images/icons/add-doc.svg" alt="add doc" class="me-2">
+                                    Choose Invoice(s)
+                                </button>
+                                <p class="text-sm text-secondary-900 italic">Sending more than 1 Invoice’s Hard Copy? Add it here as well</p>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <button>
+                                        <img src="/Images/InvoiceWarehouse/images/icons/question-mark-filled.svg" alt="question mark">
+                                    </button>
+                                    <span class="text-sm text-gray_2-500 ms-2 cursor-pointer underline" onclick="toggleModalDialog('modal_q_send_doc-id', 'z-50', 'static', 'inline');">How to Send? Read more.</span>
+                                </div>
+                                <button type="submit" class="flex items-center btn-lg btn-primary btn-p-lg"
+                                        onclick="handleSubmitHardcopy(this, 'form_self_courier-id')">
+                                    Submit
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+            <!-- content -->
+        </div>
+    </div>
+</div>
+<!-- modal status revise hardcopy -->
+<!-- modal q send document -->
+<div id="modal_q_send_doc-id" tabindex="-1" class="hidden overflow-y-auto overflow-x-hidden fixed z-80 justify-center items-center w-auto inset-0 md:w-full h-[calc(100%-1rem)] max-h-full">
+    <div class="relative p-4 md:p-10 w-full md:max-w-3xl max-h-full">
+        <div class="relative bg-white rounded-lg shadow">
+            <!-- header -->
+            <div class="flex items-center p-2 h-16 md:p-4" style="background-image: url('/Images/InvoiceWarehouse/images/bg/BG Oren.png'); background-size: cover;">
+                <button onclick="toggleModalDialog('modal_q_send_doc-id', 'z-50', 'static', 'inline')">
+                    <img src="/Images/InvoiceWarehouse/images/icons/heroicons-outline_x.svg" alt="outline x">
+                </button>
+                <div class="flex justify-center w-full">
+                    <h2 class="text-md md:text-xl font-medium text-secondary-900">How to Send Hard Copy Documents</h2>
+                </div>
+            </div>
+            <!-- header -->
+            <!-- content -->
+            <div class="px-3 pb-2 md:px-5 md:pb-4">
+                <div class="bg-cloudy-10 p-2 max-h-96 custom-scrollbar overflow-auto mb-5">
+                    <p>
+                        Mohon dapat mengirimkan berkas tagihan yang sudah disubmit di T-POP maksimal tanggal 25 bulan berjalan.
+                    </p>
+                    <p>
+                        Jika tanggal 25 jatuh pada hari libur atau Sabtu-Minggu, maka berkas tagihan dilterima pada hari kerja sebelumnya
+                    </p>
+                    <p>--</p>
+                    <p>Please send the hard copy invoice which has been submitted in T-POP maximum on the 25 of the current month.</p>
+                    <p>If the 25th falls on a holiday or Saturday-Sunday, hard copy invoice must be received on the previous working day</p>
+                </div>
+                <div class="flex items-center justify-center mb-1">
+                    <button class="flex items-center justify-center w-4 h-4 bg-cloudy-130 rounded-full">
+                        <img src="/Images/InvoiceWarehouse/images/icons/question-mark-filled.svg" alt="question mark">
+                    </button>
+                    <div class="flex items-center text-sm text-gray_2-500 gap-1">
+                        <p class="ms-2 pointer-events-none"><span class="font-medium">Need Help?</span> Contact us through</p>
+                        <a href="https://wa.me/" target="_blank" rel="noopener noreferrer">
+                            <img src="/Images/InvoiceWarehouse/images/icons/whatsapp-fill.svg" class="" alt="whatsapp fill">
+                        </a>
+                        <span class="pointer-events-none">or</span>
+                        <a href="mailto:">
+                            <img src="/Images/InvoiceWarehouse/images/icons/MailFilled.svg" alt="mail">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- content -->
+        </div>
+    </div>
+</div>
+<!-- modal q send document -->
+<!-- modal choose invoice -->
+<div id="modal_choose_invoice-id" tabindex="-1" class="hidden overflow-y-auto overflow-x-hidden fixed z-80 justify-center items-center w-auto inset-0 md:w-full h-[calc(100%-1rem)] max-h-full">
+    <div class="relative p-4 md:p-10 w-full md:max-w-3xl max-h-full">
+
+        <!-- header -->
+        <div class="flex items-center justify-end mb-1.5">
+            <button class="w-6 h-6 rounded bg-white p-0.5" onclick="toggleModalDialog('modal_choose_invoice-id', 'z-50', 'static', 'inline')">
+                <img src="/Images/InvoiceWarehouse/images/icons/heroicons-outline_x.svg" alt="outline x">
+            </button>
+        </div>
+        <!-- header -->
+
+        <div class="relative bg-white rounded-lg shadow">
+            <!-- content -->
+            <div class="px-3 py-2 md:px-5 md:py-4">
+                <div class="relative overflow-auto rounded-lg shadow-one mb-4">
+                    <table class="table-responsive">
+                        <thead>
+                            <tr class="bg-cloudy-30">
+                                <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-center rounded-tl-lg">
+                                    Select
+                                </th>
+                                <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 w-4/12">
+                                    Invoice Number
+                                </th>
+                                <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left">
+                                    Invoice Date
+                                </th>
+                                <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left">
+                                    Document Number
+                                </th>
+                                <th scope="row" class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left rounded-tr-lg">
+                                    Amount
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-cloudy-20 hover:bg-cloudy-20">
+                                <td class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140">
+                                    <label class="flex items-center justify-center">
+                                        <input type="checkbox" class="custom-checkbox" disabled checked />
+                                    </label>
+                                </td>
+                                <td class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 whitespace-nowrap">
+                                    009.23.33077279
+                                </td>
+                                <td class="px-3 py-3 text-sm font-medium text-secondary-900 text-left border border-cloudy-140">
+                                    24/03/2023
+                                </td>
+                                <td class="px-3 py-3 text-sm font-medium text-secondary-900 text-left border border-cloudy-140">
+                                    POST/20230/1
+                                </td>
+                                <td class="px-3 py-3 text-sm font-medium text-secondary-900 text-left border border-cloudy-140 whitespace-nowrap">
+                                    Rp. 720.000
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-cloudy-20">
+                                <td class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140">
+                                    <label class="flex items-center justify-center">
+                                        <input type="checkbox" class="custom-checkbox" checked />
+                                    </label>
+                                </td>
+                                <td class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 whitespace-nowrap">
+                                    009.23.33077279
+                                </td>
+                                <td class="px-3 py-3 text-sm font-medium text-secondary-900 text-left border border-cloudy-140">
+                                    24/03/2023
+                                </td>
+                                <td class="px-3 py-3 text-sm font-medium text-secondary-900 text-left border border-cloudy-140">
+                                    POST/20230/1
+                                </td>
+                                <td class="px-3 py-3 text-sm font-medium text-secondary-900 text-left border border-cloudy-140 whitespace-nowrap">
+                                    Rp. 720.000
+                                </td>
+                            </tr>
+
+                            <tr class="hover:bg-cloudy-20">
+                                <td class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 rounded-bl-lg">
+                                    <label class="flex items-center justify-center">
+                                        <input type="checkbox" class="custom-checkbox" />
+                                    </label>
+                                </td>
+                                <td class="px-3 py-3 text-sm font-medium text-secondary-900 border border-cloudy-140 whitespace-nowrap">
+                                    009.23.33077279
+                                </td>
+                                <td class="px-3 py-3 text-sm font-medium text-secondary-900 text-left border border-cloudy-140">
+                                    24/03/2023
+                                </td>
+                                <td class="px-3 py-3 text-sm font-medium text-secondary-900 text-left border border-cloudy-140">
+                                    POST/20230/1
+                                </td>
+                                <td class="px-3 py-3 text-sm font-medium text-secondary-900 text-left border border-cloudy-140 whitespace-nowrap rounded-br-lg">
+                                    Rp. 720.000
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center text-sm font-medium">
+                        <span class="text-cloudy-80"><span class="text-cloudy-130" id="invoice_selected-id">1</span> Invoices(s) Selected</span>
+                    </div>
+                    <button type="submit" class="flex items-center btn-lg btn-primary btn-p-lg"
+                            onclick="toggleModalDialog('modal_choose_invoice-id', 'z-50', 'static', 'inline')">
+                        Select Invoices
+                    </button>
+                </div>
+
+            </div>
+            <!-- content -->
+        </div>
+    </div>
+</div>
+<!-- modal choose invoice -->
+
+<script src="~/Scripts/InvoiceWarehouse/js/jquery-3.7.1.min.js"></script>
+<script src="~/Scripts/InvoiceWarehouse/js/WarehousePic/Dashboard.InvoiceRequest.Index.js"></script>
+<script></script>

@@ -1,0 +1,569 @@
+﻿/** Custom Scrollbar START */
+/* div {
+    scrollbar-width: thin !important;
+}
+
+div::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+} */
+
+/* width */
+::-webkit-scrollbar {
+    width: 10px !important;
+}
+ 
+/* Track */
+::-webkit-scrollbar-track {
+    background: #d1d1d1 !important;
+}
+ 
+/* Handle */
+::-webkit-scrollbar-thumb {
+    background: #777 !important;
+    border-radius: 5px !important;
+}
+ 
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+    background: #555 !important;
+}
+/** Custom Scrollbar END */
+
+/** Custom Datatable START */
+ul.pagination .page-item .page-link {
+    border: none;
+    background-color: #F8F8F8;
+}
+
+ul.pagination .page-item .page-link:hover {
+    transform: scale(1.2);
+    font-size: 15px;
+    font-weight: 800;
+    background-color: #DDDDDD;
+    color: white;
+}
+
+.dark ul.pagination .page-item:not(.active):not(.page-pre):not(.page-next) .page-link {
+    background-color: #808080;
+    color: white;
+}
+
+.dark ul.pagination .page-item .page-link:hover {
+    background-color: #DDDDDD;
+}
+
+ul.pagination .page-pre {
+    font-size: 13px;
+    margin-right: 10px;
+}
+
+ul.pagination .page-next {
+    font-size: 13px;
+    margin-left: 10px;
+}
+
+ul.pagination .page-pre .page-link, ul.pagination .page-next .page-link {
+    background-color: transparent;
+}
+
+/** Custom Datatable END */
+
+/** Tooltip START */
+.with-tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.with-tooltip[tooltip-data]:hover:after {
+    content: attr(tooltip-data);
+    background-color: white;
+    position: absolute;
+    top: -150%;
+    left: 0%;
+    color: black;
+    padding: 5px 15px;
+    border-radius: 20px;
+    width: auto;
+    text-align: center;
+    opacity: 80%;
+    z-index: 999;
+    font-size: 14px;
+}
+/** Tooltip END */
+
+/** Custom Sweetalert2 START */
+.swal2-container {
+    backdrop-filter: blur(2.5px);
+}
+
+.swal2-popup {
+    font-family: "Roboto";
+    border-radius: 24px;
+    background-color: #E0E0E0;
+    box-shadow: 15px 15px 10px rgba(0 0 0 / 0.3);
+    padding-top: 57px;
+    min-width: 400px;
+}
+
+.dark .swal2-container .swal2-popup {
+    box-shadow: 15px 15px 10px rgba(255 255 255 / 0.3);
+}
+
+.swal2-popup.swal2-textarea {
+    font-family: "Roboto";
+    border-radius: 24px;
+    background-color: #E0E0E0;
+    box-shadow: 15px 15px 10px rgba(0 0 0 / 0.3);
+    padding-top: 57px;
+    min-width: 525px;
+    height: auto;
+}
+
+.swal2-html-container {
+    background-color: #ffffff;
+    /* padding: 20px; */
+    margin: 0;
+    border-radius: 20px;
+}
+
+div:where(.swal2-container) .swal2-html-container {
+    margin: 1em 1.3em 0em;
+}
+
+.swal2-icon {
+    border-color: #ffffff !important;
+    border: 5px solid #ffffff !important;
+    color: #ffffff !important;
+    border-radius: 50%;
+    transform: translateY(-50%) translateX(7%) !important;
+    padding: 10px !important;
+    position: absolute;
+    top: -10%;
+    left: 35%;
+}
+
+.swal2-icon.swal2-question {
+    background: #f2bf11 !important;
+}
+
+.swal2-icon.swal2-error {
+    background: #ff5050 !important;
+}
+
+.swal2-icon.swal2-info {
+    background: #59b1f0 !important;
+}
+
+.swal2-icon.swal2-warning {
+    background: #92d050 !important;
+}
+
+.swal2-icon.swal2-submit {
+    background: #7f7f7f !important;
+}
+
+.swal2-icon .swal2-icon-content {
+    font-size: 3.5rem;
+}
+
+.swal2-icon.swal2-question:not(.swal2-submit) .swal2-icon-content {
+    font-family: sans-serif;
+    font-size: 60pt;
+    z-index: 999;
+}
+
+.swal2-icon.swal2-submit .swal2-icon-content {
+    margin-left: -7px;
+    margin-top: -2px;
+}
+
+.swal2-html-container-inside {
+    margin: 60px 20px 55px;
+}
+
+.swal2-html-container-inside h3 {
+    margin: 0 0 10px 0;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+div:where(.swal2-icon).swal2-error [class^=swal2-x-mark-line] {
+    background-color: #fffff;
+    border-radius: 2em;
+    height: 0.5em;
+}
+
+div:where(.swal2-icon).swal2-error [class^=swal2-x-mark-line][class$=right] {
+    right: 0.6025em;
+}
+
+div:where(.swal2-icon).swal2-error [class^=swal2-x-mark-line] [class$=left] {
+    left: 0.6025em;
+}
+
+
+textarea#swal2-textarea {
+    background: white;
+    color: #555555 !important;
+    border-radius: 20px;
+    border-color: #ddd !important;;
+    width: 470px;
+    height: 150px;
+    margin-left: 17px;
+    margin-bottom: 0px;
+    resize: none;
+    scrollbar-width: thin;
+    scrollbar-gutter: both-edges; 
+}
+
+textarea#swal2-textarea::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+textarea#swal2-textarea {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+textarea#swal2-textarea ~ div.swal2-actions {
+    margin-top: 5px;
+}
+
+.swal2-popup.swal2-textarea div.swal2-icon {
+    background: #4f9bad;
+    transform: translateY(-50%) translateX(20%) !important;
+}
+
+.swal2-actions {
+    display: flex;
+    justify-content: center;
+    padding-top: 5px;
+    gap: 50px; /* This will create a gap of 40px between the buttons */
+}
+
+.swal2-popup:not(.swal2-textarea) .swal2-actions {
+    margin-bottom: -10px;
+}
+
+.swal2-confirm {
+    /*background-color: #ffc107;*/
+    color: #ffffff !important;
+    border: 0;
+    border-radius: 20px !important;
+    font-size: 16px;
+    /* padding: 10px 34px; */
+    /* margin-left: 20px; */
+    font-weight: bold;
+    width: 120px;
+}
+
+.swal2-cancel {
+    background-color: #d33;
+    color: #ffffff !important;
+    border: 0;
+    border-radius: 20px !important;
+    font-size: 16px;
+    padding: 10px 34px;
+    /* margin-right: 20px; */
+    font-weight: bold;
+    width: 120px;
+}
+/** Custom Sweetalert2 END */
+
+/** Custom Modal START */
+.modal-content {
+    border-radius: 25px;
+}
+
+.dark .modal-content {
+    background-color: #1f2937;
+}
+
+.dark .modal-content .modal-header button {
+    color: #d2d4d7
+}
+
+.dark li.list-group-item {
+    background: #1f2937;
+}
+/** Custom Modal END */
+
+/** Custom Stepsbar START */
+.stepsbar > ol > li > .indicator {
+    border-width: 2px;
+    height: 1rem;
+    width: 1rem;
+}
+
+.stepsbar ol li:after {
+    height: 0.15rem;
+}
+
+.dark .stepsbar ol li:not(.active) .label {
+    color: #ffffff;
+}
+
+/** Custom Stepsbar END */
+
+/** Custom Tabs Navigation START */
+.dark nav.tabsNav {
+    background: #1f2937;
+}
+
+.dark nav.tabsNav tabsNav--item-label:hover {
+    color: white;
+}
+
+#myTaskTab .tabsNav .tabsNav--item .tabsNav--item-count {
+    position: absolute;
+    left: 10px;
+}
+
+#myTaskTab .tabsNav .tabsNav--item.active .tabsNav--item-count {
+    left: 8px;
+    transform: scale(1.3);
+}
+
+.tabsNav .tabsNav--item:has(.tabsNav--item-count) .tabsNav--item-label {
+    margin-left: 23px !important;
+}
+
+.dark nav.tabsNav {
+    background: #909090 !important;
+    color: #ffffff;
+}
+
+.dark .tabsNav .tabsNav--item:not(.active) .tabsNav--item-label {
+    color: #ffffff !important;
+}
+
+.dark .tabsNav .tabsNav--item.active .tabsNav--item-label {
+    color: #000000 !important;
+}
+/** Custom Tabs Navigation END */
+
+/** Custom Table & Form (Dark Mode) START */
+.dark .selection .select2-selection, .dark .form-control.date, .dark .bootstrap-tagsinput {
+    background-color: #111827 !important;
+    border-color: #374151 !important;
+}
+
+.dark table.table.table-bordered:not(.table-document) tbody td {
+    background-color: #1f2937 !important;
+}
+
+.dark table.table-document tbody td, 
+.dark table.table-data tbody tr th, 
+.dark .bg-white table:not(.table.table-bordered):not(.datagrid-htable):not(.datagrid-btable):not(.map-popup-data--table) tbody td, 
+.dark .bg-white table:not(.table.table-bordered):not(.datagrid-htable):not(.datagrid-btable):not(.map-popup-data--table) thead th {
+    background-color: white !important;
+    color: black !important;
+}
+
+.dark .select2-container--default .select2-selection--multiple .select2-selection__choice, .dark .bootstrap-tagsinput .tag {
+    background-color: #1f2937;
+    border-color: #374151;
+}
+/** Custom Table & Form (Dark Mode) END **/
+
+/** Custom Highchart (Dark Mode) START **/
+.dark .card.card-chart h3 {
+    color: #c5cbd4;
+}
+
+/* .dark .highcharts-data-labels span {
+    color: #fffff1;
+} */
+
+.dark .highcharts-title,
+.dark .highcharts-subtitle,
+.dark .highcharts-axis-labels span,
+.dark .highcharts-axis-labels text,
+.dark .highcharts-legend-item span,
+.dark .highcharts-data-labels span,
+.dark .highcharts-axis-title span,
+.dark .highcharts-axis span {
+    color: #c5cbd4 !important;
+    fill: #c5cbd4 !important;
+}
+
+/** Custom Highchart (Dark Mode) END **/
+
+/** Custom Setting (Dark Mode) START **/
+#userDropdown {
+    background-color:white;
+}
+
+.dark #userDropdown {
+    background-color: rgb(51 65 85 / var(--tw-text-opacity));
+}
+
+.dark #sidebar-nav #sidepanel-menu li a:hover {
+    color: #ee9c1f;
+}
+/** Custom Setting (Dark Mode) START **/
+
+.highcharts-mapbubble-series path.highcharts-point.highcharts-color-1 {
+    fill: #ee9c1f; /* #00B5FE */
+    border-radius: 50%;
+    margin: 0px;
+    height: 5px;
+    width: 5px;
+    stroke: #ee9c1f; /* #005fff */
+    /*box-shadow: 0 0 0 0 rgba(255, 1, 1, 1);*/ /* rgba(0, 181, 254, 1) */
+    stroke-width:5;
+    stroke-opacity: 1;
+    /*transform: scale(1);*/
+    animation: pulse 3s infinite, showhide 3s infinite;
+}
+
+@keyframes showhide {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes pulse {
+    from {
+        stroke-width: 0;
+        stroke-opacity: 1;
+    }
+    to {
+        stroke-width: 40px;
+        stroke-opacity: 0;
+    }
+}
+
+@-webkit-keyframes fade {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@-moz-keyframes fade {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@-o-keyframes fade {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes fade {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+#cardDataCarousel .carousel-item .active {
+    margin:auto;
+}
+
+.highcharts-label.highcharts-tooltip.highcharts-color-1 {
+    border-radius: 20px;
+    box-shadow: 15px 15px 10px rgba(0 0 0 / 0.3);
+} 
+
+.highcharts-label.highcharts-tooltip.highcharts-color-1 span:first-child {
+    border-radius: 10px;
+    background-color: white;
+    opacity: .8;
+    padding: 7px;
+    border: .1px solid #ccc;
+    box-shadow: 10px 10px 8px rgba(0 0 0 / 0.3);
+} 
+
+.dark .highcharts-label.highcharts-tooltip.highcharts-color-1 span:first-child {
+    background-color: #1f2937;
+    border: .1px solid #555;
+    box-shadow: 10px 10px 8px rgba(255 255 255 / 0.3);
+} 
+
+.dark .highcharts-label.highcharts-tooltip.highcharts-color-1 span, .dark .map-tooltip {
+    color: white;
+}
+
+.highcharts-label.highcharts-tooltip.highcharts-color-1 span span:first-child {
+    display: none;
+}
+
+.dark .map-popup.open {
+    border-color: #374151;
+}
+
+.dark .map-popup-data.relative {
+    background-color:#111827;
+    border-color: #374151;
+}
+
+.dark .map-popup-data--card,
+.dark .map-popup-data--header,
+.dark .map-popup-data--content, 
+.dark table.map-popup-data--table, 
+.dark table.map-popup-data--table thead tr th, 
+.dark table.map-popup-data--table tbody tr td {
+    background-color: #1f2937;
+    border-color: #374151;
+}
+
+
+
+.dark table.table.map-popup-data--table tbody td, 
+.dark table.table.map-popup-data--table tbody.map-popup-data--table-data td{
+    background-color: #1f2937 !important;
+    color: #ced0d3 !important;
+}
+
+/* .dark .bg-white table:not(.table.table-bordered) thead th,  */
+.dark .map-popup-data--table-container table.table.map-popup-data--table thead tr th {
+    background-color: #111827 !important;
+    color: #ced0d3 !important;
+}
+
+.dark .map-popup-data--card {
+    box-shadow: 0px 10px 15px rgba(255 255 255 / 0.2);
+}
+
+.dark div.table-responsive div.datagrid div.datagrid-wrap,
+.dark div.table-responsive div.datagrid div.datagrid-wrap .datagrid-header,
+.dark main div.datagrid-view table.datagrid-htable tbody td,
+.dark main div.datagrid-view table.datagrid-btable tbody td {
+    background-color: #111827 !important;
+    color: #ced0d3 !important;
+    border-color: #374151; 
+}
+
+.dark main div.datagrid-view table.datagrid-btable tbody .datagrid-row-selected td {
+    background-color: #ee9a1f !important;
+    color: white !important;
+}
+
+#btn-map-outstanding-switch {
+    position: absolute;
+    top: 30px;
+    right: 150px;
+}

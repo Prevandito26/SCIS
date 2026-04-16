@@ -1,0 +1,846 @@
+﻿<link type="text/css" rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css" />
+<script src="~/Content/ESM/Script/ViewRequest.js" type="text/javascript"></script>
+<script src="~/Content/ESM/Script/ActionScript.js" type="text/javascript"></script>
+<script src="~/Scripts/loadingoverlay.min.js" type="text/javascript"></script>
+<script type="text/javascript" src="~/Scripts/jquery.dataTables.min.js"></script>
+
+<script>
+    function openTab(tabName) {
+        var i;
+        var tabs = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabs.length; i++) {
+            tabs[i].style.display = "none";
+        }
+        var activeTabs = document.getElementsByClassName("tab");
+        for (i = 0; i < activeTabs.length; i++) {
+            activeTabs[i].classList.remove("active");
+        }
+
+        document.getElementById(tabName).style.display = "block";
+
+    }
+    $(document).ready(function () {
+
+        LoadSMRequestForApprover();
+        var ViewModal = document.getElementById('ViewModal');
+
+        ViewModal.style.display = 'none';
+
+        window.onclick = function (event) {
+            if (event.target == ViewModal) {
+                ViewModal.style.display = 'none';
+            }
+        };
+
+        openTab('tabq1');
+
+
+    });
+
+    function LoadSMRequestForApprover() {
+
+        $.ajax({
+            async: false,
+            type: "GET",
+            url: '/ESM/GetSMRequestForApprover',
+            data: null,
+            success: function (data) {
+                //console.log(data);
+                if (data.Data.Error == false) {
+                    //SCIS New Request
+                    let o = $('#tbApprovalNewRequest').DataTable({
+                        "bDestroy": true,
+                        bAutoWidth: false,
+                        "bFilter": false,
+                        paging: true,
+                        scrollCollapse: true,
+                        scrollY: '500em',
+                        ordering: true,
+                        searching: true,
+                        data: data.Data.ListSMHeaderView.filter(item => (
+                            item.ApprovalStatus == "02"
+                            || item.ApprovalStatus == "05"
+                            || item.ApprovalStatus == "07"
+                            || item.ApprovalStatus == "08"
+                        )
+                            && (item.RequestNumber != 'Non-Request')
+                        ),
+                        columns: [
+                            {
+                                data: null,
+                                render: function (data, type, row) {
+                                    return '<button type="button" title="View Approval" id="btnView" class="btn btn-warning">' +
+                                        '<i class="fa fa-pencil"></i></button > ';
+                                }
+                            },
+                            { "bSortable": true, title: 'Request Number', data: 'RequestNumber' },
+                            {
+                                title: 'Requestor Name', data: 'RequestorName'
+                            },
+                            {
+                                title: 'Request Date', data: 'RequestDate'
+                            },
+                            {
+                                title: 'Approval Status', data: 'StatusWorkflowDesc'
+                            },
+                            {
+                                title: 'SAP SM Number', data: 'SAPSMNumber'
+                            }
+
+                        ]
+
+                    });
+                    $('#tbApprovalNewRequest tbody').on('click', '#btnView', function () {
+                        let Data = o.row($(this).parents('tr')).data();
+                        let RN = Data.RequestNumber;
+                        if (RN == 'Non-Request') {
+                            open("/ESM/SMApprovalViewSAP?&RequestNumber=" + Data.SAPSMNumber + "&AppStat=" + Data.ApprovalStatus, "_self");
+                        } else {
+                            open("/ESM/SMApprovalDetail?&RequestNumber=" + RN, "_self");
+                        }
+
+                    });
+
+                    //SCIS Deletion Request
+                    let p = $('#tbApprovalDelReq').DataTable({
+                        "bDestroy": true,
+                        bAutoWidth: false,
+                        "bFilter": false,
+                        paging: true,
+                        scrollCollapse: true,
+                        scrollY: '500em',
+                        ordering: true,
+                        searching: true,
+                        data: data.Data.ListSMHeaderView.filter(item => (item.ApprovalStatus == "10") && (item.RequestNumber != 'Non-Request')),
+                        columns: [
+                            {
+                                data: null,
+                                render: function (data, type, row) {
+                                    return '<button type="button" title="View Approval" id="btnView" class="btn btn-warning">' +
+                                        '<i class="fa fa-pencil"></i></button > ';
+                                }
+                            },
+                            { "bSortable": true, title: 'Request Number', data: 'RequestNumber' },
+                            {
+                                title: 'Requestor Name', data: 'RequestorName'
+                            },
+                            {
+                                title: 'Request Date', data: 'RequestDate'
+                            },
+                            {
+                                title: 'Approval Status', data: 'StatusWorkflowDesc'
+                            },
+                            {
+                                title: 'SAP SM Number', data: 'SAPSMNumber'
+                            }
+
+                        ]
+
+                    });
+                    $('#tbApprovalDelReq tbody').on('click', '#btnView', function () {
+                        let Data = p.row($(this).parents('tr')).data();
+                        let RN = Data.RequestNumber;
+                        if (RN == 'Non-Request') {
+                            open("/ESM/SMApprovalViewSAP?&RequestNumber=" + Data.SAPSMNumber + "&AppStat=" + Data.ApprovalStatus, "_self");
+                        } else {
+                            open("/ESM/SMApprovalDetail?&RequestNumber=" + RN, "_self");
+                        }
+
+                    });
+
+                    //SCIS Un-Deletion Request
+                    let q = $('#tbApprovalUnDelReq').DataTable({
+                        "bDestroy": true,
+                        bAutoWidth: false,
+                        "bFilter": false,
+                        paging: true,
+                        scrollCollapse: true,
+                        scrollY: '500em',
+                        ordering: true,
+                        searching: true,
+                        data: data.Data.ListSMHeaderView.filter(item => (item.ApprovalStatus == "14") && (item.RequestNumber != 'Non-Request')),
+                        columns: [
+                            {
+                                data: null,
+                                render: function (data, type, row) {
+                                    return '<button type="button" title="View Approval" id="btnView" class="btn btn-warning">' +
+                                        '<i class="fa fa-pencil"></i></button > ';
+                                }
+                            },
+                            { "bSortable": true, title: 'Request Number', data: 'RequestNumber' },
+                            {
+                                title: 'Requestor Name', data: 'RequestorName'
+                            },
+                            {
+                                title: 'Request Date', data: 'RequestDate'
+                            },
+                            {
+                                title: 'Approval Status', data: 'StatusWorkflowDesc'
+                            },
+                            {
+                                title: 'SAP SM Number', data: 'SAPSMNumber'
+                            }
+
+                        ]
+
+                    });
+                    $('#tbApprovalUnDelReq tbody').on('click', '#btnView', function () {
+                        let Data = q.row($(this).parents('tr')).data();
+                        let RN = Data.RequestNumber;
+                        if (RN == 'Non-Request') {
+                            open("/ESM/SMApprovalViewSAP?&RequestNumber=" + Data.SAPSMNumber + "&AppStat=" + Data.ApprovalStatus, "_self");
+                        } else {
+                            open("/ESM/SMApprovalDetail?&RequestNumber=" + RN, "_self");
+                        }
+
+                    });
+
+                    //SCIS Modify
+                    let r = $('#tbApprovalModReq').DataTable({
+                        "bDestroy": true,
+                        bAutoWidth: false,
+                        "bFilter": false,
+                        paging: true,
+                        scrollCollapse: true,
+                        scrollY: '500em',
+                        ordering: true,
+                        searching: true,
+                        data: data.Data.ListSMHeaderView.filter(item => (item.ApprovalStatus == "28") && (item.RequestNumber != 'Non-Request')),
+                        columns: [
+                            {
+                                data: null,
+                                render: function (data, type, row) {
+                                    return '<button type="button" title="View Approval" id="btnView" class="btn btn-warning">' +
+                                        '<i class="fa fa-pencil"></i></button > ';
+                                }
+                            },
+                            { "bSortable": true, title: 'Request Number', data: 'RequestNumber' },
+                            {
+                                title: 'Requestor Name', data: 'RequestorName'
+                            },
+                            {
+                                title: 'Request Date', data: 'RequestDate'
+                            },
+                            {
+                                title: 'Approval Status', data: 'StatusWorkflowDesc'
+                            },
+                            {
+                                title: 'SAP SM Number', data: 'SAPSMNumber'
+                            }
+
+                        ]
+
+                    });
+                    $('#tbApprovalModReq tbody').on('click', '#btnView', function () {
+                        let Data = r.row($(this).parents('tr')).data();
+                        let RN = Data.RequestNumber;
+                        if (RN == 'Non-Request') {
+                            open("/ESM/SMApprovalViewSAP?&RequestNumber=" + Data.SAPSMNumber + "&AppStat=" + Data.ApprovalStatus, "_self");
+                        } else {
+                            open("/ESM/SMApprovalDetail?&RequestNumber=" + RN, "_self");
+                        }
+
+                    });
+
+                    //SAP Deletion
+                    let s = $('#tbApprovalDelReqSAP').DataTable({
+                        "bDestroy": true,
+                        bAutoWidth: false,
+                        "bFilter": false,
+                        paging: true,
+                        scrollCollapse: true,
+                        scrollY: '500em',
+                        ordering: true,
+                        searching: true,
+                        data: data.Data.ListSMHeaderView.filter(item => (item.ApprovalStatus == "10") && (item.RequestNumber == 'Non-Request')),
+                        columns: [
+                            {
+                                data: null,
+                                render: function (data, type, row) {
+                                    return '<button type="button" title="View Approval" id="btnView" class="btn btn-warning">' +
+                                        '<i class="fa fa-pencil"></i></button > ';
+                                }
+                            },
+                            { "bSortable": true, title: 'Request Number', data: 'RequestNumber' },
+                            {
+                                title: 'Requestor Name', data: 'RequestorName'
+                            },
+                            {
+                                title: 'Request Date', data: 'RequestDate'
+                            },
+                            {
+                                title: 'Approval Status', data: 'StatusWorkflowDesc'
+                            },
+                            {
+                                title: 'SAP SM Number', data: 'SAPSMNumber'
+                            }
+
+                        ]
+
+                    });
+                    $('#tbApprovalDelReqSAP tbody').on('click', '#btnView', function () {
+                        let Data = s.row($(this).parents('tr')).data();
+                        let RN = Data.RequestNumber;
+                        if (RN == 'Non-Request') {
+                            open("/ESM/SMApprovalViewSAP?&RequestNumber=" + Data.SAPSMNumber + "&AppStat=" + Data.ApprovalStatus, "_self");
+                        } else {
+                            open("/ESM/SMApprovalDetail?&RequestNumber=" + RN, "_self");
+                        }
+
+                    });
+
+                    //SAP Un-Deletion Request
+                    let t = $('#tbApprovalUnDelReqSAP').DataTable({
+                        "bDestroy": true,
+                        bAutoWidth: false,
+                        "bFilter": false,
+                        paging: true,
+                        scrollCollapse: true,
+                        scrollY: '500em',
+                        ordering: true,
+                        searching: true,
+                        data: data.Data.ListSMHeaderView.filter(item => (item.ApprovalStatus == "14") && (item.RequestNumber == 'Non-Request')),
+                        columns: [
+                            {
+                                data: null,
+                                render: function (data, type, row) {
+                                    return '<button type="button" title="View Approval" id="btnView" class="btn btn-warning">' +
+                                        '<i class="fa fa-pencil"></i></button > ';
+                                }
+                            },
+                            { "bSortable": true, title: 'Request Number', data: 'RequestNumber' },
+                            {
+                                title: 'Requestor Name', data: 'RequestorName'
+                            },
+                            {
+                                title: 'Request Date', data: 'RequestDate'
+                            },
+                            {
+                                title: 'Approval Status', data: 'StatusWorkflowDesc'
+                            },
+                            {
+                                title: 'SAP SM Number', data: 'SAPSMNumber'
+                            }
+
+                        ]
+
+                    });
+                    $('#tbApprovalUnDelReqSAP tbody').on('click', '#btnView', function () {
+                        let Data = t.row($(this).parents('tr')).data();
+                        let RN = Data.RequestNumber;
+                        if (RN == 'Non-Request') {
+                            open("/ESM/SMApprovalViewSAP?&RequestNumber=" + Data.SAPSMNumber + "&AppStat=" + Data.ApprovalStatus, "_self");
+                        } else {
+                            open("/ESM/SMApprovalDetail?&RequestNumber=" + RN, "_self");
+                        }
+
+                    });
+
+                    //SAP Modify
+                    let u = $('#tbApprovalModReqSAP').DataTable({
+                        "bDestroy": true,
+                        bAutoWidth: false,
+                        "bFilter": false,
+                        paging: true,
+                        scrollCollapse: true,
+                        scrollY: '500em',
+                        ordering: true,
+                        searching: true,
+                        data: data.Data.ListSMHeaderView.filter(item => (item.ApprovalStatus == "28") && (item.RequestNumber == 'Non-Request')),
+                        columns: [
+                            {
+                                data: null,
+                                render: function (data, type, row) {
+                                    return '<button type="button" title="View Approval" id="btnView" class="btn btn-warning">' +
+                                        '<i class="fa fa-pencil"></i></button > ';
+                                }
+                            },
+                            { "bSortable": true, title: 'Request Number', data: 'RequestNumber' },
+                            {
+                                title: 'Requestor Name', data: 'RequestorName'
+                            },
+                            {
+                                title: 'Request Date', data: 'RequestDate'
+                            },
+                            {
+                                title: 'Approval Status', data: 'StatusWorkflowDesc'
+                            },
+                            {
+                                title: 'SAP SM Number', data: 'SAPSMNumber'
+                            }
+
+                        ]
+
+                    });
+                    $('#tbApprovalModReqSAP tbody').on('click', '#btnView', function () {
+                        let Data = u.row($(this).parents('tr')).data();
+                        let RN = Data.RequestNumber;
+                        if (RN == 'Non-Request') {
+                            open("/ESM/SMApprovalViewSAP?&RequestNumber=" + Data.SAPSMNumber + "&AppStat=" + Data.ApprovalStatus, "_self");
+                        } else {
+                            open("/ESM/SMApprovalDetail?&RequestNumber=" + RN, "_self");
+                        }
+
+                    });
+
+                    //All
+                    let v = $('#tbApprovalRequest').DataTable({
+                        "bDestroy": true,
+                        bAutoWidth: false,
+                        "bFilter": false,
+                        paging: true,
+                        scrollCollapse: true,
+                        scrollY: '500em',
+                        ordering: true,
+                        searching: true,
+                        data: data.Data.ListSMHeaderView,
+                        columns: [
+                            {
+                                data: null,
+                                render: function (data, type, row) {
+                                    return '<button type="button" title="View Approval" id="btnView" class="btn btn-warning">' +
+                                        '<i class="fa fa-pencil"></i></button > ';
+                                }
+                            },
+                            { "bSortable": true, title: 'Request Number', data: 'RequestNumber' },
+                            {
+                                title: 'Requestor Name', data: 'RequestorName'
+                            },
+                            {
+                                title: 'Request Date', data: 'RequestDate'
+                            },
+                            {
+                                title: 'Approval Status', data: 'StatusWorkflowDesc'
+                            },
+                            {
+                                title: 'SAP SM Number', data: 'SAPSMNumber'
+                            }
+
+                        ]
+
+                    });
+                    $('#tbApprovalRequest tbody').on('click', '#btnView', function () {
+                        let Data = v.row($(this).parents('tr')).data();
+                        let RN = Data.RequestNumber;
+                        if (RN == 'Non-Request') {
+                            open("/ESM/SMApprovalViewSAP?&RequestNumber=" + Data.SAPSMNumber + "&AppStat=" + Data.ApprovalStatus, "_self");
+                        } else {
+                            open("/ESM/SMApprovalDetail?&RequestNumber=" + RN, "_self");
+                        }
+
+                    });
+
+
+                }
+                else {
+                    alert("Service Error " + data.Data.Message);
+                }
+            },
+            error: function (e) {
+                alert("Service Error : " + e.responseJSON.message);
+                console.log(e);
+            }
+        });
+
+    }
+</script>
+
+<style>
+    /* Style for the modal container */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.5); /* Dim the background */
+    }
+
+    /* Style for the modal content */
+    .modal-content {
+        background-color: #fff;
+        padding: 20px;
+        width: auto;
+        margin: 100px auto;
+    }
+
+    /* Close button style */
+    .close {
+        float: right;
+        cursor: pointer;
+    }
+
+    ul li {
+        list-style: none;
+    }
+
+    li {
+        padding: 2px;
+    }
+
+    .View-Head {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+    }
+
+    input[type=text]:read-only {
+        /* border-bottom: 2px solid black;*/
+        box-sizing: border-box;
+        border: 1px solid;
+        background: white;
+        width: 100%;
+        padding: 12px 20px;
+        margin: 8px 0;
+    }
+
+    .View-Head-Left {
+        width: 100%;
+    }
+
+    .bootstrap-table .table thead > tr > th {
+        padding: 10px;
+        margin: 10px;
+    }
+
+    th {
+        text-align: center;
+        font-size: 13px;
+        background-color: darkorange;
+    }
+
+    .Panel-Tab {
+        display: flex;
+        flex-direction: row;
+        width: 50%;
+    }
+
+    .tab-container {
+        width: 100%;
+        margin: 50px auto;
+    }
+
+    .Panel-Tab {
+        display: flex;
+        flex-direction: row;
+        width: 50%;
+    }
+
+    .tab {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: black;
+        color: #fff;
+        cursor: pointer;
+        border-top-left-radius: 5px;
+        border-top-right-radius: 5px;
+    }
+
+    .tab-content {
+        display: block;
+        padding: 5px;
+        border: 1px solid black;
+        border-radius: 5px;
+        margin-top: -1px;
+    }
+
+    .tab:hover {
+        background-color: darkorange;
+    }
+
+    .tab.active {
+        display: block;
+        background-color: darkorange;
+    }
+</style>
+
+<div id="ViewModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeModalBtn">&times;</span>
+        <h2>Detail Request</h2>
+        <hr />
+        <div class="View-Head">
+            <div class="View-Head-Left">
+
+                <table id="tbDetailReq" class="table table-bordered table-hover table-striped">
+                    <thead>
+                        <tr>
+                            <th>RequestNumber</th>
+                            <th>ItemCategoryGroup</th>
+                            <th>PlantCode</th>
+                            <th>PurchasingGroup</th>
+                            <th>MMType</th>
+                            <th>AuthorizationGroup</th>
+                            <th>MaterialCategory</th>
+                            <th>DistrChanel</th>
+                            <th>UOM</th>
+                            <th>TaxData</th>
+                            <th>Extend</th>
+                            <th>SerialNumber</th>
+                            <th>Manufacturer</th>
+                            <th>LoadingGrp</th>
+                            <th>TransGrp</th>
+                            <th>Batch</th>
+                            <th>Availabilitys</th>
+                            <th>MaterialGroup</th>
+                            <th>MRPType</th>
+                            <th>GL</th>
+                            <th>GLDesc</th>
+                            <th>SalesOrg</th>
+                            <th>ProfitCentre</th>
+                            <th>WarehouseNumber</th>
+                            <th>Purpose</th>
+                            <th>ExternalManufacturer</th>
+                            <th>MaterialDescription</th>
+                            <th>ValuationClass</th>
+                            <th>AcctAssmtGrpMat</th>
+                        </tr>
+
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="box box-warning">
+            <form role="form">
+                <div class="box-body collapse in" aria-expanded="true" style="">
+                    <div class="row">
+                        <strong style="margin-left: 15px; font-size: 15px;">@ViewData["Title"]</strong>
+                        <div class="col-lg-12">
+
+                            <div class="tab-container">
+                                <div class="Panel-Tab">
+                                    <div class="tab" onclick="openTab('tabq1')">SCIS - New Request</div>
+                                    <div class="tab" onclick="openTab('tabq2')">SCIS - Deletion Request </div>
+                                    <div class="tab" onclick="openTab('tabq3')">SCIS - Undeletion Request </div>
+                                    <div class="tab" onclick="openTab('tabq4')">SCIS - Modify Request</div>
+                                    <div class="tab" onclick="openTab('tabq5')">SAP - Deletion Request</div>
+                                    <div class="tab" onclick="openTab('tabq6')">SAP - Undeletion Request</div>
+                                    <div class="tab" onclick="openTab('tabq7')">SAP - Modify Request</div>
+                                    <div class="tab" onclick="openTab('tabq8')">History Request All Approval</div>
+
+                                </div>
+
+                                <div id="tabq1" class="tab-content active">
+                                    <div class="fixed-table-container" style="padding-bottom: 0px;">
+                                        <div class="fixed-table-header" style="display: block;">
+                                            <div class="form-group">
+                                                <h3>SCIS - New Creation Request</h3>
+                                            </div>
+                                            <table id="tbApprovalNewRequest" class="table table-bordered table-hover table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="width:150px" class="text-center">Action</th>
+                                                        <th class="text-center">Request Number</th>
+                                                        <th class="text-center">Requestor</th>
+                                                        <th class="text-center">Requestor Date</th>
+                                                        <th class="text-center">Workflow Status</th>
+                                                        <th class="text-center">SM Number</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div id="tabq2" class="tab-content">
+                                    <div class="fixed-table-container" style="padding-bottom: 0px;">
+
+                                        <div class="fixed-table-header" style="display: block;">
+                                            <div class="form-group">
+                                                <h3>SCIS - Deletion Request</h3>
+                                            </div>
+                                            <table id="tbApprovalDelReq" class="table table-bordered table-hover table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="width:150px" class="text-center">Action</th>
+                                                        <th class="text-center">Request Number</th>
+                                                        <th class="text-center">Requestor</th>
+                                                        <th class="text-center">Requestor Date</th>
+                                                        <th class="text-center">Workflow Status</th>
+                                                        <th class="text-center">SM Number</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div id="tabq3" class="tab-content">
+                                    <div class="fixed-table-container" style="padding-bottom: 0px;">
+
+                                        <div class="fixed-table-header" style="display: block;">
+                                            <div class="form-group">
+                                                <h3>SCIS - Un-Deletion Request</h3>
+                                            </div>
+                                            <table id="tbApprovalUnDelReq" class="table table-bordered table-hover table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="width:150px" class="text-center">Action</th>
+                                                        <th class="text-center">Request Number</th>
+                                                        <th class="text-center">Requestor</th>
+                                                        <th class="text-center">Requestor Date</th>
+                                                        <th class="text-center">Workflow Status</th>
+                                                        <th class="text-center">SM Number</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="tabq4" class="tab-content">
+                                    <div class="fixed-table-container" style="padding-bottom: 0px;">
+
+                                        <div class="fixed-table-header" style="display: block;">
+                                            <div class="form-group">
+                                                <h3>SCIS - Modify Request</h3>
+                                            </div>
+                                            <table id="tbApprovalModReq" class="table table-bordered table-hover table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="width:150px" class="text-center">Action</th>
+                                                        <th class="text-center">Request Number</th>
+                                                        <th class="text-center">Requestor</th>
+                                                        <th class="text-center">Requestor Date</th>
+                                                        <th class="text-center">Workflow Status</th>
+                                                        <th class="text-center">SM Number</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div id="tabq5" class="tab-content">
+                                    <div class="fixed-table-container" style="padding-bottom: 0px;">
+
+                                        <div class="fixed-table-header" style="display: block;">
+                                            <div class="form-group">
+                                                <h3>SAP - Deletion Request</h3>
+                                            </div>
+                                            <table id="tbApprovalDelReqSAP" class="table table-bordered table-hover table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="width:150px" class="text-center">Action</th>
+                                                        <th class="text-center">Request Number</th>
+                                                        <th class="text-center">Requestor</th>
+                                                        <th class="text-center">Requestor Date</th>
+                                                        <th class="text-center">Workflow Status</th>
+                                                        <th class="text-center">SM Number</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div id="tabq6" class="tab-content">
+                                    <div class="fixed-table-container" style="padding-bottom: 0px;">
+
+                                        <div class="fixed-table-header" style="display: block;">
+                                            <div class="form-group">
+                                                <h3>SAP - Un-Deletion Request</h3>
+                                            </div>
+                                            <table id="tbApprovalUnDelReqSAP" class="table table-bordered table-hover table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="width:150px" class="text-center">Action</th>
+                                                        <th class="text-center">Request Number</th>
+                                                        <th class="text-center">Requestor</th>
+                                                        <th class="text-center">Requestor Date</th>
+                                                        <th class="text-center">Workflow Status</th>
+                                                        <th class="text-center">SM Number</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                </tbody>
+                                            </table>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div id="tabq7" class="tab-content">
+                                    <div class="fixed-table-container" style="padding-bottom: 0px;">
+
+                                        <div class="fixed-table-header" style="display: block;">
+                                            <div class="form-group">
+                                                <h3>SAP - Modify Request</h3>
+                                            </div>
+                                            <table id="tbApprovalModReqSAP" class="table table-bordered table-hover table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="width:150px" class="text-center">Action</th>
+                                                        <th class="text-center">Request Number</th>
+                                                        <th class="text-center">Requestor</th>
+                                                        <th class="text-center">Requestor Date</th>
+                                                        <th class="text-center">Workflow Status</th>
+                                                        <th class="text-center">SM Number</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div id="tabq8" class="tab-content">
+                                    <div class="fixed-table-container" style="padding-bottom: 0px;">
+                                        <div class="fixed-table-header" style="display: block;">
+                                            <div class="form-group">
+                                                <h3> History Request Approval</h3>
+                                            </div>
+                                            <table id="tbApprovalRequest" class="table table-bordered table-hover table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="width:150px" class="text-center">Action</th>
+                                                        <th class="text-center">Request Number</th>
+                                                        <th class="text-center">Requestor</th>
+                                                        <th class="text-center">Requestor Date</th>
+                                                        <th class="text-center">Workflow Status</th>
+                                                        <th class="text-center">SM Number</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="clearfix"></div>
+                            </div>
+                        </div>
+                    </div>
+            </form>
+        </div>
+    </div>
+</div>

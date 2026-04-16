@@ -1,0 +1,161 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34322.80
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Library", "Library", "{AA882B1F-AC41-49C2-944C-F766C110A690}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Data", "Library\App.Data\Data.csproj", "{A3909376-F931-465F-9768-99B11459B742}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Service", "Library\App.Service\Service.csproj", "{C364B90C-81D2-4B0F-AA3C-90E2D0F8AECF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WindowService", "WindowService\WindowService.csproj", "{1169754E-CCFA-4B1F-9C5A-930BB705EB1B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Test", "Test\Test.csproj", "{9ACECC9A-859D-4B88-8CD9-AE4220AF7DC3}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "WindowService", "WindowService", "{B6A0421C-3EB0-44EC-BE87-8D23B532F312}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WindowService.Library", "WindowService.Library\WindowService.Library.csproj", "{5E169D9B-B338-4FE3-9CA4-662B0A362EE7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WindowService.Console", "WindowService.Console\WindowService.Console.csproj", "{8E652D78-837D-4B45-8FE6-1408CB04C1F7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WindowServiceEbupot", "WindowServiceEbupot\WindowServiceEbupot.csproj", "{22D076F2-D1BB-4400-AA50-65D7DFD14107}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WindowsServiceKOFAX", "WindowsServiceKOFAX\WindowsServiceKOFAX.csproj", "{E491BFC4-D986-4CE2-91D8-60FCA01BAE5E}"
+	ProjectSection(ProjectDependencies) = postProject
+		{5E169D9B-B338-4FE3-9CA4-662B0A362EE7} = {5E169D9B-B338-4FE3-9CA4-662B0A362EE7}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WindowServiceEUnifikasi", "WindowServiceEUnifikasi\WindowServiceEUnifikasi.csproj", "{DC1B9C9C-E177-4EAF-BAD5-62416226E291}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Web", "Web\Web.csproj", "{1619F87F-E7A3-4C59-91F1-4B02C0201C95}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WindowsServiceInvoiceWarehouse", "WindowsServiceInvoiceWarehouse\WindowsServiceInvoiceWarehouse.csproj", "{B1CBD1D8-18AC-47B3-A004-C1A817FF7351}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PIS.WebAPI", "PIS.WebAPI\PIS.WebAPI.csproj", "{DF49C386-5C50-4C1B-8CCC-ACC44D2F95B5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A3909376-F931-465F-9768-99B11459B742}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A3909376-F931-465F-9768-99B11459B742}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A3909376-F931-465F-9768-99B11459B742}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A3909376-F931-465F-9768-99B11459B742}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C364B90C-81D2-4B0F-AA3C-90E2D0F8AECF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C364B90C-81D2-4B0F-AA3C-90E2D0F8AECF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C364B90C-81D2-4B0F-AA3C-90E2D0F8AECF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C364B90C-81D2-4B0F-AA3C-90E2D0F8AECF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1169754E-CCFA-4B1F-9C5A-930BB705EB1B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1169754E-CCFA-4B1F-9C5A-930BB705EB1B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1169754E-CCFA-4B1F-9C5A-930BB705EB1B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1169754E-CCFA-4B1F-9C5A-930BB705EB1B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9ACECC9A-859D-4B88-8CD9-AE4220AF7DC3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9ACECC9A-859D-4B88-8CD9-AE4220AF7DC3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9ACECC9A-859D-4B88-8CD9-AE4220AF7DC3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9ACECC9A-859D-4B88-8CD9-AE4220AF7DC3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5E169D9B-B338-4FE3-9CA4-662B0A362EE7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5E169D9B-B338-4FE3-9CA4-662B0A362EE7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5E169D9B-B338-4FE3-9CA4-662B0A362EE7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5E169D9B-B338-4FE3-9CA4-662B0A362EE7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8E652D78-837D-4B45-8FE6-1408CB04C1F7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8E652D78-837D-4B45-8FE6-1408CB04C1F7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8E652D78-837D-4B45-8FE6-1408CB04C1F7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8E652D78-837D-4B45-8FE6-1408CB04C1F7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{22D076F2-D1BB-4400-AA50-65D7DFD14107}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{22D076F2-D1BB-4400-AA50-65D7DFD14107}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{22D076F2-D1BB-4400-AA50-65D7DFD14107}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{22D076F2-D1BB-4400-AA50-65D7DFD14107}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E491BFC4-D986-4CE2-91D8-60FCA01BAE5E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E491BFC4-D986-4CE2-91D8-60FCA01BAE5E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E491BFC4-D986-4CE2-91D8-60FCA01BAE5E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E491BFC4-D986-4CE2-91D8-60FCA01BAE5E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DC1B9C9C-E177-4EAF-BAD5-62416226E291}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DC1B9C9C-E177-4EAF-BAD5-62416226E291}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DC1B9C9C-E177-4EAF-BAD5-62416226E291}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DC1B9C9C-E177-4EAF-BAD5-62416226E291}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1619F87F-E7A3-4C59-91F1-4B02C0201C95}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1619F87F-E7A3-4C59-91F1-4B02C0201C95}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1619F87F-E7A3-4C59-91F1-4B02C0201C95}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1619F87F-E7A3-4C59-91F1-4B02C0201C95}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B1CBD1D8-18AC-47B3-A004-C1A817FF7351}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B1CBD1D8-18AC-47B3-A004-C1A817FF7351}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B1CBD1D8-18AC-47B3-A004-C1A817FF7351}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B1CBD1D8-18AC-47B3-A004-C1A817FF7351}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DF49C386-5C50-4C1B-8CCC-ACC44D2F95B5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DF49C386-5C50-4C1B-8CCC-ACC44D2F95B5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DF49C386-5C50-4C1B-8CCC-ACC44D2F95B5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DF49C386-5C50-4C1B-8CCC-ACC44D2F95B5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{A3909376-F931-465F-9768-99B11459B742} = {AA882B1F-AC41-49C2-944C-F766C110A690}
+		{C364B90C-81D2-4B0F-AA3C-90E2D0F8AECF} = {AA882B1F-AC41-49C2-944C-F766C110A690}
+		{1169754E-CCFA-4B1F-9C5A-930BB705EB1B} = {B6A0421C-3EB0-44EC-BE87-8D23B532F312}
+		{9ACECC9A-859D-4B88-8CD9-AE4220AF7DC3} = {B6A0421C-3EB0-44EC-BE87-8D23B532F312}
+		{5E169D9B-B338-4FE3-9CA4-662B0A362EE7} = {B6A0421C-3EB0-44EC-BE87-8D23B532F312}
+		{8E652D78-837D-4B45-8FE6-1408CB04C1F7} = {B6A0421C-3EB0-44EC-BE87-8D23B532F312}
+		{22D076F2-D1BB-4400-AA50-65D7DFD14107} = {B6A0421C-3EB0-44EC-BE87-8D23B532F312}
+		{E491BFC4-D986-4CE2-91D8-60FCA01BAE5E} = {B6A0421C-3EB0-44EC-BE87-8D23B532F312}
+		{DC1B9C9C-E177-4EAF-BAD5-62416226E291} = {B6A0421C-3EB0-44EC-BE87-8D23B532F312}
+		{B1CBD1D8-18AC-47B3-A004-C1A817FF7351} = {B6A0421C-3EB0-44EC-BE87-8D23B532F312}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0111E067-1142-4DE8-9BE8-31D9CDA9004C}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 12
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://tfs.trakindo.co.id:8080/tfs/portal
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = Library\\App.Data\\Data.csproj
+		SccProjectTopLevelParentUniqueName1 = Pis.sln
+		SccProjectName1 = Library/App.Data
+		SccLocalPath1 = Library\\App.Data
+		SccProjectUniqueName2 = Library\\App.Service\\Service.csproj
+		SccProjectTopLevelParentUniqueName2 = Pis.sln
+		SccProjectName2 = Library/App.Service
+		SccLocalPath2 = Library\\App.Service
+		SccProjectUniqueName3 = WindowService\\WindowService.csproj
+		SccProjectTopLevelParentUniqueName3 = Pis.sln
+		SccProjectName3 = WindowService
+		SccLocalPath3 = WindowService
+		SccProjectUniqueName4 = Test\\Test.csproj
+		SccProjectTopLevelParentUniqueName4 = Pis.sln
+		SccProjectName4 = Test
+		SccLocalPath4 = Test
+		SccProjectUniqueName5 = WindowService.Library\\WindowService.Library.csproj
+		SccProjectTopLevelParentUniqueName5 = Pis.sln
+		SccProjectName5 = WindowService.Library
+		SccLocalPath5 = WindowService.Library
+		SccProjectUniqueName6 = WindowService.Console\\WindowService.Console.csproj
+		SccProjectTopLevelParentUniqueName6 = Pis.sln
+		SccProjectName6 = WindowService.Console
+		SccLocalPath6 = WindowService.Console
+		SccProjectUniqueName7 = WindowServiceEbupot\\WindowServiceEbupot.csproj
+		SccProjectTopLevelParentUniqueName7 = Pis.sln
+		SccProjectName7 = WindowServiceEbupot
+		SccLocalPath7 = WindowServiceEbupot
+		SccProjectUniqueName8 = WindowServiceEUnifikasi\\WindowServiceEUnifikasi.csproj
+		SccProjectTopLevelParentUniqueName8 = Pis.sln
+		SccProjectName8 = WindowServiceEUnifikasi
+		SccLocalPath8 = WindowServiceEUnifikasi
+		SccProjectUniqueName9 = WindowsServiceKOFAX\\WindowsServiceKOFAX.csproj
+		SccProjectTopLevelParentUniqueName9 = Pis.sln
+		SccProjectName9 = WindowsServiceKOFAX
+		SccLocalPath9 = WindowsServiceKOFAX
+		SccProjectUniqueName10 = Web\\Web.csproj
+		SccProjectName10 = Web
+		SccLocalPath10 = Web
+		SccProjectUniqueName11 = WindowsServiceInvoiceWarehouse\\WindowsServiceInvoiceWarehouse.csproj
+		SccProjectTopLevelParentUniqueName11 = Pis.sln
+		SccProjectName11 = WindowsServiceInvoiceWarehouse
+		SccLocalPath11 = WindowsServiceInvoiceWarehouse
+		SccProjectUniqueName12 = PIS.WebAPI\\PIS.WebAPI.csproj
+		SccProjectName12 = PIS.WebAPI
+		SccLocalPath12 = PIS.WebAPI
+	EndGlobalSection
+EndGlobal

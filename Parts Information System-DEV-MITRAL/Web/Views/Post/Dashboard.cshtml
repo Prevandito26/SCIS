@@ -1,0 +1,516 @@
+﻿@{
+    Layout = "~/Views/Post/_Layout.cshtml";
+    var Group = ViewBag.GroupID; //19 sales
+    ViewBag.Title = "Dashboard";
+}
+<input id="GroupID" value="@Group" style="display:none;">
+
+@section styles{
+    <script src="https://netapps.trakindo.co.id/CDN/highcharts/highcharts.js"></script>
+    <script src="https://netapps.trakindo.co.id/CDN/highcharts/drilldown.js"></script>
+    <script src="https://netapps.trakindo.co.id/ajax/libs/numeral.js/2.0.6/numeral.min.js"></script>
+    <script src="https://netapps.trakindo.co.id/CDN/highcharts/accessibility.js"></script>
+    <style>
+        svg.highcharts-root {
+            font-family: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+        }
+
+        .gradient-45deg-light-blue-cyan {
+            background: #0288d1;
+            background: -webkit-linear-gradient(45deg, #0288d1, #26c6da) !important;
+            background: -moz- oldlinear-gradient(45deg, #0288d1, #26c6da) !important;
+            background: -o-linear-gradient(45deg, #0288d1, #26c6da) !important;
+            background: linear-gradient(45deg, #0288d1, #26c6da) !important;
+        }
+
+            .gradient-45deg-light-blue-cyan.gradient-shadow {
+                -webkit-box-shadow: 0 6px 20px 0 rgba(38, 198, 218, .5) !important;
+                box-shadow: 0 6px 20px 0 rgba(38, 198, 218, .5) !important;
+            }
+
+        .border-abu {
+            border-top: 5px solid #ada8a8;
+        }
+
+        .border-kuning {
+            border-top: 5px solid #ffd800;
+        }
+
+        .border-merah {
+            border-top: 5px solid #ff0000;
+        }
+
+        .border-hijau {
+            border-top: 5px solid #2ffb20;
+        }
+
+        .card-footer {
+            line-height: 38px;
+        }
+
+        .bg-abu {
+            background-image: url("../Scripts.app/POST/wwwroot/images/dashboard/bg-abu.png");
+            background-position-y: bottom;
+            background-size: 100% 80px;
+            background-repeat: no-repeat;
+        }
+
+        .bg-kuning {
+            background-image: url("../Scripts.app/POST/wwwroot/images/dashboard/bg-kuning.png");
+            background-position-y: bottom;
+            background-size: 100% 50px;
+            background-repeat: no-repeat;
+        }
+
+        .bg-merah {
+            background-image: url("../Scripts.app/POST/wwwroot/images/dashboard/bg-merah.png");
+            background-position-y: bottom;
+            background-size: 100% 80px;
+            background-repeat: no-repeat;
+        }
+
+        .bg-hijau {
+            background-image: url("../Scripts.app/POST/wwwroot/images/dashboard/bg-hijau.png");
+            background-position-y: bottom;
+            background-size: 100% 80px;
+            background-repeat: no-repeat;
+        }
+
+        .content-count {
+            font-size: 30px;
+        }
+
+        .label {
+            padding: 1.2em .6em .3em;
+            font-size: 90%;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .card-counter {
+            box-shadow: 2px 2px 10px #DADADA;
+            margin: 5px;
+            padding: 20px 10px;
+            background-color: #fff;
+            height: 100px;
+            border-radius: 5px;
+            transition: .3s linear all;
+        }
+
+            .card-counter:hover {
+                box-shadow: 4px 4px 20px #DADADA;
+                transition: .3s linear all;
+            }
+
+            .card-counter.primary {
+                background-color: #FE9D01;
+                color: #FFF;
+            }
+
+            .card-counter.trak {
+                background-color: #FE9D01;
+                color: #FFF;
+            }
+
+            .card-counter.danger {
+                background-color: #FE9D01;
+                color: #FFF;
+            }
+
+            .card-counter.success {
+                background-color: #FE9D01;
+                color: #FFF;
+            }
+
+            .card-counter.info {
+                background-color: #FE9D01;
+                color: #FFF;
+            }
+
+            .card-counter i {
+                font-size: 5em;
+                opacity: 0.8;
+            }
+
+            .card-counter .count-numbers {
+                position: absolute;
+                right: 35px;
+                top: 20px;
+                font-size: 32px;
+                display: block;
+            }
+
+            .card-counter .count-name {
+                position: absolute;
+                right: 35px;
+                top: 65px;
+                font-style: italic;
+                text-transform: capitalize;
+                opacity: 0.8;
+                display: block;
+                font-size: 18px;
+            }
+
+
+        .card {
+            position: relative !important;
+            margin: .5rem 0 1rem 0 !important;
+            -webkit-transition: -webkit-box-shadow .25s !important;
+            -moz-transition: box-shadow .25s !important;
+            -o-transition: box-shadow .25s !important;
+            transition: -webkit-box-shadow .25s !important;
+            transition: box-shadow .25s !important;
+            transition: box-shadow .25s, -webkit-box-shadow .25s !important;
+            border-radius: 2px !important;
+            background-color: #fff !important;
+        }
+
+        .padding-4 {
+            padding: 4% !important;
+        }
+
+        .center, .center-align {
+            text-align: center;
+        }
+
+        .min-height-100 {
+            min-height: 100px !important;
+        }
+    </style>
+}
+<script type="text/javascript">
+        var NumberVisitEmployee = "@(ViewBag.NumberVisitEmployee)";
+    @*var allowCreate = "@(ViewBag.allowCreate)";
+    var allowUpdate = "@(ViewBag.allowUpdate)";
+    var allowDelete = "@(ViewBag.allowDelete)";*@
+</script>
+<div style="margin-top: 50px;">
+
+
+    <div class="row">
+
+        <div class="col-md-6 col-xs-12">
+            <div class="card">
+                <div class="card-body">
+                    <form>
+                        <div class="form-row align-items-center">
+                            <div class="col-md-2">
+                                Area
+                            </div>
+                            <div class="col-md-4">
+                                <select id="AreaDashboard" data-placeholder="Select Area" class="form-control select2" style="width:100%;"></select>
+                            </div>
+                        </div>
+                        <br />
+                        <div class="form-row align-items-center">
+                            <div class="col-md-2">
+                                Business Area
+                            </div>
+                            <div class="col-md-4">
+                                <select name="businessarea" id="ApplyForBusiness" class="form-control input-sm btn-primary" onchange="OnChangeApplyBusiness(this.value)">
+                                    <option value="ALL" selected>ALL</option>
+                                    <option value="MULTIPLE">Multiple</option>
+                                </select>
+                            </div>
+                            <div class="col-auto" id="businessAreaForm" style="display:none;">
+                                <select name="BusinessAreaSelect" id="BusinessAreaSelect" multiple="multiple" class="form-control validate"></select>
+                            </div>
+                        </div>
+                        <br />
+                        <div class="form-row align-items-center">
+                            <div class="col-md-2">
+                                PO Type
+                            </div>
+                            <div class="col-md-4">
+                                <select name="purchasingdoctype" id="ApplyForpurchasingdoctype" class="form-control input-sm btn-primary" onchange="OnChangeApplypurchasingdoctype(this.value)">
+                                    <option value="ALL" selected>ALL</option>
+                                    <option value="MULTIPLE">Multiple</option>
+                                </select>
+                            </div>
+                            <div class="col-auto" id="PurchasingdoctypeForm" style="display:none;">
+                                <select name="PurchasingdoctypeSelect" id="PurchasingdoctypeSelect" multiple="multiple" class="form-control validate"></select>
+                            </div>
+                        </div>
+                        <br />
+                        <div class="form-row align-items-center">
+                            <div class="col-auto">
+                                Based On
+                            </div>
+                            <div class="col-auto">
+                                <select class="form-control input-sm btn-primary" id="ddlFilterBasedOn" onchange="PageLoadActiveVendorV2()">
+                                    <option value="VendorId">VendorId</option>
+                                    <option value="VendorIdPO">VendorId & PO</option>
+                                </select>
+                            </div>
+                        </div>
+                        <br />
+                        <div class="form-row align-items-center" id="chartHitrate">
+                            <div class="col-auto">
+                                Type
+                            </div>
+                            <div class="col-auto">
+                                <select class="form-control input-sm btn-primary" id="ddlFilterTypev2" onchange="PageLoadActiveVendorV2()">
+                                    <option value="monthly">Yearly</option>
+                                    <option value="period">Period</option>
+                                </select>
+                            </div>
+                            <div class="col-auto">
+                                :
+                            </div>
+                            <div class="col-auto" id="yearfromv2">
+                                <select class="form-control input-sm" id="yearVendorActiceFromv2"></select>
+                            </div>
+                            <div class="col-auto" id="monthfromv2">
+                                <select class="form-control input-sm" id="monthVendorActiceFromv2"></select>
+                                <select id="dayVendorActiceFrom" style="display:none"></select>
+                            </div>
+                            <div class="col-auto" id="yearseparatev2">
+                                to
+                            </div>
+                            <div class="col-auto" id="yeartov2">
+                                <select class="form-control input-sm" id="yearVendorActiceTov2"></select>
+                            </div>
+                            <div class="col-auto" id="monthtov2">
+                                <select class="form-control input-sm" id="monthVendorActiceTov2"></select>
+                                <select id="dayVendorActiceTo" style="display:none"></select>
+                            </div>
+
+
+                            <div class="col-auto" id="yearactv2">
+                                <select class="form-control input-sm" id="yearVendorActicev2"></select>
+                            </div>
+                            <div class="col-auto" id="monthactv2">
+                                <select class="form-control input-sm" id="monthVendorActicev2"></select>
+                                <select id="dayVendorActicev2" style="display:none"></select>
+                            </div>
+                            <div class="col-auto" id="yearseparatev2">
+                                <button type="button" class="btn btn-primary" onclick="InitChartBasicLineVendorHitrate()">
+                                    <i class="fa fa-search"></i>
+                                </button>
+                            </div>
+                            <div class="col-auto" id="yearseparatev31">
+                                <button type="button" class="btn btn-primary" onclick="btnDownload()">
+                                    <i class="fa fa-file-excel"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </form>
+                    <br />
+                    <div class="">
+                        <div id="container6" class="card" style="min-width: 310px; height: 270px; margin: 0 auto"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xs-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="modal-content">
+                        <div class="modal-body">
+                            <label>Number Of Visit</label>
+                            <label id="numofvisitvendor" class="col-md-6" style="padding-left: 160px;"></label>
+                            <br />
+                            <label>Utilization (%)</label>
+                            <label id="utilizeVendor" class="col-md-6" style="padding-left: 160px;"></label>
+                            <br />
+                            <table class="table table-striped table-hover table-bordered">
+                                <thead style="border-top: solid; border-color:silver;">
+                                    <tr>
+                                        <th class="center" style="width:4%">No</th>
+                                        <th class="center">Vendor Name</th>
+                                        <th class="center">Hit Count</th>
+                                        <th class="center">Hit Count PO</th>
+                                        <th class="center">Total PO</th>
+                                        <th class="center">Total Amount PO</th>
+                                        <th class="center">Contribution (%)</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="vendorhitrate"></tbody>
+                            </table>
+                            <hr />
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 col-xs-12">
+            <div class="card">
+                <div class="card-body">
+                    <form>
+                        <div class="form-row align-items-center">
+                            <div class="col-md-2">
+                                Area
+                            </div>
+                            <div class="col-md-4">
+                                <select id="AreaEmployeeSelect" data-placeholder="Select Area" class="form-control select2" style="width:100%;"></select>
+                            </div>
+                        </div>
+                        <br />
+                        <div class="form-row align-items-center">
+                            <div class="col-md-2" id="applyForm">
+                                Business Area
+                            </div>
+                            <div class="col-md-4" id="applyForm">
+                                <select name="businessarea" id="ApplyForBusinessEmployee" class="form-control input-sm btn-primary" onchange="OnChangeEmployeeApplyBusiness(this.value)">
+                                    <option value="ALL" selected>ALL</option>
+                                    <option value="MULTIPLE">Multiple</option>
+                                </select>
+                            </div>
+                            <div class="col-auto" id="businessAreaEmployeeForm" style="display:none;">
+                                <select name="BusinessAreaEmployeeSelect" id="BusinessAreaEmployeeSelect" multiple="multiple" class="form-control validate"></select>
+                            </div>
+                        </div>
+                        <br />
+                        <div class="form-row align-items-center" id="chartEmployeeHitrate">
+                            <div class="col-auto">
+                                Type
+                            </div>
+                            <div class="col-auto">
+                                <select class="form-control input-sm btn-primary" id="ddlFilterTypev3" onchange="PageLoadActiveEmpV2()">
+                                    <option value="monthly">Yearly</option>
+                                    <option value="period">Period</option>
+                                </select>
+                            </div>
+                            <div class="col-auto">
+                                :
+                            </div>
+                            <div class="col-auto" id="yearfromv3">
+                                <select class="form-control input-sm" id="yearEmployeeActiceFromv2"></select>
+                            </div>
+                            <div class="col-auto" id="monthfromv3">
+                                <select class="form-control input-sm" id="monthEmployeeActiceFromv2"></select>
+                                <select id="dayEmployeeActiceFrom" style="display:none"></select>
+                            </div>
+                            <div class="col-auto" id="yearseparatev3">
+                                to
+                            </div>
+                            <div class="col-auto" id="yeartov3">
+                                <select class="form-control input-sm" id="yearEmployeeActiceTov2"></select>
+                            </div>
+                            <div class="col-auto" id="monthtov3">
+                                <select class="form-control input-sm" id="monthEmployeeActiceTov2"></select>
+                                <select id="dayEmployeeActiceTo" style="display:none"></select>
+                            </div>
+
+
+                            <div class="col-auto" id="yearactv3">
+                                <select class="form-control input-sm" id="yearEmployeeActicev2"></select>
+                            </div>
+                            <div class="col-auto" id="monthactv3">
+                                <select class="form-control input-sm" id="monthEmployeeActicev2"></select>
+                                <select id="dayEmployeeActicev3" style="display:none"></select>
+                            </div>
+                            <div class="col-auto" id="yearseparatev3">
+                                <button type="button" class="btn btn-primary" onclick="InitChartBasicLineEmployeeHitrate()">
+                                    <i class="fa fa-search"></i>
+                                </button>
+                            </div>
+
+                        </div>
+                    </form>
+                    <br />
+                    <div class="">
+                        <div id="container7" class="card" style="min-width: 310px; height: 270px; margin: 0 auto"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xs-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="modal-content">
+                        <div class="modal-body">
+                            <label>Number Of Visit</label>
+                            <label id="numofvisitemployee" class="col-md-6" style="padding-left: 220px;"></label>
+                            <br />
+                            <label>PO Holder Utilization (%)</label>
+                            <label id="utilizeEmployee" class="col-md-6" style="padding-left: 155px;"></label>
+                            <br />
+                            <label>History Visit Employee (With PO) (%)</label>
+                            <label id="UtilizationEmployeeVisitEmployeeWithPO" class="col-md-6" style="padding-left: 82px;"></label>
+                            <br />
+                            <label>History Visit Employee (No PO) (%)</label>
+                            <label id="UtilizationEmployeeVisitEmployeeNoPO" class="col-md-6" style="padding-left: 95px;"></label>
+                            <br />
+                            <table class="table table-striped table-hover table-bordered">
+                                <thead style="border-top: solid; border-color:silver;">
+                                    <tr>
+                                        <th class="center" style="width:4%">No</th>
+                                        <th class="center">Employee Name</th>
+                                        <th class="center">Hit Count</th>
+                                        <th class="center">Contribution (%)</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="employeehitrate"></tbody>
+                            </table>
+                            <hr />
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div id="myModal" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <h2>Loading</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts{
+    @*<script src="~/Scripts.app/POST/wwwroot/lib/chartjs/chart.min.js"></script>
+        <script src="~/Scripts.app/POST/chartjs-plugin-datalabels.min.js"></script>
+        <script src="~/Scripts.app/POST/wwwroot/lib/chartist-js/chartist.min.js"></script>
+        <script src="~/Scripts.app/POST/wwwroot/lib/chartist-js/chartist-plugin-tooltip.js"></script>
+        <script src="~/Scripts.app/POST/wwwroot/lib/chartist-js/chartist-plugin-fill-donut.min.js"></script>*@
+    <script src="~/Scripts/jquery.loadmask.js"></script>
+    <script src="~/Scripts.app/POST/Dashboard.js"></script>
+    <script>
+        $("#add_request").removeClass("gradient-45deg-light-blue-cyan");
+        $("#add_request").addClass("gradient-45deg-amber-amber");
+
+        $(".nav-link").on("click", function () {
+            setTimeout(function () {
+                chart1.setSize(null);
+                chart2.setSize(null);
+                chart3.setSize(null);
+                chart4.setSize(null);
+            }, 400);
+        })
+
+
+
+        function SearchReadyToPay() {
+            window.location.href = baseUrl + '/Request?Dashboard=readytopay';
+        }
+        function SearchProccessing() {
+            window.location.href = baseUrl + '/Request?Dashboard=processing';
+        }
+        function SearchNewRequest() {
+            window.location.href = baseUrl + '/Request?Dashboard=newrequest';
+        }
+        function SearchCompleted() {
+            window.location.href = baseUrl + '/Request?Dashboard=complete';
+        }
+    </script>
+}

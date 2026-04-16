@@ -1,0 +1,692 @@
+﻿@model App.Web.Models.EMCS.CargoFormModel
+@{
+  Layout = "~/Views/EMCS/_Layout.cshtml";
+  ViewBag.Title = "Cargo Form";
+  var title = ViewBag.CargoID == 0 ? "Add" : "Update";
+}
+
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+<style type="text/css">
+  .bootstrap-table .fixed-table-container .fixed-table-body .fixed-table-loading {
+    visibility: hidden;
+    opacity: 0;
+  }
+</style>
+
+<a data-modal="" href="/EMCS/EditContainerCargo/1" class="editContainerData" style="display:none;">
+  <i class="fa fa-edit"></i> Edit Container
+</a>
+
+<a data-modal="" href="/EMCS/EditItemCargo/" class="editItemCargo" style="display:none;">
+  <i class="fa fa-edit"></i> Edit Item Cargo
+</a>
+
+<a data-modal="" href="/EMCS/EditItemCargo/0" class="deleteItem" style="display:none;">
+  <i class="fa fa-edit"></i> Delete Item Cargo
+</a>
+
+<div class="!px-8 !pt-8 !pb-2">
+  <div class="tab" role="tabpanel">
+    <form id="formRequest">
+      <nav class="tabs tabsNav mb-8 max-w-xs text-base bg-white">
+        <div class="selector"></div>
+        <a href="#tab-task-cargo" class="tabsNav--item active" style="width:220px" aria-controls="home" role="tab"
+          data-toggle="tab"><span class="tabsNav--item-label">Cargo</span></a>
+        <a href="#tab-cargodocuments" class="tabsNav--item" style="width:220px" aria-controls="home" role="tab"
+          data-toggle="tab"><span class="tabsNav--item-label">Documents</span></a>
+      </nav>
+      <div class="tab-content tabs-custom">
+        <div role="tabpanel" class="tab-pane active" id="tab-task-cargo">
+          <div class="card mb-8">
+            <div class="p-0">
+              <div class="flex gap-x-10 p-6">
+                <div class="w-1/2">
+                  <input type="hidden" id="CargoID" value="@ViewBag.CargoID" />
+                  <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                    <label class="w-full col-span-1 pt-2 font-medium">Cargo No.</label>
+                    <div class="w-full md:col-span-2">
+                      <input type="text" value="" class="form-control" placeholder="Cargo No" id="inpClNo"
+                        name="inpClNo" disabled>
+                    </div>
+                  </div>
+                  <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                    <label class="w-full col-span-1 pt-2 font-medium">Date</label>
+                    <div class="w-full md:col-span-2">
+                      <input type="text" id="CreateDate" class="form-control" disabled name="CreateDate" value=""
+                        placeholder="Cargo Date" />
+                    </div>
+                  </div>
+                  <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                    <label class="w-full col-span-1 pt-2 font-medium">Prepared By</label>
+                    <div class="w-full md:col-span-2">
+                      <input type="text" class="form-control" id="inpPreparedCl" name="inpPreparedCl"
+                        placeholder="Prepared By" disabled>
+                    </div>
+                  </div>
+                  <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                    <label class="w-full col-span-1 pt-2 font-medium">Consignee</label>
+                    <div class="w-full md:col-span-2">
+                      @*@Html.TextBoxFor(m => m.Data.Consignee, new
+                        {
+                          @class = "form-control disabled",
+                          @readonly =
+                             "readonly",
+                          @id = "Consignee",
+                          placeholder = "Consignee"
+                        }) *@
+                        <input type="text" class="form-control" id="Consignee" name="inpPreparedCl" placeholder="Prepared By" disabled>
+
+                    </div>
+                  </div>
+                  <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                    <label class="w-full col-span-1 pt-2 font-medium">Notify Party</label>
+                    <div class="w-full md:col-span-2">
+                      <input id="NotifyParty" name="NotifyParty" class="form-control" readonly
+                        placeholder="Notify Party" style="width:100%;" />
+                    </div>
+                  </div>
+                  <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                    <label class="w-full col-span-1 pt-2 font-medium">Export Type</label>
+                    <div class="w-full md:col-span-2">
+                      <input id="ExportType" name="ExportType" placeholder="Export Type" class="form-control"
+                        style="width:100%;" readonly />
+                    </div>
+                  </div>
+                </div>
+                <div class="w-1/2">
+                  <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                    <label class="w-full col-span-1 pt-2 font-medium">Category</label>
+                    <div class="w-full md:col-span-2">
+                      <input id="Category" name="Category" class="form-control" placeholder="Category"
+                        style="width:100%;" readonly />
+                      <div>@Html.ValidationMessageFor(m => m.Data.Category)</div>
+                    </div>
+                  </div>
+                  <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                    <label class="w-full col-span-1 pt-2 font-medium">Incoterms</label>
+                    <div class="w-full md:col-span-2">
+                      <input id="Incoterms" name="Incoterms" class="form-control" readonly placeholder="Incoterms"
+                       style="width:100%;" />
+                      <div>@Html.ValidationMessageFor(m => m.Data.Incoterms)</div>
+                    </div>
+                  </div>
+                  <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                    <label class="w-full col-span-1 pt-2 font-medium">Shipping Method</label>
+                    <div class="w-full md:col-span-2">
+                      <input id="ShippingMethod" name="ShippingMethod" readonly class="form-control"
+                        placeholder="Shipping Method" style="width:100%;" />
+                    </div>
+                  </div>
+                  @*<div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                  <label class="w-full col-span-1 pt-2 font-medium">Kppbc</label>
+                  <div class="input-group w-full lg:w-2/3">
+                  <select id="IdKppbc" name="IdKppbc" readonly class="select2" required style="width:100%;"></select>
+                  </div>
+                  </div>*@
+                  <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                    <label class="w-full col-span-1 pt-2 font-medium">Cargo Type <span class="text-danger">*</span></label>
+                    <div class="w-full md:col-span-2">
+                      <select id="CargoType" name="CargoType" readonly class="form-control select2" required
+                        style="width:100%;"></select>
+                      <div>
+                            <span class="field-validation-error" data-valmsg-for="CargoType" data-valmsg-replace="true"><span for="CargoType" class="">This field is required.</span></span>
+                        </div>
+                    </div>
+                  </div>
+                  <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                    <label class="w-full col-span-1 pt-2 font-medium">Reference <span class="text-danger">*</span></label>
+                    <div class="w-full md:col-span-2">
+                      <div class="" style="margin-bottom:5px;">
+                        <select id="inpReference" class="form-control select2" multiple="multiple" style="width:100%;"
+                          required name="inpReference"></select>
+                        <div>
+                            <span class="field-validation-error" data-valmsg-for="inpReference" data-valmsg-replace="true"><span for="inpReference" class="">This field is required.</span></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-0 mb-4 separator-border"></div>
+              <div class="gap-x-10">
+                <div class="divtableCl">
+                  <div class="toolbar">
+                    <a class="btn btn-primary linkCreateCargo" data-modal="myModalPlace" data-toggle="modal"
+                      data-target="" href="/EMCS/CreateContainer/0" style="display:none;">
+                      <i class="fa fa-plus-circle"></i> Create Cargo
+                    </a>
+                    <button type="button" class="btn btn-primary btnAddCIPL" disabled><i
+                        class="fa-solid fa-plus"></i><span>Add Cargo</span></button>
+                    <button type="button" class="btn" id="editItemCargoAll"><i class="fa-solid fa-plus text-lg"></i> Edit Multiple</button>
+                  </div>
+                  <div class="table-responsive table-sticky-header">
+                    <table class="table table-bordered" id="tableCargoForm"></table>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-0 mb-4 separator-border"></div>
+              <div class="p-6">
+                <div class="flex gap-x-10">
+                  <div class="w-1/2">
+                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                      <label class="w-full col-span-1 pt-2 font-medium">Total Packages</label>
+                      <div class="w-full md:col-span-2 flex gap-x-3 !flex-nowrap">
+                          <div class="w-2/3">
+                              <select style="width: 100% !important" id="TotalPackage" class="form-control">
+                                  <option value="CaseNo">Total Package by CaseNumber</option>
+                                  <option value="NoItem">Total Package by Item</option>
+                              </select>
+                          </div>
+                          <div class="w-1/3">
+                              <input type="text" class="form-control text-right" id="getcount" disabled>
+                          </div>
+                      </div>
+                    </div>
+                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                      <label class="w-full col-span-1 pt-2 font-medium">Total Net Weight</label>
+                      <div class="w-full md:col-span-2">
+                        <div class="input-group flex">
+                          <input type="text" class="form-control text-right" id="inpTotalNetWeightCl"
+                            name="inpTotalNetWeightCl" placeholder="Total Net Weight" disabled>
+                          <div class="input-group-addon">KGs</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="w-1/2">
+                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                      <label class="w-full col-span-1 pt-2 font-medium">Total Gross Weight</label>
+                      <div class="w-full md:col-span-2">
+                        <div class="input-group flex">
+                          <input type="text" class="form-control text-right" id="inpTotalGrossWeightCl"
+                            name="inpTotalGrossWeightCl" placeholder="Total Gross Weight" disabled>
+                          <div class="input-group-addon">KGs</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                      <label class="w-full col-span-1 pt-2 font-medium">Total Volume</label>
+                      <div class="w-full md:col-span-2">
+                        <div class="input-group flex">
+                          <input type="text" class="form-control text-right" id="inpTotalVolumeCl" name="inpTotalVolumeCl"
+                            placeholder="Total Volume" disabled>
+                          <div class="input-group-addon">m3</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex gap-x-10">
+                  <div class="w-1/2">
+                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                      <label class="w-full col-span-1 pt-2 font-medium">Stuffing Date (Started) <span
+                          class="text-danger">*</span></label>
+                      <div class="w-full md:col-span-2">
+                        <div class="input-group flex">
+                          <input class="form-control date required" id="inpStartStuffDateCl" name="inpStartStuffDateCl"
+                            placeholder="Stuffing Date Started" style="background:white;">
+                          <div class="input-group-addon calStuffStart">
+                            <i class="fa fa-calendar" style="color:#FFFFFF;"></i>
+                          </div>
+                        </div>
+                        <div>
+                          <span class="field-validation-error" data-valmsg-for="inpStartStuffDateCl" data-valmsg-replace="true"><span for="inpStartStuffDateCl" class="">This field is required.</span></span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                      <label class="w-full col-span-1 pt-2 font-medium">Stuffing Date (Finished) <span
+                          class="text-danger">*</span></label>
+                      <div class="w-full md:col-span-2">
+                        <div class="input-group flex">
+                          <input class="form-control date required" id="inpFinishStuffDateCl" name="inpFinishStuffDateCl"
+                            placeholder="Stuffing Date Finished" style="background:white;">
+                          <div class="input-group-addon calStuffFinish">
+                            <i class="fa fa-calendar" style="color:#FFFFFF;"></i>
+                          </div>
+                        </div>
+                        <div>
+                            <span class="field-validation-error" data-valmsg-for="inpFinishStuffDateCl" data-valmsg-replace="true"><span for="inpFinishStuffDateCl" class="">This field is required.</span></span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                      <label class="w-full col-span-1 pt-2 font-medium">Vessel / Flight Name <span
+                          class="text-danger">*</span></label>
+                      <div class="w-full md:col-span-2">
+                        <input type="text" class="form-control required" id="inpVeselCl" name="inpVeselCl"
+                          placeholder="Vessel / Flight Name">
+                        <div>
+                          <span class="field-validation-error" data-valmsg-for="inpVeselCl" data-valmsg-replace="true"><span for="inpVeselCl" class="">This field is required.</span></span>
+                        </div>
+                      </div>                      
+                    </div>
+                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                      <label class="w-full col-span-1 pt-2 font-medium">Vessel/Flight No <span
+                          class="text-danger">*</span></label>
+                      <div class="w-full md:col-span-2">
+                        <input type="text" class="form-control required" id="inpVoyageCl" name="inpVoyageCl"
+                          placeholder="Vessel / Flight Number">
+                        <div>
+                          <span class="field-validation-error" data-valmsg-for="inpVoyageCl" data-valmsg-replace="true"><span for="inpVoyageCl" class="">This field is required.</span></span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                      <label class="w-full col-span-1 pt-2 font-medium">Connecting Vessel/Flight Name <span
+                          class="text-danger">*</span></label>
+                      <div class="w-full md:col-span-2">
+                        <input type="text" class="form-control required" id="inpConnectVeselCl" name="inpConnectVeselCl"
+                          placeholder="Connecting Vessel / Flight Name">
+                        <div>
+                          <span class="field-validation-error" data-valmsg-for="inpConnectVeselCl" data-valmsg-replace="true"><span for="inpConnectVeselCl" class="">This field is required.</span></span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                      <label class="w-full col-span-1 pt-2 font-medium">Connecting Vessel/Flight No <span
+                          class="text-danger">*</span></label>
+                      <div class="w-full md:col-span-2">
+                        <input type="text" class="form-control required" id="inpVoyageConnectCl" name="inpVoyageConnectCl"
+                          placeholder="Connecting Vessel / Flight Number">
+                        <div>
+                          <span class="field-validation-error" data-valmsg-for="inpVoyageConnectCl" data-valmsg-replace="true"><span for="inpVoyageConnectCl" class="">This field is required.</span></span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                      <label class="w-full col-span-1 pt-2 font-medium">Liner <span class="text-danger">*</span></label>
+                      <div class="w-full md:col-span-2">
+                        <input type="text" class="form-control required" id="inpLinerCl" name="inpLinerCl"
+                          placeholder="Liner">
+                        <div>
+                          <span class="field-validation-error" data-valmsg-for="inpLinerCl" data-valmsg-replace="true"><span for="inpLinerCl" class="">This field is required.</span></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="w-1/2">
+                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                      <label class="w-full col-span-1 pt-2 font-medium">Flight / Sailing Schedule (ETD) <span
+                          class="text-danger">*</span></label>
+                      <div class="w-full md:col-span-2">
+                        <div class="input-group flex">
+                          <input class="form-control date required" id="inpFlightCl" name="inpFlightCl"
+                            placeholder="Flight / Sailing Schedule" style="background:white;">
+                          <div class="input-group-addon calFlightCl">
+                            <i class="fa fa-calendar" style="color:#FFFFFF;"></i>
+                          </div>
+                        </div>
+                        <div>
+                            <span class="field-validation-error" data-valmsg-for="inpFlightCl" data-valmsg-replace="true"><span for="inpFlightCl" class="">This field is required.</span></span>
+                          </div>
+                      </div>
+                    </div>
+                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                      <label class="w-full col-span-1 pt-2 font-medium">Arrival Schedule (ETA) <span
+                          class="text-danger">*</span></label>
+                        <div class="w-full md:col-span-2">
+                          <div class="input-group flex">
+                            <input class="form-control date required" id="inpArrivalCl" name="inpArrivalCl"
+                              placeholder="Arrival Schedule" style="background:white;">
+                            <div class="input-group-addon calArrivalCl">
+                              <i class="fa fa-calendar" style="color:#FFFFFF;"></i>
+                            </div>
+                          </div>
+                          <div>
+                            <span class="field-validation-error" data-valmsg-for="inpArrivalCl" data-valmsg-replace="true"><span for="inpArrivalCl" class="">This field is required.</span></span>
+                          </div>
+                        </div>
+                    </div>
+                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                      <label class="w-full col-span-1 pt-2 font-medium">Booking Number</label>
+                      <div class="w-full md:col-span-2">
+                        <input type="text" class="form-control" id="inpBookNumCl" name="inpBookNumCl"
+                          placeholder="Booking Number">
+                      </div>
+                    </div>
+                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                      <label class="w-full col-span-1 pt-2 font-medium">Booking Date</label>
+                      <div class="w-full md:col-span-2">
+                        <div class="input-group flex">
+                          <input class="form-control date" id="inpBookDateCl" name="inpBookDateCl"
+                            placeholder="Booking Date" style="background:white;">
+                          <div class="input-group-addon calBookDateCl">
+                            <i class="fa fa-calendar" style="color:#FFFFFF;"></i>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    @*<div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                    <label class="w-full col-span-1 pt-2 font-medium">ETD</label>
+                    <div class="w-full md:col-span-2">
+                    <input type="date" class="form-control" id="inpETD" name="inpETD">
+                    <input class="form-control date required" id="inpETD" name="inpETD" placeholder="ETD"
+                    style="background:white;" readonly="readonly">
+                    <div class="input-group-addon calETDCl">
+                    <i class="fa fa-calendar" style="color:#FFFFFF;"></i>
+                    </div>
+                    </div>
+                    </div>
+
+                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                    <label class="w-full col-span-1 pt-2 font-medium">ETA</label>
+                    <div class="w-full md:col-span-2">
+                    <input type="date" class="form-control" id="inpETA" name="inpETA">
+                    <input class="form-control date required" id="inpETA" name="inpETA" placeholder="ETA"
+                    style="background:white;" readonly="readonly">
+                    <div class="input-group-addon calETACl">
+                    <i class="fa fa-calendar" style="color:#FFFFFF;"></i>
+                    </div>
+                    </div>
+                    </div>*@
+                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                      <label class="w-full col-span-1 pt-2 font-medium">Port of Loading <span
+                          class="text-danger">*</span></label>
+                      <div class="w-full md:col-span-2">
+                        <select class="select2" id="inpPortLoadCl" name="inpPortLoadCl" required></select>
+                        <div>
+                            <span class="field-validation-error" data-valmsg-for="inpPortLoadCl" data-valmsg-replace="true"><span for="inpPortLoadCl" class="">This field is required.</span></span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                      <label class="w-full col-span-1 pt-2 font-medium">Port of Discharge / Destination <span
+                          class="text-danger">*</span></label>
+                      <div class="w-full md:col-span-2">
+                        <select class="select2" id="inpPortDiscCl" name="inpPortDiscCl" required></select>
+                        <div>
+                            <span class="field-validation-error" data-valmsg-for="inpPortDiscCl" data-valmsg-replace="true"><span for="inpPortDiscCl" class="">This field is required.</span></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 mb-0 separator-border"></div>
+              <div class="flex justify-between items-center p-6">
+                <div>
+                  <a class="inline-flex items-center gap-x-2 text-gray-500 hover:text-gray-900" id="btnBackCargo"
+                    href="/EMCS/CargoList"><i class="fa-solid fa-backward-step"></i><span
+                      class="font-medium">Back</span></a>
+                </div>
+                <div class="flex gap-x-5">
+                  @{
+                    if (ViewBag.IsImexUser && ViewBag.CanRequestForChange && ViewBag.CargoID > 0)
+                    {
+                        @*<button type="button" class="btn" id="RequestForChangeHistoryCL"><i
+                          class="fa-solid fa-floppy-disk"></i><span class="font-medium">Request
+                          for change history</span></button>*@
+                        <button type="button" class="btn btn-primary" id="RequestForChangeHistoryCL"><i class="fa-solid fa-floppy-disk"></i><span class="font-medium">Request for change</span></button>
+                    }
+                  }
+                  @{
+                    if (!ViewBag.CanRequestForChange)
+                    {
+                        <a class="btn" id="btnSaveCargo" onclick="post_cargo('Draft')"><i
+                            class="fa-solid fa-floppy-disk"></i><span class="font-medium">Save as Draft</span></a>
+                        <a class="btn btn-primary" id="btnSubmitCargo" onclick="post_cargo('Submit')"><i
+                            class="fa-solid fa-paper-plane"></i><span>Submit</span></a>
+                    }
+                  }
+                  @*<input type="submit" value="Submit" />*@
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div role="tabpanel" class="tab-pane" id="tab-cargodocuments">
+          <div class="card">
+            <div class="box box-warning">
+                <div class="box-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="flex gap-x-2 toolbarDocument" id="toolbarDocument">
+                                <a class="btn btn-primary animation-on-hover btn-round btnAddItem" data-toggle="modal" data-target="#myModalDocument" id="documentAddButton" style="min-width:117.1px;">
+                                    <i class="fa fa-plus"></i> Add New
+                                </a>
+                            </div>
+                            <table id="tableCargoDocuments" data-toolbar=".toolbarDocument" class="table table-bordered"></table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="cargoItemForm"></div>
+
+<!-- Modal -->
+<div id="myModalDocument" class="modal fade " role="dialog">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+      <form id="FormDocument" role="form">
+        <div class="modal-header">
+          <h4 class="modal-title">Add Document</h4>
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div id="formeditreference">
+            <div class="form-group hidden">
+              <label class="control-label w-full xl:w-1/3">IdDocument</label>
+              <div class="input-group w-full xl:w-2/3">
+                <input type="text" class="form-control" id="Id" name="Id">
+              </div>
+            </div>
+            <div class="form-group grid grid-cols-2 md:grid-cols-2 gap-4 !mb-4">
+              <label class="control-label w-full">Document Date</label>
+              <div class="input-group w-full">
+                <input class="form-control date required" id="inp-doc-date" name="inp-doc-date" placeholder="Date"
+                  style="background:white;" value="@DateTime.Now.ToString("dd MMM yyyy")">
+                <div class="input-group-addon cal-doc-date">
+                  <i class="fa fa-calendar" style="color: #FFFFFF;"></i>
+                </div>
+              </div>
+            </div>
+            <div class="form-group grid grid-cols-2 md:grid-cols-2 gap-4 !mb-4">
+              <label class="control-label w-full">Document Name</label>
+              <div class="w-full">
+                <input type="text" class="form-control" id="DocumentName" name="DocumentName">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary btnAddDocument" data-dismiss="modal" id="btnAddDocument"
+            style="min-width:120px;"><i class="fa fa-pencil"></i> Add</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<div id='myModalUploadPlace' class='modal fade '>
+  <div class="modal-dialog" style="width:800px">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title"><i class="fa fa-edit"></i>&nbsp;Upload File Document</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="w-full mb-4">
+          <div id="FormUploadDocumentContainer"
+            class="text-center divUploadFile dropzone !border-2 !border-dashed !border-slate-300 rounded-xl italic text-slate-600 !min-h-[100px] p-4 flex items-center justify-center"
+            title="Drop the Import File Here or Click this Section to Browse the Import File."></div>
+        </div>
+        <div class="form-group hidden">
+          <label class="control-label w-full xl:w-1/3">IdDocument</label>
+          <div class="input-group w-full xl:w-2/3">
+            <input type="text" class="form-control" id="IdDocumentUpload" name="IdDocumentUpload">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-dismiss="modal">Close</button>
+      </div>
+
+      <div id="template-dropzone" class="hidden">
+        <div id="template" class="file-row text-left" style="padding:20px;">
+          <div class="flex gap-x-4 min-w-[240px] md:min-w-[360px] max-w-xl mx-auto">
+            <div class="grow flex flex-col gap-y-1">
+              <p class="size" data-dz-size></p>
+              <div class="pt-0">
+                <div class="flex gap-x-2 items-center">
+                  <div class="grow">
+                    <div class="progress progress-striped active" role="progressbar" aria-valuemin="0"
+                      aria-valuemax="100" aria-valuenow="0">
+                      <div class="progress-bar progress-bar-success" style="width:0%;" data-dz-uploadprogress></div>
+                    </div>
+                  </div>
+                  <div class="flex-none w-12">
+                    <span data-dz-uploadprogress id="progressPercent"></span>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <p class="name" data-dz-name></p>
+                <strong class="error text-red-500" data-dz-errormessage></strong>
+              </div>
+              <div id="actions">
+                <button data-dz-remove class="btn btn-sm delete !py-2">
+                  <span>Delete</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id='myModalUploadPreview' class='modal fade '>
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title"><i class="fa fa-edit"></i>&nbsp;Preview File Document</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group hidden">
+          <label class="control-label w-full xl:w-1/3">IdDocument</label>
+          <div class="input-group w-full xl:w-2/3">
+            <input type="text" class="form-control" id="IdDocument" name="IdDocument">
+          </div>
+        </div>
+        <div class="form-group hidden">
+          <label class="control-label w-full xl:w-1/3">Filename</label>
+          <div class="input-group w-full xl:w-2/3">
+            <input type="text" class="form-control" id="Filename" name="Filename">
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-lg-12">
+            <iframe title="File Name Cipl File" id="framePreview" name="framePreview" src=""
+              style="width:100%;height:800px;"></iframe>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="myModalPlace" class="modal fade" role="dialog">
+  <div class="modal-dialog max-w-5xl">
+    <div class="modal-content">
+      <div id='myModalContent'>
+      </div>
+    </div>
+  </div>
+</div>
+<input type="text" name="IsRFC" id="IsRFC" value="@ViewBag.CanRequestForChange" hidden />
+
+<input type="text" name="IsRFC" id="IsRFC" class="hidden" value="@ViewBag.CanRequestForChange" />
+
+@* @Styles.Render("~/Content/EMCS/SweetAlert/sweetalert2.min.css") *@
+<script type="text/javascript">
+    var CargoID = "@ViewBag.CargoID";
+    var IsRFC = "@ViewBag.CanRequestForChange";
+    
+/*    var CargoTypeName = "Full Container Load";*/
+    $(document).ready(function () {
+
+        load_data_tabledoc();
+        $('#IsRFC').val(IsRFC);
+        //var value = $('#TotalPackage').val();
+        //getTotalData(value);
+    });
+    $('#TotalPackage').on('change', function () {
+
+        var value = $('#TotalPackage').val();
+        getTotalData(value);
+    })
+    function getTotalData(value) {
+        $('#TotalPackage option[value='+value+']').prop('selected',true)
+        var IdCargo = $("#CargoID").val();
+        $.get(myApp.fullPath + "EMCS/GetTotalDataCargo?Id=" + IdCargo + "&selectvalue=" + value, function (resp) {
+            var data = {};
+            $.map(resp.data, function (value, key) {
+                data[value.Key] = value.Value;
+            });
+            if (value == "CaseNo") {
+                $("#getcount").val(formatCurrency(data.totalPackage, ".", ",", 2));
+
+            }
+            else {
+                $("#getcount").val(formatCurrency(data.totalPackage, ".", ",", 2));
+
+            }
+            $("#inpTotalGrossWeightCl").val(formatCurrency(data.totalGrossWeight, ".", ",", 2));
+            $("#inpTotalNetWeightCl").val(formatCurrency(data.totalNetWeight, ".", ",", 2));
+            $("#inpTotalVolumeCl").val(data.totalVolume);
+        });
+
+    }
+</script>
+<script src="~/Scripts.app/EMCS/dropzone.js"></script>
+<script src="/Scripts/loadingoverlay.min.js"></script>
+
+@section scripts
+  {
+  @* @Scripts.Render("~/Content/EMCS/SweetAlert/sweetalert2.min.js") *@
+  @Scripts.Render("~/Scripts.app/EMCS/function.cshtml.js")
+  <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CargoForm.cshtml.js")"></script>
+  <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CargoDocuments.cshtml.js")"></script>
+  <script>
+    setTimeout(function () {
+      var tabs = $('.tabsNav');
+      var activeItem = tabs.find('.active');
+      var activeWidth = activeItem[0].offsetWidth;
+      $(".selector").css({
+        "left": activeItem.position.left + "px",
+        "width": activeWidth + "px"
+      });
+    }, 1000);
+    
+    $(".tabsNav").on("click", "a", function (e) {
+      e.preventDefault();
+      $('.tabsNav a').removeClass("active");
+      $(this).addClass('active');
+      var href = $(this).attr('href').slice(1);
+      $('.tab-content .tab-pane').removeClass("active");
+      $('.tab-content #' + href).addClass("active");
+      var __this = this;
+      setTimeout( () => {
+          var activeWidth = __this.offsetWidth;
+          var itemPos = $(__this).position();
+          $(".selector").css({
+              "left": itemPos.left + "px",
+              "width": activeWidth + "px"
+          });
+      }, 100);
+    });
+  </script>
+}

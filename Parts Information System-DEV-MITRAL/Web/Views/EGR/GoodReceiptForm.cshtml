@@ -1,0 +1,595 @@
+<script type="text/javascript" src="~/Scripts/jquery.dataTables.min.js"></script>
+<link rel="stylesheet" type="text/css" href="~/Content/jquery.dataTables.min.css">
+<script src="~/Scripts/sweetalert2@11.js"></script>
+<script src="~/Scripts/loadingoverlay.min.js" type="text/javascript"></script>
+@if (ViewBag.ReceivedArray != null)
+{
+    <script>
+        // Declare a JavaScript variable to store the array
+        var dataArray = @Html.Raw(Json.Encode(ViewBag.ReceivedArray));
+        var IdItems = [];
+
+        // Now, you can use the JavaScript variable 'dataArray' in your client-side code
+        console.log(dataArray);
+
+        // Example: Loop through the array and access properties
+        dataArray.forEach(function (item) {
+            console.log("poNumber: " + item.poNumber);
+            console.log("IdPO: " + item.IdPO);
+            console.log("IdRequest: " + item.IdRequest);
+            console.log("IdItem: " + item.IdItem);
+            IdItems.push(item.IdItem);
+            // Add other properties as needed
+
+            // Your JavaScript logic goes here
+        });
+    </script>
+}
+<script>
+    var tablePO, tableItemPO, x;
+    var IdPO = "";
+    var poNumberChecked = []
+    var performanceToAllItems = false;
+    var ListDataPOItem = [];
+    var Emoji = '@Url.Content("~/Images/EGR/Emoji.png")';
+    var Emoji1 = '@Url.Content("~/Images/EGR/Emoji-1.png")';
+    var Emoji2 = '@Url.Content("~/Images/EGR/Emoji-2.png")';
+    var Emoji3 = '@Url.Content("~/Images/EGR/Emoji-3.png")';
+</script>
+<script src="~/Content/EGR/Script/GRForm.js"></script>
+<style>
+    /* Add this CSS directly in your Razor view */
+    .fa-spinner {
+        animation: spin 1s infinite linear;
+        -webkit-animation: spin 1s infinite linear;
+    }
+
+    @@keyframes spin {
+        0% {
+            -webkit-transform: rotate(0deg);
+            transform: rotate(0deg);
+        }
+
+        100% {
+            -webkit-transform: rotate(360deg);
+            transform: rotate(360deg);
+        }
+    }
+
+    @@-webkit-keyframes spin {
+        0% {
+            -webkit-transform: rotate(0deg);
+            transform: rotate(0deg);
+        }
+
+        100% {
+            -webkit-transform: rotate(360deg);
+            transform: rotate(360deg);
+        }
+    }
+
+    .bootstrap-table .table thead > tr > th {
+        padding: 10px;
+        margin: 10px;
+    }
+
+    .clickable-reject {
+        color: #3c8dbc;
+        cursor: pointer;
+    }
+
+    .action-cell {
+        display: flex;
+        /*        flex-direction: column;*/
+        align-items: center;
+        /*        align: center;*/
+        justify-content: start;
+    }
+
+    .btn-row {
+        display: flex;
+        justify-content: center;
+        margin-top: 3px;
+    }
+
+    .btn-detail {
+        width: 36.6px;
+        margin: 0 2px;
+    }
+
+    .gray-banner-header {
+        background-color: #EEEE; /* gray color */
+        padding: 10px;
+        text-align: justify;
+        border-radius: 10px;
+        margin-top: 10px;
+    }
+
+    .header-text {
+        color: black;
+        font-size: 16px;
+        margin: 0;
+        font-weight: bold;
+    }
+
+    .select2-container .select2-selection--single {
+        height: 34px !important;
+    }
+
+    .btn-light-warning {
+        background-color: #FFFF;
+        border-color: #e08e0b;
+        color: #e08e0b;
+    }
+
+        .btn-light-warning:hover {
+            background-color: #e08e0b;
+            color: #FFFF;
+        }
+
+    .status {
+        font-size: 12pt;
+    }
+
+    .status-primary {
+        color: blue !important;
+    }
+
+    .status-info {
+        color: gray !important;
+    }
+
+    .status-warning {
+        color: #FE9D01 !important;
+    }
+
+    .status-success {
+        color: forestgreen !important;
+    }
+
+    .status-danger {
+        color: red !important;
+    }
+
+    .button {
+        background-color: #4CAF50;
+        color: white;
+        padding: 10px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 10px;
+        margin: 10px auto;
+        border-radius: 15px;
+    }
+
+    /* Basic Badge Styles */
+    .badge {
+        display: inline-block;
+        padding: 0.5em 1em;
+        font-size: 100%;
+        font-weight: 700;
+        line-height: 1;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: baseline;
+        border-radius: 0.25rem;
+    }
+
+    /* Badge Colors */
+    .badge-primary {
+        color: #fff;
+        background-color: #007bff;
+    }
+
+    .badge-secondary {
+        color: #fff;
+        background-color: #6c757d;
+    }
+
+    .badge-success {
+        color: #fff;
+        background-color: #28a745;
+    }
+
+    .badge-danger {
+        color: #fff;
+        background-color: #dc3545;
+    }
+
+    .badge-warning {
+        color: #212529;
+        background-color: #ffc107;
+    }
+
+    .badge-info {
+        color: #fff;
+        background-color: #17a2b8;
+    }
+
+    .badge-light {
+        color: #212529;
+        background-color: #f8f9fa;
+    }
+
+    .badge-dark {
+        color: #fff;
+        background-color: #343a40;
+    }
+
+    /* Pill-shaped Badge */
+    .badge-pill {
+        border-radius: 10rem;
+    }
+
+    /*Start swith*/
+    /* Custom styling for the toggle switch */
+    .toggle-btn {
+        position: relative;
+        display: inline-block;
+        width: 35px; /* Default width */
+        height: 18px; /* Default height */
+    }
+
+    .toggle-checkbox {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .toggle-slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ddd;
+        -webkit-transition: .4s;
+        transition: .4s;
+        border-radius: 50px; /* Default border-radius */
+    }
+
+    .toggle-slider:before {
+        position: absolute;
+        content: "";
+        height: 12px; /* Default height of the slider */
+        width: 12px; /* Default width of the slider */
+        left: 3px; /* Default left position */
+        bottom: 3px; /* Default bottom position */
+        background-color: white;
+        -webkit-transition: .4s;
+        transition: .4s;
+        border-radius: 50%;
+    }
+
+    .toggle-checkbox:checked + .toggle-slider {
+        background-color: #2A9405;
+    }
+
+    .toggle-checkbox:focus + .toggle-slider {
+        box-shadow: 0 0 1px #2A9405;
+    }
+
+    .toggle-checkbox:checked + .toggle-slider:before {
+        -webkit-transform: translateX(17px); /* Default translateX value */
+        -ms-transform: translateX(17px);
+        transform: translateX(17px);
+    }
+
+    /* Responsive sizing for smaller screens */
+    @@media (max-width: 767px) {
+        .toggle-btn {
+            width: 35px; /* Adjusted width for smaller screens */
+            height: 18px; /* Adjusted height for smaller screens */
+        }
+
+        .toggle-slider {
+            border-radius: 25px; /* Adjusted border-radius for smaller screens */
+        }
+
+        .toggle-slider:before {
+            height: 12px; /* Adjusted height of the slider for smaller screens */
+            width: 12px; /* Adjusted width of the slider for smaller screens */
+            left: 3px; /* Adjusted left position for smaller screens */
+            bottom: 3px; /* Adjusted bottom position for smaller screens */
+        }
+
+        .toggle-checkbox:checked + .toggle-slider:before {
+            -webkit-transform: translateX(17px); /* Adjusted translateX value for smaller screens */
+            -ms-transform: translateX(17px);
+            transform: translateX(17px);
+        }
+    }
+    /* End Switch*/
+</style>
+<div class="row">
+    <div class="col-md-12">
+        <div id="purchaseRequestData" data-purchase-request-url="@Url.Action("PurchaseRequest", "EPR")" style="display: none;"></div>
+        <div class="box box-warning">
+            <!-- <form role="form"> -->
+            <form role="form" id="formpr" enctype="multipart/form-data">
+                <div class="box-body collapse in" aria-expanded="true" style="">
+                    <div class="row">
+                        <strong style="margin-left: 15px; font-size: 15px;">@ViewData["Title"]</strong>
+                        <div class="col-lg-12">
+                            <div class="bootstrap-table" style="margin-bottom: 20px">
+                                <div class="fixed-table-toolbar" style="margin-top: 30px;">
+                                    <div class="toolbar">
+                                        <div class="bars">
+                                            <div class="col-lg-6" style="padding-left: 10px;">
+                                                <div class="form-group">
+                                                    <label class="control-label" style="padding: 0px;">Input DO / BAST Date&nbsp;<span style="color:red;">*</span></label>
+                                                    <input class="form-control required" id="DocumentDate" name="DocumentDate" placeholder="Short Text" type="date" value="">
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6" style="padding-left: 10px;">
+                                                <div class="form-group">
+                                                    <label class="control-label" style="padding: 0px;">Input DO / BAST Number or Service Periode&nbsp;<span style="color:red;">*</span></label>
+                                                    <input class="form-control required" id="ShortText" name="ShortText" placeholder="Short Text" type="text" value="">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="fixed-table-container" style="padding-bottom: 0px;">
+                                    <div class="fixed-table-header" style="display: none;">
+                                        <table></table>
+                                    </div>
+                                    <div id="divGR" class="" style="height: 400px !important; overflow: scroll;">
+                                        <div class="fixed-table-loading" style="top: 42px; color: rgb(255, 0, 0); display: none;"><img class="loadingImg" src="/Content/images/ajax-loading.gif">&nbsp;Loading, please wait...</div>
+                                        <table id="tableGR" class="bootstrap-table table table-bordered table-hover table-striped compact" style="width:100%!important;">
+                                            <thead style="position: -webkit-sticky; position: sticky; top: 0; z-index: 9;">
+                                                <tr>
+                                                    <th style="text-align: center !important;">POItem</th>
+                                                    <th style="text-align: center !important;">Line</th>
+                                                    <th style="text-align: center !important;">MM/SM No.</th>
+                                                    <th style="text-align: center !important;">Item</th>
+                                                    <th style="text-align: center !important;">QTY PO</th>
+                                                    <th style="text-align: center !important;">QTY On Hand</th>
+                                                    <th style="text-align: center !important;">Qty GR</th>
+                                                    <th style="text-align: center !important;">Serial Number</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="bodyGR">
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="fixed-table-footer" style="display: none;">
+                                        <table style="table-layout:fixed">
+                                            <tbody>
+                                                <tr></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                        <div class="form-group pull-right" style="padding-right:15px;">
+                            <div class="col-md-12">
+                                <a class="btn btn-default btn-rotate" id="btnBack" href="/EGR/GoodReceipt" style="min-width:120px;"><i class="fa fa-arrow-circle-left"></i>&nbsp;Previous</a>
+                                <a class="btn btn-success" id="btnNext" style="min-width:120px;">Next&nbsp;<i class="fa fa-arrow-circle-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- </form> -->
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Confirmation</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <p style="margin-top: 10px;">Before adding a Performance Review, You must fill all data. <br/>Performance review will be applied to all items ?</p>
+                    </div>
+                    <div class="col-md-1" style="padding-right: 0px;">
+                        <div class="pull-right">
+                            <input type="radio" class="form-control allItems" name="allItems" value="1" style="margin-top: 0px; height: 30px;" />
+                        </div>
+                    </div>
+                    <div class="col-md-1">
+                        <label class="control-label" for="NoteForInternal">YES</label>
+                    </div>
+                    <div class="col-md-1" style="padding-right: 0px;">
+                        <div class="pull-right">
+                            <input type="radio" class="form-control allItems" name="allItems" value="0" style="margin-top: 0px; height: 30px;" checked />
+                        </div>
+                    </div>
+                    <div class="col-md-1">
+                        <label class="control-label" for="NoteForInternal">NO</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+                <button type="button" class="btn btn-success" id="continue" data-dismiss="modal">Continue &nbsp;<i class="fa fa-arrow-circle-right"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="performanceModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Performance Review</h5>
+            </div>
+            <div class="modal-body">
+                <h4>Notes :</h4>
+                <p>Before creating an E-GR, please evaluate each items.<br /> Thank You.</p>
+                <table id="guidance" class="bootstrap-table table table-bordered table-hover table-striped compact" style="width:100%!important;">
+                    <thead>
+                        <tr>
+                            <th rowspan="2" style="text-align: center !important; vertical-align: middle;">Criteria</th>
+                            <th colspan="4" style="text-align: center !important;">Parameter Score</th>
+                        </tr>
+                        <tr>
+                            <th style="text-align: center !important;">Poor</th>
+                            <th style="text-align: center !important;">Un-Satisfied</th>
+                            <th style="text-align: center !important;">Satisfied</th>
+                            <th style="text-align: center !important;">Very Satisfied</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                1. Quality
+                            </td>
+                            <td>
+                                Tidak memenuhi persyaratan minimum/Spesifikasi
+                            </td>
+                            <td>
+                                Sebagian memenuhi spesifikasi /memenuhi persyaratan minimum tetapi tidak dapat ditoleransi
+                            </td>
+                            <td>
+                                Sesuai spesifikasi dan memuaskan
+                            </td>
+                            <td>
+                                Sesuai spesifikasi dan sangat memuaskan
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                2. Delivery
+                            </td>
+                            <td>
+                                Terlambat dari tanggal pengiriman yang ada di PO
+                            </td>
+                            <td>
+                                Sebagian barang diterima lebih lambat dari tanggal yang ada di PO dan masi dapat ditoleransi
+                            </td>
+                            <td>
+                                Tepat waktu dan sesuai dengan yang ada di PO
+                            </td>
+                            <td>
+                                Pengiriman/Penyelesaian  lebih awal dari tanggal yang ada di PO
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                3. Price Competitiveness
+                            </td>
+                            <td>
+                                Harga jauh lebih mahal dari harga pasar
+                            </td>
+                            <td>
+                                Harga lebih mahal sedikit dari harga pasar
+                            </td>
+                            <td>
+                                Harga sesuai dengan harga pasar
+                            </td>
+                            <td>
+                                Harga di bawah harga pasar
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                4. Vendor Response Time
+                            </td>
+                            <td>
+                                Selalu terlambat memberikan informasi yang diinginkan/sulit dihubungi
+                            </td>
+                            <td>
+                                Kadang terlambat memberikan informasi yang diinginkan tetapi masi acceptable
+                            </td>
+                            <td>
+                                Memberikan informasi denga cepat dan mudah dihubungi
+                            </td>
+                            <td>
+                                Memberikan informasi sangat cepat, proactive dan sangat efektif menangani masalah yang ada
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                5. SHE (Safety Compliance)
+                            </td>
+                            <td>
+                                Tidak melaksanakan pekerjaan sesuai standar K3L
+                            </td>
+                            <td>
+                                Tidak konsisten melaksanakan pekerjaan sesuai standar K3L
+                            </td>
+                            <td>
+                                Konsisten melaksanakan pekerjaan sesuai standar K3L
+                            </td>
+                            <td>
+                                Konsisten melaksanakan pekerjaan sesuai standar K3L dan proactive
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="fixed-table-container" style="padding-bottom: 0px;">
+                    <div class="fixed-table-header">
+                    </div>
+                    <div id="performanceWrapper"></div>
+                    <div class="fixed-table-footer" style="display: none;">
+                        <table style="table-layout:fixed">
+                            <tbody>
+                                <tr></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal"><i class="fa fa-times"></i>&nbsp;Cancel</button>
+                <button type="button" class="btn btn-success" id="btnSubmit"><i class="fa fa-floppy-o"></i>&nbsp;Submit</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="serviceModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">List Service Data</h5>
+            </div>
+            <div class="modal-body">
+                <h4>Notes :</h4>
+                <p>Please Choose Service Master Number <br /> Thank You.</p>
+                <div class="bootstrap-table" style="margin-top: 20px;">
+                    <div class="fixed-table-container" style="padding-bottom: 0px; border: none;">
+                        <div class="fixed-table-header" style="display: none;">
+                            <table></table>
+                        </div>
+                        <div class="">
+                            <div class="fixed-table-loading" style="top: 42px; color: rgb(255, 0, 0); display: none;"><img class="loadingImg" src="/Content/images/ajax-loading.gif">&nbsp;Loading, please wait...</div>
+                            <table id="grListSMTable" class="bootstrap-table table table-bordered table-hover table-striped compact" style="width:100%!important;">
+                                <thead>
+                                    <tr>
+                                        <th style="text-align: center !important;">Action</th>
+                                        <th style="text-align: center !important;">PO Item</th>
+                                        <th style="text-align: center !important;">Line Item</th>
+                                        <th style="text-align: center !important;">Service No.</th>
+                                        <!--<th style="text-align: center !important;">Short Text</th>-->
+                                        <!-- start zenitlaena 2626010847-->
+                                        <th style="text-align: center !important;">Item Description</th>
+                                        <!-- end zenitlaena 2626010847-->
+                                        <th style="text-align: center !important;">Quantity</th>
+                                        <th style="text-align: center !important;">Unit</th>
+                                        <th style="text-align: center !important;">Gross Price</th>
+                                        <th style="text-align: center !important;">Currency</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success" id="btnCheck">Next  &nbsp;<i class="fa fa-arrow-circle-right"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+

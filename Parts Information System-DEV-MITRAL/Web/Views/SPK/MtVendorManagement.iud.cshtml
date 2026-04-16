@@ -1,0 +1,68 @@
+@model App.Data.Domain.SPK.MtVendor
+@{
+    var mode = (string)ViewBag.crudMode ?? "I"; // I/U/D
+    string title = mode == "I" ? "Create" : mode == "U" ? "Edit" : "Delete";
+}
+@using (Html.BeginForm("MtVendorManagement"+(mode=="I"?"Create":mode=="U"?"Edit":"Delete"), "MtVendor", FormMethod.Post, new { id = "frmMtVendor" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.ID)
+
+    <div class="form-horizontal">
+        <h4>@title - MtVendor</h4>
+        <hr />
+
+    @Html.HiddenFor(m => m.ID)
+
+    <div class="form-group">
+            @Html.LabelFor(m => m.Vendor_ID, new { @class="control-label col-md-3" })
+            <div class="col-md-9">
+                @(mode=="D" ? Html.DisplayFor(m=>m.Vendor_ID) : Html.TextBoxFor(m=>m.Vendor_ID, new { @class="form-control" }))
+            </div>
+        </div>
+
+    <div class="form-group">
+            @Html.LabelFor(m => m.Vendor_Name, new { @class="control-label col-md-3" })
+            <div class="col-md-9">
+                @(mode=="D" ? Html.DisplayFor(m=>m.Vendor_Name) : Html.TextBoxFor(m=>m.Vendor_Name, new { @class="form-control" }))
+            </div>
+        </div>
+
+    <div class="form-group">
+            @Html.LabelFor(m => m.Email, new { @class="control-label col-md-3" })
+            <div class="col-md-9">
+                @(mode=="D" ? Html.DisplayFor(m=>m.Email) : Html.TextBoxFor(m=>m.Email, new { @class="form-control" }))
+            </div>
+        </div>
+
+    <div class="form-group">
+            @Html.LabelFor(m => m.Level_Risk, new { @class="control-label col-md-3" })
+            <div class="col-md-9">
+                @(mode=="D" ? Html.DisplayFor(m=>m.Level_Risk) : Html.TextBoxFor(m=>m.Level_Risk, new { @class="form-control" }))
+            </div>
+        </div>
+
+    <div class="form-group">
+            @Html.LabelFor(m => m.Business_Field_Name, new { @class="control-label col-md-3" })
+            <div class="col-md-9">
+                @(mode=="D" ? Html.DisplayFor(m=>m.Business_Field_Name) : Html.TextBoxFor(m=>m.Business_Field_Name, new { @class="form-control" }))
+            </div>
+        </div>
+
+    <div class="form-group">
+            @Html.LabelFor(m => m.Loa, new { @class="control-label col-md-3" })
+            <div class="col-md-9">
+                @(mode=="D" ? Html.DisplayFor(m=>m.Loa) : Html.TextBoxFor(m=>m.Loa, new { @class="form-control" }))
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-3 col-md-9">
+                @if (mode == "D")      { <button type="submit" class="btn btn-danger">Delete</button> }
+                else if (mode == "U")  { <button type="submit" class="btn btn-primary">Save</button> }
+                else                   { <button type="submit" class="btn btn-success">Create</button> }
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+}

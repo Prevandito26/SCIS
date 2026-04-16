@@ -1,0 +1,83 @@
+@layer components {
+  .card {
+    @apply rounded-lg bg-white border border-solid border-slate-300 shadow-md overflow-clip dark:bg-gray-800 dark:border-gray-700;
+  }
+  .separator-border {
+    @apply border-t border-solid border-slate-300 dark:border-gray-700;
+  }
+}
+
+/* WIZARD */
+.stepsbar {
+  @apply pt-8 mb-16 relative;
+  .stepsbar-line {
+    @apply absolute top-[39px] w-full h-1 bg-slate-300 z-10;
+  }
+  > ol {
+    @apply flex w-full justify-between list-none relative z-20;
+    > li {
+      @apply text-center flex flex-col relative grow w-[14%] shrink-0;
+      .indicator {
+        @apply inline-block w-5 h-5 rounded-full bg-slate-300 border-white border-4 mx-auto relative z-30;
+      }
+      .indicator-line {
+        @apply absolute h-1 left-0 w-1/2 z-[25] bg-sky-500 top-[7px];
+      }
+      .label {
+        @apply inline-block mt-2 text-sm text-slate-600 font-semibold;
+      }
+      &:after {
+        content: "";
+        @apply absolute w-full h-1 left-1/2 top-2 z-10 bg-slate-200;
+      }
+      &:last-child {
+        &:after {
+          @apply hidden;
+        }
+      }
+      &.active {
+        .indicator {
+          @apply bg-sky-500 border-sky-300;
+        }
+        .label {
+          @apply text-sky-500;
+        }
+      }
+      &.done {
+        .indicator {
+          @apply bg-amber-300 border-primary;
+        }
+        &:after {
+          @apply bg-sky-300;
+        }
+      }
+    }
+  }
+}
+
+/* DropZone */
+.dz-started {
+  .dz-default.dz-message {
+    @apply hidden;
+  }
+}
+
+/* Modal */
+.modal-title {
+  @apply font-bold;
+}
+.modal-content {
+  @apply rounded-md;
+}
+.modal-header {
+  .close {
+    @apply order-last;
+  }
+  .modal-title {
+    @apply order-first;
+  }
+}
+
+.spinner-grow {
+  @apply w-4 h-4;
+}

@@ -1,0 +1,200 @@
+﻿@model App.Web.Models.InvoiceWarehouse.InvoiceRequestViewModel
+@{
+    Layout = "~/Views/InvoiceWarehouse/Shared/_Layout.cshtml";
+
+}
+<main class="max-w-screen-2xl mx-auto">
+    <div class="md:ml-[353px]">
+        <div class="pt-16 pb-24 md:pt-20 md:pb-32">
+            <div class="flex flex-col gap-8 border-b border-cloudy-140 px-4 py-6 md:px-8 md:py-8">
+                <!-- title  -->
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-medium text-cloudy-120 mb-2">Authorization Limit</h2>
+                    <span class="block text-base md:text-lg text-cloudy-90">Set up where the <span class="font-semibold">final authorization</span> for invoice will be sent before get submitted to finance.</span>
+                </div>
+
+                <!-- section rules  -->
+                <section class="flex flex-col gap-5">
+                    <!-- head rules  -->
+                    <div>
+                        <h3 class="text-lg font-semibold text-cloudy-120 uppercase mb-2">Invoice Authorization Rules</h3>
+                        <span class="block font-medium text-cloudy-90">If Invoice Amount is</span>
+                    </div>
+
+                    <!-- row list -->
+                    <div class="flex flex-col gap-6">
+                        <div class="flex flex-col gap-6" id="authrows-id">
+                            @*move to js*@
+                        </div>
+                        <!-- add rows button  -->
+                        <div class="flex">
+                            <button type="button" class="w-full justify-center md:w-auto font-medium text-cloudy-120 text-center bg-white border border-cloudy-120 rounded-lg px-5 py-2.5 inline-flex items-center focus:ring-4 focus:outline-none focus:ring-gray-100 hover:bg-gray-100" id="add_rule_btn-id" onclick="addRuleToggle('add_rule_btn-id', 'form_add_rule-id');">
+                                Add new row
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" class="ms-2">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM17 13H13V17H11V13H7V11H11V7H13V11H17V13Z" fill="#1A202C"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="w-full bg-white rounded-lg shadow-8 border border-secondary-100 hidden" id="form_add_rule-id">
+                            <div class="flex items-center justify-between gap-8 bg-cloudy-20 px-3 md:px-6 py-2 rounded-tl-lg rounded-tr-lg">
+                                <h3 class="text-lg font-semibold text-gray_2-900">Add New Role</h3>
+                                <button onclick="addRuleToggle('add_rule_btn-id', 'form_add_rule-id');">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <path d="M15 5L5 15M5 5L15 15" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="flex flex-col p-6 px-3 md:px-6 gap-6">
+                                <div class="flex flex-col items-start gap-4 w-full md:w-auto md:flex-row md:items-center ">
+                                    <div class="flex items-start flex-col gap-2 w-full md:w-auto md:flex-row md:items-center md:gap-4">
+                                        <span class="text-sm font-medium text-secondary-500 whitespace-nowrap">If Invoice Amount is</span>
+                                        <div class="w-[160px]">
+                                            <select id="new_role-id" style="width: 160px;" name="state" required="" data-select2-id="select2-data-new_role-id" tabindex="-1" class="select2-hidden-accessible" aria-hidden="true">
+                                                <option value="2" data-select2-id="select2-data-2-74yf">Above</option>
+                                                <option value="3">Below</option>
+                                                <option value="1">Between</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div id="option_ab" class="flex items-start flex-col gap-2 w-full md:w-auto md:flex-row md:items-center md:gap-4">
+                                        <div class="flex items-start flex-col gap-2 w-full md:w-auto md:flex-row md:items-center md:gap-4">
+                                            <div class="flex items-center w-full md:auto">
+                                                <div class="relative z-0 w-full group">
+                                                    <div class="relative w-full md:w-[144px]">
+                                                        <div class="absolute inset-y-0 end-0 flex items-center pe-3 pointer-events-none">
+                                                            <span class="text-secondary-500">USD</span>
+                                                        </div>
+                                                        <input type="text" class="block w-full py-2 px-[14px] pe-10 text-gray_2-900 border border-gray-300 rounded-lg bg-white shadow-xs outline-none focus:ring-primary-500 focus:border-primary-500 read-only:text-secondary-500" placeholder="200.000" required="">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-start flex-col gap-2 w-full md:w-auto md:flex-row md:items-center md:gap-4">
+                                            <span class="text-sm font-medium text-secondary-500">Send Invoice to</span>
+                                            <div class="relative w-full md:w-[260px]">
+                                                <input type="text" class="block w-full py-2 px-[14px] pe-10 text-gray_2-900 border border-gray-300 rounded-lg bg-white shadow-xs outline-none focus:ring-primary-500 focus:border-primary-500 read-only:text-secondary-500" required="">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div id="option_between" class="hidden items-start flex-col gap-2 w-full md:w-auto md:flex-row md:items-center md:gap-4">
+                                        <div class="flex items-center flex-row gap-2 w-full md:w-auto md:gap-4">
+                                            <div class="flex items-center w-full md:w-auto">
+                                                <div class="relative w-full md:w-[144px]">
+                                                    <div class="absolute inset-y-0 end-0 flex items-center pe-3 pointer-events-none">
+                                                        <span class="text-secondary-500">USD</span>
+                                                    </div>
+                                                    <input type="text" class="block w-full py-2 px-[14px] pe-10 text-gray_2-900 border border-gray-300 rounded-lg bg-white shadow-xs outline-none focus:ring-primary-500 focus:border-primary-500 read-only:text-secondary-500" placeholder="0" required="">
+                                                </div>
+                                            </div>
+                                            <span class="w-5 h-[2px] bg-gray-1"></span>
+                                            <div class="flex items-center w-full md:w-auto">
+                                                <div class="relative z-0 w-full group">
+                                                    <div class="relative w-full md:w-[144px]">
+                                                        <div class="absolute inset-y-0 end-0 flex items-center pe-3 pointer-events-none">
+                                                            <span class="text-secondary-500">USD</span>
+                                                        </div>
+                                                        <input type="text" class="block w-full py-2 px-[14px] pe-10 text-gray_2-900 border border-gray-300 rounded-lg bg-white shadow-xs outline-none focus:ring-primary-500 focus:border-primary-500 read-only:text-secondary-500" placeholder="0" required="">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="hidden flex-col items-start gap-4 w-full md:w-auto md:flex-row md:items-center" id="option_between2">
+                                    <div class="flex items-start flex-col gap-2 w-full md:w-auto md:flex-row md:items-center md:gap-4">
+                                        <span class="text-sm font-medium text-secondary-500 whitespace-nowrap">Send Invoice to</span>
+                                        <div class="relative w-full md:w-[260px]">
+                                            <input type="text" class="block w-full py-2 px-[14px] pe-10 text-gray_2-900 border border-gray-300 rounded-lg bg-white shadow-xs outline-none focus:ring-primary-500 focus:border-primary-500 read-only:text-secondary-500" required="">
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="p-6 border-t border-cloudy-140 px-3 md:px-6">
+                                <div class="flex items-center justify-end w-full">
+                                    <button class="font-medium text-cloudy-120 text-center bg-primary-500 border border-primary-500 rounded-lg px-5 py-2.5 inline-flex items-center focus:ring-4 focus:outline-none focus:ring-primary-700 hover:bg-primary-700" onclick="addRuleToggle('add_rule_btn-id', 'form_add_rule-id');">Add Rule</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="flex flex-col gap-8 px-4 py-6 md:px-8 md:py-8">
+
+                <!-- section currency  -->
+                <section class="flex flex-col gap-4">
+                    <div>
+                        <h2 class="text-lg font-semibold text-cloudy-120 uppercase">Current currency value</h2>
+                    </div>
+
+                    <!-- row currency -->
+                    <div class="flex flex-col items-start gap-4 md:flex-row md:items-center ">
+                        <div class="flex items-start flex-col gap-2 w-full md:w-auto md:flex-row md:items-center md:gap-4">
+                            <div class="flex items-center flex-row gap-3 md:gap-4">
+                                <div class="flex items-center gap-2">
+                                    <img src="/Images/InvoiceWarehouse/images/icons/US.svg" alt="US">
+                                    <span class="text-sm font-medium text-cloudy-120 whitespace-nowrap">1 USD =</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="relative z-0 group">
+                                        <div class="relative w-[180px]">
+                                            <input type="text" class="block w-full py-2 px-[14px] pe-10 text-secondary-900 font-medium border border-gray-300 rounded-lg bg-white shadow-xs outline-none focus:ring-primary-500 focus:border-primary-500 read-only:text-secondary-500" value="@Model.CurrencyRate.UKURS" placeholder="0" required="" disabled>
+                                        </div>
+                                        <div class="absolute start-0 flex items-start mt-1.5 pointer-events-none">
+                                            <span class="inline text-xs md:text-sm text-cloudy-90 italic">Last changed: <span class="font-semibold">@Model.CurrencyRate.GDATU</span></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <img src="/Images/InvoiceWarehouse/images/icons/ID.svg" alt="ID">
+                                    <span class="text-sm font-medium text-cloudy-120">IDR</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+    </div>
+</main>
+<!-- action button -->
+<div class="fixed bottom-0 left-0 z-20 w-full p-4 bg-secondary-900 border-t border-gray-200 shadow md:flex md:items-center md:justify-between md:p-6">
+    <div class="flex items-center justify-end w-full">
+        <button class="font-bold text-cloudy-120 text-center w-full justify-center md:w-auto md:text-start bg-primary-500 border border-primary-500 rounded-lg px-5 py-2.5 inline-flex items-center focus:ring-4 focus:outline-none focus:ring-primary-700 hover:bg-primary-700" onclick="SaveChanges()">Save Changes</button>
+    </div>
+</div>
+<!-- modal yard leader -->
+<div id="modal_auth_limit-id" tabindex="-1" class="hidden overflow-y-auto overflow-x-hidden fixed z-60 justify-center items-center w-auto inset-0 md:w-full h-[calc(100%-1rem)] max-h-full">
+    <div class="relative p-2 md:p-4 w-full md:max-w-[375px]">
+        <div class="relative bg-white rounded-lg shadow h-[116px]" id="card_auth_limit-id">
+            <div class="flex flex-col h-full gap-3 p-4">
+                <h3 class="text-lg font-medium text-gray_2-900">Assign Yard Leader</h3>
+                <input type="hidden" id="selected-file-id" />
+                <select class="" id="auth_limit-id" style="width: 100%;" name="auth_limit" multiple required>
+                    @if (Model.AuthLimits.Any())
+                    {
+                        foreach (var item in Model.AuthLimits)
+                        {
+                            <option value="@item.EmployeeId" data-image="/Images/InvoiceWarehouse/images/PROFILE.svg">@item.EmployeeName</option>
+                        }
+                    }
+                </select>
+                <button type="button" class="items-center justify-center hidden mt-auto btn-lg btn-primary" id="btn_yard-id" onclick="assignYardLeader()">
+                    Assign
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- modal yard leader -->
+@Html.Partial("~/Views/InvoiceWarehouse/Modals/_ModalLoading.cshtml")
+<script src="~/Scripts/InvoiceWarehouse/js/jquery-3.7.1.min.js"></script>
+<script src="~/Scripts/InvoiceWarehouse/js/SuperAdmin/InvoiceWarehouse.AuthorizationLimit.Index.js"></script>

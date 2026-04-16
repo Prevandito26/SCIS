@@ -1,0 +1,201 @@
+﻿<error errorId="ecf4e7d6-092a-4432-8318-02f4c22a572a" application="/LM/W3SVC/2/ROOT" host="LAPTOP-CTGSTTVQ" type="System.Data.SqlClient.SqlException" message="Login failed for user 'dev.farid'. Reason: The account is disabled." source=".Net SqlClient Data Provider" detail="System.Data.SqlClient.SqlException (0x80131904): Login failed for user 'dev.farid'. Reason: The account is disabled.&#xD;&#xA;   at System.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal&amp; connection)&#xD;&#xA;   at System.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, TaskCompletionSource`1 retry, DbConnectionOptions userOptions, DbConnectionInternal&amp; connection)&#xD;&#xA;   at System.Data.ProviderBase.DbConnectionFactory.TryGetConnection(DbConnection owningConnection, TaskCompletionSource`1 retry, DbConnectionOptions userOptions, DbConnectionInternal oldConnection, DbConnectionInternal&amp; connection)&#xD;&#xA;   at System.Data.ProviderBase.DbConnectionInternal.TryOpenConnectionInternal(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)&#xD;&#xA;   at System.Data.SqlClient.SqlConnection.TryOpenInner(TaskCompletionSource`1 retry)&#xD;&#xA;   at System.Data.SqlClient.SqlConnection.TryOpen(TaskCompletionSource`1 retry)&#xD;&#xA;   at System.Data.SqlClient.SqlConnection.Open()&#xD;&#xA;   at System.Data.Entity.Infrastructure.Interception.InternalDispatcher`1.Dispatch[TTarget,TInterceptionContext](TTarget target, Action`2 operation, TInterceptionContext interceptionContext, Action`3 executing, Action`3 executed)&#xD;&#xA;   at System.Data.Entity.Infrastructure.Interception.DbConnectionDispatcher.Open(DbConnection connection, DbInterceptionContext interceptionContext)&#xD;&#xA;   at System.Data.Entity.SqlServer.SqlProviderServices.&lt;&gt;c__DisplayClass33.&lt;UsingConnection&gt;b__32()&#xD;&#xA;   at System.Data.Entity.SqlServer.DefaultSqlExecutionStrategy.&lt;&gt;c__DisplayClass1.&lt;Execute&gt;b__0()&#xD;&#xA;   at System.Data.Entity.SqlServer.DefaultSqlExecutionStrategy.Execute[TResult](Func`1 operation)&#xD;&#xA;   at System.Data.Entity.SqlServer.SqlProviderServices.UsingMasterConnection(DbConnection sqlConnection, Action`1 act)&#xD;&#xA;   at System.Data.Entity.SqlServer.SqlProviderServices.CreateDatabaseFromScript(Nullable`1 commandTimeout, DbConnection sqlConnection, String createDatabaseScript)&#xD;&#xA;   at System.Data.Entity.SqlServer.SqlProviderServices.DbCreateDatabase(DbConnection connection, Nullable`1 commandTimeout, StoreItemCollection storeItemCollection)&#xD;&#xA;   at System.Data.Entity.Migrations.Utilities.DatabaseCreator.Create(DbConnection connection)&#xD;&#xA;   at System.Data.Entity.Migrations.DbMigrator.EnsureDatabaseExists(Action mustSucceedToKeepDatabase)&#xD;&#xA;   at System.Data.Entity.Migrations.DbMigrator.Update(String targetMigration)&#xD;&#xA;   at System.Data.Entity.Internal.DatabaseCreator.CreateDatabase(InternalContext internalContext, Func`3 createMigrator, ObjectContext objectContext)&#xD;&#xA;   at System.Data.Entity.Database.Create(DatabaseExistenceState existenceState)&#xD;&#xA;   at System.Data.Entity.CreateDatabaseIfNotExists`1.InitializeDatabase(TContext context)&#xD;&#xA;   at System.Data.Entity.Internal.InternalContext.PerformInitializationAction(Action action)&#xD;&#xA;   at System.Data.Entity.Internal.InternalContext.PerformDatabaseInitialization()&#xD;&#xA;   at System.Data.Entity.Internal.RetryAction`1.PerformAction(TInput input)&#xD;&#xA;   at System.Data.Entity.Internal.LazyInternalContext.InitializeDatabaseAction(Action`1 action)&#xD;&#xA;   at System.Data.Entity.Internal.LazyInternalContext.get_ObjectContext()&#xD;&#xA;   at System.Data.Entity.Internal.InternalContext.ExecuteSqlQuery[TElement](String sql, Nullable`1 streaming, Object[] parameters)&#xD;&#xA;   at System.Data.Entity.Internal.InternalContext.ExecuteSqlQuery(Type elementType, String sql, Nullable`1 streaming, Object[] parameters)&#xD;&#xA;   at System.Data.Entity.Internal.InternalSqlNonSetQuery.GetEnumerator()&#xD;&#xA;   at System.Data.Entity.Infrastructure.DbRawSqlQuery`1.GetEnumerator()&#xD;&#xA;   at System.Linq.Enumerable.FirstOrDefault[TSource](IEnumerable`1 source)&#xD;&#xA;   at App.Service.POST.Global.GetRoleName(String userId) in D:\Macul\MTD\Parts Information System-DEV-MITRAL\Library\App.Service\POST\_Global.cs:line 477&#xD;&#xA;   at App.Web.Controllers.EPR.EPRController.PurchaseRequest() in D:\Macul\MTD\Parts Information System-DEV-MITRAL\Web\Controllers\EPR\PurchaseRequestController.cs:line 12&#xD;&#xA;   at lambda_method(Closure , ControllerBase , Object[] )&#xD;&#xA;   at System.Web.Mvc.ReflectedActionDescriptor.Execute(ControllerContext controllerContext, IDictionary`2 parameters)&#xD;&#xA;   at System.Web.Mvc.ControllerActionInvoker.InvokeActionMethod(ControllerContext controllerContext, ActionDescriptor actionDescriptor, IDictionary`2 parameters)&#xD;&#xA;   at System.Web.Mvc.Async.AsyncControllerActionInvoker.&lt;BeginInvokeSynchronousActionMethod&gt;b__39(IAsyncResult asyncResult, ActionInvocation innerInvokeState)&#xD;&#xA;   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`2.CallEndDelegate(IAsyncResult asyncResult)&#xD;&#xA;   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)&#xD;&#xA;   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.&lt;InvokeActionMethodFilterAsynchronouslyRecursive&gt;b__3d()&#xD;&#xA;   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.&lt;&gt;c__DisplayClass46.&lt;InvokeActionMethodFilterAsynchronouslyRecursive&gt;b__3f()&#xD;&#xA;   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)&#xD;&#xA;   at System.Web.Mvc.Async.AsyncControllerActionInvoker.&lt;&gt;c__DisplayClass21.&lt;&gt;c__DisplayClass2b.&lt;BeginInvokeAction&gt;b__1c()&#xD;&#xA;   at System.Web.Mvc.Async.AsyncControllerActionInvoker.&lt;&gt;c__DisplayClass21.&lt;BeginInvokeAction&gt;b__1e(IAsyncResult asyncResult)&#xD;&#xA;   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeAction(IAsyncResult asyncResult)&#xD;&#xA;   at System.Web.Mvc.Controller.&lt;BeginExecuteCore&gt;b__1d(IAsyncResult asyncResult, ExecuteCoreState innerState)&#xD;&#xA;   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncVoid`1.CallEndDelegate(IAsyncResult asyncResult)&#xD;&#xA;   at System.Web.Mvc.Controller.EndExecuteCore(IAsyncResult asyncResult)&#xD;&#xA;   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncVoid`1.CallEndDelegate(IAsyncResult asyncResult)&#xD;&#xA;   at System.Web.Mvc.Controller.EndExecute(IAsyncResult asyncResult)&#xD;&#xA;   at System.Web.Mvc.MvcHandler.&lt;BeginProcessRequest&gt;b__5(IAsyncResult asyncResult, ProcessRequestState innerState)&#xD;&#xA;   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncVoid`1.CallEndDelegate(IAsyncResult asyncResult)&#xD;&#xA;   at System.Web.Mvc.MvcHandler.EndProcessRequest(IAsyncResult asyncResult)&#xD;&#xA;   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()&#xD;&#xA;   at System.Web.HttpApplication.ExecuteStepImpl(IExecutionStep step)&#xD;&#xA;   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean&amp; completedSynchronously)&#xD;&#xA;ClientConnectionId:ae575512-d618-4979-ac5e-b738ade996a7&#xD;&#xA;Error Number:18470,State:1,Class:14" user="denny.sasmara" time="2026-01-14T14:38:39.0123998Z">
+  <serverVariables>
+    <item name="ALL_HTTP">
+      <value string="HTTP_CONNECTION:close&#xD;&#xA;HTTP_ACCEPT:text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7&#xD;&#xA;HTTP_ACCEPT_ENCODING:gzip, deflate, br, zstd&#xD;&#xA;HTTP_ACCEPT_LANGUAGE:en-US,en;q=0.9&#xD;&#xA;HTTP_COOKIE:ASP.NET_SessionId=twkfxqtln0k4e51e1igsej4j; __RequestVerificationToken=AcUWwq8HQBxgGx8I28P93G6GvbqTUrQBbLNq-icvd6gJAIZgRej3M08DftM3ZT52ivLWvJR738daIAERdVZLYqc1c4WaJAsh4bSvoekwpbg1; .ASPXAUTH=021EC1B5A19039A8C154CCD1C96843268B2F9E7292177A96C4648CF2C662AA8CD2BB8CE0C97480D5A1DCF5D0D57FA86DCF6AB4F039D2D5FC766322DCA317773B43675DC46BFE32750D212DF20998441742F7D8B0C184A8784F8EC050033343DB7EB67834D0AE0E8302448A6D34137B31; trakindo__pis_localhost44304_202601=89E7B9CCE8583A626A85A4063E8CCFE8AAEAAED00E43FF681F9587F03D638B6D66EA3410B02A9727048550F6ABB24A1A28116EEF70B04D566AF5A50DCC23938014E3463224C160C179022A919048D2AB59D4D1F6A3DEDE2BA57B6B116DBCA667C34710DA3CA18423CB2E887E96F7D4453501F7A7B5AE089AF8CA1A57E24E6A0802B8D22B93F76AE49F5957F995F7FFF3D6566B6AC7828CD49D16475B359A0E1C9746A2C7C7CF210EDD97B4C17C7F7CA8990E18EA778DB5DBA88C96CFF4D0DB99C43BB0BDE667930CF556A937AE1E25069A705A5E25B6ADED3BFEFF9B634C6EEDEF4B03FF85FE5C8D2226D930309A12C0889447342AC4B3B4D7977AA746C5FEB792348EF547DAB2C657B2ED787D88C51B8279A7890C84A44491293DDED51068E9B96E5C4E3284FA6D4F49DBACC806EDD82FD59CFBB48483FF51849667AA2B23DF7F5D756E35E88431AE326171F1A5C89F704C0FFFC42A1425E97C8FEA54A3F17D5F26DF98B9F224486417D8F8921571957EE9D0B3612FFF0BD55414D16E71A913DA3A6B854B349EB5D409D56D37E19E3A71F1ACFC0F755E040F61A059AEC74153F45AA114416B9B469359733FBEB65F5226A049A41E6B2BB984754D111964BF1DB152F69AE7C356E588198B630B8001ECEA5FF82295C1804225175B54EB272D1CCF5F1DBA1CB298DE933A55D3CB4286CAAB81280C76F5C8246FF2F6595874B90AB1F4D6B7797E5043B32B0213DE00D61AC63156123274DFD2B356BCC879AD73C5876BB4988DAA855B405E4C8E6B32901693C5DCAB27A236CF0C089A0664DF050BC66BC62EE417C9B246C7B24C228B52561C4D786133F8F012E8820C706EA6E6A24E722ECD9CB928B0219243CC2860A6EB47A6B8ABF2419DEBBBB30C47F4670A6FA12AE52A7E08289029BBB2486E51A05863EAD31AF41D4005B0FC178F8DC4D83CA126AFB77D203B0DF40C9D8EC0E8CE1E; nav-item=3&#xD;&#xA;HTTP_HOST:localhost:44304&#xD;&#xA;HTTP_REFERER:https://localhost:44304/&#xD;&#xA;HTTP_USER_AGENT:Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36&#xD;&#xA;HTTP_SEC_CH_UA:&quot;Google Chrome&quot;;v=&quot;143&quot;, &quot;Chromium&quot;;v=&quot;143&quot;, &quot;Not A(Brand&quot;;v=&quot;24&quot;&#xD;&#xA;HTTP_SEC_CH_UA_MOBILE:?0&#xD;&#xA;HTTP_SEC_CH_UA_PLATFORM:&quot;Windows&quot;&#xD;&#xA;HTTP_UPGRADE_INSECURE_REQUESTS:1&#xD;&#xA;HTTP_SEC_FETCH_SITE:same-origin&#xD;&#xA;HTTP_SEC_FETCH_MODE:navigate&#xD;&#xA;HTTP_SEC_FETCH_USER:?1&#xD;&#xA;HTTP_SEC_FETCH_DEST:document&#xD;&#xA;HTTP_PRIORITY:u=0, i&#xD;&#xA;" />
+    </item>
+    <item name="ALL_RAW">
+      <value string="Connection: close&#xD;&#xA;Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7&#xD;&#xA;Accept-Encoding: gzip, deflate, br, zstd&#xD;&#xA;Accept-Language: en-US,en;q=0.9&#xD;&#xA;Cookie: ASP.NET_SessionId=twkfxqtln0k4e51e1igsej4j; __RequestVerificationToken=AcUWwq8HQBxgGx8I28P93G6GvbqTUrQBbLNq-icvd6gJAIZgRej3M08DftM3ZT52ivLWvJR738daIAERdVZLYqc1c4WaJAsh4bSvoekwpbg1; .ASPXAUTH=021EC1B5A19039A8C154CCD1C96843268B2F9E7292177A96C4648CF2C662AA8CD2BB8CE0C97480D5A1DCF5D0D57FA86DCF6AB4F039D2D5FC766322DCA317773B43675DC46BFE32750D212DF20998441742F7D8B0C184A8784F8EC050033343DB7EB67834D0AE0E8302448A6D34137B31; trakindo__pis_localhost44304_202601=89E7B9CCE8583A626A85A4063E8CCFE8AAEAAED00E43FF681F9587F03D638B6D66EA3410B02A9727048550F6ABB24A1A28116EEF70B04D566AF5A50DCC23938014E3463224C160C179022A919048D2AB59D4D1F6A3DEDE2BA57B6B116DBCA667C34710DA3CA18423CB2E887E96F7D4453501F7A7B5AE089AF8CA1A57E24E6A0802B8D22B93F76AE49F5957F995F7FFF3D6566B6AC7828CD49D16475B359A0E1C9746A2C7C7CF210EDD97B4C17C7F7CA8990E18EA778DB5DBA88C96CFF4D0DB99C43BB0BDE667930CF556A937AE1E25069A705A5E25B6ADED3BFEFF9B634C6EEDEF4B03FF85FE5C8D2226D930309A12C0889447342AC4B3B4D7977AA746C5FEB792348EF547DAB2C657B2ED787D88C51B8279A7890C84A44491293DDED51068E9B96E5C4E3284FA6D4F49DBACC806EDD82FD59CFBB48483FF51849667AA2B23DF7F5D756E35E88431AE326171F1A5C89F704C0FFFC42A1425E97C8FEA54A3F17D5F26DF98B9F224486417D8F8921571957EE9D0B3612FFF0BD55414D16E71A913DA3A6B854B349EB5D409D56D37E19E3A71F1ACFC0F755E040F61A059AEC74153F45AA114416B9B469359733FBEB65F5226A049A41E6B2BB984754D111964BF1DB152F69AE7C356E588198B630B8001ECEA5FF82295C1804225175B54EB272D1CCF5F1DBA1CB298DE933A55D3CB4286CAAB81280C76F5C8246FF2F6595874B90AB1F4D6B7797E5043B32B0213DE00D61AC63156123274DFD2B356BCC879AD73C5876BB4988DAA855B405E4C8E6B32901693C5DCAB27A236CF0C089A0664DF050BC66BC62EE417C9B246C7B24C228B52561C4D786133F8F012E8820C706EA6E6A24E722ECD9CB928B0219243CC2860A6EB47A6B8ABF2419DEBBBB30C47F4670A6FA12AE52A7E08289029BBB2486E51A05863EAD31AF41D4005B0FC178F8DC4D83CA126AFB77D203B0DF40C9D8EC0E8CE1E; nav-item=3&#xD;&#xA;Host: localhost:44304&#xD;&#xA;Referer: https://localhost:44304/&#xD;&#xA;User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36&#xD;&#xA;sec-ch-ua: &quot;Google Chrome&quot;;v=&quot;143&quot;, &quot;Chromium&quot;;v=&quot;143&quot;, &quot;Not A(Brand&quot;;v=&quot;24&quot;&#xD;&#xA;sec-ch-ua-mobile: ?0&#xD;&#xA;sec-ch-ua-platform: &quot;Windows&quot;&#xD;&#xA;upgrade-insecure-requests: 1&#xD;&#xA;sec-fetch-site: same-origin&#xD;&#xA;sec-fetch-mode: navigate&#xD;&#xA;sec-fetch-user: ?1&#xD;&#xA;sec-fetch-dest: document&#xD;&#xA;priority: u=0, i&#xD;&#xA;" />
+    </item>
+    <item name="APPL_MD_PATH">
+      <value string="/LM/W3SVC/2/ROOT" />
+    </item>
+    <item name="APPL_PHYSICAL_PATH">
+      <value string="D:\Macul\MTD\Parts Information System-DEV-MITRAL\Web\" />
+    </item>
+    <item name="AUTH_TYPE">
+      <value string="Forms" />
+    </item>
+    <item name="AUTH_USER">
+      <value string="denny.sasmara" />
+    </item>
+    <item name="AUTH_PASSWORD">
+      <value string="*****" />
+    </item>
+    <item name="LOGON_USER">
+      <value string="denny.sasmara" />
+    </item>
+    <item name="REMOTE_USER">
+      <value string="denny.sasmara" />
+    </item>
+    <item name="CERT_COOKIE">
+      <value string="" />
+    </item>
+    <item name="CERT_FLAGS">
+      <value string="" />
+    </item>
+    <item name="CERT_ISSUER">
+      <value string="" />
+    </item>
+    <item name="CERT_KEYSIZE">
+      <value string="256" />
+    </item>
+    <item name="CERT_SECRETKEYSIZE">
+      <value string="2048" />
+    </item>
+    <item name="CERT_SERIALNUMBER">
+      <value string="" />
+    </item>
+    <item name="CERT_SERVER_ISSUER">
+      <value string="CN=localhost" />
+    </item>
+    <item name="CERT_SERVER_SUBJECT">
+      <value string="CN=localhost" />
+    </item>
+    <item name="CERT_SUBJECT">
+      <value string="" />
+    </item>
+    <item name="CONTENT_LENGTH">
+      <value string="0" />
+    </item>
+    <item name="CONTENT_TYPE">
+      <value string="" />
+    </item>
+    <item name="GATEWAY_INTERFACE">
+      <value string="CGI/1.1" />
+    </item>
+    <item name="HTTPS">
+      <value string="on" />
+    </item>
+    <item name="HTTPS_KEYSIZE">
+      <value string="256" />
+    </item>
+    <item name="HTTPS_SECRETKEYSIZE">
+      <value string="2048" />
+    </item>
+    <item name="HTTPS_SERVER_ISSUER">
+      <value string="CN=localhost" />
+    </item>
+    <item name="HTTPS_SERVER_SUBJECT">
+      <value string="CN=localhost" />
+    </item>
+    <item name="INSTANCE_ID">
+      <value string="2" />
+    </item>
+    <item name="INSTANCE_META_PATH">
+      <value string="/LM/W3SVC/2" />
+    </item>
+    <item name="LOCAL_ADDR">
+      <value string="::1" />
+    </item>
+    <item name="PATH_INFO">
+      <value string="/EPR/PurchaseRequest" />
+    </item>
+    <item name="PATH_TRANSLATED">
+      <value string="D:\Macul\MTD\Parts Information System-DEV-MITRAL\Web\EPR\PurchaseRequest" />
+    </item>
+    <item name="QUERY_STRING">
+      <value string="" />
+    </item>
+    <item name="REMOTE_ADDR">
+      <value string="::1" />
+    </item>
+    <item name="REMOTE_HOST">
+      <value string="::1" />
+    </item>
+    <item name="REMOTE_PORT">
+      <value string="51930" />
+    </item>
+    <item name="REQUEST_METHOD">
+      <value string="GET" />
+    </item>
+    <item name="SCRIPT_NAME">
+      <value string="/EPR/PurchaseRequest" />
+    </item>
+    <item name="SERVER_NAME">
+      <value string="localhost" />
+    </item>
+    <item name="SERVER_PORT">
+      <value string="44304" />
+    </item>
+    <item name="SERVER_PORT_SECURE">
+      <value string="1" />
+    </item>
+    <item name="SERVER_PROTOCOL">
+      <value string="HTTP/1.1" />
+    </item>
+    <item name="SERVER_SOFTWARE">
+      <value string="Microsoft-IIS/10.0" />
+    </item>
+    <item name="URL">
+      <value string="/EPR/PurchaseRequest" />
+    </item>
+    <item name="HTTP_CONNECTION">
+      <value string="close" />
+    </item>
+    <item name="HTTP_ACCEPT">
+      <value string="text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7" />
+    </item>
+    <item name="HTTP_ACCEPT_ENCODING">
+      <value string="gzip, deflate, br, zstd" />
+    </item>
+    <item name="HTTP_ACCEPT_LANGUAGE">
+      <value string="en-US,en;q=0.9" />
+    </item>
+    <item name="HTTP_COOKIE">
+      <value string="ASP.NET_SessionId=twkfxqtln0k4e51e1igsej4j; __RequestVerificationToken=AcUWwq8HQBxgGx8I28P93G6GvbqTUrQBbLNq-icvd6gJAIZgRej3M08DftM3ZT52ivLWvJR738daIAERdVZLYqc1c4WaJAsh4bSvoekwpbg1; .ASPXAUTH=021EC1B5A19039A8C154CCD1C96843268B2F9E7292177A96C4648CF2C662AA8CD2BB8CE0C97480D5A1DCF5D0D57FA86DCF6AB4F039D2D5FC766322DCA317773B43675DC46BFE32750D212DF20998441742F7D8B0C184A8784F8EC050033343DB7EB67834D0AE0E8302448A6D34137B31; trakindo__pis_localhost44304_202601=89E7B9CCE8583A626A85A4063E8CCFE8AAEAAED00E43FF681F9587F03D638B6D66EA3410B02A9727048550F6ABB24A1A28116EEF70B04D566AF5A50DCC23938014E3463224C160C179022A919048D2AB59D4D1F6A3DEDE2BA57B6B116DBCA667C34710DA3CA18423CB2E887E96F7D4453501F7A7B5AE089AF8CA1A57E24E6A0802B8D22B93F76AE49F5957F995F7FFF3D6566B6AC7828CD49D16475B359A0E1C9746A2C7C7CF210EDD97B4C17C7F7CA8990E18EA778DB5DBA88C96CFF4D0DB99C43BB0BDE667930CF556A937AE1E25069A705A5E25B6ADED3BFEFF9B634C6EEDEF4B03FF85FE5C8D2226D930309A12C0889447342AC4B3B4D7977AA746C5FEB792348EF547DAB2C657B2ED787D88C51B8279A7890C84A44491293DDED51068E9B96E5C4E3284FA6D4F49DBACC806EDD82FD59CFBB48483FF51849667AA2B23DF7F5D756E35E88431AE326171F1A5C89F704C0FFFC42A1425E97C8FEA54A3F17D5F26DF98B9F224486417D8F8921571957EE9D0B3612FFF0BD55414D16E71A913DA3A6B854B349EB5D409D56D37E19E3A71F1ACFC0F755E040F61A059AEC74153F45AA114416B9B469359733FBEB65F5226A049A41E6B2BB984754D111964BF1DB152F69AE7C356E588198B630B8001ECEA5FF82295C1804225175B54EB272D1CCF5F1DBA1CB298DE933A55D3CB4286CAAB81280C76F5C8246FF2F6595874B90AB1F4D6B7797E5043B32B0213DE00D61AC63156123274DFD2B356BCC879AD73C5876BB4988DAA855B405E4C8E6B32901693C5DCAB27A236CF0C089A0664DF050BC66BC62EE417C9B246C7B24C228B52561C4D786133F8F012E8820C706EA6E6A24E722ECD9CB928B0219243CC2860A6EB47A6B8ABF2419DEBBBB30C47F4670A6FA12AE52A7E08289029BBB2486E51A05863EAD31AF41D4005B0FC178F8DC4D83CA126AFB77D203B0DF40C9D8EC0E8CE1E; nav-item=3" />
+    </item>
+    <item name="HTTP_HOST">
+      <value string="localhost:44304" />
+    </item>
+    <item name="HTTP_REFERER">
+      <value string="https://localhost:44304/" />
+    </item>
+    <item name="HTTP_USER_AGENT">
+      <value string="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36" />
+    </item>
+    <item name="HTTP_SEC_CH_UA">
+      <value string="&quot;Google Chrome&quot;;v=&quot;143&quot;, &quot;Chromium&quot;;v=&quot;143&quot;, &quot;Not A(Brand&quot;;v=&quot;24&quot;" />
+    </item>
+    <item name="HTTP_SEC_CH_UA_MOBILE">
+      <value string="?0" />
+    </item>
+    <item name="HTTP_SEC_CH_UA_PLATFORM">
+      <value string="&quot;Windows&quot;" />
+    </item>
+    <item name="HTTP_UPGRADE_INSECURE_REQUESTS">
+      <value string="1" />
+    </item>
+    <item name="HTTP_SEC_FETCH_SITE">
+      <value string="same-origin" />
+    </item>
+    <item name="HTTP_SEC_FETCH_MODE">
+      <value string="navigate" />
+    </item>
+    <item name="HTTP_SEC_FETCH_USER">
+      <value string="?1" />
+    </item>
+    <item name="HTTP_SEC_FETCH_DEST">
+      <value string="document" />
+    </item>
+    <item name="HTTP_PRIORITY">
+      <value string="u=0, i" />
+    </item>
+  </serverVariables>
+  <cookies>
+    <item name="ASP.NET_SessionId">
+      <value string="twkfxqtln0k4e51e1igsej4j" />
+    </item>
+    <item name="__RequestVerificationToken">
+      <value string="AcUWwq8HQBxgGx8I28P93G6GvbqTUrQBbLNq-icvd6gJAIZgRej3M08DftM3ZT52ivLWvJR738daIAERdVZLYqc1c4WaJAsh4bSvoekwpbg1" />
+    </item>
+    <item name=".ASPXAUTH">
+      <value string="021EC1B5A19039A8C154CCD1C96843268B2F9E7292177A96C4648CF2C662AA8CD2BB8CE0C97480D5A1DCF5D0D57FA86DCF6AB4F039D2D5FC766322DCA317773B43675DC46BFE32750D212DF20998441742F7D8B0C184A8784F8EC050033343DB7EB67834D0AE0E8302448A6D34137B31" />
+    </item>
+    <item name="trakindo__pis_localhost44304_202601">
+      <value string="89E7B9CCE8583A626A85A4063E8CCFE8AAEAAED00E43FF681F9587F03D638B6D66EA3410B02A9727048550F6ABB24A1A28116EEF70B04D566AF5A50DCC23938014E3463224C160C179022A919048D2AB59D4D1F6A3DEDE2BA57B6B116DBCA667C34710DA3CA18423CB2E887E96F7D4453501F7A7B5AE089AF8CA1A57E24E6A0802B8D22B93F76AE49F5957F995F7FFF3D6566B6AC7828CD49D16475B359A0E1C9746A2C7C7CF210EDD97B4C17C7F7CA8990E18EA778DB5DBA88C96CFF4D0DB99C43BB0BDE667930CF556A937AE1E25069A705A5E25B6ADED3BFEFF9B634C6EEDEF4B03FF85FE5C8D2226D930309A12C0889447342AC4B3B4D7977AA746C5FEB792348EF547DAB2C657B2ED787D88C51B8279A7890C84A44491293DDED51068E9B96E5C4E3284FA6D4F49DBACC806EDD82FD59CFBB48483FF51849667AA2B23DF7F5D756E35E88431AE326171F1A5C89F704C0FFFC42A1425E97C8FEA54A3F17D5F26DF98B9F224486417D8F8921571957EE9D0B3612FFF0BD55414D16E71A913DA3A6B854B349EB5D409D56D37E19E3A71F1ACFC0F755E040F61A059AEC74153F45AA114416B9B469359733FBEB65F5226A049A41E6B2BB984754D111964BF1DB152F69AE7C356E588198B630B8001ECEA5FF82295C1804225175B54EB272D1CCF5F1DBA1CB298DE933A55D3CB4286CAAB81280C76F5C8246FF2F6595874B90AB1F4D6B7797E5043B32B0213DE00D61AC63156123274DFD2B356BCC879AD73C5876BB4988DAA855B405E4C8E6B32901693C5DCAB27A236CF0C089A0664DF050BC66BC62EE417C9B246C7B24C228B52561C4D786133F8F012E8820C706EA6E6A24E722ECD9CB928B0219243CC2860A6EB47A6B8ABF2419DEBBBB30C47F4670A6FA12AE52A7E08289029BBB2486E51A05863EAD31AF41D4005B0FC178F8DC4D83CA126AFB77D203B0DF40C9D8EC0E8CE1E" />
+    </item>
+    <item name="nav-item">
+      <value string="3" />
+    </item>
+  </cookies>
+</error>

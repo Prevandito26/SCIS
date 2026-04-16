@@ -1,0 +1,33 @@
+@{
+    Layout = "~/Views/SVT/_Layout.cshtml";
+}
+
+<style>
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+</style>
+
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-bordered" id="table-branchs"></table>
+    </div>
+</div>
+
+<!--<a data-modal="" href="/SVT/BranchsEdit/1" class="editBranchRecord" style="display:none;"></a>-->
+
+<!-- modal placeholder-->
+@*<div id='myModalPlace' class='modal fade in'>
+    <div class="modal-dialog" style="width:400px">
+        <div class="modal-content">
+            <div id='myModalContent'></div>
+        </div>
+    </div>
+</div>*@
+
+@section scripts
+{
+    <script src="~/Scripts.app/svt/Branchs.js"></script>
+}

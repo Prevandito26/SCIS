@@ -1,0 +1,565 @@
+﻿@model App.Web.Models.InvoiceWarehouse.DashboardDocumentViewModel
+@using App.Web
+@{
+    Layout = "~/Views/InvoiceWarehouse/Shared/_Layout.cshtml";
+    string userName = "", userType = "", userRolesMode = "", controllerName = "", userRoles = "", userRole = "";
+    string isAdmin = "false";
+    string isReadOnly = "false";
+    try
+    {
+        userName = User.Identity.GetEmployeeName();
+        userType = User.Identity.GetUserType();
+        userRolesMode = (User.Identity.GetUserRolesMode() + "").ToLower();
+        userRoles = User.Identity.GetUserRoles();
+        if (userRoles.Contains("IW_Vendor"))
+        {
+            userRole = "Vendor Warehouse";
+        }
+        else if (userRoles.Contains("IW_Warehouse_PIC"))
+        {
+            userRole = "Warehouse PIC";
+        }
+        else if (userRoles.Contains("IW_Yard_Leader"))
+        {
+            userRole = "Yard Leader";
+        }
+        else if (userRoles.Contains("IW_Warehouse_Manager"))
+        {
+            userRole = "Warehouse Manager";
+        }
+        else if (userRoles.Contains("IW_Division_Head"))
+        {
+            userRole = "Division Head";
+        }
+        else if (userRoles.Contains("IW_Chief_BOD"))
+        {
+            userRole = "Chief_BOD";
+        }
+        ViewData["CurrentUserRole"] = userRole;
+
+    }
+    catch { }
+}
+<main class="pt-[8rem] md:pt-[5.25rem]">
+
+    <!-- Table section -->
+    <section class="py-4">
+        <div class="max-w-screen-2xl mx-auto px-4 py-0 md:px-7">
+
+            <!-- Filter table -->
+            <!-- Filter data -->
+            <div class="flex flex-col items-start justify-between pt-4 pb-5 md:items-center md:flex-row">
+
+                <!-- Filter status -->
+                <div class="flex w-full md:w-9/12 pb-4 md:pb-0">
+                    <ul class="flex-wrap text-base font-medium tabs hidden md:flex gap-3" id="filter-tab">
+                        <li>
+                            <span class="inline-flex items-center tab-status active" onclick="ChangeTabs(this, null)">
+                                All Documents
+                                <span id="all-document" class="inline-flex text-xs font-semibold px-1 border-2 border-white bg-cloudy-40 text-cloudy-120 rounded-2xl ms-2">0</span>
+                            </span>
+                        </li>
+                        <li>
+                            <span class="inline-flex items-center tab-status" data-status-id="1" onclick="ChangeTabs(this, 1)">
+                                Need Verification
+                                <span id="need-verification" class="inline-flex text-xs font-semibold px-1 border-2 border-white bg-cloudy-40 text-cloudy-120 rounded-2xl ms-2">0</span>
+                            </span>
+                        </li>
+                        <li>
+                            <span class="inline-flex items-center tab-status" data-status-id="2" onclick="ChangeTabs(this, 2)">
+                                Need Approval
+                                <span id="need-approval" class="inline-flex text-xs font-semibold px-1 border-2 border-white bg-cloudy-40 text-cloudy-120 rounded-2xl ms-2">0</span>
+                            </span>
+                        </li>
+                        <li>
+                            <span class="inline-flex items-center tab-status" data-status-id="3" onclick="ChangeTabs(this, 3)">
+                                Action Needed - Revision Required
+                                <span id="need-revision" class="inline-flex text-xs font-semibold px-1 border-2 border-white bg-cloudy-40 text-cloudy-120 rounded-2xl ms-2">0</span>
+                            </span>
+                        </li>
+                        <li>
+                            <span class="inline-flex items-center tab-status" data-status-id="4" onclick="ChangeTabs(this, 4)">
+                                Action Needed - Waiting for Hard Copy
+                                <span id="need-hardcopy" class="inline-flex text-xs font-semibold px-1 border-2 border-white bg-cloudy-40 text-cloudy-120 rounded-2xl ms-2">0</span>
+                            </span>
+                        </li>
+                        <li>
+                            <span class="inline-flex items-center tab-status" data-status-id="5" onclick="ChangeTabs(this, 5)">
+                                Submitted To Finance
+                                <span id="submit-finance" class="inline-flex text-xs font-semibold px-1 border-2 border-white bg-cloudy-40 text-cloudy-120 rounded-2xl ms-2">0</span>
+                            </span>
+                        </li>
+                        <li>
+                            <span class="inline-flex items-center tab-status" data-status-id="6" onclick="ChangeTabs(this, 6)">
+                                Completed
+                                <span id="completed" class="inline-flex text-xs font-semibold px-1 border-2 border-white bg-cloudy-40 text-cloudy-120 rounded-2xl ms-2">0</span>
+                            </span>
+                        </li>
+                        <li>
+                            <span class="inline-flex items-center tab-status" data-status-id="7" onclick="ChangeTabs(this, 7)">
+                                Rejected
+                                <span id="rejected" class="inline-flex text-xs font-semibold px-1 border-2 border-white bg-cloudy-40 text-cloudy-120 rounded-2xl ms-2">0</span>
+                            </span>
+                        </li>
+                    </ul>
+
+                    <div class="flex w-full md:hidden">
+                        <select id="status_filter-id" style="width: 100%;" name="short_by" required>
+                            <option value="all">All Documents</option>
+                            <option value="need_verification">Need Verification</option>
+                            <option value="need_approval">Need Approval</option>
+                            <option value="action_needed-revise">Action Needed - Revision Required</option>
+                            <option value="action_needed-hardcopy">Action Needed - Waiting For Hard Copy</option>
+                            <option value="submitted_finance">Submitted To Finance</option>
+                            <option value="completed">Completed</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- Filter status -->
+
+                <div class="flex justify-between items-center w-full flex-shrink-0 gap-4 md:justify-center md:w-auto">
+                    <!--  Date rate filter -->
+                    <div class="relative flex items-center order-2 md:order-1">
+                        <button class="ring-default p-[10px] border border-gray-300 rounded-lg shadow-xs md:border-none md:rounded-none md:px-0 md:py-4 md:shadow-none" onclick="openDropdown(event, 'filterDateRate-id', 'bottom-end', 'fixed', false)">
+                            <img src="~/Images/InvoiceWarehouse/images/icons/filter.svg" class="w-6 h-6" alt="filter">
+                        </button>
+
+                        <!-- Open date rate -->
+                        <div class="relative hidden z-60 px-2 w-full sm::w-[21rem] md:w-[325px] md:px-0" id="filterDateRate-id">
+                            <div class="flex justify-end mb-2 -mt-[45px] md:-mt-10">
+                                <button class="h-[43px] w-[43px] me-[71px] md:me-0 md:h-6 md:w-6 bg-white rounded" onclick="openDropdown(event, 'filterDateRate-id', 'bottom-end', 'fixed')">
+                                    <img src="~/Images/InvoiceWarehouse/images/icons/close.svg" class="w-full" alt="filter">
+                                </button>
+                            </div>
+                            <div class="w-full bg-white rounded-lg p-4 overflow-y-auto max-h-[550px]">
+                                <h3 class="text-lg font-medium text-gray_2-900" id="filter-by-status-label">Filter by</h3>
+                                <!-- badges -->
+                                <div class="flex flex-wrap flex-row gap-3 pt-3 badges" id="filter-by-status">
+                                    <label class="warning inline-flex items-center badge badge-warning cursor-pointer font-medium">
+                                        <input type="checkbox" class="hidden" name="status" value="1" checked onchange="toggleDotVisibility(this)">
+                                        <span class="dot-filter-badge w-1.5 h-1.5 rounded-full me-1.5 bg-warning-500"></span>
+                                        Waiting for Approval
+                                    </label>
+                                    <label class="warning inline-flex items-center badge badge-warning cursor-pointer font-medium">
+                                        <input type="checkbox" class="hidden" name="status" value="2" checked onchange="toggleDotVisibility(this)">
+                                        <span class="dot-filter-badge w-1.5 h-1.5 rounded-full me-1.5 bg-warning-500"></span>
+                                        Need Verification
+                                    </label>
+                                    <label class="orange inline-flex items-center badge badge-orange cursor-pointer font-medium">
+                                        <input type="checkbox" class="hidden" name="status" value="3" checked onchange="toggleDotVisibility(this)">
+                                        <span class="dot-filter-badge w-1.5 h-1.5 rounded-full me-1.5 bg-orange_2-500"></span>
+                                        Action Needed - Revise Required
+                                    </label>
+                                    <label class="orange inline-flex items-center badge badge-orange cursor-pointer font-medium">
+                                        <input type="checkbox" class="hidden" name="status" value="4" checked onchange="toggleDotVisibility(this)">
+                                        <span class="dot-filter-badge w-1.5 h-1.5 rounded-full me-1.5 bg-orange_2-500"></span>
+                                        Action Needed - Waiting for Hard copy
+                                    </label>
+                                    <label class="blue inline-flex items-center badge badge-blue cursor-pointer font-medium">
+                                        <input type="checkbox" class="hidden" name="status" value="5" checked onchange="toggleDotVisibility(this)">
+                                        <span class="dot-filter-badge w-1.5 h-1.5 rounded-full me-1.5 bg-blue_2-500"></span>
+                                        Submitted to Finance
+                                    </label>
+                                    <label class="green inline-flex items-center badge badge-green cursor-pointer font-medium">
+                                        <input type="checkbox" class="hidden" name="status" value="6" checked onchange="toggleDotVisibility(this)">
+                                        <span class="dot-filter-badge w-1.5 h-1.5 rounded-full me-1.5 bg-green-500"></span>
+                                        Completed
+                                    </label>
+                                    <label class="error inline-flex items-center badge badge-error cursor-pointer font-medium">
+                                        <input type="checkbox" class="hidden" name="status" value="7" checked onchange="toggleDotVisibility(this)">
+                                        <span class="dot-filter-badge w-1.5 h-1.5 rounded-full me-1.5 bg-error-500"></span>
+                                        Rejected
+                                    </label>
+                                </div>
+                                <!-- badges -->
+                                <!-- invoice date -->
+                                <div class="pt-3">
+                                    <h3 class="text-lg font-medium text-gray_2-900">Invoice Date</h3>
+                                    <div class="flex flex-row flex-nowrap pt-3 gap-3">
+                                        <div class="w-full">
+                                            <label for="from" class="label-control-lg">From</label>
+                                            <div class="relative">
+                                                <div class="absolute inset-y-0 right-[10px] flex items-center ps-3.5 pointer-events-none">
+                                                    <img src="~/Images/InvoiceWarehouse/images/icons/date-range-filled-gray.svg" alt="date range gray">
+                                                </div>
+                                                <input type="text" id="filter-by-from" class="form-control datepicker-flatpickr-range" placeholder="00/00">
+                                            </div>
+                                        </div>
+                                        <div class="w-full">
+                                            <label for="to" class="label-control-lg">To</label>
+                                            <div class="relative">
+                                                <div class="absolute inset-y-0 right-[10px] flex items-center ps-3.5 pointer-events-none">
+                                                    <img src="~/Images/InvoiceWarehouse/images/icons/date-range-filled-gray.svg" alt="date range gray">
+                                                </div>
+                                                <input type="text" id="filter-by-to" class="form-control datepicker-flatpickr-range" placeholder="00/00">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- invoice date -->
+                                <!-- rate -->
+                                <div class="pt-3 pb-3">
+                                    <h3 class="text-lg font-medium text-gray_2-900 mb-3">Rate</h3>
+                                    <div>
+                                        <select class="" id="rate_field-id" style="width: 100%;" name="rate" required>
+                                            <option value=""></option>
+                                            <option value="1">Rp 0 - Rp 5.000.000</option>
+                                            <option value="2">Rp 5.000.000 - Rp 20.000.000</option>
+                                            <option value="3">Rp 20.000.000 - Rp 100.000.000</option>
+                                            <option value="4">Rp 100.000.000 - Rp 500.000.000</option>
+                                            <option value="5">> Rp 500.000.000</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <!-- rate -->
+
+                                <button type="button" class="flex items-center justify-center w-full btn-lg btn-primary"
+                                        onclick="openDropdown(event, 'filterDateRate-id', 'bottom-end', 'fixed'); onfilterDataTable()">
+                                    Apply
+                                </button>
+
+                            </div>
+                        </div>
+                        <div class="hidden opacity-25 fixed inset-0 z-30 bg-black" id="filterDateRate-id-backdrop"></div>
+                        <!-- Open date rate -->
+                    </div>
+                    <!--  Date rate filter -->
+                    <!--  Sortby filter -->
+                    <div class="relative flex items-center order-3 md:order-2">
+                        <button class="ring-default p-[10px] border border-gray-300 rounded-lg shadow-xs md:border-none md:rounded-none md:px-0 md:py-4 md:shadow-none" onclick="openDropdown(event, 'filterSortby-id', 'bottom-end', 'fixed', false)">
+                            <img src="~/Images/InvoiceWarehouse/images/icons/sort-amount.svg" class="h-6 w-6" alt="search">
+                        </button>
+
+                        <!-- Open sortby -->
+                        <div class="relative hidden z-60 w-64" id="filterSortby-id">
+                            <div class="flex justify-end mb-2 -mt-[45px] md:-mt-10">
+                                <button class="h-[43px] w-[43px] me-[1px] md:me-0 md:h-6 md:w-6 bg-white rounded" onclick="openDropdown(event, 'filterSortby-id', 'bottom-end', 'fixed')">
+                                    <img src="~/Images/InvoiceWarehouse/images/icons/close.svg" class="w-full" alt="filter">
+                                </button>
+                            </div>
+                            <div class="w-full bg-white rounded-lg p-4">
+                                <h3 class="text-lg font-medium text-gray_2-900">Sorty by</h3>
+                                <ul class="flex flex-col space-y-1 pt-3 pb-3">
+                                    <li>
+                                        <div class="w-full px-4 py-3 rounded-lg border border-cloudy-0">
+                                            <label class="flex items-center gap-4 cursor-pointer">
+                                                <input type="radio" name="sortby" value="Oldest" class="w-5 h-5 border border-gray-300 rounded-full checked:bg-yellow-30 checked:border-[2.5px] checked:border-primary-300" />
+                                                <span class="label-checkbox whitespace-nowrap">Oldest Document</span>
+                                            </label>
+                                        </div>
+                                    </li>
+                                    @*<li>
+                                            <div class="w-full px-4 py-3 rounded-lg border border-cloudy-0">
+                                                <label class="flex items-center gap-4 cursor-pointer">
+                                                    <input type="radio" value="Status" name="sortby" class="w-5 h-5 border border-gray-300 rounded-full checked:bg-yellow-30 checked:border-[2.5px] checked:border-primary-300" />
+                                                    <span class="label-checkbox whitespace-nowrap">Status Document</span>
+                                                </label>
+                                            </div>
+                                        </li>*@
+                                    <li>
+                                        <div class="w-full px-4 py-3 rounded-lg border border-cloudy-0">
+                                            <label class="flex items-center gap-4 cursor-pointer">
+                                                <input type="radio" name="sortby" value="Lowest" class="w-5 h-5 border border-gray-300 rounded-full checked:bg-yellow-30 checked:border-[2.5px] checked:border-primary-300" />
+                                                <span class="label-checkbox whitespace-nowrap">Lowest Total Amount</span>
+                                            </label>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="w-full px-4 py-3 rounded-lg border border-cloudy-0">
+                                            <label class="flex items-center gap-4 cursor-pointer">
+                                                <input type="radio" name="sortby" value="Highest" class="w-5 h-5 border border-gray-300 rounded-full checked:bg-yellow-30 checked:border-[2.5px] checked:border-primary-300" />
+                                                <span class="label-checkbox whitespace-nowrap">Highest Total Amount</span>
+                                            </label>
+                                        </div>
+                                    </li>
+                                </ul>
+                                <button type="button" class="flex items-center justify-center w-full btn-lg btn-primary"
+                                        onclick="SortDatatable(event)">
+                                    Apply
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Open sortby -->
+                    </div>
+                    <!--  Sortby filter -->
+                    <!-- Search filter -->
+                    <div class="flex flex-1 items-start md:flex-auto md:items-center md:order-2">
+                        <div class="block relative w-full md:w-auto md:hidden" id="searchCon-id">
+                            <input type="search" class="form-control-search w-full md:w-[240px]" id="search_input_vendor" placeholder="Search">
+                            <button class="absolute inset-y-0 left-0 md:right-0 md:left-auto flex items-center ps-2 pe-0 md:ps-0 md:pe-2 cursor-pointer" id="searchClose-id" onclick="toggleSearch()">
+                                <img src="~/Images/InvoiceWarehouse/images/icons/search.svg" class="w-full" alt="search">
+                            </button>
+                        </div>
+                        <button id="searchIcon-id" onclick="toggleSearch()" class="hidden md:block ring-default">
+                            <img src="~/Images/InvoiceWarehouse/images/icons/search.svg" class="w-full" alt="search">
+                        </button>
+                    </div>
+                    <!-- Search filter -->
+                    <!-- Reset filter -->
+                    <div class="flex flex-1 items-start md:flex-auto md:items-center md:order-2">
+                        <button id="reseticon-id" onclick="resetFilter()" class="hidden md:block ring-default">
+                            <img src="~/Images/InvoiceWarehouse/images/icons/reset.svg" class="w-full" alt="reset">
+                        </button>
+                    </div>
+                    <!-- Reset filter -->
+                    <!-- Exoprt to excel-->
+                    <div class="flex flex-1 items-start md:flex-auto md:items-center md:order-2">
+                        <button type="button" class="btn-lg btn-outline-success w-full" onclick="onDownloadReportExcelFile()">
+                            Download to Excel
+                        </button>
+                    </div>
+                    <!-- Export to excel -->
+                </div>
+            </div>
+            <!-- Filter data -->
+            <!-- Filter table -->
+            <div class="relative overflow-x-auto">
+                <!-- Table -->
+                <table id="invoiceListTable" class="custom-table">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Action</th>
+                            <th>Status</th>
+                            <th>Submitted Date</th>
+                            <th>Document No.</th>
+                            <th>Contract No.</th>
+                            <th>Description</th>
+                            <th>Invoice No.</th>
+                            <th>Invoice Date</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                </table>
+                <!-- Table -->
+            </div>
+        </div>
+    </section>
+    <!-- Filter table -->
+    <!-- Invoice Detail -->
+    <div id="drawer_invoice_detail-id" class="fixed top-0 right-0 z-60 h-screen overflow-y-auto transition-transform translate-x-full bg-white w-full md:w-4/5 lg:w-3/5" tabindex="-1" aria-labelledby="drawer-right-label">
+        <div class="p-3 md:p-6 pb-0">
+
+            <!-- close -->
+            <div class="flex items-start justify-start mb-2 md:mb-4">
+                <img src="~/Images/InvoiceWarehouse/images/icons/close-outline.svg" alt="close outline" class="cursor-pointer hidden md:block" id="document_detail_close-id" onclick="toggleDrawer('drawer_invoice_detail-id')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 16 16" fill="none" class="cursor-pointer md:hidden" onclick="toggleDrawer('drawer_invoice_detail-id')">
+                    <path d="M1 15L15 1M1 1L15 15" stroke="#444950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+            <!-- close -->
+            <!-- header form -->
+            <div class="flex items-center justify-between flex-col py-4 md:flex-row gap-3 md:gap-0">
+                <h3 class="text-2xl font-medium text-secondary-900">
+                    Invoice Detail
+                </h3>
+                <div class="flex gap-3 w-full md:w-auto">
+                    <button type="button" class="flex items-center justify-center w-full btn btn-default" id="history_button-id">
+                        Log History
+                        <img src="~/Images/InvoiceWarehouse/images/icons/history-filled.svg" alt="history filled" class="ms-2">
+                    </button>
+                </div>
+            </div>
+
+            <!-- table form -->
+            <div class="relative overflow-x-auto rounded-lg mb-5">
+                <table class="table-responsive mb-7">
+                    <tr>
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12 rounded-tl-lg">
+                            Document Number
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12 rounded-tr-lg">
+                            <div class="flex items-center justify-between">
+                                <span id="doc_number-detail-id">-</span>
+                                <span id="documentId" hidden></span>
+                                <span class="block cursor-pointer" onclick="copyToClipboard('doc_number-detail-id')">
+                                    <img src="~/Images/InvoiceWarehouse/images/icons/copy-paste.svg" alt="copy paste">
+                                </span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                            Company Name
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12" id="companyname-id">
+                            -
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                            Submitted Date
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12" id="submitteddate-id">
+                            -
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                            Transaction Type
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12">
+                            Service
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                            Invoice Number
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12">
+                            <div class="flex items-center justify-between">
+                                <span id="invoice_number-detail-id"></span>
+                                <span class="block cursor-pointer" onclick="copyToClipboard('invoice_number-detail-id')">
+                                    <img src="~/Images/InvoiceWarehouse/images/icons/copy-paste.svg" alt="copy paste">
+                                </span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                            Invoice Date
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12" id="invoice_date_col-id">
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                            Faktur Pajak Number
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12" id="tax_col-id">
+                            -
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                            Contract No
+                        </th>
+                        <td class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12" id="contract_col-id">
+                        </td>
+                    </tr>
+                    <tr id="detail_status-id">
+                        <th scope="row" class="px-3 py-2 md:px-6 md:py-2 text-sm font-medium  text-gray_2-900 border border-cloudy-140 bg-cloudy-30 w-4/12 rounded-bl-lg">
+                            Status
+                        </th>
+                        <td class="px-3 py-2 md:px-6 md:py-2 text-sm font-medium text-cloudy-90 border border-cloudy-140 bg-cloudy-20 w-8/12 whitespace-nowrap rounded-br-lg">
+                            <div class="flex items-center justify-between" id="status_detail-id">
+
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="relative overflow-x-auto rounded-lg mb-5">
+                <table class="table-responsive">
+                    <thead>
+                        <tr>
+                            <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-cloudy-30 w-4/12 rounded-tl-lg">
+                                Description
+                            </th>
+                            <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-cloudy-30 w-1/12">
+                                QTY
+                            </th>
+                            <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-cloudy-30 w-4/12">
+                                Rate
+                            </th>
+                            <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-cloudy-30 w-4/12 rounded-tr-lg">
+                                Amount
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-pricing-detail-data"></tbody>
+                    <tfoot>
+                        <tr>
+                            <th scope="row" class="px-6 py-4 text-sm font-medium text-secondary-900 text-right border border-cloudy-140 bg-cloudy-30 w-4/12 rounded-bl-lg" colspan="3">
+                                Total
+                            </th>
+                            <td class="px-6 py-2 text-sm font-medium text-secondary-900 border border-cloudy-140 bg-cloudy-10 w-8/12 rounded-br-lg whitespace-nowrap">
+                                <span id="table-pricing-detail-amount"></span>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            <!-- table form -->
+        </div>
+
+        <div class="p-3 md:p-6 pt-6">
+            <div class="relative">
+                <!-- heading -->
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xl font-medium text-secondary-900">Supporting Files</h3>
+                    <button class="block cursor-pointer" onclick="toggleAccordion(event, 'supporting_files_list-id')">
+                        <img src="~/Images/InvoiceWarehouse/images/icons/down-one.svg" alt="down one">
+                    </button>
+                </div>
+                <!-- heading -->
+
+                <div class="block pt-5" id="supporting_files_list-id">
+                    <div class="relative overflow-x-auto rounded-lg mb-2">
+                        <table class="w-full text-sm text-left rtl:text-right border-separate border-spacing-0">
+                            <thead>
+                                <tr class="bg-cloudy-30">
+                                    <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 w-1 rounded-tl-lg">
+                                        No
+                                    </th>
+                                    <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 w-6/12">
+                                        Filename
+                                    </th>
+                                    <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left whitespace-nowra">
+                                        Type
+                                    </th>
+                                    <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 text-center w-1 whitespace-nowrap">
+                                        Action
+                                    </th>
+                                    <th scope="row" class="px-3 py-3 md:px-6 md:py-4 text-sm font-medium text-secondary-900 border border-cloudy-140 text-left rounded-tr-lg whitespace-nowra">
+                                        Decision
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-supporting-files-data"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</main>
+<!-- modal preview pdf-->
+<div id="modal_preview_pdf-id" tabindex="-1" class="hidden overflow-y-auto overflow-x-hidden fixed z-70 justify-center items-center w-auto inset-0 md:w-full h-[calc(100%-1rem)] max-h-full">
+    <div class="relative p-2 md:p-4 w-full md:max-w-3xl max-h-full">
+
+        <!-- header -->
+        <div class="flex items-center justify-end px-4 py-2 bg-cloudy-20 rounded-tl-xl rounded-tr-xl">
+            <button onclick="toggleModalDialog('modal_preview_pdf-id', 'z-60')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 20 20" fill="none">
+                    <path d="M5 15L15 5M5 5L15 15" stroke="#7D8085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button>
+        </div>
+        <!-- header -->
+
+        <div class="relative bg-white rounded-bl-lg rounded-br-lg shadow min-h-[650px] flex">
+            <!-- content -->
+            <div class="px-3 py-2 md:px-6 md:py-4 flex-1">
+                <embed type="application/pdf" style="width:100%;height:100%">
+            </div>
+            <!-- content -->
+        </div>
+    </div>
+</div>
+<!-- modal preview pdf-->
+@Html.Partial("~/Views/InvoiceWarehouse/Modals/_ModalLoading.cshtml");
+@Html.Partial("~/Views/InvoiceWarehouse/Modals/_ModalHistory.cshtml")
+
+@section ScriptsIW {
+    <script>
+        const idElementTable = 'invoiceListTable';
+        const currentRole = '@userRole';
+    </script>
+    <script src="~/Scripts/InvoiceWarehouse/js/report/InvoiceList.Index.js"></script>
+    <script src="~/Scripts/InvoiceWarehouse/js/report.js"></script>
+}

@@ -1,0 +1,1390 @@
+﻿<style>
+    .table-sticky-header .fixed-table-body {
+        max-height: 80vh;
+    }
+
+    .bootstrap-table .fixed-table-container .fixed-table-body .fixed-table-loading {
+        visibility: hidden;
+        opacity: 0;
+    }
+</style>
+<input type="hidden" id="hdnIdCipl" value="@ViewBag.IdCipl" />
+<div class="!px-8 !pt-8 !pb-1.5">
+    <div class="tab" role="tabpanel" style="min-height: 555px; box-shadow: none !important; background: none">
+        <form id="FormCipl">
+            <nav class="tabs tabsNav mb-8 max-w-2xl text-base bg-white">
+                <div class="selector"></div>
+                <a href="#tab-task-cipl" class="tabsNav--item active" style="width:220px" aria-controls="home" role="tab"
+                   data-toggle="tab"><span class="tabsNav--item-label">CIPL</span></a>
+                <a href="#tab-documents" class="tabsNav--item" style="width:220px" aria-controls="home" role="tab"
+                   data-toggle="tab"><span class="tabsNav--item-label">Documents</span></a>
+                <a href="#tab-task-problem-cipl" class="tabsNav--item" style="width:220px" aria-controls="ph" role="tab"
+                   data-toggle="tab"><span class="tabsNav--item-label">Problem History</span></a>
+            </nav>
+            <div class="tab-content tabs-custom">
+                <div role="tabpanel" class="tab-pane active" id="tab-task-cipl">
+                    <div class="card mb-8">
+                        <div class="p-0">
+                            <div class="flex gap-x-10 p-6">
+                                <div class="w-1/2">
+                                    <div class="form-group hide">
+                                        <label class="w-full col-span-1 pt-2 font-medium">ID</label>
+                                        <div class="w-full md:col-span-2">
+                                            <input type="text" class="form-control requestChange" id="idCipl" name="idCipl"
+                                                   placeholder="ID CIPL" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group hide">
+                                        <label class="w-full col-span-1 pt-2 font-medium">Status</label>
+                                        <div class="w-full md:col-span-2">
+                                            <input type="text" class="form-control requestChange" id="statusCipl" name="statusCipl"
+                                                   placeholder="ID CIPL" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                        <label class="w-full col-span-1 pt-2 font-medium">CIPL No</label>
+                                        <div class="w-full md:col-span-2">
+                                            <input type="text" class="form-control requestChange" id="noCipl" name="noCipl" data-table="Cipl"
+                                                   data-name="CiplNo" data-lable="CIPL No" placeholder="Cipl No" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Category</label>
+                                        <div class="w-full md:col-span-2">
+                                            <select class="select2 form-control requestChange" id="jenisBarangCipl" data-name="Category"
+                                                    data-table="Cipl" data-lable="Category" name="Category" required></select>
+                                            <div class="categoryspareparts pt-2" style="display: none;">
+                                                <select class="" id="sparepartsCipl" name="sparepartsCipl" required></select>
+                                            </div>
+                                            <div class="categoryunit pt-2" style="display: none;">
+                                                <select class="" id="unitCipl" name="unitCipl" required></select>
+                                            </div>
+                                            <div class="categorymisc pt-2" style="display: none;">
+                                                <input type="text" class="form-control" id="permanentCipl" name="permanentCipl"
+                                                       placeholder="Keterangan" required />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Export Type</label>
+                                        <div class="w-full md:col-span-2">
+                                            <select class="select2 form-control" id="exportCipl" required></select>
+                                            <div class="exportRemarks pt-2" style="display: none;">
+                                                <select class="select2" id="exportremarksCipl" name="exportremarksCipl" data-table="Cipl"
+                                                        data-lable="Export Type" data-name="ExportTypeItem" required></select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="w-1/2">
+                                    <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                        <label class="w-full col-span-1 pt-2 font-medium">Date</label>
+                                        <div class="w-full md:col-span-2">
+                                            <div class="flex">
+                                                <input type="text" class="form-control" id="dateCipl" name="dateCipl" data-table="Cipl"
+                                                    data-name="dateCipl" data-lable="Date" placeholder="Date" disabled />
+                                                <div class="input-group-addon cal">
+                                                    <i class="fa-solid fa-calendar-days"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4" id="divReferenceNo">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Reference No</label>
+                                        <div class="w-full md:col-span-2">
+                                            <div class="flex flex-col">
+                                            <select id="idCategoryReference" data-name="CategoryReference" data-table="Cipl"
+                                                    data-lable="Reference No" class="select2 form-control !mb-4" required></select>
+                                            <div id="divRefCipl" class="pt-2">
+                                                <select id="refCipl" class="select2 form-control" data-table="Cipl" data-lable="Reference No"
+                                                        data-name="ReferenceNo" multiple="multiple" style="width: 100%" required
+                                                        name="refCipl"></select>
+                                            </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4 div-idCustomerCipl">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Id Customer</label>
+                                        <div class="w-full md:col-span-2">
+                                            <input type="text" class="form-control" id="idCustomerCipl" data-lable="Id Customer" data-name=""
+                                                   name="idCustomerCipl" placeholder="Id Customer" disabled />
+                                            @*<select id="idCustomerCipl"></select
+                                                >*@
+                                        </div>
+                                    </div>
+                                    <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Pickup Area</label>
+                                        <div class="w-full md:col-span-2">
+                                            <select class="form-control" id="idPickupArea" data-lable="Pickup Area"
+                                                    data-name="PickUpArea"></select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Pickup Pic</label>
+                                        <div class="w-full md:col-span-2">
+                                            <select class="form-control" id="idPickupPic" data-lable="Pickup Pic"
+                                                    data-name="PickUpPic"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-0 !mb-4 border-t border-solid border-slate-300"></div>
+                            <div class="flex gap-x-10 p-6">
+                                <div class="w-1/2">
+                                    <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                        <div class="w-1/3 flex-none"></div>
+                                        <div class="w-full md:col-span-2">
+                                            <select id="soldConsigneeCipl" data-lable="Cosignee" data-name="SoldConsignee"
+                                                    class="inpConsignee form-control" required>
+                                                <option></option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="div-sales-consignee w-full">
+                                        <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                            <label class="w-full col-span-1 pt-2 font-medium" required>Name</label>
+                                            <div class="w-full md:col-span-2">
+                                                <input type="text" class="form-control inpConsignee requestChange" data-lable="Name"
+                                                       data-name="SoldToName" id="consigneeNameCipl" name="consigneeNameCipl"
+                                                       placeholder="Consignee Name" required />
+                                            </div>
+                                        </div>
+                                        <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                            <label class="w-full col-span-1 pt-2 font-medium" required>Address</label>
+                                            <div class="w-full md:col-span-2">
+                                                <textarea type="text" class="form-control inpConsignee requestChange" data-lable="Address"
+                                                          data-name="SoldToAddress" id="consigneeAddressCipl" name="consigneeAddressCipl"
+                                                          placeholder="Address" required></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                            <label class="w-full col-span-1 pt-2 font-medium" required>Country</label>
+                                            <div class="w-full md:col-span-2">
+                                                @* <input type="text" class="form-control inpConsignee requestChange" data-lable="Country"
+                                                    data-name="SoldToCountry" id="consigneeCountryCipl" name="consigneeCountryCipl"
+                                                    placeholder="Country" required /> *@
+                                                @*<select class="select2 requestChange" data-name="SoldToCountry" data-lable="Country" id="consigneeCountryCipl" name="consigneeCountryCipl" placeholder="Country"></select>*@
+                                                <select class="select2 requestChange" data-name="SoldToCountry" data-lable="Country" id="consigneeCountryCipl" name="consigneeCountryCipl" placeholder="Country"></select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                            <label class="w-full col-span-1 pt-2 font-medium" required>Telephone</label>
+                                            <div class="w-full md:col-span-2">
+                                                <input type="text" class="form-control inpConsignee requestChange" data-lable="Telephone"
+                                                       data-name="SoldToTelephone" id="consigneeTelpCipl" name="consigneeTelpCipl"
+                                                       placeholder="Telephone" required />
+                                            </div>
+                                        </div>
+                                        <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                            <label class="w-full col-span-1 pt-2 font-medium" required>Fax</label>
+                                            <div class="w-full md:col-span-2">
+                                                <input type="text" class="form-control inpConsignee requestChange" data-lable="Fax"
+                                                       data-name="SoldToFax" id="consigneeFaxCipl" name="consigneeFaxCipl" placeholder="Fax"
+                                                       required />
+                                            </div>
+                                        </div>
+                                        <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                            <label class="w-full col-span-1 pt-2 font-medium" required>Pic</label>
+                                            <div class="w-full md:col-span-2">
+                                                <input type="text" class="form-control inpConsignee requestChange" data-lable="Pic"
+                                                       data-name="SoldToPic" id="consigneePicCipl" name="consigneePicCipl" placeholder="PIC"
+                                                       required />
+                                            </div>
+                                        </div>
+                                        <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                            <label class="w-full col-span-1 pt-2 font-medium" required>Email</label>
+                                            <div class="w-full md:col-span-2">
+                                                <input type="text" class="form-control inpConsignee requestChange" data-lable="Email"
+                                                       data-name="SoldToEmail" id="consigneeEmailCipl" name="consigneeEmailCipl" placeholder="Email"
+                                                       required />
+                                                <div class="email-warning text-xs mt-2 text-gray-600 italic">
+                                                    *If multiple emails, please separate using the sign (;)
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="w-1/2">
+                                    <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                        <div class="w-1/3 flex-none"></div>
+                                        <div class="w-full md:col-span-2">
+                                            <select id="shipDeliveryCipl" data-lable="Delivery type" data-name="ShipDelivery"
+                                                    class="inpConsignee requestChange form-control" required>
+                                                <option></option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="w-full">
+                                        <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                            <div class="w-1/3 flex-none"></div>
+                                            <div class="w-full md:col-span-2">
+                                                <div class="input-group">
+                                                    <div id="div-radio-notify" class="btn-toggle">
+                                                        <span class="btn btn-default btn-sm notactive-notify notifySameCipl"
+                                                              data-toggle="notifychange" data-value="L" data-active="btn-active"
+                                                              data-notactive-notify="btn-default">Same As</span>
+                                                        <span class="btn btn-default btn-sm notactive-notify notifyDifferentCipl"
+                                                              data-toggle="notifychange" data-value="D" data-active="btn-active"
+                                                              data-notactive-notify="btn-default">Different</span>
+                                                    </div>
+                                                    <input type="hidden" name="NotifyPartySameConsignee" id="NotifyPartySameConsignee"
+                                                           data-name="NotifyPartySameConsignee" required />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="notify">
+                                        <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                            <label class="w-full col-span-1 pt-2 font-medium">Name</label>
+                                            <div class="w-full md:col-span-2">
+                                                <input type="text" class="form-control inpNotify requestChange" data-lable="Notify Name"
+                                                       data-name="NotifyName" id="notifyNameCipl" placeholder="Consignee Name" name="notifyNameCipl"
+                                                       required />
+                                            </div>
+                                        </div>
+                                        <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                            <label class="w-full col-span-1 pt-2 font-medium">Address</label>
+                                            <div class="w-full md:col-span-2">
+                                                <textarea type="text" class="form-control inpNotify requestChange" data-lable="Notify Address"
+                                                          data-name="NotifyAddress" id="notifyAddressCipl" placeholder="Address"
+                                                          name="notifyAddressCipl" required></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                            <label class="w-full col-span-1 pt-2 font-medium">Country</label>
+                                            <div class="w-full md:col-span-2">
+                                                <!-- <input type="text" class="form-control inpNotify requestChange" data-lable="Notify Country"
+                                                       data-name="NotifyCountry" id="notifyCountryCipl" placeholder="Country"
+                                                       name="notifyCountryCipl" required /> -->
+                                                @*<select type="text" class="form-control inpNotify requestChange" data-lable="Notify Country" data-name="NotifyCountry" id="notifyCountryCipl" placeholder="Country" name="notifyCountryCipl" required></select>*@
+                                                <select class="select2 requestChange" data-name="NotifyCountry" data-lable="Notify Country" id="notifyCountryCipl" name="notifyCountryCipl" placeholder="Country1"></select>       
+                                            </div>
+                                        </div>
+                                        <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                            <label class="w-full col-span-1 pt-2 font-medium">Telephone</label>
+                                            <div class="w-full md:col-span-2">
+                                                <input type="text" class="form-control inpNotify requestChange" data-lable="Notify Telephone"
+                                                       data-name="NotifyTelephone" id="notifyTelpCipl" placeholder="Telephone" name="notifyTelpCipl"
+                                                       required />
+                                            </div>
+                                        </div>
+                                        <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                            <label class="w-full col-span-1 pt-2 font-medium">Fax</label>
+                                            <div class="w-full md:col-span-2">
+                                                <input type="text" class="form-control inpNotify requestChange" data-lable="Notify Fax"
+                                                       data-name="NotifyFax" id="notifyFaxCipl" placeholder="Fax" name="notifyFaxCipl" required />
+                                            </div>
+                                        </div>
+                                        <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                            <label class="w-full col-span-1 pt-2 font-medium">Pic</label>
+                                            <div class="w-full md:col-span-2">
+                                                <input type="text" class="form-control inpNotify requestChange" data-lable="Notify Pic"
+                                                       data-name="NotifyPic" id="notifyPicCipl" placeholder="PIC" name="notifyPicCipl" required />
+                                            </div>
+                                        </div>
+                                        <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                            <label class="w-full col-span-1 pt-2 font-medium">Email</label>
+                                            <div class="w-full md:col-span-2">
+                                                <input type="text" class="form-control inpNotify requestChange" data-lable="Notify Email"
+                                                       data-name="NotifyEmail" id="notifyEmailCipl" placeholder="Email" name="notifyEmailCipl"
+                                                       required />
+                                                <div class="email-warning text-xs mt-2 text-gray-600 italic">
+                                                    *If multiple emails, please separate using
+                                                    the sign (;)
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-0 !mb-4 border-t border-solid border-slate-300"></div>
+                            <div class="flex gap-x-10 p-6">
+                                <div class="w-1/2">
+                                    <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Plant (Business Area)</label>
+                                        <div class="w-full md:col-span-2">
+                                            <select class="select2 form-control requestChange" id="areaCipl"
+                                                    data-lable="Plant (Business Area)" data-name="Area" name="areaCipl" required>
+                                                <option></option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Branch</label>
+                                        <div class="w-full md:col-span-2">
+                                            <input type="text" class="form-control requestChange" data-lable="Branch" data-name="Branch"
+                                                   id="cabangCipl" name="cabangCipl" required />
+                                        </div>
+                                    </div>
+                                    <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Consolidate</label>
+                                        <div class="w-full md:col-span-2">
+                                            <select class="select2 form-control requestChange" id="ConsolidateCipl" data-lable="Consolidate"
+                                                    data-name="Consolidate" name="ConsolidateCipl" required>
+                                                <option></option>
+                                                <option value="true">Yes</option>
+                                                <option value="false">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Currency</label>
+                                        <div class="w-full md:col-span-2">
+                                            <select class="select2 form-control requestChange" id="currencyCipl" data-lable="Currency"
+                                                    data-name="Currency" name="currencyCipl" required>
+                                                <option></option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group hide">
+                                        <label class="w-full col-span-1 pt-2 font-medium">Lastest Kurs in USD</label>
+                                        <div class="w-full md:col-span-2">
+                                            <input type="text" class="form-control select2 requestChange" data-lable="Lastest Kurs in USD"
+                                                   data-name="Rate" id="RateCipl" name="RateCipl" placeholder="Kurs" required disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Payment Terms</label>
+                                        <div class="w-full md:col-span-2">
+                                            <select class="select2 form-control requestChange" data-name="PaymentTerms"
+                                                    data-lable="Payment Terms" name="paymentCipl" id="paymentCipl" required></select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Shipping Method</label>
+                                        <div class="w-full md:col-span-2">
+                                            <select class="select2 form-control requestChange" data-name="ShippingMethod"
+                                                    data-lable="Shipping Method" id="shippingCipl" name="shippingCipl" required></select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                        <label class="w-full col-span-1 pt-2 font-medium">Country Of Origin</label>
+                                        <div class="w-full md:col-span-2">
+                                            <select class="select2 form-control requestChange" data-name="CountryOfOrigin"
+                                                    data-lable="Country Of Origin" id="countryCipl" name="countryCipl"></select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4 divStatusEdit">
+                                        <label class="w-full col-span-1 pt-2 font-medium">Loading Port</label>
+                                        <div class="w-full md:col-span-2">
+                                            <select class="select2 form-control requestChange" data-name="LoadingPort"
+                                                    data-lable="Loading Por" id="loadingCipl" name="loadingCipl"></select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4 divStatusEdit">
+                                        <label class="w-full col-span-1 pt-2 font-medium">Destination Port</label>
+                                        <div class="w-full md:col-span-2">
+                                            <select class="select2 form-control requestChange" data-name="DestinationPort"
+                                                    data-lable="Destination Port" id="destinationCipl" name="destinationCipl"></select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>LC No & Date</label>
+                                        <div class="w-full md:col-span-2">
+                                            <div class="input-group double-input flex flex-nowrap">
+                                                <input type="text" class="form-control requestChangel order-2 !rounded-l-none" id="lcnoCipl" data-lable="LC No & Date"
+                                                       name="lcnoCipl" placeholder="LC No & Date" required
+                                                       style="width: 75%; border-right-width: 0px" />
+                                                <input type="text" class="form-control date requestChange order-1 !rounded-lg !rounded-r-none" id="lcDateCipl" name="lcDateCipl" placeholder="Date" style="width: 25%; border-right-width: 0px;">
+                                                <div class="input-group-addon cal flex-none order-3">
+                                                    <i class="fa-solid fa-calendar-days"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Incoterms</label>
+                                        <div class="w-full md:col-span-2">
+                                            <select class="select2 form-control requestChange" data-name="IncoTerm" data-lable="Inco Terms"
+                                                    id="incoCipl" required>
+                                                <option></option>
+                                            </select>
+                                            <div class="descriptionIncoTerms text-xs mt-2 text-gray-600 italic"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="w-1/2">
+                                    <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Freight Payment</label>
+                                        <div class="w-full md:col-span-2">
+                                            <select class="select2 form-control requestChange" data-name="FreightPayment" id="freightCipl"
+                                                    data-lable="Freight Payment" name="freightCipl" required></select>                                             
+                                        </div>
+                                    </div>
+                                    <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Customs Facility Area</label>
+                                        <div class="w-full md:col-span-2" id="ActType/">
+                                            <select class="select2 form-control requestChange" data-name="Type" id="typeCipl"
+                                                    data-lable="Type" name="typeCipl" required></select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Export Shipment Type</label>
+                                        <div class="w-full md:col-span-2">
+                                            <select class="select2 requestChange" id="ExportShipmentType" data-lable="ExportShipmentType" data-name="ExportShipmentType" name="ExportShipmentType" required>
+                                                <option value="NonPJT">Non PJT</option>
+                                                <option value="PJT">PJT</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Forwarder</label>
+                                        <div class="w-full md:col-span-2" id="ActForwader/">
+                                            <select class="select2 form-control requestChange" data-name="Forwader" data-lable="Forwarder"
+                                                    id="forwaderCipl" name="forwaderCipl" required></select>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4 divCkbBranchCipl">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Branch Ckb</label>
+                                        <div class="w-full md:col-span-2">
+                                            <select id="CkbBranchCipl" data-name="Branch" name="CkbBranchCipl" data-lable="Branch Ckb"
+                                                    class="select2 requestChange" required style="width: 100%"></select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4 forwaderCompanyCipl">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Company Name</label>
+                                        <div class="w-full md:col-span-2">
+                                            <input type="text" class="form-control requestChange" data-name="Company"
+                                                   data-lable="Company Name" id="forwaderCompanyCipl" placeholder="Company Name"
+                                                   value="PT.Cipta Krida Bahari" required />
+                                        </div>
+                                    </div>
+                                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4 forwaderForwadingCipl">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Subcon Company</label>
+                                        <div class="w-full md:col-span-2">
+                                            <select id="forwaderForwadingCipl" data-name="SubconCompany" name="forwaderForwadingCipl" data-lable="Subcon Company" class="select2 requestChange" required style="width:100%;" placeholder="Please Select Subcon Company"></select>
+                                            @*<input type="text" class="form-control requestChange" data-name="SubconCompany" data-lable="Subcon Company" id="forwaderForwadingCipl" placeholder="Subcon Company" required>*@
+                                        </div>
+                                    </div>
+                                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4 forwaderVendorCipl" hidden>
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Vendor</label>
+                                        <div class="w-full md:col-span-2">
+                                            <select id="forwaderVendorCipl" data-name="Vendor" name="Vendor" data-lable="Vendor" class="select2 requestChange" required style="width:100%;" placeholder="Please Select Vendor">
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4 forwaderAddressCipl">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Address</label>
+                                        <div class="w-full md:col-span-2">
+                                            <textarea type="text" class="form-control requestChange" data-name="Address" data-lable="Address"
+                                                      id="forwaderAddressCipl" placeholder="Address" required></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4 forwaderAreaCipl">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Area</label>
+                                        <div class="w-full md:col-span-2">
+                                            <input type="text" class="form-control requestChange" data-name="Area" data-lable="Area"
+                                                   id="forwaderAreaCipl" placeholder="Area" required />
+                                        </div>
+                                    </div>
+                                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4 forwaderCityCipl">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>City</label>
+                                        <div class="w-full md:col-span-2">
+                                            <input type="text" class="form-control requestChange" data-name="City" data-lable="City"
+                                                   id="forwaderCityCipl" placeholder="City" required />
+                                        </div>
+                                    </div>
+                                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4 forwaderContactCipl">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Postal Code</label>
+                                        <div class="w-full md:col-span-2">
+                                            <input type="text" class="form-control requestChange" data-name="PostalCode"
+                                                   data-lable="Postal Code" id="forwaderPostalCodeCipl" placeholder="Postal Code" required />
+                                        </div>
+                                    </div>
+                                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4 forwaderContactCipl">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Contact Number</label>
+                                        <div class="w-full md:col-span-2">
+                                            <input type="text" class="form-control requestChange" data-name="Contact"
+                                                   data-lable="Contact Number" id="forwaderContactCipl" placeholder="Contact" required />
+                                        </div>
+                                    </div>
+                                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4 forwaderFaxCipl">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Fax Number</label>
+                                        <div class="w-full md:col-span-2">
+                                            <input type="text" class="form-control requestChange" data-name="FaxNumber"
+                                                   data-lable="Fax Number" id="forwaderFaxCipl" placeholder="Fax" required />
+                                        </div>
+                                    </div>
+                                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4 forwaderAttentionCipl">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Attention</label>
+                                        <div class="w-full md:col-span-2">
+                                            <input type="text" class="form-control requestChange" data-name="Attention" data-lable="Attention"
+                                                   id="forwaderAttentionCipl" placeholder="Attention" required />
+                                        </div>
+                                    </div>
+                                    <div class="form-group grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4 forwaderEmailCipl">
+                                        <label class="w-full col-span-1 pt-2 font-medium" required>Email</label>
+                                        <div class="w-full md:col-span-2">
+                                            <input type="text" class="form-control requestChange" data-name="Email" data-lable="Email"
+                                                   id="forwaderEmailCipl" placeholder="Email" required />
+                                            <div class="email-warning text-xs mt-2 text-gray-600 italic">
+                                                *If multiple emails, please separate using the sign (;)
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="mt-0 mb-6 border-t border-solid border-slate-300"></div>
+                            <div>
+                                <fieldset class="scheduler-border">
+                                    <div class="">
+                                        <div class="tableItemSpareparts">
+                                            <div class="toolbarParts flex gap-x-3">
+                                                <button type="button" class="btn btn-primary" data-toggle="modal"
+                                                        data-target="#ModalAddNewReference" id="partAddButton" value="Add">
+                                                    <i class="fa-solid fa-plus text-lg"></i><span>Add New</span>
+                                                </button>
+                                                <button type="button" class="btn h-9 !px-4 !py-1" data-toggle="modal"
+                                                        data-target="#ModaldownloadTemplate" id="partDownloadTemplate"
+                                                        onClick="window.location.href='/Content/EMCS/Templates/CIPLItem/TemplateCatepillarSparePart.xlsx'"
+                                                        value="DownloadTemplate">
+                                                    <i class="fa-solid fa-download"></i><span>Template</span>
+                                                </button>
+                                                <button type="button" class="btnAddItem btn h-9 !px-4 !py-1" data-toggle="modal" data-target="#ModaldownloadFile" id="partDownloadFile" style="display: none" value="DownloadFile">
+                                                    <i class="fa-solid fa-download"></i><span>Download File</span>
+                                                </button>
+                                            </div>
+                                            <div class="!px-6">
+                                                <div class="w-full mb-4">
+                                                    <div class="text-center divUploadFile dropzone !border-2 !border-dashed !border-slate-300 rounded-xl italic text-slate-600 !min-h-[100px] p-4 flex items-center justify-center" title="Drop the Import File Here or Click this Section to Browse the Import File." id="partUploadFile"></div>
+                                                </div>
+                                                <div id="template-dropzone" class="hidden"> 
+                                                    <div id="template" class="file-row text-left" style="padding:20px;">
+                                                        <div class="flex gap-x-4 max-w-xl mx-auto">
+                                                            <div class="flex-none">
+                                                                <span class="preview">
+                                                                    <img alt="Excel Icon" class="w-12 h-auto" src="~/Images/EMCS/excel.png">
+                                                                </span>
+                                                            </div>
+                                                            <div class="grow flex flex-col gap-y-1">
+                                                                <p class="size" data-dz-size></p>
+                                                                <div class="pt-0">
+                                                                    <div class="flex gap-x-2 items-center">
+                                                                        <div class="grow">
+                                                                            <div class="progress progress-striped active" role="progressbar" aria-valuemin="0"
+                                                                                 aria-valuemax="100" aria-valuenow="0">
+                                                                                <div class="progress-bar progress-bar-success" style="width:0%;"
+                                                                                     data-dz-uploadprogress></div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="flex-none w-12">
+                                                                            <span data-dz-uploadprogress id="progressPercent"></span>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div>
+                                                                    <p class="name" data-dz-name></p>
+                                                                    <strong class="error text-danger" data-dz-errormessage></strong>
+                                                                </div>
+                                                                <div id="actions">
+                                                                    <button data-dz-remove class="btn btn-sm delete !py-2">
+                                                                        <span>Delete</span>
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="table-responsive table-sticky-header">
+                                                <table class="table table-bordered" data-toolbar=".toolbarParts" id="tablepartCipl"></table>
+
+                                            </div>
+                                        </div>
+                                        <div class="tableItemUnit">
+                                            <div class="toolbarUnit">
+                                                <button type="button" class="btn btn-primary" data-toggle="modal"
+                                                        data-target="#ModalAddNewReference" id="unitAddButton" style="min-width: 120px" value="Add">
+                                                    <i class="fa-solid fa-plus text-lg"></i><span>Add New</span>
+                                                </button>
+                                            </div>
+                                            <table class="table" data-toolbar=".toolbarUnit" id="tableunitCipl"></table>
+                                        </div>
+                                        <div class="tableItemMisc">
+                                            <div class="toolbarMisc">
+                                                <button type="button" class="btn btn-primary" data-toggle="modal"
+                                                        data-target="#ModalUpdateReference" id="miscAddButton" style="min-width: 120px" value="Add">
+                                                    <i class="fa-solid fa-plus text-lg"></i><span>Add New</span>
+                                                </button>
+                                            </div>
+                                            <table class="table" data-toolbar=".toolbarMisc" id="tablemiscCipl"></table>
+                                        </div>
+                                        <div class="tableItemEmail">
+                                            <div class="toolbarEmail">
+                                                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#ModalUpdateReference" id="emailAddButton" style="min-width: 120px" value="Add">
+                                                    <i class="fa-solid fa-plus text-lg"></i><span>Add New</span>
+                                                </button>
+                                            </div>
+                                            <table class="table" data-toolbar=".toolbarEmail" id="tableemailCipl"></table>
+                                        </div>
+                                    </div>
+                                    <div class="!p-6">
+                                        <div class="flex gap-x-10">
+                                            <div class="w-1/2 tableItem">
+                                                <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                                    <label class="w-full col-span-1 pt-2 font-medium">
+                                                        Shipping Mark & Nos <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="w-full md:col-span-2">
+                                                        <textarea type="text" rows="7" class="form-control requestChange"
+                                                                  data-lable="Shipping Mark & Nos" data-name="ShippingMarks" id="shippingMarkCipl"
+                                                                  name="shippingMarkCipl" placeholder="Marks & Nos" required></textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                                    <label class="w-full col-span-1 pt-2 font-medium">
+                                                        Special Instruction <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="w-full md:col-span-2">
+                                                        <textarea type="text" rows="7" class="form-control requestChange"
+                                                                  data-lable="Special Instruction" data-name="SpecialInstruction" id="txtSpecialInscCipl"
+                                                                  name="txtSpecialInscCipl" placeholder="Special Instruction" required></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="w-1/2 tableItem">
+                                                <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                                    <label class="w-full col-span-1 pt-2 font-medium">Total Quantity</label>
+                                                    <div class="w-full md:col-span-2">
+                                                        <input type="text" class="form-control" id="quantityCipl" name="quantityCipl"
+                                                               placeholder="Quantity" disabled />
+                                                    </div>
+                                                </div>
+                                                <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                                    <label class="w-full col-span-1 pt-2 font-medium">Total Collies / Package</label>
+                                                    <div class="w-full md:col-span-2">
+                                                        <input type="text" class="form-control" id="colliesCipl" name="colliesCipl"
+                                                               placeholder="Collies" disabled />
+                                                    </div>
+                                                </div>
+                                                <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                                    <label class="w-full col-span-1 pt-2 font-medium">Total Volume</label>
+                                                    <div class="w-full md:col-span-2">
+                                                        <div class="input-group flex">
+                                                            <input type="text" class="form-control" id="volumeCipl" name="volumeCipl"
+                                                                placeholder="Volume" disabled />
+                                                            <div class="input-group-addon flex-none">
+                                                                m3
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                                    <label class="w-full col-span-1 pt-2 font-medium">Total Net Weight</label>
+                                                    <div class="w-full md:col-span-2">
+                                                        <div class="input-group flex">
+                                                            <input type="text" class="form-control decimal" id="weightCipl" name="weightCipl"
+                                                                placeholder="Weight" disabled />
+                                                            <div class="input-group-addon flex-none">
+                                                                KGs
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                                    <label class="w-full col-span-1 pt-2 font-medium">Total Gross Weight</label>
+                                                    <div class="w-full md:col-span-2">
+                                                        <div class="input-group flex">
+                                                            <input type="text" class="form-control requestChange" id="grossCipl" name="grossCipl"
+                                                                placeholder="Gross" disabled />
+                                                            <div class="input-group-addon flex-none">
+                                                                KGs
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                                    <label class="w-full col-span-1 pt-2 font-medium">Remarks</label>
+                                                    <div class="w-full md:col-span-2">
+                                                        <textarea type="text" rows="5" class="form-control" data-name="Remarks" id="remarksCipl"
+                                                                  name="remarksCipl" placeholder="Remarks" required disabled></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="mt-4 mb-0 border-t border-solid border-slate-300"></div>
+                            <div class="flex justify-between items-center p-6">
+                                <div>
+                                    <a href="~/EMCS/CiplList"
+                                       class="inline-flex items-center gap-x-2 text-gray-500 hover:text-gray-900">
+                                        <i class="fa-solid fa-backward-step"></i><span class="font-medium">Back</span>
+                                    </a>
+                                </div>
+                                <div class="flex gap-x-5">
+                                    @if (!ViewBag.IsApprover)
+                                        {
+                                            if (ViewBag.IsImexUser && ViewBag.CanRequestForChange)
+                                            {
+                                                <button type="button" class="btn btn-primary" id="RequestForChangeHistoryCIPL" style="min-width:120px;"><i class="fa-solid fa-floppy-disk"></i><span>Request for change</span></button>
+                                            }
+                                            else
+                                            {
+                                                if (ViewBag.IsOwned == true)
+                                                {
+                                                    <button class="btn" id="btnSaveCipl" value="Draft" style="min-width:120px;"><i class='fa fa-save'></i><span>Save as Draft</span></button>
+
+                                                    <button type="button" class="btn btn-primary" id="btnSubmitCipl" value="Submit" style="min-width:120px;"><i class="fa fa-paper-plane"></i><span>Submit</span></button>
+                                                }
+                                                else if (ViewBag.CanRequestForChange)
+                                                {
+                                                    <button class="btn btn-primary" id="btnSaveCipl" value="Draft" style="min-width:120px;"><i class="fa-solid fa-floppy-disk"></i><span>Save as Draft</span></button>
+
+                                                }
+                                            }
+                                        }
+                                        else
+                                        {
+                                                <a href="/emcs/mytask" class="btn"><i class="fa fa-times"></i><span>Cancel</span></a>
+                                                <button type="button" class="btn btn-primary" value="ApproveAndSave" id="btnApprove"><i class="fa-solid fa-paper-plane"></i><span>Save changes & Approve</span></button>                                                
+                                        }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div role="tabpanel" class="tab-pane" id="tab-documents">
+                    <div class="card">
+                        <div class="table-responsive table-sticky-header">
+                            <div class="toolbarDocument" id="toolbarDocument">
+                                <button type="button" class="btnAddItem btn btn-primary" data-toggle="modal"
+                                        data-target="#myModalDocument" id="documentAddButton" style="min-width: 120px" value="Add">
+                                    <i class="fa-solid fa-plus"></i><span>Add New</span>
+                                </button>
+                            </div>
+                            <table id="tableCiplFormDocuments" data-toolbar=".toolbarDocument" class="table table-bordered"></table>
+                        </div>
+                    </div>
+                </div>
+                <div role="tabpanel" class="tab-pane" id="tab-task-problem-cipl">
+                    <div class="card">
+                        <div class="table-responsive table-sticky-header">
+                            <table id="tableCiplProblemHistory" data-toolbar=".toolbar" class="table table-bordered"></table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="myModalDocument" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-lg" style="width: 800px">
+        <div class="modal-content">
+            <form id="FormDocument" role="form">
+                <div class="modal-header">
+                    <h4 class="modal-title">Add Document</h4>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="row" id="formeditreference">
+                        <div class="col-lg-12">
+                            <div class="form-group hidden">
+                                <label class="w-full col-span-1 pt-2 font-medium">IdDocument</label>
+                                <div class="w-full md:col-span-2">
+                                    <input type="text" class="form-control" id="Id" name="Id" />
+                                </div>
+                            </div>
+                            <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                <label class="w-full col-span-1 pt-2 font-medium">Document Date</label>
+                                <div class="w-full md:col-span-2">
+                                    <div class="input-group flex">
+                                        <input class="form-control date required" id="inp-doc-date" name="inp-doc-date" placeholder="Date"
+                                            style="background:white;" value="@DateTime.Now.ToString("dd MMM yyyy")">
+                                        <div class="input-group-addon cal-doc-date flex-none">
+                                            <i class="fa-solid fa-calendar-days"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                <label class="w-full col-span-1 pt-2 font-medium">Document Name</label>
+                                <div class="w-full md:col-span-2">
+                                    <input type="text" class="form-control" id="DocumentName" name="DocumentName" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary btnAddDocument" data-dismiss="modal"
+                            id="btnAddDocument" style="min-width: 120px">
+                        <i class="fa-solid fa-pencil"></i> Add
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="myModalUploadPlace" class="modal fade">
+    <div class="modal-dialog" style="width: 800px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h4 class="modal-title"><i class="fa fa-edit"></i>&nbsp;Upload File Document</h4>
+                    <div class="text-sm">Maximum size of file allowed is 2 MB</div>
+                </div>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="FormUploadDocumentContainer" class="text-center divUploadFile dropzone !border-2 !border-dashed !border-slate-300 rounded-xl italic text-slate-600 !min-h-[100px] p-4 flex items-center justify-center" title="Drop the Import File Here or Click this Section to Browse the Import File."></div>
+                <div class="form-group hidden">
+                    <label class="control-label col-md-3 col-xs-12">IdDocument</label>
+                    <div class="input-group col-md-9 col-xs-12">
+                        <input type="text" class="form-control" id="IdDocumentUpload" name="IdDocumentUpload" />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+
+            <div id="template-dropzone" class="hidden">
+                <div id="template" class="file-row text-left" style="padding:20px;">
+                    <div class="col-md-2">
+                        <div class="row">
+                            <span class="preview">
+                                <img alt="Data Thumbnail" style="width:65%;height:auto;" data-dz-thumbnail>
+                            </span>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="name" data-dz-name></p>
+                        <strong class="error text-danger" data-dz-errormessage></strong>
+                    </div>
+                    <div class="col-md-10">
+                        <div class="row">
+                            <p class="size" data-dz-size></p>
+                            <div class="row">
+                                <div class="w-full xl:w-2/3">
+                                    <div class="progress progress-striped active" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                                        <div class="progress-bar progress-bar-success" style="width:0%;" data-dz-uploadprogress></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <span data-dz-uploadprogress id="progressPercent"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix">&nbsp;</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="myModalUploadPreview" class="modal fade">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title"><i class="fa fa-edit"></i>&nbsp;Preview File Document</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group hidden">
+                    <label class="control-label col-md-3 col-xs-12">IdDocument</label>
+                    <div class="input-group col-md-9 col-xs-12">
+                        <input type="text" class="form-control" id="IdDocument" name="IdDocument" />
+                    </div>
+                </div>
+                <div class="form-group hidden">
+                    <label class="control-label col-md-3 col-xs-12">Filename</label>
+                    <div class="input-group col-md-9 col-xs-12">
+                        <input type="text" class="form-control" id="Filename" name="Filename" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <iframe title="File Name Cipl File" id="framePreview" name="framePreview" src=""
+                                style="width: 100%; height: 800px"></iframe>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="ModalAddNewReference" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Add Data Sales Order</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body !p-0 overflow-x-hidden">
+                <form id="FormAddReference">
+                    <div class="flex gap-4 p-4" id="FormOldCore">
+                        <div class="w-1/3">
+                            <div class="form-group flex flex-col">
+                                <label class="control-label !pt-0 !pb-1.5">Packaging Type</label>
+                                <div>
+                                    <select class="select2" name="PackagingTypeParts" id="PackagingTypeParts" required></select>
+                                </div>
+                            </div>
+                            <div class="form-group flex flex-col" id="div-CaseNumberParts">
+                                <label class="control-label !pt-0 !pb-1.5">Case Number</label>
+                                <div>
+                                    <input type="text" class="form-control" id="CaseNumberParts" name="CaseNumberParts"
+                                           placeholder="Case Number" required />
+                                </div>
+                            </div>
+                            <div class="form-group flex flex-col" id="div-ASNNumberParts">
+                                <label class="control-label !pt-0 !pb-1.5">ASN Number</label>
+                                <div class="">
+                                    <input type="text" class="form-control" id="ASNNumberParts" name="ASNNumberParts"
+                                           placeholder="ASN Number" required />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-1/3">
+                            <div class="form-group flex flex-col">
+                                <label class="control-label !pt-0 !pb-1.5">Length</label>
+                                <div class="input-group flex">
+                                    <input type="text" class="form-control SumVolumenOldCore decimal" id="LengthParts" name="LengthParts"
+                                           placeholder="Length" value="0" />
+                                    <div class="input-group-addon flex-none">cm</div>
+                                </div>
+                            </div>
+                            <div class="form-group flex flex-col" id="div-WidthParts">
+                                <label class="control-label !pt-0 !pb-1.5">Width</label>
+                                <div class="input-group flex">
+                                    <input type="text" class="form-control SumVolumenOldCore decimal" id="WidthParts" name="WidthParts"
+                                           placeholder="Width" value="0" />
+                                    <div class="input-group-addon flex-none">cm</div>
+                                </div>
+                            </div>
+                            <div class="form-group flex flex-col" id="div-HeightParts">
+                                <label class="control-label !pt-0 !pb-1.5">Height</label>
+                                <div class="input-group flex">
+                                    <input type="text" class="form-control SumVolumenOldCore decimal" id="HeightParts" name="HeightParts"
+                                           placeholder="Height" value="0" />
+                                    <div class="input-group-addon flex-none">cm</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-1/3">
+                            <div class="form-group flex flex-col" id="div-VolumeParts">
+                                <label class="control-label !pt-0 !pb-1.5">Volume</label>
+                                <div class="input-group flex">
+                                    <input type="text" class="form-control decimal" id="VolumeParts" name="VolumeParts"
+                                           placeholder="Volume" disabled value="0" />
+                                    <div class="input-group-addon flex-none">m3</div>
+                                </div>
+                            </div>
+                            <div class="form-group flex flex-col" id="div-GrossWeightParts">
+                                <label class="control-label !pt-0 !pb-1.5">Gross Weight</label>
+                                <div class="input-group flex">
+                                    <input type="text" class="form-control decimal" id="GrossWeightParts" name="GrossWeightParts"
+                                           placeholder="Gross Weight" value="0" />
+                                    <div class="input-group-addon flex-none">KGs</div>
+                                </div>
+                            </div>
+                            <div class="form-group flex flex-col" id="div-NetWeightParts">
+                                <label class="control-label !pt-0 !pb-1.5">Net Weight</label>
+                                <div class="input-group flex">
+                                    <input type="text" class="form-control decimal" id="NetWeightParts" name="NetWeightParts"
+                                           placeholder="Net Weight" value="0" />
+                                    <div class="input-group-addon flex-none">KGs</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-0 mb-0 border-t border-solid border-slate-300"></div>
+                    <div id="toolbar-reference" class="toolbar-reference hide">
+                        <form class="form-inline" id="FormSearchReference">
+                            <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                <label class="sr-only">Search By</label>
+                                <select class="form-control" id="Column" required>
+                                    <option value="">-- Please Select Search By Column --</option>
+                                    <option value="JCode">JCode</option>
+                                    <option value="PartNumber">Part Number</option>
+                                    <option value="UnitSN">Unit SN</option>
+                                </select>
+                            </div>
+                            <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                <label class="sr-only">Search Number / Name</label>
+                                <input type="text" class="form-control" id="ColumnValue" placeholder="Number / Name" required />
+                            </div>
+                            <button type="button" id="BtnSearchReference" class="btn btn-primary"
+                                    style="margin-bottom: 4px; height: 32px">
+                                Filter
+                            </button>
+                        </form>
+                    </div>
+                    <div class="table-responsive table-sticky-header">
+                        <table class="table" id="tablereference" data-maintain-selected="true" data-unique-id="Id"
+                               data-checkbox="true"></table>
+                    </div>
+                    @*
+                        <table
+                        class="table table-bordered"
+                        id="tablereference"
+                        data-checkbox="true"
+                        data-pagination="true"
+                        data-side-pagination="server"
+                        data-maintain-selected="true"></table>
+                    *@
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary btn-round btnAddReference" data-dismiss="modal"
+                        id="btnAddReference" style="min-width: 120px">
+                    <i class="fa-solid fa-pencil"></i> Add
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="ModalAddNewParts" class="modal fade" role="dialog"> 
+    <div class="modal-dialog modal-lg">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Create New Parts Item</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <form id="FormAddNewParts">
+                <div class="modal-body"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary btn-round BtnAddNewParts" data-dismiss="modal"
+                            id="BtnAddNewParts" style="min-width: 120px">
+                        <i class="fa-solid fa-pencil"></i> Add
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="ModalUpdateReference" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-lg !max-w-screen-xl" id="div-modalReferenceItem">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Edit Data</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <form id="FormReference">
+                <div class="modal-body">
+                    <div class="flex gap-x-8" id="formeditreference">
+                        <div class="w-1/3" id="div-column1">
+                            <div class="form-group flex gap-x-4 hide">
+                                <label class="control-label w-1/3">Id Item</label>
+                                <div class="w-full md:col-span-2">
+                                    <input type="text" class="form-control" id="IdItem" name="IdItem" disabled />
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4" id="div-IdReference">
+                                <label class="control-label w-1/3">Id Reference</label>
+                                <div class="w-full md:col-span-2">
+                                    <input type="text" class="form-control" id="IdReference" name="IdReference" disabled />
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4" id="div-ReferenceItemCipl">
+                                <label class="control-label w-1/3">Reference No</label>
+                                <div class="w-full md:col-span-2">
+                                    <input type="text" class="form-control" id="ReferenceItemCipl" name="ReferenceItemCipl" disabled />
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4" id="div-IdCustomerItemCipl">
+                                <label class="control-label w-1/3">Id Customer</label>
+                                <div class="w-full md:col-span-2">
+                                    <input type="text" class="form-control" id="IdCustomerItemCipl" name="IdCustomerItemCipl" disabled />
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4 hide" id="div-IdCustomerItemCipl">
+                                <label class="control-label w-1/3">Id Parent</label>
+                                <div class="w-full md:col-span-2">
+                                    <input type="text" class="form-control" id="IdParentItemCipl" name="IdParentItemCipl" disabled />
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4">
+                                <label class="control-label w-1/3">Name Of Goods</label>
+                                <div class="w-full md:col-span-2">
+                                    <input type="text" class="form-control" id="NameItemCipl" name="NameItemCipl" />
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4">
+                                <label class="control-label w-1/3">UOM</label>
+                                <div class="w-full md:col-span-2">
+                                    <select class="select2" id="UomItemCipl" name="UomItemCipl"></select>
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4">
+                                <label class="control-label w-1/3">Quantity</label>
+                                <div class="w-full md:col-span-2">
+                                    <div class="input-daterange input-group">
+                                        <input type="text" class="input-small form-control" name="QuantityItemCipl" id="QuantityItemCipl" />
+                                        <span class="input-group-addon !rounded-none">MAX</span>
+                                        <input type="text" class="input-small form-control" name="MaxQuantityItemCipl"
+                                               id="MaxQuantityItemCipl" disabled />
+                                        <input type="text" class="input-small form-control hide" name="AvailableQuantityItemCipl"
+                                               id="AvailableQuantityItemCipl" disabled />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group flex gap-x-4">
+                                <label class="control-label w-1/3">Part Number</label>
+                                <div class="w-full md:col-span-2">
+                                    <input type="text" class="form-control" id="PartItemCipl" name="PartItemCipl" disabled />
+                                </div>
+                            </div>
+
+                            <div class="form-group flex gap-x-4" id="div-SIBNumberItemCipl">
+                                <label class="control-label w-1/3">SIB Number</label>
+                                <div class="w-full md:col-span-2">
+                                    <input type="text" class="form-control" id="SIBNumberItemCipl" name="SIBNumberItemCipl" />
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4" id="div-WONumberItemCipl">
+                                <label class="control-label w-1/3">WO Number</label>
+                                <div class="w-full md:col-span-2">
+                                    <input type="text" class="form-control" id="WONumberItemCipl" name="WONumberItemCipl" />
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4" id="div-ClaimItemCipl">
+                                <label class="control-label w-1/3">Claim</label>
+                                <div class="w-full md:col-span-2">
+                                    <input type="text" class="form-control" id="ClaimItemCipl" name="ClaimItemCipl" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-1/3" id="div-column2">
+                            <div class="form-group flex gap-x-4" id="div-SnItemCipl">
+                                <label class="control-label w-1/3">SN</label>
+                                <div class="w-full md:col-span-2">
+                                    <input type="text" class="form-control" id="SnItemCipl" name="SnItemCipl" />
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4" id="div-JcodeItemCipl">
+                                <label class="control-label w-1/3">J-Code</label>
+                                <div class="w-full md:col-span-2">
+                                    <input type="text" class="form-control" id="JcodeItemCipl" name="JcodeItemCipl" disabled />
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4" id="div-CcrItemCipl">
+                                <label class="control-label w-1/3">CCR</label>
+                                <div class="w-full md:col-span-2">
+                                    <input type="text" class="form-control" id="CcrItemCipl" name="CcrItemCipl" disabled />
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4" id="div-CaseNumItemCipl">
+                                <label class="control-label w-1/3">Case Number</label>
+                                <div class="w-full md:col-span-2">
+                                    <input type="text" class="form-control" id="CaseNumItemCipl" name="CaseNumItemCipl" />
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4" id="div-ASNNumItemCipl">
+                                <label class="control-label w-1/3">ASN Number</label>
+                                <div class="w-full md:col-span-2">
+                                    <input type="text" class="form-control" id="ASNNumItemCipl" name="ASNNumItemCipl" />
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4" id="div-CoOItemCipl">
+                                <label class="control-label w-1/3">Country of Origin</label>
+                                <div class="w-full md:col-span-2">
+                                    <input type="text" class="form-control" id="CoOItemCipl" name="CoOItemCipl" />
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4" id="div-TypeItemCipl">
+                                <label class="control-label w-1/3">Type</label>
+                                <div class="w-full md:col-span-2">
+                                    <input type="text" class="form-control" id="TypeItemCipl" name="TypeItemCipl" />
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4" id="div-YearMadeItemCipl">
+                                <label class="control-label w-1/3">Year made</label>
+                                <div class="w-full md:col-span-2">
+                                    <input type="text" class="form-control" id="YearMadeItemCipl" name="YearMadeItemCipl" />
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4" id="div-IdNoItemCipl">
+                                <label class="control-label w-1/3">ID No</label>
+                                <div class="w-full md:col-span-2">
+                                    <input type="text" class="form-control" id="IdNoItemCipl" name="IdNoItemCipl" disabled />
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4 hide">
+                                <label class="control-label w-1/3">Currency</label>
+                                <div class="w-full md:col-span-2">
+                                    <input type="text" class="form-control" id="CurrencyItemCipl" name="CurrencyItemCipl" disabled />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-1/3" id="div-column3">
+                            <div class="form-group flex gap-x-4">
+                                <label class="control-label w-1/3">Unit Price</label>
+                                <div class="w-full md:col-span-2">
+                                    <input type="text" class="form-control" id="UnitItemCipl" name="UnitItemCipl" disabled />
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4">
+                                <label class="control-label w-1/3">Extended Value</label>
+                                <div class="w-full md:col-span-2">
+                                    <input type="text" class="form-control" id="ExtendedItemCipl" name="ExtendedItemCipl" disabled />
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4">
+                                <label class="control-label w-1/3">Length</label>
+                                <div class="w-full md:col-span-2">
+                                    <div class="flex">
+                                        <input type="text" class="form-control SumVolume decimal" id="LengthItemCipl" name="LengthItemCipl"
+                                            value="0" />
+                                        <div class="input-group-addon flex-none">cm</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4">
+                                <label class="control-label w-1/3">Width</label>
+                                <div class="w-full md:col-span-2">
+                                    <div class="flex">
+                                        <input type="text" class="form-control SumVolume decimal" id="WidthItemCipl" name="WidthItemCipl"
+                                            value="0" />
+                                        <div class="input-group-addon flex-none">cm</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4">
+                                <label class="control-label w-1/3">Height</label>
+                                <div class="w-full md:col-span-2">
+                                    <div class="flex">
+                                        <input type="text" class="form-control SumVolume decimal" id="HeightItemCipl" name="HeightItemCipl"
+                                            value="0" />
+                                        <div class="input-group-addon flex-none">cm</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4">
+                                <label class="control-label w-1/3">Volume</label>
+                                <div class="w-full md:col-span-2">
+                                    <div class="flex">
+                                        <input type="text" class="form-control decimal" id="VolumeItemCipl" name="VolumeItemCipl" disabled />
+                                        <div class="input-group-addon flex-none">m3</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4">
+                                <label class="control-label w-1/3">Net Weight</label>
+                                <div class="w-full md:col-span-2">
+                                <div class="flex">
+                                    <input type="text" class="form-control decimal" id="NetItemCipl" name="NetItemCipl" value="0" />
+                                    <div class="input-group-addon flex-none">KGs</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group flex gap-x-4">
+                                <label class="control-label w-1/3">Gross Weight</label>
+                                <div class="w-full md:col-span-2">
+                                    <div class="flex">
+                                        <input type="text" class="form-control decimal" id="GrossItemCipl" name="GrossItemCipl" value="0" />
+                                        <div class="input-group-addon flex-none">KGs</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary btn-round btnAddReference" data-dismiss="modal"
+                            id="btnAddReference" style="min-width: 120px">
+                        <i class="fa-solid fa-pencil"></i> Add
+                    </button>
+                    <button type="button" class="btn btn-primary btn-round btnAddMisc" data-dismiss="modal" id="btnAddMisc"
+                            style="min-width: 120px">
+                        <i class="fa-solid fa-pencil"></i> Add
+                    </button>
+                    <button type="button" class="btn btn-primary btn-round btnUpdateReference" data-dismiss="modal"
+                            id="btnUpdateReference" style="min-width: 120px">
+                        <i class="fa-solid fa-pencil"></i> Update
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="myModalRequestForChangeReason" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-lg" style="width: 800px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title-document">Request for change reason</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <form id="FormDocument">
+                <div class="modal-body">
+                    <div class="row" id="formeditreference">
+                        <div class="col-lg-12">
+                            <div class="form-group  grid grid-cols-1 md:grid-cols-3 gap-4 !mb-4">
+                                <div class="input-group col-md-12 col-xs-12">
+                                    <textarea class="form-control" id="ReasonForChange" name="ReasonForChange" rows="5"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary btnAddDocument" data-dismiss="modal" id="RequestChange"
+                            style="min-width: 120px">
+                        <i class="fa-solid fa-pencil"></i> Submit
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@if (ViewBag.IsImexUser && ViewBag.CanRequestForChange)
+{
+    <script>
+        $(".EditReferenceItem").hide();
+        $(".DeleteReferenceItem").hide();
+    </script>
+}
+<script src="/Scripts/loadingoverlay.min.js"></script>
+
+<script>
+    $(function () {
+        setTimeout(function () {
+            var tabs = $('.tabsNav');
+            var activeItem = tabs.find('.tabsNav--item:first-of-type');
+            var activeWidth = activeItem[0].offsetWidth;
+            $(".selector").css({
+                "left": activeItem.position.left + "px",
+                "width": activeWidth + "px"
+            });
+            activeItem.addClass('active');
+        }, 2000);
+        $(".tabsNav").on("click", "a", function (e) {
+            e.preventDefault();
+            $('.tabsNav a').removeClass("active");
+            $(this).addClass('active');
+            var href = $(this).attr('href').slice(1);
+            $('.tab-content .tab-pane').removeClass("active");
+            $('.tab-content #' + href).addClass("active");
+            var __this = this;
+            setTimeout( () => {
+                var activeWidth = __this.offsetWidth;
+                var itemPos = $(__this).position();
+                $(".selector").css({
+                    "left": itemPos.left + "px",
+                    "width": activeWidth + "px"
+                });
+            }, 100);
+        });
+    });
+</script>

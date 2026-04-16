@@ -1,0 +1,13 @@
+﻿@using App.Web @*@{ bool isAdmin = false; bool isMaster = false; try { isAdmin = User.IsInRole("Administrator"); isMaster =
+User.IsInRole("Master"); } catch { } }*@
+
+<ul id="sidepanel-menu">
+  @{
+    MvcMenuEMCSHelpers obj = new MvcMenuEMCSHelpers();
+  } @obj.Menu("treeview")
+  <li id="logout">
+    <a href="javascript:void(0);" onclick="return loadingPage('/sign-out')"
+      ><div class="link-wrap"><i class="fa fa-sign-out"></i><span>Log Off</span></div></a
+    >
+  </li>
+</ul>

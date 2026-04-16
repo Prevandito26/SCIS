@@ -1,0 +1,673 @@
+﻿@model App.Web.Models.EMCS.CargoModel
+@{
+    ViewBag.Title = "Cargo View";
+    ViewBag.Page = "cargo";
+    ViewBag.Id = Model.Data.Id.ToString();
+    Layout = "~/Views/EMCS/_Layout.cshtml";
+}
+
+@Styles.Render("~/Content/EMCS/Wizard/WizardPoint.css")
+@Styles.Render("~/Content/EMCS/BootstrapTable/bootstrap-table-group-by.css")
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+
+<style type="text/css">
+    .table-sticky-header .fixed-table-body {
+        max-height: 70vh;
+    }
+
+    .bootstrap-table .fixed-table-container .fixed-table-body .fixed-table-loading {
+        visibility: hidden;
+        opacity: 0;
+    }
+
+    .bootstrap-table .fixed-table-pagination {
+        display: none;
+    }
+</style>
+
+<div class="!px-8 !pt-8 !pb-2">
+    <div>
+        @Html.Partial("~/Views/EMCS/Wizard.cshtml")
+    </div>
+
+    <div>
+        <div class="tab" role="tabpanel">
+            <nav class="tabs tabsNav mb-8 text-base bg-white">
+                <div class="selector"></div>
+                <button type="button" data-target="#invoice" class="tabsNav--item active" role="tab" data-toggle="tab">
+                    <span class="tabsNav--item-label">Cargo List</span>
+                </button>
+                <button type="button" data-target="#history" class="tabsNav--item" role="tab" data-toggle="tab">
+                    <span class="tabsNav--item-label">Cargo History</span>
+                </button>
+                <button type="button" data-target="#problemhistory" class="tabsNav--item" role="tab" data-toggle="tab">
+                    <span class="tabsNav--item-label">Problem History</span>
+                </button>
+                <button type="button" data-target="#changehistory" class="tabsNav--item" role="tab" data-toggle="tab">
+                    <span class="tabsNav--item-label">Change History</span>
+                </button>
+                @if (Model.TemplateHeader != null)
+                {
+                    <button type="button" data-target="#template" class="tabsNav--item" role="tab" data-toggle="tab">
+                        <span class="tabsNav--item-label">Cargo Preview</span>
+                    </button>
+                }
+                <button type="button" data-target="#documents" id="listgetforview" class="tabsNav--item" role="tab" data-toggle="tab">
+                    <span class="tabsNav--item-label">Documents</span>
+                </button>
+            </nav>
+
+            <div class="tab-content tabs-custom">
+                <div role="tabpanel" class="tab-pane active" id="invoice">
+                    <div class="card mb-8">
+                        <div class="p-0 text-sm">
+                            <div class="flex gap-x-10 p-6">
+                                <div class="w-1/2">
+                                    <div class="form-group">
+                                        <label class="control-label w-full lg:w-1/3">Cl No</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="hidden" class="form-control" id="CargoID" name="CargoID"
+                                                   disabled value="@Model.Data.Id">
+                                            <input type="text" class="form-control" id="noCl" name="noCl" disabled
+                                                   value="@Model.Data.ClNo">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label w-full lg:w-1/3">Date</label>
+                                        <div class="w-full lg:w-2/3">
+                                            @if (Model.Data.UpdateDate != Convert.ToDateTime("1/1/1900 00:00:00") &&
+                                            Model.Data.Status == "Submit")
+                                            {
+                                                <input type="text" class="form-control" id="noCipl" name="noCipl"
+                                                       placeholder="Date" disabled
+                                                       value="@Model.Data.UpdateDate.Value.ToString("dd MMM yyyy")">
+                                            }
+                                            @if (Model.Data.UpdateDate != Convert.ToDateTime("1/1/1900 00:00:00") &&
+                                            Model.Data.Status != "Submit")
+                                            {
+                                                <input type="text" class="form-control" id="noCipl" name="noCipl"
+                                                       placeholder="Date" disabled
+                                                       value="@Model.Data.CreateDate.ToString("dd MMM yyyy")">
+                                            }
+                                            @if (Model.Data.UpdateDate == Convert.ToDateTime("1/1/1900 00:00:00") &&
+                                            Model.Data.Status != "Submit")
+                                            {
+                                                <input type="text" class="form-control" id="noCipl" name="noCipl"
+                                                       placeholder="Date" disabled
+                                                       value="@Model.Data.CreateDate.ToString("dd MMM yyyy")">
+                                            }
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label w-full lg:w-1/3">Prepared By</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control" id="preparedCl" name="preparedCl"
+                                                   value="@Model.Data.PreparedBy" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label w-full lg:w-1/3">Consignee</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control" id="consigneeCl" name="consigneeCl"
+                                                   value="@Model.Data.Consignee" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label w-full lg:w-1/3">Notify Party</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control" id="notifyCl" name="notifyCl"
+                                                   value="@Model.Data.NotifyParty" disabled>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="w-1/2">
+                                    <div class="form-group">
+                                        <label class="control-label w-full lg:w-1/3">Export Type</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control" id="exportType" name="exportType"
+                                                   value="@(!string.IsNullOrEmpty(Model.Data.ExportType) ? Model.Data.ExportType : "-")"
+                                                   disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label w-full lg:w-1/3">Category</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control" id="category" name="category"
+                                                   value="@Model.Data.Category" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label w-full lg:w-1/3">Incoterms</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control" id="incoterms" name="incoterms"
+                                                   value="@Model.Data.IncotermsDesc" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label w-full lg:w-1/3">Shipping Method</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" name="ShippingMethod" class="form-control"
+                                                   value="@Model.Data.ShippingMethod" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label w-full lg:w-1/3">Cargo Type</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" name="CargoType" class="form-control"
+                                                   value="@Model.Data.CargoTypeName" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label w-full lg:w-1/3">Referrence</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <textarea class="form-control" id="Referrence" name="Referrence" disabled
+                                                      rows="2" cols="2">@(Model.Data.RefEdo ?? "")</textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-0 mb-0 separator-border">
+                            <div class="table-responsive table-sticky-header">
+                                <table class="table" id="tableCargoView"></table>
+                            </div>
+                        </div>
+                        <div class="flex gap-x-10 p-6 text-sm separator-border">
+                            <div class="w-1/2">
+                                <div class="form-group">
+                                    <label class="control-label w-full lg:w-1/3">Total Packages</label>
+                                    <div class="flex gap-x-3 w-full lg:w-2/3">
+                                        @if (Model.Data.TotalPackageBy == "CaseNo")
+                                        {
+                                            <div class="w-1/2">
+                                                <input type="text" class="form-control text-right" id="TotalPackage" value="Total Package by CaseNumber" disabled>
+                                            </div>
+                                            <div class="w-1/2">
+                                                <input type="text" class="form-control text-right" id="getcount" disabled>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="w-1/2">
+                                                <input type="text" class="form-control text-right" id="TotalPackage" value="Total Package by Item" disabled>
+                                            </div>
+                                            <div class="w-1/2">
+                                                <input type="text" class="form-control text-right" id="getcount" disabled>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label w-full lg:w-1/3">Total Net Weight</label>
+                                    <div class="input-group w-full lg:w-2/3">
+                                        <input type="text" class="form-control text-right" id="tonetwegCl"
+                                               name="togroswegCl" value="" disabled>
+                                        <div class="input-group-addon">
+                                            KGs
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label w-full lg:w-1/3">Stuffing Date (Started)</label>
+                                    <div class="w-full lg:w-2/3">
+                                        <input class="form-control" id="startstufCl" name="startstufCl"
+                                               value="@(Model.Data.StuffingDateStarted.HasValue ? Model.Data.StuffingDateStarted.Value.ToString("dd MMM yyyy") : "-")"
+                                               disabled>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label w-full lg:w-1/3">Stuffing Date (Finished)</label>
+                                    <div class="w-full lg:w-2/3">
+                                        <input class="form-control" id="finishstufCl" name="finishstufCl"
+                                               value="@(Model.Data.StuffingDateFinished.HasValue ? Model.Data.StuffingDateFinished.Value.ToString("dd MMM yyyy") : "-")"
+                                               disabled>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label w-full lg:w-1/3">Vessel/Flight Name</label>
+                                    <div class="w-full lg:w-2/3">
+                                        <input type="text" class="form-control" id="veselCl" name="veselCl"
+                                               value="@Model.Data.VesselFlight" disabled>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label w-full lg:w-1/3">Vessel/Flight No</label>
+                                    <div class="w-full lg:w-2/3">
+                                        <input type="text" class="form-control" id="voyageCl" name="voyagelCl"
+                                               value="@Model.Data.VoyageVesselFlight" disabled>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label w-full lg:w-1/3">
+                                        Connecting Vessel/Flight
+                                        Name
+                                    </label>
+                                    <div class="w-full lg:w-2/3">
+                                        <input type="text" class="form-control" id="connectveselCl"
+                                               name="connectveselCl" value="@Model.Data.ConnectingVesselFlight" disabled>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label w-full lg:w-1/3">
+                                        Connecting Vessel/Flight
+                                        No
+                                    </label>
+                                    <div class="w-full lg:w-2/3">
+                                        <input type="text" class="form-control" id="voyageCl" name="voyagelCl"
+                                               value="@Model.Data.VoyageConnectingVessel" disabled>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label w-full lg:w-1/3">Liner</label>
+                                    <div class="w-full lg:w-2/3">
+                                        <input type="text" class="form-control" id="linerCl" name="linerCl"
+                                               value="@Model.Data.Liner" disabled>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="w-1/2">
+                                <div class="form-group">
+                                    <label class="control-label w-full lg:w-1/3">Total Gross Weight</label>
+                                    <div class="input-group w-full lg:w-2/3">
+                                        <input type="text" class="form-control text-right" id="togroswegCl"
+                                               name="togroswegCl" value="" disabled>
+                                        <div class="input-group-addon">
+                                            KGs
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label w-full lg:w-1/3">Total Volume</label>
+                                    <div class="input-group w-full lg:w-2/3">
+                                        <input type="text" class="form-control text-right" id="tovolumeCl"
+                                               name="tovolumeCl" value="" disabled>
+                                        <div class="input-group-addon">
+                                            m3
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label w-full lg:w-1/3">
+                                        Flight / Sailing Schedule (ETD)
+                                    </label>
+                                    <div class="w-full lg:w-2/3">
+                                        <input type="text" class="form-control" id="flightCl" name="flightCl"
+                                               value="@(Model.Data.SailingSchedule.HasValue ? Model.Data.SailingSchedule.Value.ToString("dd MMM yyyy") : "-")"
+                                               disabled>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label w-full lg:w-1/3">Arrival Schedule (ETA)</label>
+                                    <div class="w-full lg:w-2/3">
+                                        <input class="form-control" id="arrivalCl" name="arrivalCl"
+                                               value="@(Model.Data.ArrivalDestination.HasValue ? Model.Data.ArrivalDestination.Value.ToString("dd MMM yyyy") : "-")"
+                                               disabled>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label w-full lg:w-1/3">Booking Number</label>
+                                    <div class="w-full lg:w-2/3">
+                                        <input type="text" class="form-control" id="booknumCl" name="booknumCl"
+                                               value="@Model.Data.BookingNumber" disabled>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label w-full lg:w-1/3">Booking Date</label>
+                                    <div class="w-full lg:w-2/3">
+                                        <input class="form-control" id="bookdateCl" name="bookdateCl"
+                                               value="@(Model.Data.BookingDate.HasValue ? Model.Data.BookingDate.Value.ToString("dd MMM yyyy") : "-")"
+                                               disabled>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label w-full lg:w-1/3">Port of Loading</label>
+                                    <div class="w-full lg:w-2/3">
+                                        <input type="text" class="form-control" id="portloadCl" name="portloadCl"
+                                               value="@Model.Data.PortOfLoading" disabled>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label w-full lg:w-1/3">
+                                        Port of Discharge /
+                                        Destination
+                                    </label>
+                                    <div class="w-full lg:w-2/3">
+                                        <input type="text" class="form-control" id="portDiscCl" name="portDiscCl"
+                                               value="@Model.Data.PortOfDestination" disabled>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-0 mb-0 separator-border"></div>
+                        <div class="flex justify-between items-center p-6">
+                            <div>
+                                <a href="~/EMCS/CargoList"
+                                   class="inline-flex items-center gap-x-2 text-gray-500 hover:text-gray-900">
+                                    <i class="fa-solid fa-backward-step"></i><span class="font-medium">Back</span>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div role="tabpanel" class="tab-pane" id="history">
+                    <div class="card">
+                        <div class="table-responsive table-sticky-header">
+                            <input type="hidden" name="idCargo" id="idCargo" value="@Model.Data.Id" />
+                            <table id="tableCargoHistory" data-toolbar=".toolbar" class="table table-bordered"></table>
+                        </div>
+                    </div>
+                </div>
+
+                <div role="tabpanel" class="tab-pane" id="problemhistory">
+                    <div class="card">
+                        <div class="table-responsive table-sticky-header">
+                            <table id="tableCargoProblemHistory" data-toolbar=".toolbar" class="table table-bordered">
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div role="tabpanel" class="tab-pane" id="changehistory">
+                    <div class="card">
+                        <div class="table-responsive table-sticky-header">
+                            <input type="hidden" name="IdTerm" id="IdTerm" value="@Model.Data.Id" />
+                            <table id="tableChangeHistory" data-toolbar=".toolbar" class="table table-bordered">
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div role="tabpanel" class="tab-pane" id="documents">
+                    @Html.Partial("CargoTabDocuments")
+                </div>
+                @if (Model.TemplateHeader != null)
+                {
+                    <div class="tab-pane" id="template">
+                        @Html.Partial("~/Views/EMCS/CargoPreview.cshtml")
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+</div>
+<input type="hidden" name="name" value="@Model.Data.TotalPackageBy" id="TotalBy" />
+
+<input type="hidden" name="name" value="@Model.Data.TotalPackageBy" id="TotalBy" />
+<input type="hidden" name="formType" id="formType" value="Cargo" />
+@section scripts
+    {
+    @Scripts.Render("~/Scripts.app/EMCS/function.cshtml.js")
+    @Scripts.Render("~/Content/EMCS/BootstrapTable/bootstrap-table-group-by.min.js")
+    @Scripts.Render("~/Scripts.app/EMCS/transaction/ChangeHistory.cshtml.js")
+    <script>
+        var wizardState = @ViewBag.WizardData.Progress;
+        var CargoTypeName = "@Model.Data.CargoTypeName";
+        var visible = false;
+        if (CargoTypeName === "Full Container Load") {
+            visible = true;
+        }
+
+        var spacing = 0;
+        if ('@Model.TemplateDetail.Count' < 25)
+            spacing = ((250 / 20) - '@Model.TemplateDetail.Count') * 20;
+        $('.spacing').css("height", spacing + 'px');
+
+        $(document).ready(function () {
+                var IdCargo = $("#CargoID").val();
+             $.get(myApp.fullPath + "EMCS/GetTotalDataCargo?Id=" + IdCargo + "&selectvalue=" + $('#TotalBy').val(), function (resp) {
+                    var data = {};
+                    $.map(resp.data, function (value, key) {
+                        data[value.Key] = value.Value;
+                    });
+                    $("#getcount").val(formatCurrency(data.totalPackage, ".", ",", 2));
+                $("#togroswegCl").val(formatCurrency(data.totalGrossWeight, ".", ",", 2));
+                $("#tonetwegCl").val(formatCurrency(data.totalNetWeight, ".", ",", 2));
+                $("#tovolumeCl").val(data.totalVolume);
+                });
+
+
+        })
+
+        var tableCargoForm = [
+            [
+                {
+                field: "Id",
+                title: "NO",
+                rowspan: 2,
+                align: 'center',
+                formatter: runningFormatterNoPaging
+            }, {
+                field: "IdCipl",
+                rowspan: 2,
+                visible: false
+            }, {
+                field: "ContainerNumber",
+                title: "CONTAINER",
+                rowspan: 2,
+                visible: visible,
+                halign:"center",
+                align: 'center',
+                sortable: true
+            }, {
+                field: "IncoTerm",
+                rowspan: 2,
+                visible: false
+            }, {
+                field: "ContainerType",
+                title: "CONTAINER TYPE",
+                rowspan: 2,
+                halign: "center",
+                align: "left",
+                visible:visible,
+                sortable: true,
+                formatter: function (data, row, index) {
+                    if (data !== "") {
+                        return data;
+                    }
+                    return "-";
+                }
+            }, {
+                field: "ContainerSealNumber",
+                title: "SEAL NUMBER",
+                rowspan: 2,
+                align: 'center',
+                visible:visible,
+                sortable: true,
+                formatter: function (data, row, index) {
+                    if (data !== "") {
+                        return data;
+                    }
+                    return "-";
+                }
+            }, {
+                field: "CaseNumber",
+                title: "CASE NUMBER",
+                rowspan: 2,
+                align: 'center',
+                sortable: true,
+                visible: visible,
+                formatter: function (data, row, index) {
+                    if (data !== "") {
+                        return data;
+                    }
+                    return "-";
+                }
+            }, {
+                field: "ItemName",
+                title: "ITEM NAME",
+                rowspan: 2,
+                halign: 'center',
+                align: 'left',
+                class:"text-nowrap",
+                sortable: true,
+                formatter: function (data, row, index) {
+                    if (data !== "") {
+                        return data;
+                    }
+                    return "-";
+                }
+            }, {
+                field: "Sn",
+                title: "SN",
+                rowspan: 2,
+                halign: 'center',
+                align: 'left',
+                sortable: true,
+                formatter: function (data, row, index) {
+                    if (data !== "") {
+                        return data;
+                    }
+                    return "-";
+                }
+            }, {
+                field: "reference",
+                title: "REFERENCE",
+                colspan: 2,
+                sortable: true,
+                align: 'center'
+            }, {
+                field: "CargoDescription",
+                title: "CARGO DESCRIPTION",
+                rowspan: 2,
+                align: 'center',
+                sortable: true
+            }, {
+                field: "volume",
+                title: 'VOLUME',
+                colspan: 3,
+                align: 'right',
+                halign: 'center',
+                align: 'center',
+                    sortable: true,
+                    formatter: currencyFormatter
+            }, {
+                field: "NetWeight",
+                title: "NET WEIGHT (KGS)",
+                rowspan: 2,
+                align: 'right',
+                halign:'center',
+                    sortable: true,
+                    formatter: currencyFormatter
+            }, {
+                field: "GrossWeight",
+                title: "GROSS WEIGHT (KGS)",
+                rowspan: 2,
+                align: 'right',
+                halign: 'center',
+                    sortable: true,
+                    formatter: currencyFormatter
+            }],
+            [{
+                field: "EdoNo",
+                title: "EDI Number",
+                align: 'center',
+                sortable: true
+            }, {
+                field: "InboundDa",
+                title: "INBOUND DA #",
+                halign: 'center',
+                align: 'left',
+                sortable: true
+            }, {
+                field: "Length",
+                title: "Length",
+                align: 'right',
+                halign: 'center',
+                    sortable: true,
+                    formatter: currencyFormatter
+            }, {
+                field: "Width",
+                title: "Width",
+                align: 'right',
+                halign: 'center',
+                    sortable: true,
+                    formatter: currencyFormatter
+            }, {
+                field: 'Height',
+                title: "Height",
+                align: 'right',
+                halign: 'center',
+                    sortable: true,
+                    formatter: currencyFormatter
+            }
+            ]
+        ]
+
+        $tableCargoForm = $("#tableCargoView");
+        $tableCargoForm.bootstrapTable({
+            columns: tableCargoForm,
+            url: "/EMCS/GetCargoListItem",
+            cache: false,
+            sidePagination: 'client',
+            pagination: true,
+            search: false,
+            paginationPreText: "<i class=\"fa fa-play fa-rotate-180\"></i>",
+            paginationNextText: "<i class=\"fa fa-play\"></i>",
+            queryParams: function (params) {
+                var CargoID = $("#CargoID").val();
+                return { "Id": CargoID }
+            },
+            striped: false,
+            clickToSelect: true,
+            reorderableColumns: true,
+            responseHandler: function (resp) {
+                var data = {};
+                $.map(resp, function (value, key) {
+                    data[value.Key] = value.Value;
+                });
+                return data.rows;
+            },
+            toolbar: '.toolbar',
+            toolbarAlign: 'left',
+            onClickRow: selectRow,
+            showColumns: true,
+            showRefresh: true,
+            smartDisplay: false,
+            pageSize: '10',
+            formatNoMatches: function () {
+                return '<span class="noMatches">No Item Found</span>';
+            }
+        });
+
+    </script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/Wizard/ProgressWizard.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CargoHistory.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CargoDocuments.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CargoItem.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/Cargo.cshtml.js")"></script>
+    <script>
+        $(function () {
+            setTimeout(function () {
+                var tabs = $('.tabsNav');
+                var activeItem = tabs.find('.active');
+                var activeWidth = activeItem[0].offsetWidth;
+                $(".selector").css({
+                    "left": activeItem.position.left + "px",
+                    "width": activeWidth + "px"
+                });
+            }, 2000);
+            $(".tabsNav").on("click", "button", function (e) {
+                e.preventDefault();
+                $('.tabsNav button').removeClass("active");
+                $(this).addClass('active');
+                var href = $(this).attr('data-target').slice(1);
+                $('.tab-content .tab-pane').removeClass("active");
+                $('.tab-content #' + href).addClass("active");
+                var __this = this;
+                setTimeout(() => {
+                    var activeWidth = __this.offsetWidth;
+                    var itemPos = $(__this).position();
+                    $(".selector").css({
+                        "left": itemPos.left + "px",
+                        "width": activeWidth + "px"
+                    });
+                }, 100);
+            });
+        });
+    </script>
+}

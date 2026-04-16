@@ -1,0 +1,50 @@
+@model App.Web.Models.SVT.PotentialVendorTransfer
+
+<div class="modal-header">
+    <h4 class="modal-title" id="myModalLabel">Transfer</h4>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+
+@using (Html.BeginForm(null, null, FormMethod.Post, new { id = "PSVTransferForm" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.AssessmentVendorsIdNew)
+    @Html.HiddenFor(m => m.BusinessArea)
+
+    <div class="modal-body">
+        <div class="form-group">
+            <label class="control-label col-md-3 col-xs-12">Vendor</label>
+            <div class="input-group col-md-9 col-xs-12">
+                @Html.DropDownListFor(m => m.AssessmentVendorsId,
+                  new SelectList(ViewBag.Vendors, "Value", "Text"),
+                  new { @class = "form-select", required = true })
+                @*@Html.TextBoxFor(m => m.Description, new { @class = "form-control required", placeholder = "Description" })*@
+                @*<div>@Html.ValidationMessageFor(m => m.Category)</div>*@
+            </div>
+        </div>
+        <div class="form-group mt-3">
+            <label class="control-label col-md-3 col-xs-12">Justification</label>
+            <div class="input-group col-md-9 col-xs-12">
+                @Html.TextAreaFor(m => m.Justification, new { @class = "form-control required", placeholder = "Justification", required = true })
+                <div>@Html.ValidationMessageFor(m => m.Justification)</div>
+            </div>
+        </div>
+        <div class="nav-tabs-custom nav-justified tabs-style-underline">
+            <ul class="nav nav-justified nav-tabs "></ul>
+            <!-- /.tab-content -->
+        </div>
+
+    </div>
+
+
+    <div class="modal-footer">
+        @*<span id="progress" class="text-center" style="display: none;">
+            <img src="@Url.Content("~/Content/images/wait.gif")" alt="wait" />
+            Wait..
+        </span>*@
+        <button type="button" class="btn btn-label-secondary btn-reset waves-effect" data-bs-dismiss="modal" aria-label="Close">Close</button>
+        
+        <button type="submit" class="btn btn-success me-3 waves-effect waves-light gap-2">Submit <i class="fa fa-save"></i></button>
+    </div>
+
+}

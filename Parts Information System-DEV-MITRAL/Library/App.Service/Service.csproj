@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{C364B90C-81D2-4B0F-AA3C-90E2D0F8AECF}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>App.Service</RootNamespace>
+    <AssemblyName>App.Service</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\Web\bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet>
+    </CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\Web\bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <GenerateSerializationAssemblies>Off</GenerateSerializationAssemblies>
+    <CodeAnalysisRuleSet>
+    </CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="App.Framework">
+      <HintPath>..\..\packages\_dll\App.Framework.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\BouncyCastle.Cryptography.2.4.0\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml, Version=2.18.0.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\DocumentFormat.OpenXml.2.18.0\lib\net46\DocumentFormat.OpenXml.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml.Framework, Version=3.0.0.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\DocumentFormat.OpenXml.Framework.3.0.0\lib\net46\DocumentFormat.OpenXml.Framework.dll</HintPath>
+    </Reference>
+    <Reference Include="AutoMapper, Version=8.0.0.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\AutoMapper.8.0.0\lib\net461\AutoMapper.dll</HintPath>
+    </Reference>
+    <Reference Include="DotNet.Highcharts">
+      <HintPath>..\..\packages\Highcharts\DotNet.Highcharts.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus, Version=7.0.5.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\EPPlus.7.0.5\lib\net462\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.Interfaces, Version=6.1.1.0, Culture=neutral, PublicKeyToken=a694d7f3b0907a61, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\EPPlus.Interfaces.6.1.1\lib\net462\EPPlus.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.System.Drawing, Version=6.1.1.0, Culture=neutral, PublicKeyToken=2308d35469c9bac0, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\EPPlus.System.Drawing.6.1.1\lib\net462\EPPlus.System.Drawing.dll</HintPath>
+    </Reference>
+    <Reference Include="FastMember, Version=1.0.0.9, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\FastMember.1.1.0\lib\net40\FastMember.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.4, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\iTextSharp.5.5.13.4\lib\net461\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IO.RecyclableMemoryStream, Version=1.4.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.IO.RecyclableMemoryStream.1.4.1\lib\net46\Microsoft.IO.RecyclableMemoryStream.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib, Version=0.86.0.518, Culture=neutral, PublicKeyToken=1b03e6acf1164f73, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\SharpZipLib.0.86.0\lib\20\ICSharpCode.SharpZipLib.dll</HintPath>
+    </Reference>
+    <Reference Include="LinqKit, Version=1.2.5.0, Culture=neutral, PublicKeyToken=bc217f8844052a91, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\LinqKit.1.2.5\lib\net45\LinqKit.dll</HintPath>
+    </Reference>
+    <Reference Include="LinqKit.Core, Version=1.2.5.0, Culture=neutral, PublicKeyToken=bc217f8844052a91, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\LinqKit.Core.1.2.5\lib\net45\LinqKit.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=7.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Newtonsoft.Json.7.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI">
+      <HintPath>..\..\packages\NPOI.2.2.1\lib\net40\NPOI.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OOXML">
+      <HintPath>..\..\packages\NPOI.2.2.1\lib\net40\NPOI.OOXML.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXml4Net">
+      <HintPath>..\..\packages\NPOI.2.2.1\lib\net40\NPOI.OpenXml4Net.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXmlFormats">
+      <HintPath>..\..\packages\NPOI.2.2.1\lib\net40\NPOI.OpenXmlFormats.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="Spire.Common">
+      <HintPath>..\..\packages\Spire.XLS-FE\Bin\NET4.0\Spire.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Spire.License, Version=1.3.5.40, Culture=neutral, PublicKeyToken=b1144360237c8b3f, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\packages\Spire.XLS-FE\Bin\NET4.0\Spire.License.dll</HintPath>
+    </Reference>
+    <Reference Include="Spire.Pdf, Version=3.6.230.55040, Culture=neutral, PublicKeyToken=663f351905198cb3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\packages\Spire.XLS-FE\Bin\NET4.0\Spire.Pdf.dll</HintPath>
+    </Reference>
+    <Reference Include="Spire.XLS, Version=7.9.0.55040, Culture=neutral, PublicKeyToken=663f351905198cb3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\packages\Spire.XLS-FE\Bin\NET4.0\Spire.XLS.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Annotations, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.ComponentModel.Annotations.5.0.0\lib\net461\System.ComponentModel.Annotations.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.AspNet.WebApi.Client.5.2.3\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Threading.Tasks" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CAT\BO.cs" />
+    <Compile Include="CAT\ForecastAccuracyDetailList.cs" />
+    <Compile Include="CAT\ForecastAccuracySummaryList.cs" />
+    <Compile Include="CAT\ImportExcel.cs" />
+    <Compile Include="CAT\InventoryAllocation.cs" />
+    <Compile Include="CAT\InventoryList.cs" />
+    <Compile Include="CAT\InventoryTrackingDelivery.cs" />
+    <Compile Include="CAT\InventoryTrackingStatus.cs" />
+    <Compile Include="CAT\InventoryTrackingStatusCMS.cs" />
+    <Compile Include="CAT\Master\MasterCustomer.cs" />
+    <Compile Include="CAT\Master\MasterCustomerDetail.cs" />
+    <Compile Include="CAT\Master\MasterJobCode.cs" />
+    <Compile Include="CAT\Master\MasterJobLocation.cs" />
+    <Compile Include="CAT\Master\MasterSection.cs" />
+    <Compile Include="CAT\Master\MasterSOS.cs" />
+    <Compile Include="CAT\Master\MasterStore.cs" />
+    <Compile Include="CAT\OWSS.cs" />
+    <Compile Include="CAT\Report\RptOutstandingOldCoreDetailList.cs" />
+    <Compile Include="CAT\Report\RptOutstandingOldCoreSummaryList.cs" />
+    <Compile Include="CAT\Report\RptPiecePartOrderDetailList.cs" />
+    <Compile Include="CAT\Report\RptPiecePartOrderSummaryList.cs" />
+    <Compile Include="CAT\Report\RptSummaryPEXList.cs" />
+    <Compile Include="CAT\Staging.cs" />
+    <Compile Include="DeliveryTrackingStatus\ImportDTS.cs" />
+    <Compile Include="DeliveryTrackingStatus\MasterDTS.cs" />
+    <Compile Include="DeliveryTrackingStatus\ReadDataDTSFromExcel.cs" />
+    <Compile Include="DeliveryTrackingStatus\ReportDIFOT.cs" />
+    <Compile Include="DeliveryTrackingStatus\PageDTS.cs" />
+    <Compile Include="DTS\CategoryCode.cs" />
+    <Compile Include="DTS\MasterAccesories.cs" />
+    <Compile Include="DTS\MasterPickUpStatus.cs" />
+    <Compile Include="DTS\MasterVendor.cs" />
+    <Compile Include="DTS\DeliveryInstruction.cs" />
+    <Compile Include="DTS\DeliveryInstructionUnit.cs" />
+    <Compile Include="DTS\DeliveryRequisitionStatus.cs" />
+    <Compile Include="DTS\DeliveryRequisitionUnit.cs" />
+    <Compile Include="DTS\DeliveryRequisition_Reroute.cs" />
+    <Compile Include="DTS\ExportToPDF.cs" />
+    <Compile Include="DTS\InboundEviz.cs" />
+    <Compile Include="DTS\MasterDistrict.cs" />
+    <Compile Include="DTS\MasterProvince.cs" />
+    <Compile Include="DTS\MasterSubDistrict.cs" />
+    <Compile Include="EMCS\Dashboard.cs" />
+    <Compile Include="EMCS\DHL.cs" />
+    <Compile Include="EMCS\MasterCIPLItem.cs" />
+    <Compile Include="EMCS\MasterSubcon.cs" />
+    <Compile Include="EMCS\MasterSuperior.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
+    <Compile Include="EMCS\MasterVendorService.cs" />
+    <Compile Include="EMCS\SpGetCiplAvailableForShippingFleet.cs" />
+    <Compile Include="EMCS\SvcExcelFormatter.cs" />
+    <Compile Include="EMCS\MasterAreaUserCKB.cs" />
+    <Compile Include="EMCS\MasterParameter.cs" />
+    <Compile Include="EMCS\MasterDepartment.cs" />
+    <Compile Include="EMCS\MasterFlowNext.cs" />
+    <Compile Include="EMCS\MasterFlowStatus.cs" />
+    <Compile Include="EMCS\MasterFlowStep.cs" />
+    <Compile Include="EMCS\MasterFlow.cs" />
+    <Compile Include="EMCS\MasterKppbc.cs" />
+    <Compile Include="EMCS\MasterSIB.cs" />
+    <Compile Include="EMCS\MasterUserCKB.cs" />
+    <Compile Include="EMCS\DocumentStreamGenerator.cs" />
+    <Compile Include="EMCS\MasterVendor.cs" />
+    <Compile Include="EMCS\MasterVideo.cs" />
+    <Compile Include="EMCS\SvcBlAwb.cs" />
+    <Compile Include="EMCS\SvcCargoItem.cs" />
+    <Compile Include="EMCS\SvcDelegation.cs" />
+    <Compile Include="EMCS\SvcImexTeamChangeHistory.cs" />
+    <Compile Include="EMCS\SvcRPebReport.cs" />
+    <Compile Include="EMCS\SvcShipmentDhl.cs" />
+    <Compile Include="EMCS\SvcShippingInstruction.cs" />
+    <Compile Include="EMCS\SvcContainer.cs" />
+    <Compile Include="EMCS\SvcGeneral.cs" />
+    <Compile Include="EMCS\SvcMasterAirSeaPort.cs" />
+    <Compile Include="EMCS\SvcNotificationQueue.cs" />
+    <Compile Include="EMCS\SvcNpePeb.cs" />
+    <Compile Include="EMCS\SvcProblemHistory.cs" />
+    <Compile Include="EMCS\SvcGoodsReceiveItem.cs" />
+    <Compile Include="EMCS\SvcGoodsReceive.cs" />
+    <Compile Include="EMCS\SvcRAchievement.cs" />
+    <Compile Include="EMCS\SvcRDetailsTracking.cs" />
+    <Compile Include="EMCS\SvcRDheBI.cs" />
+    <Compile Include="EMCS\SvcRegulation.cs" />
+    <Compile Include="EMCS\SvcRequestSI.cs" />
+    <Compile Include="EMCS\SvcRequestCl.cs" />
+    <Compile Include="EMCS\SvcRequestGr.cs" />
+    <Compile Include="EMCS\SvcRequestCipl.cs" />
+    <Compile Include="EMCS\MasterKurs.cs" />
+    <Compile Include="EMCS\SvcCargo.cs" />
+    <Compile Include="EMCS\SvcFlowNext.cs" />
+    <Compile Include="EMCS\SvcCipl.cs" />
+    <Compile Include="EMCS\MasterRegulation.cs" />
+    <Compile Include="EMCS\MasterRunningText.cs" />
+    <Compile Include="EMCS\MasterIncoterms.cs" />
+    <Compile Include="EMCS\MasterCountry.cs" />
+    <Compile Include="EMCS\MasterArea.cs" />
+    <Compile Include="EMCS\MasterBanner.cs" />
+    <Compile Include="EMCS\MasterCustomer.cs" />
+    <Compile Include="DTS\FreightCalculator.cs" />
+    <Compile Include="DTS\MasterCustomers.cs" />
+    <Compile Include="DTS\MasterUsers.cs" />
+    <Compile Include="DTS\DeliveryRequisition.cs" />
+    <Compile Include="DTS\ShipmentInboundDetail.cs" />
+    <Compile Include="DTS\ShipmentInbound.cs" />
+    <Compile Include="DTS\ShipmentOutbound.cs" />
+    <Compile Include="EMCS\MasterProblem.cs" />
+    <Compile Include="EMCS\MasterUsers.cs" />
+    <Compile Include="EMCS\SvcRExportActivity.cs" />
+    <Compile Include="EMCS\SvcRExportProblem.cs" />
+    <Compile Include="EMCS\SvcRExportTransaction.cs" />
+    <Compile Include="EMCS\SvcROutstandingCipl.cs" />
+    <Compile Include="EMCS\SvcRPTTUBranch.cs" />
+    <Compile Include="EMCS\SvcRSailingEstimation.cs" />
+    <Compile Include="EMCS\SvcRTaxAudit.cs" />
+    <Compile Include="EMCS\SVCShippingSummary.cs" />
+    <Compile Include="EMCS\SvcTotalCipl.cs" />
+    <Compile Include="EMCS\SvcUserLog.cs" />
+    <Compile Include="EMCS\SvcWizard.cs" />
+    <Compile Include="EMP\EMPService.cs" />
+    <Compile Include="ESM\HelperAPISM.cs" />
+    <Compile Include="ESM\ServiceMail.cs" />
+    <Compile Include="ESM\SMMasterService.cs" />
+    <Compile Include="ESM\SMMaterialTypeService.cs" />
+    <Compile Include="ESM\SAP_Service.cs" />
+    <Compile Include="ESM\SMSAPService.cs" />
+    <Compile Include="ESM\SMService.cs" />
+    <Compile Include="FreightCost\ExporttoPDF.cs" />
+    <Compile Include="FreightCost\FreightCost.cs" />
+    <Compile Include="FreightCost\ImportFreight.cs" />
+    <Compile Include="FreightCost\MasterInboundRateImport.cs" />
+    <Compile Include="FreightCost\MasterModaOfConditionTruckingRateImport.cs" />
+    <Compile Include="FreightCost\MasterRateImport.cs" />
+    <Compile Include="FreightCost\MasterSurchargeImport.cs" />
+    <Compile Include="GR\GRService.cs" />
+    <Compile Include="GR\HelperAPIGR.cs" />
+    <Compile Include="Helper\NetworkShare.cs" />
+    <Compile Include="HitRate\HRService.cs" />
+    <Compile Include="ImexVetting\ManualVetting.cs" />
+    <Compile Include="ImexVetting\ReadDataManualVetting.cs" />
+    <Compile Include="Imex\ChangeLogBLL.cs" />
+    <Compile Include="Imex\CommodityMapping.cs" />
+    <Compile Include="Imex\KPIDashboardBLL.cs" />
+    <Compile Include="Imex\LicenseManagementHS.cs" />
+    <Compile Include="Imex\MappingComparisonBLL.cs" />
+    <Compile Include="Imex\ReadDataLicenseFromExcel.cs" />
+    <Compile Include="Imex\ReadDataPartsMapingFromExcel.cs" />
+    <Compile Include="Imex\ReadDataRMFromExcel.cs" />
+    <Compile Include="Imex\TeamProfiles.cs" />
+    <Compile Include="Imex\ReturToVendor.cs" />
+    <Compile Include="Imex\ShippingData.cs" />
+    <Compile Include="ImexVetting\SurveyDetail.cs" />
+    <Compile Include="ImexVetting\SurveyDocument.cs" />
+    <Compile Include="ImexVetting\ShipmentDocument.cs" />
+    <Compile Include="ImexVetting\ShipmentManifestDetail.cs" />
+    <Compile Include="ImexVetting\ShipmentManifest.cs" />
+    <Compile Include="ImexVetting\Shipment.cs" />
+    <Compile Include="ImexVetting\PartsOrderDetails.cs" />
+    <Compile Include="ImexVetting\PartsOrderCase.cs" />
+    <Compile Include="ImexVetting\PartsOrder.cs" />
+    <Compile Include="ImexVetting\ReadyToShip.cs" />
+    <Compile Include="ImexVetting\Survey.cs" />
+    <Compile Include="Imex\LicenseManagement.cs" />
+    <Compile Include="Imex\HsRegulation.cs" />
+    <Compile Include="Imex\RegulationManagement.detail.cs" />
+    <Compile Include="Imex\RegulationManagement.cs" />
+    <Compile Include="Imex\PartsMapping.cs" />
+    <Compile Include="InvoiceWarehouse\BatchHelper.cs" />
+    <Compile Include="InvoiceWarehouse\DocumentHelper.cs" />
+    <Compile Include="InvoiceWarehouse\EmailAutomationHelper.cs" />
+    <Compile Include="InvoiceWarehouse\IBatchHelper.cs" />
+    <Compile Include="InvoiceWarehouse\IDocumentHelper.cs" />
+    <Compile Include="InvoiceWarehouse\IEmailAutomationHelper.cs" />
+    <Compile Include="Master\AirPorts.cs" />
+    <Compile Include="Master\ImportDeliveryTrackingStatus.cs" />
+    <Compile Include="MM\EmailService.cs" />
+    <Compile Include="MM\ExcelHelper.cs" />
+    <Compile Include="MM\HelperAPI.cs" />
+    <Compile Include="MM\MMService.cs" />
+    <Compile Include="POST\BopMonthlyChart.cs" />
+    <Compile Include="POST\BopMonthlyReport.cs" />
+    <Compile Include="POST\CkbService.cs" />
+    <Compile Include="POST\EmailBop.cs" />
+    <Compile Include="POST\ExportToPDF.cs" />
+    <Compile Include="POST\LocalFileToHttpPostedFileBase.cs" />
+    <Compile Include="POST\TrPOMilestone.cs" />
+    <Compile Include="PR\APService.cs" />
+    <Compile Include="PR\GetDataPR.cs" />
+    <Compile Include="PR\EmailServicePR.cs" />
+    <Compile Include="PR\ReportPrService.cs" />
+    <Compile Include="PR\SCTenderCodeService.cs" />
+    <Compile Include="PR\ServiceNumberService.cs" />
+    <Compile Include="PR\MaterialNumberService.cs" />
+    <Compile Include="PR\PIRService.cs" />
+    <Compile Include="PR\ValuationClassGLAccountService.cs" />
+    <Compile Include="PR\WBSService.cs" />
+    <Compile Include="PR\RTNService.cs" />
+    <Compile Include="PR\BusinessAreaService.cs" />
+    <Compile Include="PR\ProfitCenterService.cs" />
+    <Compile Include="PR\CostCenterService.cs" />
+    <Compile Include="PR\UOMService.cs" />
+    <Compile Include="PR\GLAccountService.cs" />
+    <Compile Include="PR\SourceOfSupplyService.cs" />
+    <Compile Include="PR\ItemCategoryService.cs" />
+    <Compile Include="PR\OrderIOService.cs" />
+    <Compile Include="PR\PurchaseRequestTypeService.cs" />
+    <Compile Include="PR\AccountAssignmentService.cs" />
+    <Compile Include="PR\PurchasingGroupService.cs" />
+    <Compile Include="PR\PurchasingOrganizationService.cs" />
+    <Compile Include="PR\MaterialGroupService.cs" />
+    <Compile Include="PR\ValuationClassService.cs" />
+    <Compile Include="PR\PlantIDService.cs" />
+    <Compile Include="PR\PRService.cs" />
+    <Compile Include="PR\HelperAPIPR.cs" />
+    <Compile Include="MM\MaterialTypeService.cs" />
+    <Compile Include="MM\SAPService.cs" />
+    <Compile Include="POST\Dashboard.cs" />
+    <Compile Include="POST\Ebupot.cs" />
+    <Compile Include="POST\IntegrasiEproc.cs" />
+    <Compile Include="POST\Invoice.cs" />
+    <Compile Include="POST\MasterMappingUser.cs" />
+    <Compile Include="POST\PageViewer.cs" />
+    <Compile Include="POST\Report.cs" />
+    <Compile Include="POST\QuickSearch.cs" />
+    <Compile Include="POST\MtVendor.cs" />
+    <Compile Include="POST\PaginationParam.cs" />
+    <Compile Include="POST\AdvanceSearch.cs" />
+    <Compile Include="POST\Comment.cs" />
+    <Compile Include="POST\Unifikasi.cs" />
+    <Compile Include="POST\_Global.cs" />
+    <Compile Include="POST\Transaction.cs" />
+    <Compile Include="POST\PO.cs" />
+    <Compile Include="POST\STGBusinessArea.cs" />
+    <Compile Include="POST\StParameter.cs" />
+    <Compile Include="SOVetting\CKBDeliveryStatus.cs" />
+    <Compile Include="SOVetting\CustomerOrderSummary.cs" />
+    <Compile Include="SOVetting\CustomerPOSummary.cs" />
+    <Compile Include="SOVetting\DpsSoSourceItem .cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Master\MasterAgreementTypePO.cs" />
+    <Compile Include="Master\MasterCommodityType.cs" />
+    <Compile Include="Master\MasterInvoiceType.cs" />
+    <Compile Include="Master\MasterModelType.cs" />
+    <Compile Include="Master\MasterOrderClass.cs" />
+    <Compile Include="Master\MasterOrderProfile.cs" />
+    <Compile Include="Master\MasterShipmentTypePO.cs" />
+    <Compile Include="Master\MasterShipmentTypeSO.cs" />
+    <Compile Include="SOVetting\SapSoHeader.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="SOVetting\SapSoOrderItem.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="SOVetting\SapSoSearch.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="SOVetting\SapSoSourceItem.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Master\SurveyLocation.cs" />
+    <Compile Include="Master\City.cs" />
+    <Compile Include="Master\CommodityImex.cs" />
+    <Compile Include="Master\Currency.cs" />
+    <Compile Include="Master\DocumentType.cs" />
+    <Compile Include="Master\DocumentUpload.cs" />
+    <Compile Include="Master\Email.cs" />
+    <Compile Include="Master\EmailRecipient.cs" />
+    <Compile Include="Master\AgreementType.cs" />
+    <Compile Include="Master\EscalationLimit.cs" />
+    <Compile Include="Master\Group.cs" />
+    <Compile Include="FreightCost\MasterGeneric.cs" />
+    <Compile Include="Master\ImportMasterFreightCostCalculator.cs" />
+    <Compile Include="Master\LogImport.cs" />
+    <Compile Include="Master\MasterInboundRate.cs" />
+    <Compile Include="Master\MasterRate.cs" />
+    <Compile Include="Master\MasterRateLog.cs" />
+    <Compile Include="Master\MasterSurcharge.cs" />
+    <Compile Include="Master\MasterTruckingRate.cs" />
+    <Compile Include="Master\Menu.cs" />
+    <Compile Include="Master\ModaOfCondition.cs" />
+    <Compile Include="Master\ReadDataExcel\ReadDataPartsList.cs" />
+    <Compile Include="Master\Region.cs" />
+    <Compile Include="Master\RoleAccessMenu.cs" />
+    <Compile Include="Master\saveFileExcel.cs" />
+    <Compile Include="Master\TodoLists.cs" />
+    <Compile Include="Master\ImportGates.cs" />
+    <Compile Include="Master\FreightPort.cs" />
+    <Compile Include="Master\JobFlags.cs" />
+    <Compile Include="Master\SeaPorts.cs" />
+    <Compile Include="Master\ShippingInstruction.cs" />
+    <Compile Include="Master\LicensePorts.cs" />
+    <Compile Include="Master\LicenseGroup.cs" />
+    <Compile Include="Master\HSCodeLists.cs" />
+    <Compile Include="Master\OrderMethod.cs" />
+    <Compile Include="Master\Lartas.cs" />
+    <Compile Include="Master\OrderProfile.cs" />
+    <Compile Include="Master\PartsLists.cs" />
+    <Compile Include="Master\Profile.cs" />
+    <Compile Include="Master\Commodity.cs" />
+    <Compile Include="Master\Hub.cs" />
+    <Compile Include="Master\Area.cs" />
+    <Compile Include="Master\SosGroup.cs" />
+    <Compile Include="Master\Store.cs" />
+    <Compile Include="Master\RoleAccess.cs" />
+    <Compile Include="Master\UserAccess.cs" />
+    <Compile Include="PartTracking\Milestone.cs" />
+    <Compile Include="PartTracking\PartsOrderAndCase.cs" />
+    <Compile Include="PartTracking\V_CLIENTORDER_HEADER.cs" />
+    <Compile Include="PartTracking\V_CUSTORDER_HEADER_NEW.cs" />
+    <Compile Include="PartTracking\V_CUSTORDER_HEADERS.cs" />
+    <Compile Include="PartTracking\V_FORWADER_STATUS.cs" />
+    <Compile Include="PartTracking\V_GET_CUSTOMER.cs" />
+    <Compile Include="PartTracking\V_CUSTORDER_HEADER.cs" />
+    <Compile Include="PartTracking\V_GET_CUSTOMER_GROUP.cs" />
+    <Compile Include="PartTracking\V_MODEL_LIST.cs" />
+    <Compile Include="PartTracking\V_STOCKORDER_HEADER.cs" />
+    <Compile Include="PartTracking\V_SUPPLIER_STATUS.cs" />
+    <Compile Include="PartTracking\V_TRAKINDO_STATUS.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Report\DeliveryTrackingStatus.cs" />
+    <Compile Include="Report\PartOrderCaseReports.cs" />
+    <Compile Include="Report\PartOrderDetailReports.cs" />
+    <Compile Include="Report\PartOrderReports.cs" />
+    <Compile Include="Report\OutstandingBackOrderItems.cs" />
+    <Compile Include="Report\PartReleaseInformation.cs" />
+    <Compile Include="Report\PSSIntransit.cs" />
+    <Compile Include="Report\PODtoBOFills.cs" />
+    <Compile Include="Report\STRespondTime.cs" />
+    <Compile Include="Report\UnrealisticCommittedDateBackOrderItems.cs" />
+    <Compile Include="Report\UnrealisticCommittedDateExstocks.cs" />
+    <Compile Include="Report\zIndex.cs" />
+    <Compile Include="Report\WHDocumentReprints.cs" />
+    <Compile Include="Report\VendorConstraint.cs" />
+    <Compile Include="Report\SubmittedItem.cs" />
+    <Compile Include="Report\OrderConfirmations.cs" />
+    <Compile Include="Report\LongPods.cs" />
+    <Compile Include="Report\LongIntransits.cs" />
+    <Compile Include="Report\DocumentAmends.cs" />
+    <Compile Include="Report\BoRespondTimes.cs" />
+    <Compile Include="Report\BackOrderSubmissionss.cs" />
+    <Compile Include="Report\AckMessages.cs" />
+    <Compile Include="Report\CounterPerformances.cs" />
+    <Compile Include="Report\DocumentAwaitingAcks.cs" />
+    <Compile Include="Report\EmergencyOrders.cs" />
+    <Compile Include="Report\DocumentSuspends.cs" />
+    <Compile Include="Report\DocumentReprints.cs" />
+    <Compile Include="Report\DocumentPendingRelease.cs" />
+    <Compile Include="Report\DocumentNonConsolidateInvoices.cs" />
+    <Compile Include="Report\DocumentHelds.cs" />
+    <Compile Include="Report\DocumentConsolidateInvoices.cs" />
+    <Compile Include="SAP\MaterialDescription.cs" />
+    <Compile Include="SAP\Customer.cs" />
+    <Compile Include="SPK\EmailServiceSPK.cs" />
+    <Compile Include="SPK\MtCategoryService.cs" />
+    <Compile Include="SPK\MtEmailTemplateService.cs" />
+    <Compile Include="SPK\MtVendorService.cs" />
+    <Compile Include="SPK\PdfServiceSPK.cs" />
+    <Compile Include="SPK\TrApproverService.cs" />
+    <Compile Include="SPK\TrRequestDetailService.cs" />
+    <Compile Include="SPK\TrRequestService.cs" />
+    <Compile Include="SVT\AssessmentService.cs" />
+    <Compile Include="SVT\BranchService.cs" />
+    <Compile Include="SVT\EmailTemplateService.cs" />
+    <Compile Include="SVT\EmployeeService.cs" />
+    <Compile Include="SVT\TransactionService.cs" />
+    <Compile Include="SVT\OutboxService.cs" />
+    <Compile Include="SVT\SiteService.cs" />
+    <Compile Include="SVT\StrategicVendorService.cs" />
+    <Compile Include="SVT\DocumentService.cs" />
+    <Compile Include="SVT\UserService.cs" />
+    <Compile Include="SVT\VendorVisitService.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\App.Data\Data.csproj">
+      <Project>{a3909376-f931-465f-9768-99b11459b742}</Project>
+      <Name>Data</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Scripts\Highcharts-4.0.1\js\adapters\standalone-framework.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\adapters\standalone-framework.src.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\highcharts-3d.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\highcharts-3d.src.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\highcharts-all.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\highcharts-more.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\highcharts-more.src.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\highcharts.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\highcharts.src.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\modules\canvas-tools.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\modules\canvas-tools.src.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\modules\data.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\modules\data.src.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\modules\drilldown.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\modules\drilldown.src.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\modules\exporting.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\modules\exporting.src.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\modules\funnel.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\modules\funnel.src.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\modules\heatmap.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\modules\heatmap.src.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\modules\no-data-to-display.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\modules\no-data-to-display.src.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\modules\solid-gauge.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\modules\solid-gauge.src.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\themes\dark-blue.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\themes\dark-green.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\themes\dark-unica.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\themes\gray.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\themes\grid-light.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\themes\grid.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\themes\sand-signika.js" />
+    <Content Include="Scripts\Highcharts-4.0.1\js\themes\skies.js" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App\Data\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

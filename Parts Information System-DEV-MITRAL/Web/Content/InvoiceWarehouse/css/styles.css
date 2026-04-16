@@ -1,0 +1,152 @@
+.font-small-caps {
+  font-variant: all-small-caps;
+}
+.custom-label input:checked + svg, .custom-label input:checked + img{
+  display: block !important;
+}
+
+/* checkbox  */
+[type=checkbox], [type=radio] {
+  --tw-shadow: 0 0 #0000;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-color: #fff;
+  background-origin: border-box;
+  border-color: #6b7280;
+  border-width: 1px;
+  color: #1c64f2;
+  display: inline-block;
+  flex-shrink: 0;
+  height: 1rem;
+  padding: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  vertical-align: middle;
+  width: 1rem;
+}
+
+[type=checkbox]:checked, [type=radio]:checked {
+  background-color: currentColor;
+  background-position: 50%;
+  background-repeat: no-repeat;
+  background-size: 0.55em 0.55em;
+  border-color: transparent;
+}
+
+[type=checkbox]:checked {
+  background-image: url('/Images/InvoiceWarehouse/images/icons/check.svg');
+  background-size: 70%;
+  background-position: 50%;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  border: 1px solid #E4A309;
+}
+
+[type=checkbox].custom-checkbox-green:checked {
+  background-image: url('/Images/InvoiceWarehouse/images/icons/check-green.svg');
+  background-size: 70%;
+  background-position: 50%;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  border: 1px solid #008C4F;
+}
+
+[type=checkbox]:checked:disabled {
+  background-image: url('/Images/InvoiceWarehouse/images/icons/check-disable.svg');
+  background-size: 70%;
+  background-position: 50%;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  border: 1px solid #BCBDC0;
+}
+/* checkbox  */
+
+/* flatpickr  */
+.flatpickr-calendar.animate.open {
+  width: auto !important;
+}
+
+.flatpickr-months .flatpickr-prev-month, .flatpickr-months .flatpickr-next-month {
+  top: 22px !important;
+}
+.flatpickr-months .flatpickr-prev-month:hover svg, .flatpickr-months .flatpickr-next-month:hover svg {
+  fill: none;
+}
+
+.flatpickr-months .flatpickr-prev-month {
+  left: 26px !important;
+}
+
+.flatpickr-months .flatpickr-next-month {
+  right: 26px !important;
+}
+
+.flatpickr-months .flatpickr-prev-month svg, .flatpickr-months .flatpickr-next-month svg {
+  width: 20px;
+  height: 20px;
+}
+
+.flatpickr-calendar {
+  padding: 24px !important;
+}
+
+.flatpickr-months .flatpickr-month {
+  margin-bottom: 12px !important;
+}
+
+.flatpickr-current-month .flatpickr-monthDropdown-months, .flatpickr-current-month input.cur-year {
+  color: #344054 !important;
+  font-family: Inter;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.flatpickr-monthDropdown-toggle {
+  display: none;
+}
+
+.flatpickr-weekdays {
+  height: 40px !important;
+}
+
+span.flatpickr-weekday {
+  font-family: Inter;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  color: #344054;
+}
+
+select.flatpickr-monthDropdown-months {
+  text-align: center;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  background-image: none !important;
+}
+
+.flatpickr-day:hover,
+.flatpickr-day.selected {
+  border-color: #FDBA12 !important;
+  background-color: #FDBA12 !important; /* Change to your desired background color */
+  color: #FFF !important; /* Change to your desired text color */
+}
+
+.scroll-container {
+  overflow-x: auto;
+  white-space: nowrap;
+  display: flex;
+  gap: 10px; /* Adjust the gap between items */
+  padding: 10px;
+}
+.scroll-item {
+  min-width: 100px; /* Adjust the minimum width of each item */
+  padding: 10px;
+  background-color: #f1f1f1;
+  border-radius: 8px;
+}

@@ -1,0 +1,116 @@
+.dark {
+  .main-content > .content {
+    @apply text-white/80;
+  }
+  [type="text"],
+  [type="email"],
+  [type="url"],
+  [type="password"],
+  [type="number"],
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="search"],
+  [type="tel"],
+  [type="time"],
+  [type="week"],
+  [multiple],
+  textarea,
+  select,
+  .form-control,
+  .select2-container--default .select2-selection--single {
+    @apply text-white bg-gray-900 border-gray-700;
+  }
+  .easy-autocomplete input.form-control {
+    @apply border-gray-700;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__rendered {
+    @apply text-white/80;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__arrow b {
+    @apply border-t-gray-500;
+  }
+  .select2-dropdown {
+    @apply bg-gray-800 border-gray-700 text-white;
+  }
+  .select2-container--default .select2-search--dropdown .select2-search__field {
+    @apply border-gray-700;
+  }
+  .table {
+    th,
+    td {
+      @apply text-white/80;
+    }
+    thead,
+    thead th {
+      @apply bg-gray-900;
+    }
+  }
+  .table-bordered td,
+  .table-bordered th {
+    @apply border-gray-700;
+  }
+  .table-sticky-header .table.table-bordered th {
+    @apply border-gray-700;
+    border-bottom-width: 1px;
+  }
+  .table-sticky-header .table.table-bordered td,
+  .bootstrap-table .fixed-table-pagination,
+  .bootstrap-table .fixed-table-toolbar [type="text"],
+  .bootstrap-table .fixed-table-toolbar .columns-right .btn.btn-secondary,
+  .bootstrap-table .fixed-table-pagination .btn.btn-secondary {
+    @apply border-gray-700;
+  }
+  .bootstrap-table .table tbody tr:hover {
+    @apply bg-gray-900;
+  }
+  .bootstrap-table .fixed-table-toolbar [type="text"],
+  .bootstrap-table .fixed-table-pagination .btn.btn-secondary {
+    @apply bg-gray-900 text-white/80;
+  }
+  .bootstrap-table .fixed-table-pagination {
+    @apply text-white/80;
+  }
+  .pagination .page-link {
+    @apply bg-gray-900 text-white/80 border-gray-700 hover:bg-gray-800;
+  }
+  .bootstrap-table .fixed-table-toolbar .dropdown-menu,
+  .bootstrap-table .fixed-table-pagination .dropdown-menu {
+    @apply bg-gray-900 text-white/80 border-gray-700;
+  }
+  .bootstrap-table .fixed-table-toolbar .dropdown-item,
+  .bootstrap-table .fixed-table-pagination .dropdown-item {
+    @apply text-white/80 hover:bg-gray-800;
+  }
+  .bootstrap-table .fixed-table-container .fixed-table-body .fixed-table-loading {
+    @apply bg-gray-800;
+  }
+  .bootstrap-table .fixed-table-container .fixed-table-body .fixed-table-loading .loading-text {
+    @apply text-white/80;
+  }
+  .bootstrap-table .fixed-table-container .fixed-table-body .fixed-table-loading .loading-wrap .animation-dot,
+  .bootstrap-table .fixed-table-container .fixed-table-body .fixed-table-loading .loading-wrap .animation-wrap::after,
+  .bootstrap-table .fixed-table-container .fixed-table-body .fixed-table-loading .loading-wrap .animation-wrap::before {
+    @apply bg-white/80;
+  }
+  .fixed-table-body,
+  .main-content .content,
+  #sidepanel-menu .submenu,
+  .map-popup .map-popup-data--content,
+  .map-outstanding-popup--card-content,
+  .modal-dialog-scrollable .modal-body {
+    &::-webkit-scrollbar-track {
+      @apply bg-gray-900;
+    }
+    &::-webkit-scrollbar-thumb {
+      @apply bg-gray-700;
+      &:hover {
+        @apply bg-gray-500;
+      }
+    }
+  }
+
+  .dropzone {
+    @apply !border-gray-700 text-white/70 bg-gray-900;
+  }
+}

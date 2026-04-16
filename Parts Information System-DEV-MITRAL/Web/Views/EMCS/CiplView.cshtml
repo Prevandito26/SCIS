@@ -1,0 +1,386 @@
+﻿@model App.Web.Models.EMCS.CiplModel
+@{
+    ViewBag.Title = "Invoice Packing List View";
+    ViewBag.Page = "cipl";
+    ViewBag.Id = Model.Data.Id.ToString();
+    ViewBag.IdReq = Model.Data.Id;
+    ViewBag.IdStep = Model.DataRequest.IdStep;
+    ViewBag.TypeReq = "Cipl";
+    Layout = "~/Views/EMCS/_Layout.cshtml";
+
+}
+
+@Styles.Render("~/Content/EMCS/Wizard/WizardPoint.css")
+@Styles.Render("~/Content/EMCS/dropzone.css")
+@* @Styles.Render("~/Content/EMCS/SweetAlert/sweetalert2.min.css") *@
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+
+<div class="!px-8 !pt-8 !pb-2">
+    <div>
+        @Html.Partial("~/Views/EMCS/Wizard.cshtml")
+    </div>
+    <div class="tab" role="tabpanel">
+        <nav class="tabs tabsNav mb-8 text-base bg-white" role="tablist">
+            <div class="selector"></div>
+            @* @if (!ViewBag.GroupName.Contains("CKB"))
+            { *@
+                <a href="#invoice" class="tabsNav--item active" role="tab" data-toggle="tab"><span class="tabsNav--item-label">Detail</span></a>
+                <a href="#history" class="tabsNav--item" role="tab" data-toggle="tab"><span class="tabsNav--item-label">History</span></a>
+                <a href="#problemhistory" class="tabsNav--item" role="tab" data-toggle="tab"><span class="tabsNav--item-label">Problem</span></a>
+                <a href="#changehistory" class="tabsNav--item" role="tab" data-toggle="tab"><span class="tabsNav--item-label">Change History</span></a>
+                <a href="#documents" class="tabsNav--item" role="tab" data-toggle="tab"><span class="tabsNav--item-label">Documents</span></a>
+                <a href="#edipreview" class="tabsNav--item" role="tab" data-toggle="tab"><span class="tabsNav--item-label">EDI Preview</span></a>
+                <a href="#inpreview" class="tabsNav--item" role="tab" data-toggle="tab"><span class="tabsNav--item-label">Invoice Preview</span></a>
+                <a href="#plpreview" class="tabsNav--item" role="tab" data-toggle="tab"><span class="tabsNav--item-label">PL Preview</span></a>
+            @* }
+            else
+            {
+
+                if (ViewBag.StepCargoId != 10020 && ViewBag.FlowCargoId == 4)
+                {
+                    <a href="#invoice" class="tabsNav--item active" role="tab" data-toggle="tab"><span class="tabsNav--item-label">Detail</span></a>
+                    <a href="#history" class="tabsNav--item" role="tab" data-toggle="tab"><span class="tabsNav--item-label">History</span></a>
+                    <a href="#problemhistory" class="tabsNav--item" role="tab" data-toggle="tab"><span class="tabsNav--item-label">Problem</span></a>
+                    <a href="#changehistory" class="tabsNav--item" role="tab" data-toggle="tab"><span class="tabsNav--item-label">Change History</span></a>
+                    <a href="#documents" class="tabsNav--item" role="tab" data-toggle="tab"><span class="tabsNav--item-label">Documents</span></a>
+                    <a href="#edipreview" class="tabsNav--item" role="tab" data-toggle="tab"><span class="tabsNav--item-label">EDI Preview</span></a>
+                    <a href="#inpreview" class="tabsNav--item" role="tab" data-toggle="tab"><span class="tabsNav--item-label">Invoice Preview</span></a>
+                    <a href="#plpreview" class="tabsNav--item" role="tab" data-toggle="tab"><span class="tabsNav--item-label">PL Preview</span></a>
+
+                }
+                else if (ViewBag.StepCargoId != 10020)
+                {
+                    <a href="#edipreview" class="tabsNav--item active" role="tab" data-toggle="tab"><span class="tabsNav--item-label">EDI Preview</span></a>
+                }
+                else
+                {
+                    if (ViewBag.StepCargoId == 10020)
+                    {
+                        <a href="#invoice" class="tabsNav--item active" role="tab" data-toggle="tab"><span class="tabsNav--item-label">Detail</span></a>
+                        <a href="#edipreview" class="tabsNav--item" role="tab" data-toggle="tab"><span class="tabsNav--item-label">EDI Preview</span></a>
+                    }
+                }
+            } *@
+        </nav>
+        <div class="tab-content">
+            @* @if (!ViewBag.GroupName.Contains("CKB"))
+            { *@
+                <div role="tabpanel" class="tab-pane active" id="invoice">
+                    @Html.Partial("CiplTabInvoice", Model)
+                </div>
+
+                <div role="tabpanel" class="tab-pane" id="history">
+                    @Html.Partial("CiplTabHistory")
+                </div>
+
+                <div role="tabpanel" class="tab-pane" id="problemhistory">
+                    @Html.Partial("CiplTabProblemHistory")
+                </div>
+
+                <div role="tabpanel" class="tab-pane" id="changehistory">
+                    @Html.Partial("CiplTabChangeHistory")
+                </div>
+
+                <div role="tabpanel" class="tab-pane" id="documents">
+                    @Html.Partial("CiplTabDocuments")
+                </div>
+
+                <div role="tabpanel" class="tab-pane" id="edipreview">
+                    @Html.Partial("CiplTabEditPreview")
+                </div>
+
+                <div role="tabpanel" class="tab-pane" id="inpreview">
+                    @Html.Partial("CiplTabInPreview")
+                </div>
+
+                <div role="tabpanel" class="tab-pane" id="plpreview">
+                    @Html.Partial("CiplTabPlPreview")
+                </div>
+
+            @* }
+            else if (ViewBag.StepCargoId != 10020)
+            {
+                <div role="tabpanel" class="tab-pane active" id="edipreview">
+                    @Html.Partial("CiplTabEditPreview")
+                </div>
+            }
+            else
+            {
+                if (ViewBag.StepCargoId != 10020 && ViewBag.FlowCargoId == 4)
+                {
+                    <div role="tabpanel" class="tab-pane active" id="invoice">
+                        @Html.Partial("CiplTabInvoice", Model)
+                    </div>
+
+                    <div role="tabpanel" class="tab-pane" id="history">
+                        @Html.Partial("CiplTabHistory")
+                    </div>
+
+                    <div role="tabpanel" class="tab-pane" id="problemhistory">
+                        @Html.Partial("CiplTabProblemHistory")
+                    </div>
+
+                    <div role="tabpanel" class="tab-pane" id="edipreview">
+                        @Html.Partial("CiplTabEditPreview")
+                    </div>
+
+                    <div role="tabpanel" class="tab-pane" id="documents">
+                        @Html.Partial("CiplTabDocuments")
+                    </div>
+
+                    <div role="tabpanel" class="tab-pane" id="edipreview">
+                        @Html.Partial("CiplTabEditPreview")
+                    </div>
+
+                    <div role="tabpanel" class="tab-pane" id="inpreview">
+                        @Html.Partial("CiplTabInPreview")
+                    </div>
+
+                    <div role="tabpanel" class="tab-pane" id="plpreview">
+                        @Html.Partial("CiplTabPlPreview")
+                    </div>
+
+                }
+                else
+                {
+                    if (ViewBag.StepCargoId == 10020)
+                    {
+                        <div role="tabpanel" class="tab-pane active" id="invoice">
+                            @Html.Partial("CiplTabInvoice", Model)
+                        </div>
+
+                        <div role="tabpanel" class="tab-pane" id="edipreview">
+                            @Html.Partial("CiplTabEditPreview")
+                        </div>
+                    }
+                }
+
+            } *@
+        </div>
+    </div>
+</div>
+
+<div id='myModalUploadPreview' class='modal fade in'>
+        <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title"><i class="fa fa-edit"></i>&nbsp;Preview File Document</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group hidden">
+                    <label class="control-label w-full xl:w-1/3">IdDocument</label>
+                    <div class="input-group w-full xl:w-2/3">
+                        <input type="text" class="form-control" id="IdDocument" name="IdDocument">
+                    </div>
+                </div>
+                <div class="form-group hidden">
+                    <label class="control-label w-full xl:w-1/3">Filename</label>
+                    <div class="input-group w-full xl:w-2/3">
+                        <input type="text" class="form-control" id="Filename" name="Filename">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <iframe title="File Name Cipl File" id="framePreview" name="framePreview" src="" style="width:100%;height:800px;"></iframe>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id='myModalUploadPreview' class='modal fade in'>
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title"><i class="fa fa-edit"></i>&nbsp;Preview File Document</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-group hidden">
+                    <label class="control-label w-full xl:w-1/3">IdDocument</label>
+                    <div class="input-group w-full xl:w-2/3">
+                        <input type="text" class="form-control" id="IdDocument" name="IdDocument">
+                    </div>
+                </div>
+                <div class="form-group hidden">
+                    <label class="control-label w-full xl:w-1/3">Filename</label>
+                    <div class="input-group w-full xl:w-2/3">
+                        <input type="text" class="form-control" id="Filename" name="Filename">
+                    </div>
+                </div>
+                <div>
+                    <iframe title="File Name Cipl File" id="framePreview" name="framePreview" src=""
+                            style="width:100%;height:800px;"></iframe>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<input type="hidden" name="formType" id="formType" value="CIPL" />
+@Html.Partial("Modal.FormProblem")
+@Html.Partial("Modal.FormProblemDelegation")
+
+@section scripts
+    {
+    <script>
+        var wizardState = @ViewBag.WizardData.Progress;
+        var spacing = 0;
+        if ('@Model.TemplateDetail.Count' < 25)
+            spacing = ((250 / 20) - '@Model.TemplateDetail.Count') * 20;
+        $('.spacing').css("height", spacing + 'px');
+
+    </script>
+    @Scripts.Render("~/Scripts.app/EMCS/Wizard/ProgressWizard.js")
+    @Scripts.Render("~/Content/EMCS/DropZone/dropzone.js")
+    @Scripts.Render("~/Scripts.app/EMCS/function.cshtml.js")
+    @Scripts.Render("~/Scripts.app/EMCS/transaction/CiplHistory.cshtml.js")
+    @Scripts.Render("~/Scripts.app/EMCS/transaction/CiplProblemHistory.cshtml.js")
+    @Scripts.Render("~/Scripts.app/EMCS/transaction/ChangeHistory.cshtml.js")
+    @Scripts.Render("~/Scripts.app/EMCS/transaction/CiplDocuments.cshtml.js")
+    @Scripts.Render("~/Scripts.app/EMCS/transaction/CiplGlobal.cshtml.js")
+    @Scripts.Render("~/Scripts.app/EMCS/transaction/CiplItem.cshtml.js")
+    @Scripts.Render("~/Scripts.app/EMCS/Custom.js")
+    @* @Scripts.Render("~/Content/EMCS/SweetAlert/sweetalert2.min.js") *@
+    @Scripts.Render("~/Content/EMCS/Autocomplete/jquery.easy-autocomplete.js")
+    @Scripts.Render("~/Scripts.app/EMCS/FormProblem.cshtml.js")
+    @Scripts.Render("~/Scripts.app/EMCS/FormProblemDelegation.cshtml.js")
+<script>
+        $('#btnRevise').hide();
+
+        $(function () {
+            load_data_tabledoc();
+            get_ciplitem_by_id();
+            get_ciplviewdocument_by_id();
+            $.ajax({
+                url: '/EMCS/SearchCargoByCipl',
+                type: 'POST',
+                data: {
+                    IdCipl: $('#idCipl').val()
+                },
+                cache: false,
+                async: false,
+                success: function (data, response) {
+                    if (data.length <= 0 && ($('#statuscipl').val() === "Approve")) {
+                        if (@Model.DataRequest.IdStep === 7 || @Model.DataRequest.IdStep === 10 || @Model.DataRequest.IdStep === 2) {
+                            $('#btnRevise').show();
+                        }
+                    }
+                },
+                error: function (e) {
+                    swalfire.error({ title: "ERROR !", body: 'Something went wrong! Fail Update Data'});
+                }
+            })
+            $.ajax({
+                url: "/emcs/GetVendorById",
+                dataType: 'json',
+                data: {
+                    Id:'@Model.Forwarder.Vendor',
+                },
+                success: function (data1) {
+                    //$('#select2-forwaderVendorCipl-container')[0].innerText = data1.Name;
+                    //$('#forwaderVendor').append(`<option value="${data1.Id}">
+                    //               ${data1.Name}
+                    //          </option>`);
+                    $('#forwaderVendor').val(data1.Name);
+                }
+            })
+        })
+
+        function ReviseProblem(Status, IdRequest, Notes, statusName) {
+            $.ajax({
+                url: myApp.fullPath + "EMCS/CiplApproval",
+                type: "Post",
+                async: false,
+                data: {
+                    Status: Status,
+                    Id: IdRequest,
+                    Notes: Notes
+                },
+                success: function (resp) {
+                    console.log(resp);
+                    swalfire.success2({ 
+                        title: "SUCCESS !", body: 'Data Has Been Saved' 
+                    }).then((result) => {
+                        window.location.href = "/EMCS/CiplList";
+                    });
+                },
+                error: function (resp) {
+                    swalfire.error({ title: "ERROR !", body: 'Data Error. Please Try Again !'});
+                }
+            })
+        }
+
+        function submitProblem(statusName) {
+            var status = false;
+            var data = $("#myModalProblemContent form").serializeArray();
+            data.push({ name: "Status", value: statusName });
+            $.ajax({
+                url: myApp.fullPath + "EMCS/SaveProblemHistory",
+                type: "Post",
+                async: false,
+                data: data,
+                success: function (resp) {
+                    var result = resp.result;
+                    status = true;
+                    ReviseProblem(result.Status, result.IdRequest, result.Comment, statusName);
+                },
+                error: function (resp) {
+                    swalfire.error({ title: "ERROR !", body: 'Data Error. Please Try Again !'});
+                }
+            })
+            return status;
+        }
+
+        $("#YesReviseBtn").on("click", function () {
+            var status = $("#myModalProblemContent form").valid();
+            var StatusName = "Submit";
+            if (status) {
+                submitProblem(StatusName);
+            }
+        });
+    </script>
+
+    <script>
+        $(function () {
+            setTimeout(function () {
+                var tabs = $('.tabsNav');
+                var activeItem = tabs.find('.active');
+                var activeWidth = activeItem[0].offsetWidth;
+                $(".selector").css({
+                    "left": activeItem.position.left + "px",
+                    "width": activeWidth + "px"
+                });
+            }, 2000);
+            $(".tabsNav").on("click", "a", function (e) {
+                e.preventDefault();
+                $('.tabsNav a').removeClass("active");
+                $(this).addClass('active');
+                var href = $(this).attr('href').slice(1);
+                $('.tab-content .tab-pane').removeClass("active");
+                $('.tab-content #' + href).addClass("active");
+                var __this = this;
+                setTimeout( () => {           
+                    var activeWidth = __this.offsetWidth;
+                    var itemPos = $(__this).position();
+                    $(".selector").css({
+                        "left": itemPos.left + "px",
+                        "width": activeWidth + "px"
+                    });
+                }, 100);
+            });
+        });
+    </script>
+
+}

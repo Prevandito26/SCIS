@@ -1,0 +1,57 @@
+@model App.Data.Domain.SPK.MtCategory
+@{
+    var mode = (string)ViewBag.crudMode ?? "I";
+    string title = mode == "I" ? "Create" : mode == "U" ? "Edit" : "Delete";
+}
+@using (Html.BeginForm("MtCategoryManagement" + (mode == "I" ? "Create" : mode == "U" ? "Edit" : "Delete"), "MtCategory", FormMethod.Post, new { id = "frmMtCategory" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.ID)
+
+    <div class="form-horizontal">
+        <h4>@title - MtCategory</h4>
+        <hr />
+
+        @Html.HiddenFor(m => m.ID)
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Name, new { @class = "control-label col-md-3" })
+            <div class="col-md-9">
+                @(mode=="D" ? Html.DisplayFor(m=>m.Name) : Html.TextBoxFor(m=>m.Name, new { @class="form-control" }))
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Category, new { @class = "control-label col-md-3" })
+            <div class="col-md-9">
+                @(mode=="D" ? Html.DisplayFor(m=>m.Category) : Html.TextBoxFor(m=>m.Category, new { @class="form-control" }))
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Type, new { @class = "control-label col-md-3" })
+            <div class="col-md-9">
+                @(mode=="D" ? Html.DisplayFor(m=>m.Type) : Html.TextBoxFor(m=>m.Type, new { @class="form-control" }))
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.UOM, new { @class = "control-label col-md-3" })
+            <div class="col-md-9">
+                @(mode=="D" ? Html.DisplayFor(m=>m.UOM) : Html.TextBoxFor(m=>m.UOM, new { @class="form-control" }))
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-3 col-md-9">
+                @if (mode == "D")
+                {<button type="submit" class="btn btn-danger">Delete</button> }
+                else if (mode == "U")
+                { <button type="submit" class="btn btn-primary">Save</button> }
+                else
+                { <button type="submit" class="btn btn-success">Create</button>}
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+}

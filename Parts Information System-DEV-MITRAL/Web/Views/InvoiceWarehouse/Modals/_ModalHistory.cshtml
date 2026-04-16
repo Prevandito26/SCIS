@@ -1,0 +1,80 @@
+﻿<!-- modal log history -->
+<div id="modal_history-id" tabindex="-1" class="hidden overflow-y-auto overflow-x-hidden fixed z-60 justify-center items-center w-auto inset-0 md:w-full h-[calc(100%-1rem)] max-h-full">
+        <div class="relative w-full max-h-full p-2 md:p-4 md:max-w-3xl">
+
+            <div class="relative bg-white rounded-xl shadow h-[370px] md:h-[565px]">
+
+                <!-- header -->
+                <div class="flex items-center justify-end px-4 py-2 bg-cloudy-20 rounded-tl-xl rounded-tr-xl">
+                    <button onclick="toggleModalDialog('modal_history-id')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 20 20" fill="none">
+                            <path d="M5 15L15 5M5 5L15 15" stroke="#7D8085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+                <!-- header -->
+                <!-- content -->
+                <div class="text-base font-medium">
+                    <div class="flex tabs">
+                        <button class="tab-list-2 active-tab-2" onclick="openTabContent('approval_list-id', this)">Approval List</button>
+                        <button class="tab-list-2" onclick="openTabContent('log_history-id', this)">Log History</button>
+                    </div>
+                </div>
+
+                <div class="px-2 py-4 md:px-6 md:py-5">
+
+                    <div id="approval_list-id" class="tab-content">
+                        <div class="relative overflow-x-auto max-h-[264px] md:max-h-[434px] custom-scrollbar overflow-y-auto rounded-lg shadow-one mb-0 md:mb-4">
+                            <table class="table-responsive" id="tableApprovalList">
+                                <thead>
+                                    <tr class="bg-cloudy-30">
+                                        <th scope="row" class="px-3 py-3 text-sm font-medium border rounded-tl-lg text-secondary-900 border-cloudy-140 whitespace-nowrap">
+                                            Full Name
+                                        </th>
+                                        <th scope="row" class="px-3 py-3 text-sm font-medium border text-secondary-900 border-cloudy-140 whitespace-nowrap">
+                                            Position
+                                        </th>
+                                        <th scope="row" class="px-3 py-3 text-sm font-medium text-left border text-secondary-900 border-cloudy-140 whitespace-nowrap">
+                                            Status Approval
+                                        </th>
+                                        <th scope="row" class="px-3 py-3 text-sm font-medium text-left border text-secondary-900 border-cloudy-140 whitespace-nowrap">
+                                            Approval Date
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-file-history-data"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="log_history-id" class="hidden tab-content">
+                        <!-- list log -->
+                        <div class="relative overflow-x-auto max-h-[264px] md:max-h-[434px] custom-scrollbar min-w-full rounded-lg shadow-one px-3 py-2 md:px-5 md:py-6 border border-secondary-100">
+                            <table class="table-responsive" id="tableLogHistoryList">
+                                <thead>
+                                    <tr class="bg-cloudy-30">
+                                        <th scope="row" class="px-3 py-3 text-sm font-medium border rounded-tl-lg text-secondary-900 border-cloudy-140 whitespace-nowrap">
+                                            Full Name
+                                        </th>
+                                        <th scope="row" class="px-3 py-3 text-sm font-medium border text-secondary-900 border-cloudy-140 whitespace-nowrap">
+                                            Position
+                                        </th>
+                                        <th scope="row" class="px-3 py-3 text-sm font-medium text-left border text-secondary-900 border-cloudy-140 whitespace-nowrap">
+                                            Status Approval
+                                        </th>
+                                        <th scope="row" class="px-3 py-3 text-sm font-medium text-left border text-secondary-900 border-cloudy-140 whitespace-nowrap">
+                                            Approval Date
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-doc-history-data"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- content -->
+            </div>
+        </div>
+    </div>
+

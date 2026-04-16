@@ -1,0 +1,748 @@
+<section class="w-full flex flex-col gap-6 mt-4 hidden overflow-x-hidden" id="sectionSummary">
+<span class="font-bold text-xl hidden" id="textDr"></span>
+<div class="w-full flex flex-col bg-white rounded-lg gap-2 py-[1rem] lg:py-[2rem] px-[1rem] md:px-[2rem] lg:px-[2.5rem]">
+    <div class="flex justify-between">
+        <div class="flex flex-col max-w-fit">
+            <span class="font-bold text-base md:text-lg lg:text-xl">Requestor Info</span>
+            <span class="h-1 w-full bg-primary-500"></span>
+        </div>
+        <div class="flex gap-2 md:gap-3 lg:gap-6 items-center">
+            <button type="button" class="editCustomerInfo hidden bg-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-4 py-2 md:px-8 lg:px-12 md:py-3 text-black text-lg md:text-xl" onclick="backToSection('CustomerRequest', true)">
+                Edit
+                <i class="fas fa-pen ml-2"></i>
+            </button>
+            <i class="fas fa-chevron-down fa-2x text-black hover:cursor-pointer" for="accordionRequestorInfo"></i>
+        </div>
+    </div>
+    <div class="flex flex-col gap-4" id="accordionRequestorInfo">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:gap-y-4">
+            <div class="flex flex-col text-black gap-1">
+                <span class="font-bold md:text-lg">Requestor Name</span>
+                <span id="Requestor_Name_View" class="uppercase md:text-base">-</span>
+            </div>
+            <div class="flex flex-col text-black gap-1">
+                <span class="font-bold md:text-lg">Sales Name 1</span>
+                <span id="Sales_1_Name_View" class="uppercase md:text-base">-</span>
+            </div>
+            <div class="flex flex-col text-black gap-1">
+                <span class="font-bold md:text-lg">Sales Name 2</span>
+                <span id="Sales_2_Name_View" class="uppercase md:text-base">-</span>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="w-full flex flex-col bg-white rounded-lg gap-2 py-[1rem] lg:py-[2rem] px-[1rem] md:px-[2rem] lg:px-[2.5rem]">
+    <div class="flex justify-between">
+        <div class="flex flex-col max-w-fit">
+            <span class="font-bold text-base md:text-lg lg:text-xl">Customer Info</span>
+            <span class="h-1 w-full bg-primary-500"></span>
+        </div>
+        <div class="flex gap-2 md:gap-3 lg:gap-6 items-center">
+            <button type="button" class="editCustomerInfo hidden bg-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-4 py-2 md:px-8 lg:px-12 md:py-3 text-black text-lg md:text-xl" onclick="backToSection('CustomerRequest', true)">
+                Edit
+                <i class="fas fa-pen ml-2"></i>
+            </button>
+            <i class="fas fa-chevron-down fa-2x text-black hover:cursor-pointer" for="accordionCustomerInfo"></i>
+        </div>
+    </div>
+    <div class="flex flex-col gap-4" id="accordionCustomerInfo">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:gap-y-4">
+            <div class="flex flex-col md:col-span-2 lg:col-span-3 text-black gap-1">
+                <span class="font-bold md:text-lg">Customer Name</span>
+                <span id="Customer_Name_View" class="uppercase md:text-lg">-</span>
+            </div>
+            <div class="flex flex-col text-black gap-1">
+                <span class="font-bold md:text-lg">PIC Name</span>
+                <span id="Customer_Pic_Name_1_View" class="uppercase md:text-lg">-</span>
+                <span id="Customer_Pic_Name_2_View" class="uppercase md:text-lg">-</span>
+            </div>
+            <div class="flex flex-col text-black gap-1">
+                <span class="font-bold md:text-lg">PIC HP</span>
+                <span id="Customer_Pic_Hp_1_View" class="uppercase md:text-lg">-</span>
+                <span id="Customer_Pic_Hp_2_View" class="uppercase md:text-lg">-</span>
+            </div>
+            <div class="flex flex-col text-black gap-1">
+                <span class="font-bold md:text-lg">PIC Email</span>
+                <span id="Customer_Pic_Email_1_View" class="uppercase md:text-lg">-</span>
+                <span id="Customer_Pic_Email_2_View" class="uppercase md:text-lg">-</span>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="w-full flex flex-col bg-white rounded-lg gap-2 py-[1rem] lg:py-[2rem] px-[1rem] md:px-[2rem] lg:px-[2.5rem]">
+    <div class="flex justify-between">
+        <div class="flex flex-col max-w-fit">
+            <span class="font-bold text-base md:text-lg lg:text-xl">Shipment Info</span>
+            <span class="h-1 w-full bg-primary-500"></span>
+        </div>
+        <div class="flex gap-2 md:gap-3 lg:gap-6 items-center">
+            <button type="button" class="editCustomerInfo hidden bg-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-4 py-2 md:px-8 lg:px-12 md:py-3 text-black text-lg md:text-xl" onclick="backToSection('CustomerRequest', true)">
+                Edit
+                <i class="fas fa-pen ml-2"></i>
+            </button>
+            <i class="fas fa-chevron-down fa-2x text-black hover:cursor-pointer" for="accordionShipmentData"></i>
+        </div>
+    </div>
+    <div class="flex flex-col gap-4" id="accordionShipmentData">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:gap-y-4">
+            <div class="flex flex-col text-black gap-1">
+                <span class="font-bold md:text-lg">Origin</span>
+                <span id="Origin_View" class="uppercase md:text-base">-</span>
+            </div>
+            <div class="flex flex-col text-black gap-1 lg:col-span-2">
+                <span class="font-bold md:text-lg">Destination</span>
+                <span id="Destination_View" class="uppercase md:text-base">-</span>
+            </div>
+            <div class="flex flex-col text-black gap-1">
+                <span class="font-bold md:text-lg">Sub District</span>
+                <span id="Sub_District_Name_View" class="uppercase md:text-base">-</span>
+            </div>
+            <div class="flex flex-col text-black gap-1">
+                <span class="font-bold md:text-lg">District</span>
+                <span id="District_Name_View" class="uppercase md:text-base">-</span>
+            </div>
+            <div class="flex flex-col text-black gap-1">
+                <span class="font-bold md:text-lg">Province</span>
+                <span id="Province_Name_View" class="uppercase md:text-base">-</span>
+            </div>
+            <div class="flex flex-col text-black gap-1">
+                <span class="font-bold md:text-lg">DDP</span>
+                <span class="uppercase md:text-base" id="Ddp_View">-</span>
+            </div>
+            <div class="flex flex-col text-black gap-1">
+                <span class="font-bold md:text-lg">Shipment Route</span>
+                <span class="uppercase md:text-base" id="Shipment_Route_View">-</span>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="w-full flex flex-col bg-white rounded-lg gap-2 py-[1rem] lg:py-[2rem] px-[1rem] md:px-[2rem] lg:px-[2.5rem] hidden" id="dsrSectionSummary">
+    <div class="flex justify-between">
+        <div class="flex flex-col max-w-fit">
+            <span class="font-bold text-base md:text-lg lg:text-xl">Handover Delivery Unit Info</span>
+            <span class="h-1 w-full bg-primary-500"></span>
+        </div>
+        <div class="flex gap-2 md:gap-3 lg:gap-6 items-center">
+            <button type="button" class="editCustomerInfo hidden bg-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-4 py-2 md:px-8 lg:px-12 md:py-3 text-black text-lg md:text-xl" onclick="backToSection('CustomerRequest', true)">
+                Edit
+                <i class="fas fa-pen ml-2"></i>
+            </button>
+            <i class="fas fa-chevron-down fa-2x text-black hover:cursor-pointer" for="accordionDsrInfo"></i>
+        </div>
+    </div>
+    <div class="flex flex-col gap-4" id="accordionDsrInfo">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:gap-y-4">
+            <div class="flex flex-col text-black gap-1">
+                <span class="font-bold md:text-lg">Area Coverage</span>
+                <span id="Area_Coverage_View" class="uppercase md:text-base">-</span>
+            </div>
+            <div class="flex flex-col text-black gap-1">
+                <span class="font-bold md:text-lg">PPSR</span>
+                <span id="PPSR_View" class="uppercase md:text-base">-</span>
+            </div>
+            <div class="flex flex-col text-black gap-1">
+                <span class="font-bold md:text-lg">SCC/Event Planner</span>
+                <span id="Scc_View" class="uppercase md:text-base">-</span>
+            </div>
+            <div class="flex flex-col text-black gap-1">
+                <span class="font-bold md:text-lg">Branch Manager</span>
+                <span id="Branch_Manager_View" class="uppercase md:text-base">-</span>
+            </div>
+            <div class="flex flex-col text-black gap-1">
+                <span class="font-bold md:text-lg">PSSR/PSSE</span>
+                <span id="PSSR_View" class="uppercase md:text-base">-</span>
+            </div>
+            <div class="flex flex-col text-black gap-1">
+                <span class="font-bold md:text-lg">Service</span>
+                <span id="Service_View" class="uppercase md:text-base">-</span>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="w-full flex flex-col bg-white rounded-lg gap-2 py-[1rem] lg:py-[2rem] px-[1rem] md:px-[2rem] lg:px-[2.5rem]">
+<div class="flex justify-between">
+    <div class="flex flex-col max-w-fit">
+        <span class="font-bold text-base md:text-lg lg:text-xl">Material Info</span>
+        <span class="h-1 w-full bg-primary-500"></span>
+    </div>
+    <div class="flex gap-2 md:gap-3 lg:gap-6 items-center">
+        <button type="button" id="editMaterialInfo" class="hidden bg-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-4 py-2 md:px-8 lg:px-12 md:py-3 text-black text-lg md:text-xl" onclick="backToSection('MaterialInfo', true)">
+            Edit
+            <i class="fas fa-pen ml-2"></i>
+        </button>
+        <i class="fas fa-chevron-down fa-2x text-black hover:cursor-pointer" for="accordionMaterialInfo"></i>
+    </div>
+</div>
+<div class="flex flex-col gap-4" id="accordionMaterialInfo">
+<table id="overviewTableDeliveryRequisitionUnit" class="w-full text-lg mt-4 hidden" style="width: 100%">
+    <thead class="bg-white border-b-2 border-primary-500 drop-shadow-xl">
+    <tr>
+        <th class="p-2">No</th>
+        <th class="p-2">Type</th>
+        <th class="p-2">Model</th>
+        <th class="p-2">SN</th>
+        <th class="p-2">DDP</th>
+        <th class="p-2">Shipment Route</th>
+    </tr>
+    </thead>
+</table>
+<table id="overviewTableDeliveryRequisitionUnitApproval" class="w-full text-base mt-4 table-auto hidden">
+    <thead class="bg-white border-b-2 border-primary-500 drop-shadow-xl">
+    <tr>
+        <th class="p-2">No</th>
+        <th class="p-2">Type</th>
+        <th class="p-2">Mode of Transport</th>
+        <th class="p-2">Model</th>
+        <th class="p-2">SN</th>
+        <th class="p-2">Forwarder</th>
+        <th class="p-2">Standard Cost</th>
+        <th class="p-2">Freight Cost</th>
+        <th class="p-2">Actual Cost</th>
+        <th class="p-2">Variance Cost <br /> <div style="font-size:10px;text-align: center;">(IDR/%)</div></th>
+        <th class="p-2">Action</th>
+    </tr>
+    </thead>
+</table>
+<div class="w-full flex flex-col gap-2 py-[1rem] lg:py-[2rem] px-[1rem] hidden" id="editMaterialPerRow">
+<div class="flex justify-between">
+    <div class="flex flex-col max-w-fit">
+        <span class="font-bold text-base md:text-lg lg:text-xl">Mode of Transport</span>
+        <span class="h-1 w-full bg-primary-500"></span>
+    </div>
+</div>
+<div class="flex flex-col gap-4" id="accordionModeTransport">
+<div class="flex flex-wrap justify-between gap-2 md:gap-8 lg:gap-12 mt-[1rem]" id="parentModeTransport">
+    <div class="flex flex-col gap-2 w-16 md:w-20 lg:w-24">
+        <div class="flex justify-center items-end bg-zinc-100 rounded-md w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24" for="mode_transport_sea_freight">
+            <input type="checkbox" class="hidden" value="SEA" id="mode_transport_sea_freight"/>
+            <img src="~/Images/Logo/mode_transport_sea_freight.png" alt="transportation_service_on_truck" class="w-24 h-16 md:w-28 md:h-20 lg:w-32 lg:h-24"/>
+        </div>
+        <span class="font-bold text-gray-400">Sea Freight</span>
+    </div>
+    <div class="flex flex-col gap-2 w-16 md:w-20 lg:w-24">
+        <div class="flex justify-center items-end bg-zinc-100 rounded-md w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24" for="mode_transport_land">
+            <input type="checkbox" class="hidden" value="LAND" id="mode_transport_land"/>
+            <img src="~/Images/Logo/transportation_service_on_ground.png" alt="mode_transport_land" class="w-24 h-16 md:w-28 md:h-20 lg:w-32 lg:h-24"/>
+        </div>
+        <span class="font-bold text-gray-400">Inland Freight</span>
+    </div>
+    <div class="flex flex-col gap-2 w-16 md:w-20 lg:w-24">
+        <div class="flex justify-center items-center bg-zinc-100 rounded-md w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24" for="mode_transport_air_freight">
+            <input type="checkbox" class="hidden" value="AIR" id="mode_transport_air_freight"/>
+            <img src="~/Images/Logo/mode_transport_air_freight.png" alt="mode_transport_air_freight" class="size-16 md:size-20 lg:size-24"/>
+        </div>
+        <span class="font-bold text-gray-400">Air Freight</span>
+    </div>
+    <div class="flex flex-col gap-2 w-16 md:w-20 lg:w-24">
+        <div class="flex justify-center items-end bg-zinc-100 rounded-md w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24" for="mode_transport_driven">
+            <input type="checkbox" class="hidden" value="DRIVE" id="mode_transport_driven"/>
+            <img src="~/Images/Logo/transportation_obligation_pttu.png" alt="mode_transport_driven" class="w-24 h-16 md:w-28 md:h-20 lg:w-32 lg:h-24"/>
+        </div>
+        <span class="font-bold text-gray-400">Driven</span>
+    </div>
+    <div class="flex flex-col gap-2 w-16 md:w-20 lg:w-24">
+        <div class="flex justify-center items-end bg-zinc-100 rounded-md w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24" for="mode_transport_ferry">
+            <input type="checkbox" class="hidden" value="FERRY" id="mode_transport_ferry"/>
+            <img src="~/Images/Logo/mode_transport_ferry.png" alt="mode_transport_ferry" class="w-24 h-16 md:w-28 md:h-20 lg:w-32 lg:h-24"/>
+        </div>
+        <span class="font-bold text-gray-400">Trucking - Ferry</span>
+    </div>
+</div>
+<span id="checkModeTransport" class="text-red-500 font-bold hidden">Select moda transport</span>
+<div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center">
+    <div class="font-bold">Pickup Plan</div>
+    <div class="md:col-span-3 w-full">
+        <input type="date" required name="Pickup_Plan" id="Pickup_Plan" class="w-full bg-primary-500/10 rounded-md border-0 py-2 px-4 text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-primary-500/70 focus:outline-none sm:text-sm sm:leading-6 disabled:bg-gray-100/80" placeholder="Rencana waktu pengambilan unit"/>
+    </div>
+</div>
+<span id="checkPickupPlan" class="text-red-500 font-bold hidden">Input Pickup Plan</span>
+<div class="w-full grid grid-row-4 md:grid-cols-8 lg:grid-cols-12 gap-1 md:gap-2 text-sm md:text-base items-center">
+    <div class="md:col-span-2 lg:col-span-3 font-bold">Estimate Time Departure (ETD)</div>
+    <div class="flex flex-col md:col-span-6 lg:col-span-3 w-full">
+        <input type="date" name="Etd" id="Etd" class="w-full bg-primary-500/10 rounded-md border-0 py-2 px-4 text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-primary-500/70 focus:outline-none sm:text-sm sm:leading-6 disabled:bg-gray-100/80"/>
+        <span id="checkEtd" class="text-red-500 font-bold hidden text-xs">Input Estimate Time Departure</span>
+    </div>
+    <div class="md:col-span-2 lg:col-span-2 font-bold">Estimate Time Arrival (ETA)</div>
+    <div class="flex flex-col md:col-span-6 lg:col-span-4 w-full">
+        <input type="date" name="Eta" id="Eta" class="w-full bg-primary-500/10 rounded-md border-0 py-2 px-4 text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-primary-500/70 focus:outline-none sm:text-sm sm:leading-6 disabled:bg-gray-100/80"/>
+        <span id="checkEta" class="text-red-500 font-bold hidden text-xs">Input Estimate Time Arrival</span>
+    </div>
+</div>
+<div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center" id="ForwarderInput">
+    <div class="font-bold">Forwarder</div>
+    <div class="md:col-span-3 w-full">
+        <select id="Forwarder" class="w-full rounded-md border-0 py-2 px-4 text-gray-900 ring-1 ring-inset ring-primary-500/70 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6"></select>
+    </div>
+</div>
+<span id="checkForwarder" class="text-red-500 font-bold hidden">Select forwarder</span>
+
+<div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center" id="PicNameInput">
+    <div class="font-bold">PIC Name</div>
+    <div class="md:col-span-3 w-full">
+        <input required autocomplete="on" type="text" name="PicName" id="PicName" class="w-full bg-primary-500/10 rounded-md border-0 py-2 px-4 text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-primary-500/70 focus:outline-none sm:text-sm sm:leading-6 disabled:bg-gray-100/80" placeholder="PIC Name"/>
+    </div>
+</div>
+<span id="checkPicName" class="text-red-500 font-bold hidden">Input PIC Name</span>
+
+<div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center" id="PicContactInput">
+    <div class="font-bold">PIC Contact</div>
+    <div class="md:col-span-3 w-full">
+        <input required autocomplete="on" type="text" name="PicContact" id="PicContact" class="w-full bg-primary-500/10 rounded-md border-0 py-2 px-4 text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-primary-500/70 focus:outline-none sm:text-sm sm:leading-6 disabled:bg-gray-100/80" placeholder="PIC Contact"/>
+    </div>
+</div>
+<span id="checkPicContact" class="text-red-500 font-bold hidden">Input PIC Contact</span>
+
+<div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center" id="PicEmailInput">
+    <div class="font-bold">PIC Email</div>
+    <div class="md:col-span-3 w-full">
+        <input required autocomplete="email" type="text" name="PicEmail" id="PicEmail" class="w-full bg-primary-500/10 rounded-md border-0 py-2 px-4 text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-primary-500/70 focus:outline-none sm:text-sm sm:leading-6 disabled:bg-gray-100/80" placeholder="PIC Email"/>
+    </div>
+</div>
+<span id="checkPicEmail" class="text-red-500 font-bold hidden"></span>
+
+<div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center" id="PoliceNoInput">
+    <div class="font-bold">No Polisi</div>
+    <div class="md:col-span-3 w-full">
+        <input required type="text" name="PoliceNo" id="PoliceNo" class="w-full bg-primary-500/10 rounded-md border-0 py-2 px-4 text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-primary-500/70 focus:outline-none sm:text-sm sm:leading-6 disabled:bg-gray-100/80" placeholder="No Polisi"/>
+    </div>
+</div>
+<span id="checkPoliceNo" class="text-red-500 font-bold hidden">Input No Polisi</span>
+
+<div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center" id="DriverNameInput">
+    <div class="font-bold">Driver Name</div>
+    <div class="md:col-span-3 w-full">
+        <input required type="text" name="DriverName" id="DriverName" class="w-full bg-primary-500/10 rounded-md border-0 py-2 px-4 text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-primary-500/70 focus:outline-none sm:text-sm sm:leading-6 disabled:bg-gray-100/80" placeholder="Driver Name"/>
+    </div>
+</div>
+<span id="checkDriverName" class="text-red-500 font-bold hidden">Input Driver Name</span>
+
+<div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center" id="DriverHpInput">
+    <div class="font-bold">Driver Contact</div>
+    <div class="md:col-span-3 w-full">
+        <input required type="text" name="DriverHp" id="DriverHp" class="w-full bg-primary-500/10 rounded-md border-0 py-2 px-4 text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-primary-500/70 focus:outline-none sm:text-sm sm:leading-6 disabled:bg-gray-100/80" placeholder="Driver Contact"/>
+    </div>
+</div>
+<span id="checkDriverHp" class="text-red-500 font-bold hidden">Input Driver Contact</span>
+
+<div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center" id="DaNoInput">
+    <div class="font-bold">DA No</div>
+    <div class="md:col-span-3 w-full">
+        <input required type="text" name="DaNo" id="DaNo" class="w-full bg-primary-500/10 rounded-md border-0 py-2 px-4 text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-primary-500/70 focus:outline-none sm:text-sm sm:leading-6 disabled:bg-gray-100/80" placeholder="DA No"/>
+    </div>
+</div>
+<span id="checkDaNo" class="text-red-500 font-bold hidden">Input DA No</span>
+
+<div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center" id="SioNumberInput">
+    <div class="font-bold">SIO Number</div>
+    <div class="md:col-span-3 w-full">
+        <input required type="text" name="SioNumber" id="SioNumber" class="w-full bg-primary-500/10 rounded-md border-0 py-2 px-4 text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-primary-500/70 focus:outline-none sm:text-sm sm:leading-6 disabled:bg-gray-100/80" placeholder="SIO Number"/>
+    </div>
+</div>
+<span id="checkSioNumber" class="text-red-500 font-bold hidden">Input SIO Number</span>
+
+<div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center" id="SioDateInput">
+    <div class="font-bold">SIO Date</div>
+    <div class="md:col-span-3 w-full">
+        <input required type="date" name="SioDate" id="SioDate" class="w-full bg-primary-500/10 rounded-md border-0 py-2 px-4 text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-primary-500/70 focus:outline-none sm:text-sm sm:leading-6 disabled:bg-gray-100/80" placeholder="SIO Date"/>
+    </div>
+</div>
+<span id="checkSioDate" class="text-red-500 font-bold hidden">Input SIO Date</span>
+
+<div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center" id="OperatorNameInput">
+    <div class="font-bold">Operator Name</div>
+    <div class="md:col-span-3 w-full">
+        <input required type="text" name="OperatorName" id="OperatorName" class="w-full bg-primary-500/10 rounded-md border-0 py-2 px-4 text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-primary-500/70 focus:outline-none sm:text-sm sm:leading-6 disabled:bg-gray-100/80" placeholder="Operator Name"/>
+    </div>
+</div>
+<span id="checkOperatorName" class="text-red-500 font-bold hidden">Input Operator Name</span>
+
+<div class="hidden w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center" id="VesselInput">
+    <div class="font-bold">Vessel Type</div>
+    <div class="md:col-span-3 w-full">
+        <select id="VesselName" class="w-full rounded-md border-0 py-2 px-4 text-gray-900 ring-1 ring-inset ring-primary-500/70 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6">
+            <option value="RORO">RORO</option>
+            <option value="CONTAINER 20">CONTAINER 20</option>
+            <option value="CONTAINER 40">CONTAINER 40</option>
+            <option value="LCT">LCT</option>
+            <option value="TUG & BARGE">TUG & BARGE</option>
+            <option value="FERRY">FERRY</option>
+            <option value="RIVER BOAT">RIVER BOAT</option>
+        </select>
+    </div>
+</div>
+<span id="checkVesselName" class="text-red-500 font-bold hidden">Input Vessel Type</span>
+
+<div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center" id="VesselTextInput">
+    <div class="font-bold">Vessel Name</div>
+    <div class="md:col-span-3 w-full">
+        <input required type="text" name="VesselText" id="VesselText" autocomplete class="w-full bg-primary-500/10 rounded-md border-0 py-2 px-4 text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-primary-500/70 focus:outline-none sm:text-sm sm:leading-6 disabled:bg-gray-100/80" placeholder="Vessel Name"/>
+    </div>
+</div>
+<span id="checkVesselText" class="text-red-500 font-bold hidden">Input Vessel Name</span>
+
+<div class="hidden w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center" id="TruckInput">
+    <div class="font-bold">Truck Type</div>
+    <div class="md:col-span-3 w-full">
+        <select id="TruckType" class="w-full rounded-md border-0 py-2 px-4 text-gray-900 ring-1 ring-inset ring-primary-500/70 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6">
+            <option value="CAR CARRIER/ TOWING">CAR CARRIER/ TOWING</option>
+            <option value="CDD LOS BAK">CDD LOS BAK</option>
+            <option value="TRONTON">TRONTON</option>
+            <option value="MINI SELFLOADER">MINI SELFLOADER</option>
+            <option value="SELFLOADER">SELFLOADER</option>
+            <option value="LOWBED">LOWBED</option>
+            <option value="DOLLY">DOLLY</option>
+            <option value="MULTI MODA (COMBINE)">MULTI MODA (COMBINE)</option>
+            <option value="FUSO">FUSO</option>
+            <option value="TRINTIN">TRINTIN</option>
+            <option value="MULTI AXLE">MULTI AXLE</option>
+        </select>
+    </div>
+</div>
+<span id="checkTruckType" class="text-red-500 font-bold hidden">Input Truck Type</span>
+<div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center" id="FreightCostInput">
+    <div class="font-bold">Freight Cost</div>
+    <div class="md:col-span-3 w-full">
+        <input required type="text" name="FreightCost" id="FreightCost" class="w-full bg-primary-500/10 rounded-md border-0 py-2 px-4 text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-primary-500/70 focus:outline-none sm:text-sm sm:leading-6 disabled:bg-gray-100/80" placeholder="Freight Cost"/>
+    </div>
+</div>
+<span id="checkFreightCost" class="text-red-500 font-bold hidden">Input Freight Cost</span>
+
+<div class="hidden w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center pt-[1rem] border-t-2 border-t-black/50" id="ApplyToInput">
+    <div class="font-bold">Apply To</div>
+    <div class="md:col-span-3 w-full">
+        <select id="ApplyTo" class="w-full rounded-md border-0 py-2 px-4 text-gray-900 ring-1 ring-inset ring-primary-500/70 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6">
+        </select>
+    </div>
+</div>
+<span id="checkApplyTo" class="text-red-500 font-bold hidden"></span>
+</div>
+<div class="flex justify-end mt-[1rem] gap-3">
+    <button type="button" id="hideFormUnit" class="bg-white border-[1px] border-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-3 py-2 md:px-8 lg:px-16 md:py-3 text-black hover:text-primary-500/60 text-lg md:text-xl">Close</button>
+    <button type="button" id="saveUnit" class="bg-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-3 py-2 md:px-8 lg:px-16 md:py-3 text-black text-lg md:text-xl">Save</button>
+</div>
+</div>
+
+<div class="w-full flex flex-col gap-2 hidden" id="remarksApproval">
+    <div class="flex flex-col max-w-fit">
+        <span class="font-bold text-base md:text-lg lg:text-xl">Remarks</span>
+    </div>
+    <div class="flex flex-col rounded-lg overflow-hidden border-[1px] items-center text-[14px]">
+        <textarea disabled class="w-full p-2 focus:outline-none font-medium mt-[2rem]" name="ApprovalNotes" id="ApprovalNotes" rows="8" placeholder="Catatan"></textarea>
+    </div>
+</div>
+</div>
+
+</div>
+<div class="w-full flex flex-col bg-white rounded-lg gap-2 py-[1rem] lg:py-[2rem] px-[1rem] md:px-[2rem] lg:px-[2.5rem]">
+    <div class="flex justify-between">
+        <div class="flex flex-col max-w-fit">
+            <span class="font-bold text-base md:text-lg lg:text-xl">Delivery Term</span>
+            <span class="h-1 w-full bg-primary-500"></span>
+        </div>
+        <div class="flex gap-2 md:gap-3 lg:gap-6 items-center">
+            <button type="button" id="editDeliveryTerm" class="hidden bg-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-4 py-2 md:px-8 lg:px-12 md:py-3 text-black text-lg md:text-xl" onclick="backToSection('DeliveryTerm', true)">
+                Edit
+                <i class="fas fa-pen ml-2"></i>
+            </button>
+            <button type="button" id="editDeliveryTermAs" class="hidden bg-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-4 py-2 md:px-8 lg:px-12 md:py-3 text-black text-lg md:text-xl" onclick="EditDeliveryTermAs()">
+                Edit
+                <i class="fas fa-pen ml-2"></i>
+            </button>
+            <i class="fas fa-chevron-down fa-2x text-black hover:cursor-pointer" for="accordionDeliveryTeam"></i>
+        </div>
+    </div>
+    <div class="flex flex-col gap-4" id="accordionDeliveryTeam">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:gap-y-6">
+            <div class="flex flex-col text-black gap-1">
+                <span class="font-bold md:text-lg">Transportation Obligation</span>
+                <span id="Transportation_Obligation_View" class="md:text-lg">-</span>
+            </div>
+            <div class="flex flex-col text-black gap-1">
+                <span class="font-bold md:text-lg">Demobilization</span>
+                <span id="Demobilization_View" class="md:text-lg">-</span>
+            </div>
+            <div class="flex flex-col text-black gap-1">
+                <span class="font-bold md:text-lg">Supporting of Delivery</span>
+                <span id="Supporting_Delivery_View" class="md:text-lg">-</span>
+                <div class="flex gap-2 md:gap-8 lg:gap-12" id="parentSupportingDeliveryAs" hidden>
+                    <div class="flex flex-col gap-2 w-16 md:w-20 lg:w-24">
+                        <div class="flex justify-center items-center bg-zinc-100 w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 rounded-md" for="supporting_delivery_customer">
+                            <input type="radio" class="hidden" value="UNLOADING BY CUSTOMER" name="supporting_delivery" id="supporting_delivery_customer" />
+                            <img src="@Url.Content("~/Images/Logo/transportation_obligation_customer.png")" alt="supporting_delivery_customer" class="w-24 h-16 md:w-28 md:h-20 lg:w-32 lg:h-24" />
+                        </div>
+                        <span class="font-bold text-gray-400">Unloading by Customer</span>
+                    </div>
+                    <div class="flex flex-col gap-2 w-16 md:w-20 lg:w-24">
+                        <div class="flex justify-center items-center bg-zinc-100 w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 rounded-md" for="supporting_delivery_pttu">
+                            <input type="radio" class="hidden" value="UNLOADING BY PTTU" name="supporting_delivery" id="supporting_delivery_pttu" />
+                            <img src="@Url.Content("~/Images/Logo/transportation_obligation_pttu.png")" alt="supporting_delivery_pttu" class="w-24 h-16 md:w-28 md:h-20 lg:w-32 lg:h-24" />
+                        </div>
+                        <span class="font-bold text-gray-400">Unloading by PTTU</span>
+                    </div>
+                    <div class="flex flex-col gap-2 w-16 md:w-20 lg:w-24">
+                        <div class="flex justify-center items-center bg-zinc-100 w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 rounded-md" for="supporting_delivery_vendor">
+                            <input type="radio" class="hidden" value="UNLOADING BY FORWARDER" name="supporting_delivery" id="supporting_delivery_vendor" />
+                            <img src="@Url.Content("~/Images/Logo/unloading_vendor.png")" alt="supporting_delivery_vendor" class="w-24 h-16 md:w-28 md:h-20 lg:w-32 lg:h-24" />
+                        </div>
+                        <span class="font-bold text-gray-400">Unloading by Forwarder</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col text-black gap-1 lg:grid-rows-2 lg:grid-rows-3 mt-[1rem]">
+                <span class="font-bold md:text-lg">Transportation Service Arrangement</span>
+                <div class="grid grid-cols-2" id="transportationServiceSummary">
+
+                </div>
+                <div class="flex flex-wrap gap-2 md:gap-8 lg:gap-12" id="parentTransportationServiceAs" hidden>
+                    <div class="flex flex-col gap-2 w-16 md:w-20 lg:w-24" id="optionOnTruck">
+                        <div class="flex justify-center items-end bg-zinc-100 rounded-md w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24" for="transportation_service_on_truck">
+                            <input type="checkbox" class="hidden" value="FOT ( ON TRUCK EXCLUDE UNLOADING )" name="transportation_service_on_truck" id="transportation_service_on_truck" />
+                            <img src="@Url.Content("~/Images/Logo/transportation_service_on_truck.png")" alt="transportation_service_on_truck" class="size-16 md:size-20 lg:size-24" />
+                        </div>
+                        <span class="font-bold text-black">On Truck</span>
+                        <span class="text-black">(Exclude unloading unit at destination)</span>
+                    </div>
+                    <div class="flex flex-col gap-2 w-16 md:w-20 lg:w-24" id="optionOnBoard">
+                        <div class="flex justify-center items-end bg-zinc-100 rounded-md w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24" for="transportation_service_on_board">
+                            <input type="checkbox" class="hidden" value="FOB ( ON BOARD INCLUDE LOADING & UNLOADING )" name="transportation_service_on_board" id="transportation_service_on_board" />
+                            <img src="@Url.Content("~/Images/Logo/transportation_service_on_board.png")" alt="transportation_service_on_board" class="size-16 md:size-20 lg:size-24" />
+                        </div>
+                        <span class="font-bold text-black">On Board</span>
+                        <span class="text-black">(Include operator unloading unit from truck & loading to vessel / carrier)</span>
+                    </div>
+                    <div class="flex flex-col gap-2 w-16 md:w-20 lg:w-24" id="optionOnGround">
+                        <div class="flex justify-center items-end bg-zinc-100 rounded-md w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24" for="transportation_service_on_ground">
+                            <input type="checkbox" class="hidden" value="ON GROUND ( INCLUDE UNLOADING )" name="transportation_service_on_ground" id="transportation_service_on_ground" />
+
+                            <img src="@Url.Content("~/Images/Logo/transportation_service_on_ground.png")" alt="transportation_service_on_ground" class="size-16 md:size-20 lg:size-24" />
+                        </div>
+                        <span class="font-bold text-black">On Ground</span>
+                        <span class="text-black">(Include operator unloading unit from truck to ground at destination)</span>
+                    </div>
+                    <div class="flex flex-col gap-2 w-16 md:w-20 lg:w-24" id="optionOnPondation">
+                        <div class="flex justify-center items-end bg-zinc-100 rounded-md w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24" for="transportation_service_onto_pondation">
+                            <input type="checkbox" class="hidden" value="ON PONDATION ( INCLUDE LOADING & UNLOADING )" name="transportation_service_onto_pondation" id="transportation_service_onto_pondation" />
+                            <img src="@Url.Content("~/Images/Logo/transportation_service_onto_pondation.png")" alt="transportation_service_onto_pondation" class="size-16 md:size-20 lg:size-24" />
+                        </div>
+                        <span class="font-bold text-black">Onto Pondation</span>
+                        <span class="text-black">(Include lifting tools & operator unloading unit from truck and loading on pondation)</span>
+                    </div>
+                    <div class="flex flex-col gap-2 w-16 md:w-20 lg:w-24" id="optionOnContainer">
+                        <div class="flex justify-center items-end bg-zinc-100 rounded-md w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24" for="transportation_service_onto_container">
+                            <input type="checkbox" class="hidden" value="ONTO CONTAINER ( INCLUDE LOADING & UNLOADING )" name="transportation_service_onto_container" id="transportation_service_onto_container" />
+                            <img src="@Url.Content("~/Images/Logo/transportation_service_onto_container.png")" alt="transportation_service_onto_container" class="size-16 md:size-20 lg:size-24" />
+                        </div>
+                        <span class="font-bold text-black">Onto Container</span>
+                        <span class="text-black">(Include operator unloading unit from truck and loading on container)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="grid lg:grid-cols-12 mt-4 lg:gap-5 hidden" id="fileForByCustomerSummary">
+            <div class="col-span-6 flex flex-col">
+                <span class="leading-loose font-bold md:text-lg">Letter of Delegated Authority</span>
+                <input disabled type="file" class="filepond" name="fileSuratKuasaSummary" id="fileSuratKuasaSummary" multiple/>
+            </div>
+            <div class="col-span-6 flex flex-col">
+                <span class="leading-loose font-bold md:text-lg">Fleet Document</span>
+                <input disabled type="file" class="filepond" name="fileDataArmadaSummary" id="fileDataArmadaSummary" multiple/>
+            </div>
+            <div class="col-span-6 flex flex-col">
+                <span class="leading-loose font-bold md:text-lg">Insurance Certificate</span>
+                <input required type="file" class="filepond" name="fileInsuranceSummary" id="fileInsuranceSummary" />
+
+            </div>
+        </div>
+        <div class="flex justify-end mt-[1rem] gap-3" id="btn-action-delterm-as" hidden>
+            <button type="button" class="bg-white border-[1px] border-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-3 py-2 md:px-8 lg:px-16 md:py-3 text-black hover:text-primary-500/60 text-lg md:text-xl" onclick="HideEditDelTermAs();">Close</button>
+            <button type="button" class="bg-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-3 py-2 md:px-8 lg:px-16 md:py-3 text-black text-lg md:text-xl" onclick="SaveEditDeliveryTermAs();">Save</button>
+        </div>
+    </div>
+
+</div>
+<div class="w-full flex flex-col bg-white rounded-lg gap-2 py-[1rem] lg:py-[2rem] px-[1rem] md:px-[2rem] lg:px-[2.5rem] hidden" id="sectionMailInfo">
+    <div class="flex justify-between">
+        <div class="flex flex-col max-w-fit">
+            <span class="font-bold text-base md:text-lg lg:text-xl">Notification Info</span>
+            <span class="h-1 w-full bg-primary-500"></span>
+        </div>
+        <div class="flex gap-2 md:gap-3 lg:gap-6 items-center">
+            <i class="fas fa-chevron-down fa-2x text-black hover:cursor-pointer" for="accordionMailInfo"></i>
+        </div>
+    </div>
+    <div class="flex flex-col gap-4" id="accordionMailInfo">
+        <div class="grid grid-cols-1 md:grid-cols-2 md:gap-4">
+            <div class="flex flex-col gap-2" id="parentMailCkb">
+                <span class="font-bold text-base md:text-lg lg:text-xl mb-[.5rem]">Notification CKB</span>
+                <span class="flex justify-between items-center px-[1rem] py-[.5rem] rounded-lg border-[1px] border-secondary/70 mx-[.5rem] cursor-pointer" for="SendEmailToCkbSurabaya" onclick="selectMailCkb('SendEmailToCkbSurabaya')">
+                    <p class="font-bold text-sm">Notification to Surabaya</p>
+                    <span class="flex justify-center items-center rounded-full bg-primary-500/30 size-[1.5rem]">
+                        <i class="fas fa-check text-white hidden"></i>
+                    </span>
+                </span>
+                <span class="flex justify-between items-center px-[1rem] py-[.5rem] rounded-lg border-[1px] border-secondary/70 mx-[.5rem] cursor-pointer" for="SendEmailToCkbMakassar" onclick="selectMailCkb('SendEmailToCkbMakassar')">
+                    <p class="font-bold text-sm">Notification to Makasar</p>
+                    <span class="flex justify-center items-center rounded-full bg-primary-500/30 size-[1.5rem]">
+                        <i class="fas fa-check text-white hidden"></i>
+                    </span>
+                </span>
+                <span class="flex justify-between items-center px-[1rem] py-[.5rem] rounded-lg border-[1px] border-secondary/70 mx-[.5rem] cursor-pointer" for="SendEmailToCkbCakungStandartKit" onclick="selectMailCkb('SendEmailToCkbCakungStandartKit')">
+                    <p class="font-bold text-sm">
+                        Notification to Cakung
+                    </p>
+                    <span class="flex justify-center items-center rounded-full bg-primary-500/30 size-[1.5rem]">
+                        <i class="fas fa-check text-white hidden"></i>
+                    </span>
+                </span>
+                <span class="flex justify-between items-center px-[1rem] py-[.5rem] rounded-lg border-[1px] border-secondary/70 mx-[.5rem] cursor-pointer" for="SendEmailToCkbBalikpapan" onclick="selectMailCkb('SendEmailToCkbBalikpapan')">
+                    <p class="font-bold text-sm">Notification to Balikpapan</p>
+                    <span class="flex justify-center items-center rounded-full bg-primary-500/30 size-[1.5rem]">
+                        <i class="fas fa-check text-white hidden"></i>
+                    </span>
+                </span>
+                <span class="flex justify-between items-center px-[1rem] py-[.5rem] rounded-lg border-[1px] border-secondary/70 mx-[.5rem] cursor-pointer" for="SendEmailToCkbBanjarmasin" onclick="selectMailCkb('SendEmailToCkbBanjarmasin')">
+                    <p class="font-bold text-sm">Notification to Banjarmasin</p>
+                    <span class="flex justify-center items-center rounded-full bg-primary-500/30 size-[1.5rem]">
+                        <i class="fas fa-check text-white hidden"></i>
+                    </span>
+                </span>
+                <span class="flex justify-between items-center px-[1rem] py-[.5rem] rounded-lg border-[1px] border-secondary/70 mx-[.5rem] cursor-pointer" for="SendEmailToCkbPontianak" onclick="selectMailCkb('SendEmailToCkbPontianak')">
+                    <p class="font-bold text-sm">Notification to Pontianak</p>
+                    <span class="flex justify-center items-center rounded-full bg-primary-500/30 size-[1.5rem]">
+                        <i class="fas fa-check text-white hidden"></i>
+                    </span>
+                </span>
+                <span class="flex justify-between items-center px-[1rem] py-[.5rem] rounded-lg border-[1px] border-secondary/70 mx-[.5rem] cursor-pointer" for="SendEmailToCkbSumatera" onclick="selectMailCkb('SendEmailToCkbSumatera')">
+                    <p class="font-bold text-sm">Notification to Sumatera</p>
+                    <span class="flex justify-center items-center rounded-full bg-primary-500/30 size-[1.5rem]">
+                        <i class="fas fa-check text-white hidden"></i>
+                    </span>
+                </span>
+                <span id="checkMailCkb" class="text-red-500 font-bold hidden">Select Min 1 Notification Ckb</span>
+            </div>
+            <div class="flex flex-col gap-2" id="parentMailTuWarehouse">
+                <span class="font-bold text-base md:text-lg lg:text-xl mb-[.5rem]">Notification TU Warehouse</span>
+                <span class="flex justify-between items-center px-[1rem] py-[.5rem] rounded-lg border-[1px] border-secondary/70 mx-[.5rem] cursor-pointer" for="SendEmailToCakung" onclick="selectMailWarehouse('SendEmailToCakung')">
+                    <p class="font-bold text-sm">Notification to Cakung</p>
+                    <span class="flex justify-center items-center rounded-full bg-primary-500/30 size-[1.5rem]">
+                        <i class="fas fa-check text-white hidden"></i>
+                    </span>
+                </span>
+                <span class="flex justify-between items-center px-[1rem] py-[.5rem] rounded-lg border-[1px] border-secondary/70 mx-[.5rem] cursor-pointer" for="SendEmailToBalikPapan" onclick="selectMailWarehouse('SendEmailToBalikPapan')">
+                    <p class="font-bold text-sm">Notification to Balikpapan & NKAL</p>
+                    <span class="flex justify-center items-center rounded-full bg-primary-500/30 size-[1.5rem]">
+                        <i class="fas fa-check text-white hidden"></i>
+                    </span>
+                </span>
+                <span class="flex justify-between items-center px-[1rem] py-[.5rem] rounded-lg border-[1px] border-secondary/70 mx-[.5rem] cursor-pointer" for="SendEmailToMakasar" onclick="selectMailWarehouse('SendEmailToMakasar')">
+                    <p class="font-bold text-sm">Notification to Makasar & EIA</p>
+                    <span class="flex justify-center items-center rounded-full bg-primary-500/30 size-[1.5rem]">
+                        <i class="fas fa-check text-white hidden"></i>
+                    </span>
+                </span>
+                <span class="flex justify-between items-center px-[1rem] py-[.5rem] rounded-lg border-[1px] border-secondary/70 mx-[.5rem] cursor-pointer" for="SendEmailToSurabaya" onclick="selectMailWarehouse('SendEmailToSurabaya')">
+                    <p class="font-bold text-sm">Notification to Surabaya & Java</p>
+                    <span class="flex justify-center items-center rounded-full bg-primary-500/30 size-[1.5rem]">
+                        <i class="fas fa-check text-white hidden"></i>
+                    </span>
+                </span>
+                <span class="flex justify-between items-center px-[1rem] py-[.5rem] rounded-lg border-[1px] border-secondary/70 mx-[.5rem] cursor-pointer" for="SendEmailToBanjarMasin" onclick="selectMailWarehouse('SendEmailToBanjarMasin')">
+                    <p class="font-bold text-sm">Notification to Banjarmasin & SKAL</p>
+                    <span class="flex justify-center items-center rounded-full bg-primary-500/30 size-[1.5rem]">
+                        <i class="fas fa-check text-white hidden"></i>
+                    </span>
+                </span>
+                <span class="flex justify-between items-center px-[1rem] py-[.5rem] rounded-lg border-[1px] border-secondary/70 mx-[.5rem] cursor-pointer" for="SendEmailToSumatera" onclick="selectMailWarehouse('SendEmailToSumatera')">
+                    <p class="font-bold text-sm">Notification to Sumatera</p>
+                    <span class="flex justify-center items-center rounded-full bg-primary-500/30 size-[1.5rem]">
+                        <i class="fas fa-check text-white hidden"></i>
+                    </span>
+                </span>
+                <span id="checkMailWarehouse" class="text-red-500 font-bold hidden">Select Min 1 Notification TU Warehouse</span>
+            </div>
+            <div class="flex flex-col gap-2" id="parentMailNonCkb">
+                <span class="font-bold text-base md:text-lg lg:text-xl mb-[.5rem]">Notification Non CKB</span>
+                <div class="md:col-span-3 w-full">
+                    <select disabled id="MailNonCkb" class="w-full rounded-md border-0 py-2 px-4 text-gray-900 ring-1 ring-inset ring-primary-500/70 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6"></select>
+                </div>
+            </div>
+            <div class="flex flex-col gap-2" id="parentMailOther">
+                <span class="font-bold text-base md:text-lg lg:text-xl mb-[.5rem]">Others Email</span>
+                <div class="md:col-span-3 w-full">
+                    <select disabled id="MailOther" class="w-full rounded-md border-0 py-2 px-4 text-gray-900 ring-1 ring-inset ring-primary-500/70 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6"></select>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="w-full flex flex-col bg-white rounded-lg gap-2 py-[1rem] lg:py-[2rem] px-[1rem] md:px-[2rem] lg:px-[2.5rem]">
+    <div class="flex justify-between">
+        <div class="flex flex-col max-w-fit">
+            <span class="font-bold text-base md:text-lg lg:text-xl">Supporting File</span>
+            <span class="h-1 w-full bg-primary-500"></span>
+        </div>
+        <div class="flex gap-2 md:gap-3 lg:gap-6 items-center">
+            <button type="button" id="editSupportingDocument" class="hidden bg-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-4 py-2 md:px-8 lg:px-12 md:py-3 text-black text-lg md:text-xl" onclick="backToSection('SupportingDocument', true)">
+                Edit
+                <i class="fas fa-pen ml-2"></i>
+            </button>
+            <i class="fas fa-chevron-down fa-2x text-black hover:cursor-pointer" for="accordionSupportingDocument"></i>
+        </div>
+    </div>
+    <div class="flex flex-col gap-4" id="accordionSupportingDocument">
+        <div class="flex flex-col max-w-fit mt-[1rem]">
+            <span class="font-bold text-base md:text-lg lg:text-xl">Attachment</span>
+        </div>
+        <div class="border-dashed border-2 border-gray-400 h-52 flex flex-col justify-center items-center">
+            <input type="file" class="filepond w-full h-full" name="supportingDocumentSummary" disabled id="supporting-document-summary" multiple />
+        </div>
+        <div class="flex flex-col max-w-fit" id="cva-title">
+            <span class="font-bold text-base md:text-lg lg:text-xl">Customer Value Agreement (CVA)</span>
+            <span class="h-1 w-full bg-primary-500"></span>
+        </div>
+        <div class="flex flex-col rounded-lg overflow-hidden border-[1px] items-center text-[14px]" id="cva-section">
+            @*<textarea class="w-full p-2 focus:outline-none font-medium mt-[2rem]" name="cva-sum" id="cva-sum" rows="15" readonly></textarea>*@
+            <div id="cva-sum" class="w-full p-2 focus:outline-none font-medium mt-[2rem]"></div>
+        </div>
+        <div class="hidden" id="sectionUploadAttachmentComplete">
+            <div class="flex flex-col max-w-fit mt-[1rem]">
+                <span class="font-bold text-base md:text-lg lg:text-xl">Distribution Supporting Document</span>
+            </div>
+            <span id="checkFileApproval" class="text-red-500 text-base font-bold hidden w-full py-[2px] px-[1rem]"></span>
+            <div class="bg-[#F1F0EF] border-dashed border-2 border-gray-400 min-h-60 flex flex-col justify-center items-center">
+                <input type="file" class="filepond w-full h-full" name="supportingDocumentCompleteSummary" id="supporting-document-complete-summary" multiple />
+            </div>
+        </div>
+
+        <div class="flex flex-col max-w-fit">
+            <span class="font-bold text-base md:text-lg lg:text-xl">Notes</span>
+            <span class="h-1 w-full bg-primary-500"></span>
+        </div>
+        <div class="flex flex-col rounded-lg overflow-hidden border-[1px] items-center text-[14px]">
+            <textarea disabled class="w-full p-2 focus:outline-none font-medium mt-[2rem]" name="notes-summary" id="notes-summary" rows="8" placeholder="Catatan"></textarea>
+        </div>
+    </div>
+</div>
+<div class="w-full flex justify-between gap-2 mt-4 hidden" id="submitRequestor">
+    <button type="button" id="saveAsDraft" class="bg-white border-[1px] border-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-3 py-2 md:px-8 lg:px-16 md:py-3 text-black hover:text-primary-500/60 text-lg md:text-xl">Save as Draft</button>
+    <span class="flex gap-2">
+        <button type="button" class="bg-white border-[1px] border-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-3 py-2 md:px-8 lg:px-16 md:py-3 text-black hover:text-primary-500/60 text-lg md:text-xl" onclick="backToSection('SupportingDocument', true)">Cancel</button>
+        <button type="button" id="submitRequest" class="bg-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-3 py-2 md:px-8 lg:px-16 md:py-3 text-black text-lg md:text-xl">Submit</button>
+    </span>
+</div>
+
+<div class="w-full flex justify-between gap-2 mt-4 hidden" id="submitApproval">
+    <button type="button" class="cancelApprove bg-white border-[1px] border-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-3 py-2 md:px-8 lg:px-16 md:py-3 text-black hover:text-primary-500/60 text-lg md:text-xl">Close</button>
+    <span class="flex gap-2">
+        <button type="button" id="reject" class="bg-[#FC5369] hover:bg-[#FC5369]/70 font-bold rounded-md px-3 py-2 md:px-8 lg:px-16 md:py-3 text-white text-lg md:text-xl">Reject</button>
+        <button type="button" id="revise" class="bg-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-3 py-2 md:px-8 lg:px-16 md:py-3 text-white text-lg md:text-xl">Revise</button>
+        <button type="button" id="approve" class="bg-[#19B57E] hover:bg-[#19B57E]/70 font-bold rounded-md px-3 py-2 md:px-8 lg:px-16 md:py-3 text-white text-lg md:text-xl">Approve</button>
+    </span>
+</div>
+
+<div class="w-full flex justify-end gap-2 mt-4 hidden" id="completeApproval">
+    <button type="button" class="cancelApprove bg-white border-[1px] border-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-3 py-2 md:px-8 lg:px-16 md:py-3 text-black hover:text-primary-500/60 text-lg md:text-xl">Close</button>
+    <button type="button" id="complete" class="bg-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-3 py-2 md:px-8 lg:px-16 md:py-3 text-black text-lg md:text-xl">Complete</button>
+    @*<button type="button" class="bg-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-3 py-2 md:px-8 lg:px-16 md:py-3 text-black text-lg md:text-xl" onclick="generatepdf();">Pdf</button>*@
+</div>
+</section>

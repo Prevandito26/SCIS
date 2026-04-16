@@ -1,0 +1,315 @@
+﻿@using App.Web
+@using App.Web.Helper
+
+@{
+    Layout = "~/Views/SVT/_Layout.cshtml";
+
+    string[] allowedCardBranch = new string[] { "Administrator", "SVTSRM", "SVTSRMLead", "SVTSCCPHead" };
+    string[] allowedBranchStatus = new string[] { "Administrator", "SVTSRM", "SVTSRMLead", "SVTSCCPHead" };
+    string UserRole = "";
+
+    try
+    {
+        UserRole = User.Identity.GetUserRoles();
+        //UserRole = "SVTSRM";
+    }
+    catch { }
+}
+
+<div class="row">
+    <h6>TASK</h6>
+</div>
+
+<div class="row g-4 mb-4">
+    @foreach (var item in ViewBag.SVLStatus)
+    {
+        <div class="col-sm-6 col-xl-4">
+            <div class="card">
+                <div class="card-body" style="padding: 1em !important;">
+                    <div class="align-items-start">
+                        <div class="content-left">
+                            <span class="badge bg-label-@item.Color rounded p-2" style="float: inline-end;">
+                                <i class="ti @item.Icon ti-sm"></i>
+                            </span>
+                            <div class="d-flex align-items-center my-1">
+                                <h3 class="mb-0 me-2">
+                                    <a href="@item.Url" target="_blank">@item.Value</a>
+                                </h3>
+                                @*<span class="text-success">(+29%)</span>*@
+                            </div>
+                            <span>@item.Label</span>
+                            <p class="text-secondary"><small>@item.Desc</small></p>
+                            @*<a>Details -></a>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="row g-4 mb-4">
+    @foreach (var item in ViewBag.VPRStatus)
+    {
+        <div class="col-sm-6 col-xl-4">
+            <div class="card">
+                <div class="card-body" style="padding: 1em !important;">
+                    <div class="align-items-start">
+                        <div class="content-left">
+                            <span class="badge bg-label-@item.Color rounded p-2" style="float: inline-end;">
+                                <i class="ti @item.Icon ti-sm"></i>
+                            </span>
+                            <div class="d-flex align-items-center my-1">
+                                <h3 class="mb-0 me-2">
+                                    <a href="@item.Url" target="_blank">@item.Value</a>
+                                </h3>
+                                @*<span class="text-success">(+29%)</span>*@
+                            </div>
+                            <span>@item.Label</span>
+                            <p class="text-secondary"><small>@item.Desc</small></p>
+                            @*<a>Details -></a>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@*<hr />*@
+
+
+
+@if (allowedCardBranch.Any(allow => UserRole.Contains(allow)))
+{
+    <div class="row">
+        <h6>MONITOR</h6>
+    </div>
+
+    <div class="row g-4 mb-4">
+        @foreach (var item in ViewBag.BranchStatus)
+        {
+            <div class="col-sm-6 col-xl-4">
+                <div class="card">
+                    <div class="card-body" style="padding: 1em !important;">
+                        <div class="align-items-start">
+                            <div class="content-left">
+                                <span class="badge bg-label-@item.Color rounded p-2" style="float: inline-end;">
+                                    <i class="ti @item.Icon ti-sm"></i>
+                                </span>
+                                <div class="d-flex align-items-center my-1">
+                                    <h3 class="mb-0 me-2">
+                                        <a href="@item.Url">@item.Value</a>
+                                    </h3>
+                                    @*<span class="text-success">(+29%)</span>*@
+                                </div>
+                                <span>@item.Label</span>
+                                <p class="text-secondary"><small>@item.Desc</small></p>
+                                @*<a>Details -></a>*@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="row g-4 mb-4">
+        @foreach (var item in ViewBag.VPRBranchStatus)
+        {
+            <div class="col-sm-6 col-xl-4">
+                <div class="card">
+                    <div class="card-body" style="padding: 1em !important;">
+                        <div class="align-items-start">
+                            <div class="content-left">
+                                <span class="badge bg-label-@item.Color rounded p-2" style="float: inline-end;">
+                                    <i class="ti @item.Icon ti-sm"></i>
+                                </span>
+                                <div class="d-flex align-items-center my-1">
+                                    <h3 class="mb-0 me-2">
+                                        <a href="@item.Url">@item.Value</a>
+                                    </h3>
+                                    @*<span class="text-success">(+29%)</span>*@
+                                </div>
+                                <span>@item.Label</span>
+                                <p class="text-secondary"><small>@item.Desc</small></p>
+                                @*<a>Details -></a>*@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<hr />
+
+<div class="card mb-4">
+    <div class="card-body">
+        @Html.Partial("~/Views/SVT/_FormFilters.cshtml")
+    </div>
+</div>
+
+<div class="card mb-4" id="svlist">
+    <div class="card-header">
+        <div>
+            <h5 class="card-title mb-0">Strategic Vendors</h5>
+            <small class="text-muted">Type</small>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-bordered" id="table-strategic-vendors"></table>
+        <hr />
+        @if (allowedBranchStatus.Any(allow => UserRole.Contains(allow)))
+        {
+            <div class="col-md-6">
+                <table class="table table-bordered" id="table-strategic-vendors-incomplete"></table>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header" id="vprlist">
+        <div>
+            <h5 class="card-title mb-0">Vendor Performance Review</h5>
+            <small class="text-muted">Type</small>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-bordered" id="table-performance-vendors"></table>
+        <hr />
+        <div class="row">
+            @if (allowedBranchStatus.Any(allow => UserRole.Contains(allow)))
+            {
+                <div class="col-md-6">
+                    <table class="table table-bordered" id="table-performance-vendors-incomplete"></table>
+                </div>
+            } else
+            {
+                <div class="col-md-6">
+                    <div id="donut-avg-score"></div>
+                </div>
+            }
+            <div class="col-md-6">
+                <div id="donut-score"></div>
+            </div>
+        </div>
+
+        @if (!allowedBranchStatus.Any(allow => UserRole.Contains(allow)))
+        {
+            <div class="row">
+                <div class="col-md-6">
+                    <div id="donut-avg-score"></div>
+                </div>
+            </div>
+        }
+        </div>
+</div>
+
+
+@*<div class="row">*@
+@*
+    @foreach (var item in ViewBag.Model)
+    {
+        <div class="col-lg-4 col-6">
+            <div class="small-box bg-success">
+                <div class="inner">
+                    <h3>53<sup style="font-size: 20px">%</sup></h3>
+                    <p>@(item.Text)</p>
+                </div>
+                <div class="icon">
+                    <i class="ion ion-stats-bars"></i>
+                </div>
+                <a href="#" class="small-box-footer">More info <i class="fa fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+    }*@
+
+@*@Html.Partial("_DashItemCard", item)
+    <partial name="_DashItemCard" model="item" />*@
+@*<div class="col-lg-4 col-6">
+            @Html.Partial("_MyPartial", new
+    {
+        Property1 = "Value1",
+        Property2 = "Value2"
+    }.ToViewDataDictionary())*@
+@*< !--small box-- >*@
+@*<div class="small-box bg-info">
+            <div class="inner">
+                <h3>150</h3>
+                <p>SVL Complete</p>
+            </div>
+            <div class="icon">
+                <i class="ion ion-android-cloud-done"></i>
+            </div>
+            <a href="#" class="small-box-footer">More info <i class="fa fa-arrow-circle-right"></i></a>
+        </div>
+    </div>*@
+@*<div class="col-lg-4 col-6">
+        <div class="small-box bg-success">
+            <div class="inner">
+                <h3>53<sup style="font-size: 20px">%</sup></h3>
+                <p>SVL On-Progres</p>
+            </div>
+            <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+            </div>
+            <a href="#" class="small-box-footer">More info <i class="fa fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+    <div class="col-lg-4 col-6">
+        <div class="small-box bg-warning ms-xl-2">
+            <div class="inner">
+                <h3>44</h3>
+                <p>SVL-OutStanding</p>
+            </div>
+            <div class="icon">
+                <i class="ion ion-person-add"></i>
+            </div>
+            <a href="#" class="small-box-footer">More info <i class="fa fa-arrow-circle-right"></i></a>
+        </div>
+    </div>*@
+@*</div>*@
+
+
+
+@*<div class="row">
+        <div class="col-md-12">
+            <div class="box box-warning">
+                <div class="box-body">
+                    <h3 class="card-title text-bold">Strategic Vendors</h3>
+                    <div class="table-responsive table-sticky-header">
+                        <table class="table table-bordered" id="table-strategic-vendors"></table>
+                    </div>
+                    <hr />
+                    <div class="table table-sticky-header">
+                        <table class="table table-bordered" id="table-strategic-vendors-incomplete"></table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-warning">
+                <div class="box-body">
+                    <h3 class="card-title text-bold">Performance Vendors</h3>
+                    <div class="table-responsive table-sticky-header">
+                        <table class="table table-bordered" id="table-performance-vendors"></table>
+                    </div>
+                    <hr />
+                    <div class="table-responsive table-sticky-header" style="width:auto">
+                        <table class="table table-bordered" id="table-performance-vendors-incomplete"></table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>*@
+
+@section scripts
+{
+    <script src="~/Scripts.app/svt/Dashboard.js"></script>
+}

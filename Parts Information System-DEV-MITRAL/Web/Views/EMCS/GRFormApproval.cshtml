@@ -1,0 +1,1340 @@
+@model  App.Web.Models.EMCS.GoodReceiveModel
+@{
+    var mode = ViewBag.crudMode;
+    var title = mode == "I" ? "Add" : (mode == "U" ? "Update" : "Delete");
+    ViewBag.IdReq = Model.DataRequest.Id;
+    ViewBag.TypeReq = "rg";
+    ViewBag.IdStep = Model.DataRequest.IdStep;
+    ViewBag.Title = "BAST " + title;
+    ViewBag.Page = "rg";
+    ViewBag.Id = Model.Data.Id.ToString();
+    Layout = "~/Views/EMCS/_Layout.cshtml";
+}
+@Styles.Render("~/Content/EMCS/Wizard/WizardPoint.css")
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+@using (Html.BeginForm("", "", FormMethod.Post, new { id = "FormGR" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="!px-8 !pt-8 !pb-2">
+        <div>
+            @Html.Partial("~/Views/EMCS/Wizard.cshtml")
+        </div>
+        <div>
+            <div class="tab" role="tabpanel" style="box-shadow:none !important;background:none;">
+                <nav class="tabs tabsNav mb-8 text-base bg-white">
+                    <div class="selector"></div>
+                    <button type="button" data-target="#invoice" class="tabsNav--item active" role="tab" data-toggle="tab">
+                        <span class="tabsNav--item-label">Receipt Goods List</span>
+                    </button>
+                    <button type="button" data-target="#history" class="tabsNav--item" role="tab" data-toggle="tab">
+                        <span class="tabsNav--item-label">History</span>
+                    </button>
+                    <button type="button" data-target="#problem" class="tabsNav--item" role="tab" data-toggle="tab">
+                        <span class="tabsNav--item-label">Problem History</span>
+                    </button>
+                    <button type="button" data-target="#preview" class="tabsNav--item" role="tab" data-toggle="tab">
+                        <span class="tabsNav--item-label">Preview</span>
+                    </button>
+                    <button type="button" data-target="#documents" class="tabsNav--item" role="tab" data-toggle="tab">
+                        <span class="tabsNav--item-label">Document</span>
+                    </button>
+                </nav>
+                <div class="tab-content tabs-custom">
+                    <div role="tabpanel" class="tab-pane active" id="invoice">
+                        <div class="card mb-8">
+                            <div class="p-0 text-sm">
+                                <div class="flex gap-x-10 p-6">
+                                    <div class="w-1/2">
+                                        <div class="form-group">
+                                            <label class="w-full md:w-1/3 control-label">BAST Number</label>
+                                            <div class="w-full md:w-2/3">
+                                                @Html.TextBoxFor(m => m.Data.GrNo, new { @class = "form-control", @readonly = "readonly", placeholder = "Goods Receive Number" })
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="w-full md:w-1/3 control-label">Vendor #ID & Name</label>
+                                            <div class="w-full md:w-2/3">
+                                                @Html.TextBoxFor(m => m.Data.Vendor, new { @class = "form-control required", @readonly = "readonly", placeholder = "Vendor Name" })
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="w-full md:w-1/3 control-label">Vendor Address</label>
+                                            <div class="w-full md:w-2/3">
+                                                <textarea class="form-control" id="VendorAddress" readonly="readonly" name="VendorAddress" placeholder="Vendor Address" rows="3" cols="3">@(Model.Data.VendorAddress != "" ? Model.Data.VendorAddress : "") </textarea>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="w-full md:w-1/3 control-label">Vehicle Type</label>
+                                            <div class="w-full md:w-2/3">
+                                                @Html.TextBoxFor(m => m.Data.VehicleType, new { @class = "form-control required", @readonly = "readonly", placeholder = "Vehicle Type" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="w-1/2">
+                                        <div class="form-group">
+                                            <label class="w-full md:w-1/3 control-label">Vehicle Brand</label>
+                                            <div class="w-full md:w-2/3">
+                                                @Html.TextBoxFor(m => m.Data.VehicleMerk, new { @class = "form-control required", @readonly = "readonly", placeholder = "Vehicle Merk" })
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="w-full md:w-1/3 control-label">Pickup Point ( Area )</label>
+                                            <div class="w-full md:w-2/3">
+                                                <input type="text" name="PickupPoint" class="form-control" value="@Model.Data.PlantCode - @Model.Data.PlantName" readonly />
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="w-full md:w-1/3 control-label">Pickup Point PIC</label>
+                                            <div class="w-full md:w-2/3">
+                                                <input type="text" name="PickupPoint" class="form-control" value="@Model.Data.PickupPic - @Model.Data.PickupPicName" readonly />
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="w-full md:w-1/3 control-label">Notes</label>
+                                            <div class="w-full md:w-2/3">
+                                                @Html.TextAreaFor(m => m.Data.Notes, new { @class = "form-control", @rows = "4", @readonly = "readonly", @cols = "4" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-0 mb-0 separator-border">
+                                <div class="table-responsive table-sticky-header">
+                                    @*<table class="table" id="TblGoodReceive"></table>*@
+                                    <table class="table table-bordered" data-maintain-selected="true" data-unique-id="Id" id="tablearmadaview"></table>
+                                </div>
+                            </div>
+                            <div class="mt-0 mb-0 separator-border"></div>
+                            <div class="flex justify-between items-center !p-6">
+                                @Html.HiddenFor(m => m.Data.Id, new { @class = "IdGr", @Id = "IdGr" })
+                                <input type="hidden" id="Status" name="Status" value="Submit" />
+                                <input type="hidden" id="GrId" name="GrId" />
+                                @Html.HiddenFor(m => m.Data.Id)
+                                <div>
+                                    <a href="~/EMCS/Grlist" class="inline-flex items-center gap-x-2 text-gray-500 hover:text-gray-900">
+                                        <i class="fa-solid fa-backward-step"></i><span class="font-medium">Back</span>
+                                    </a>
+                                </div>
+                                <div class="flex gap-x-3">
+                                    <button type="button" class="btn" id="btnRevise">
+                                        <i class="fa-solid fa-pen-to-square"></i><span>Need Revise</span>
+                                    </button>
+                                    <button type="button" class="btn" id="btnReject">
+                                        <i class="fa-solid fa-xmark"></i><span>Reject</span>
+                                    </button>
+                                    <button type="button" class="btn btn-primary" id="BtnApprove">
+                                        <i class="fa-solid fa-paper-plane"></i><span>Approve</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div role="tabpanel" class="tab-pane" id="history">
+                        <div class="card">
+                            <div class="table-responsive table-sticky-header">
+                                <input type="hidden" name="IdGR" id="IdGR" value="@Model.Data.Id" />
+                                <table id="tableGoodReceiveHistory" data-toolbar=".toolbar" class="table table-bordered"></table>
+                            </div>
+                        </div>
+                    </div>
+                    <div role="tabpanel" class="tab-pane" id="problem">
+                        <div class="card">
+                            <div class="table-responsive table-sticky-header">
+                                <table id="tableGoodReceiveProblemHistory" data-toolbar=".toolbar" class="table table-bordered"></table>
+                            </div>
+                        </div>
+                    </div>
+                    <div role="tabpanel" class="tab-pane" id="preview">
+                        <div class="card !p8">
+                            <div class="my-5 mx-auto w-[950px]">
+                                <div class="mb-6 text-right">
+                                    @*<a class="btn btn-info" href="~/EMCS/ReportRG?RGId=@Model.Id"><i class="fa fa-file-pdf-o"></i>Export RG</a>*@
+                                    @Html.ActionLink("Export RG", "DownloadRg", "Download", new { id = Model.Data.Id, reportType = "GR" }, new { @class = "btn btn-primary" })
+                                    @*<strong>@Html.ActionLink("Export RG", "ReportGr", new { GRId = Model.Data.Id, reportType = "GR" }, new { @class = "btn btn-info" })</strong>*@
+                                </div>
+                                <div class="border border-gray-700 p-8 bg-white">
+                                    <table class="table-document">
+                                        <tr>
+                                            <td style="width:3%"></td>
+                                            <td style="width:9%"></td>
+                                            <td style="width:4%"></td>
+                                            <td style="width:10%"></td>
+                                            <td style="width:12%"></td>
+                                            <td style="width:7%"></td>
+                                            <td style="width:8%"></td>
+                                            <td style="width:11%"></td>
+                                            <td style="width:13%"></td>
+                                            <td style="width:1%"></td>
+                                            <td style="width:10%"></td>
+                                            <td style="width:1%"></td>
+                                            <td style="width:11%"></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="13"><img alt="Trakindo Logo" src="~/Images/trakindo_logo.jpg" /></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="3"></td>
+                                            <td colspan="5" class="text_bold">PT. TRAKINDO UTAMA</td>
+                                            <td colspan="5" class="border_left border_top border_right border_bottom text_bold header_title" style="height:30px">RECEIPT OF GOODS</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="3"></td>
+                                            <td colspan="5">Gedung TMT 1, LT. 11 – 17 Suite 1101-1701,  Jl. Cilandak KKO No. 1</td>
+                                            <td class="border_left">Number</td>
+                                            <td class="border_bottom">:</td>
+                                            <td colspan="3" class="border_right text_bold text_docno_big">@Model.Data.GrNo</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="3"></td>
+                                            <td colspan="5">Kel. Cilandak Timur, Kec. Pasar Minggu Jakarta Selatan</td>
+                                            <td class="border_left border_bottom">Date</td>
+                                            <td class="border_bottom">:</td>
+                                            <td colspan="3" class="border_bottom border_right">@Model.Data.CreateDate.ToString("dd MMM yyyy")</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="3"></td>
+                                            <td colspan="10">INDONESIA - 12560</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="3"></td>
+                                            <td colspan="10">Tel. : (62-21) 29976620</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="3"></td>
+                                            <td colspan="10">Fax. : (62-21) 29976612</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="3" class="border_bottom text_bold" style="height:20px"></td>
+                                            <td colspan="10" class=""></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="4" class="border_left border_right border_top border_bottom text_bold">TRANSPORTER DETAILS</td>
+                                            <td colspan="9" class="border_bottom"></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="3" class="border_left border_top border_right border_bottom text_bold">VENDOR</td>
+                                            <td colspan="10" class="border_right"></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border_left text_bold"></td>
+                                            <td colspan="2" class="text_bold">NAME:</td>
+                                            <td></td>
+                                            <td colspan="2" class="text_bold">ID#:</td>
+                                            <td></td>
+                                            <td colspan="2" class="text_bold">ADDRESS:</td>
+                                            <td colspan="4" class="border_right"></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border_left text_bold"></td>
+                                            <td colspan="2">@Model.Data.VendorName</td>
+                                            <td></td>
+                                            <td colspan="2">@Model.Data.VendorCode</td>
+                                            <td></td>
+                                            <td colspan="2">@Model.Data.VendorAddress</td>
+                                            <td colspan="4" class="border_right"></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="3" class="border_left border_top border_right border_bottom text_bold">DRIVER</td>
+                                            <td colspan="10" class="border_right"></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border_left text_bold"></td>
+                                            <td colspan="2" class="text_bold">NAME:</td>
+                                            <td></td>
+                                            <td colspan="2" class="text_bold">ID CARD#:</td>
+                                            <td></td>
+                                            <td colspan="2" class="text_bold">DRIVING LICENSE#:</td>
+                                            <td colspan="4" class="text_bold border_right">DRIVING LICENSE EXPIRY DATE:</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border_left text_bold"></td>
+                                            <td colspan="2">@Model.Armada[0].PicName</td>
+                                            <td></td>
+                                            <td colspan="2">@Model.Armada[0].KtpNumber</td>
+                                            <td></td>
+                                            <td colspan="2">@Model.Armada[0].SimNumber</td>
+                                            <td colspan="3">@(Model.Armada[0].SimExpiryDate.HasValue ? @Model.Armada[0].SimExpiryDate.Value.ToString("dd MMM yyyy") : "")</td>
+                                            <td class="border_right"></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="3" class="border_left border_top border_right border_bottom text_bold">VEHICLE</td>
+                                            <td colspan="10" class="border_right"></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border_left text_bold"></td>
+                                            <td colspan="2" class="text_bold">TYPE:</td>
+                                            <td></td>
+                                            <td colspan="2" class="text_bold">BRAND#:</td>
+                                            <td></td>
+                                            <td colspan="2" class="text_bold">KIR#:</td>
+                                            <td colspan="4" class="text_bold border_right">KIR EXPIRY DATE:</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border_left text_bold"></td>
+                                            <td colspan="2">@Model.Data.VehicleType</td>
+                                            <td></td>
+                                            <td colspan="2">@Model.Data.VehicleMerk</td>
+                                            <td></td>
+                                            <td colspan="2">@Model.Armada[0].KirNumber</td>
+                                            <td colspan="4" class="border_right">@(Model.Armada[0].KirExpire.HasValue ? Model.Armada[0].KirExpire.Value.ToString("dd MMM yyyy") : "")</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border_left text_bold"></td>
+                                            <td colspan="2" class="text_bold">LICENSE PLATE:</td>
+                                            <td></td>
+                                            <td colspan="2" class="text_bold"></td>
+                                            <td></td>
+                                            <td colspan="2" class="text_bold"></td>
+                                            <td></td>
+                                            <td colspan="4" class="text_bold border_right"></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border_left text_bold"></td>
+                                            <td colspan="2">@Model.Armada[0].NopolNumber</td>
+                                            <td></td>
+                                            <td colspan="2"></td>
+                                            <td></td>
+                                            <td colspan="2"></td>
+                                            <td colspan="4" class="border_right"></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="3" class="border_left border_top border_right border_bottom text_bold">COMPLETENESS</td>
+                                            <td colspan="10" class="border_right"></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border_left text_bold"></td>
+                                            <td colspan="2" class="text_bold">APAR:</td>
+                                            <td></td>
+                                            <td colspan="2" class="text_bold">APD:</td>
+                                            <td></td>
+                                            <td colspan="2" class="text_bold">Others:</td>
+                                            <td colspan="4" class="border_right"></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border_left border_bottom text_bold"></td>
+                                            <td colspan="2" class="border_bottom">@((Model.Armada[0].Apar.Value) ? "Yes" : "No")</td>
+                                            <td class="border_bottom"></td>
+                                            <td colspan="2" class="border_bottom">@((Model.Armada[0].Apd.Value) ? "Yes" : "No")</td>
+                                            <td class="border_bottom"></td>
+                                            <td colspan="2" class="border_bottom">@Model.Data.Notes</td>
+                                            <td colspan="4" class="border_right border_bottom"></td>
+                                        </tr>
+                                        <tr style="height:10px">
+                                            <td colspan="6"></td>
+                                            <td colspan="7"></td>
+                                        </tr>
+                                        <tr style="height:10px">
+                                            <td colspan="4"></td>
+                                            <td colspan="9"></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="4" class="border_left border_top border_right border_bottom text_bold">ITEM LIST</td>
+                                            <td colspan="9" class="border_bottom"></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border_left border_bottom text_bold">No</td>
+                                            <td colspan="4" class="border_bottom text_bold" style="text-align: center">NAME OF GOODS</td>
+                                            <td colspan="4" class="border_top border_bottom text_bold" style="text-align: center">EDI NUMBER</td>
+                                            <td colspan="4" class="border_top border_bottom border_right text_bold" style="text-align: center">DO Reference</td>
+                                        </tr>
+                                        @{ var i = 0; }
+                                        @foreach (var item in Model.Armada)
+                                        {
+                                            i++;
+                                            <tr>
+                                                <td class="border_left border_bottom">@i</td>
+                                                <td colspan="4" class="border_bottom" style="text-align: center">@item.PicName</td>
+                                                <td colspan="4" class="border_bottom" style="text-align: center">@item.DoNo</td>
+                                                <td colspan="4" class="border_bottom border_right" style="text-align: center">@item.DaNo.Replace("'", "")</td>
+                                            </tr>
+                                        }
+                                        <tr>
+                                            <td colspan="8"></td>
+                                            <td colspan="3" class="border_left"><b>TOTAL PACKAGES</b></td>
+                                            <td>:</td>
+                                            <td class="border_right" style="text-align: right">@Model.Data.TotalPackages</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="8"></td>
+                                            <td colspan="3" class="border_left"><b>TOTAL NET WEIGHT</b> (KGS)</td>
+                                            <td>:</td>
+                                            <td class="border_right" style="text-align: right">@Model.Data.TotalNetWeight</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="8"></td>
+                                            <td colspan="3" class="border_left"><b>TOTAL GROSS WEIGHT</b> (KGS)</td>
+                                            <td>:</td>
+                                            <td class="border_right" style="text-align: right">@Model.Data.TotalGrossWeight</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="8"></td>
+                                            <td colspan="3" class="border_left border_bottom"><b>TOTAL VOLUME</b> (M3)</td>
+                                            <td class="border_bottom">:</td>
+                                            <td class="border_right border_bottom" style="text-align: right">@Model.Data.TotalVolume</td>
+                                        </tr>
+                                        <tr style="height:10px">
+                                            <td colspan="4"></td>
+                                            <td colspan="9"></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="4" class="border_left border_top border_right border_bottom text_bold">PICKUP POINT</td>
+                                            <td colspan="9" class="border_bottom"></td>
+                                        </tr>
+                                        <tr style="height:10px">
+                                            <td colspan="6" class="border_left"></td>
+                                            <td colspan="7" class="border_top border_right"></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="13" class="border_left border_right">@Model.Data.PlantName</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="4" class="border_left">ESTIMATION TIME OF PICKUP :</td>
+                                            <td colspan="3">@(Model.Armada[0].EstimationTimePickup.HasValue ? Model.Armada[0].EstimationTimePickup.Value.ToString("dd MMM yyyy hh:ss:mm") : "") </td>
+                                            <td colspan="6" class="border_right"></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="4" class="border_left">ACTUAL TIME OF PICKUP :</td>
+                                            <td colspan="3">@(Model.Data.UpdateDate.HasValue ? Model.Data.UpdateDate.Value.ToString("dd MMM yyyy hh:mm:ss") : "") </td>
+                                            <td colspan="6" class="border_right"></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="13" style="height:20px" class="border_left border_bottom border_right"></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="13" style="height:20px"></td>
+                                        </tr>
+                                        <tr><td colspan="13" style="height:20px" class="border_left border_top border_right"></td></tr>
+                                        <tr>
+                                            <td colspan="11" class="border_left"></td>
+                                            <td colspan="2" class="border_right" style="text-align: right">APPROVED BY:</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="10" class="border_left"></td>
+                                            <td colspan="3" class="border_right" style="text-align: right">PT. Trakindo Utama - Warehouse</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="10" class="border_left"></td>
+                                            <td colspan="3" class="border_right" style="text-align: right">@Model.Data.SignedName</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="10" class="border_left"></td>
+                                            <td colspan="3" class="border_right" style="text-align: right">@Model.Data.SignedPosition</td>
+                                        </tr>
+                                        <tr><td colspan="13" style="height:20px" class="border_left border_right"></td></tr>
+                                        <tr><td colspan="13" style="height:20px" class="border_left border_bottom border_right"></td></tr>
+                                        <tr><td colspan="13" style="height:20px"></td></tr>
+                                        <tr>
+                                            <td colspan="13">Signature is not necessary due to this document is an electronic document which printed and generated by computer integrated system. We hereby certify that the information on this invoice is true and correct, and that the contents of this shipment as stated above.</td>
+                                        </tr>
+                                    </table>
+                                    <table class="">
+                                        <tr>
+                                            <td><img src="@ViewBag.QrCodeUrlGR" height="150px" width="150px" /></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div role="tabpanel" class="tab-pane" id="documents">
+                        <div class="card">
+                            <div class="table-responsive table-sticky-header">
+                                <table id="tableGrDocuments1" data-toolbar=".toolbar" class="table table-bordered" data-toggle="table">
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <a href="/EMCS/DownloadGrItem/1" class="downloadFile btn hidden">
+        <i class="fa fa-edit"></i> Download Item
+    </a>
+    @Html.HiddenFor(m => m.Data.CreateBy)
+    @Html.HiddenFor(m => m.Data.CreateDate)
+    @Html.HiddenFor(m => m.Data.UpdateBy)
+    @Html.HiddenFor(m => m.Data.UpdateDate)
+    @Html.HiddenFor(m => m.Data.IsDelete)
+}
+<input type="hidden" name="HideAction" id="HideAction" value="false" />
+<input type="hidden" name="IdGr" id="IdGr" value="0" />
+<input type="hidden" name="IdCipl" id="IdCipl" value="0" />
+<input type="hidden" name="IdArmada" id="IdArmada" value="0" />
+<input type="hidden" name="method" id="Method" value="View" />
+<input type="hidden" name="formType" id="formType" value="GoodsReceive" />
+@Html.Partial("Modal.FormProblem")
+
+<button type="button" class="btn hidden" data-toggle="modal" data-target="#modalPreview">
+    Preview Document
+</button>
+<div class="modal fade" id="modalPreview">
+    <div class="modal-dialog modal-lg" style="width:60%;height:auto;">
+        <div class="modal-content" style="border-radius:0px;">
+            <div class="modal-header">
+                <h5 class="modal-title"><b><i class="fa fa-search"></i>&nbsp; Preview Document</b></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>One fine body&hellip;</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div id='myModalItem' class='modal fade in'>
+    <div class="modal-dialog" style="width: 1526px;height: 220px;">
+        <div class="modal-content" style=" height: auto;">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="form-group" style="margin-bottom:40px !important;">
+                        <div>
+                            <table class="table table-bordered" data-maintain-selected="true" data-unique-id="Id" id="tablearmadaitem"></table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <span id="progress" class="text-center" style="display: none;">
+                    <img src="@Url.Content("~/Content/images/wait.gif")" alt="wait" />
+                    Wait..
+                </span>
+                <button type="button" class="btn" style="width:120px;" data-dismiss="modal"><i class="fa fa-times"></i>&nbsp;Close</button>
+            </div>
+            @*<div class="modal-content"style=" height: 300px; width: 1637pX; MARGIN-LEFT: -391PX;">
+                    <div>
+                        <table class="table table-bordered" data-maintain-selected="true" data-unique-id="Id" id="tablearmadaitem"></table>
+                    </div>
+                </div>*@
+        </div>
+    </div>
+
+</div>
+<div id='myModalUploadPreview' class='modal fade in'>
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title"><i class="fa fa-edit"></i>&nbsp;Preview File Document</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group hidden">
+                    <label class="control-label w-full lg:w-1/3">IdDocument</label>
+                    <div class="input-group w-full lg:w-2/3">
+                        <input type="text" class="form-control" id="IdDocument" name="IdDocument">
+                    </div>
+                </div>
+                <div class="form-group hidden">
+                    <label class="control-label w-full lg:w-1/3">Filename</label>
+                    <div class="input-group w-full lg:w-2/3">
+                        <input type="text" class="form-control" id="Filename" name="Filename">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <iframe title="File Name Cipl File" id="framePreview" name="framePreview" src="" style="width:100%;height:800px;"></iframe>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@Html.Partial("~/Views/EMCS/Modal.PreviewDocument.cshtml")
+@* @Styles.Render("~/Content/EMCS/SweetAlert/sweetalert2.min.css") *@
+@Scripts.Render("~/Content/EMCS/Autocomplete/jquery.easy-autocomplete.js")
+@section Scripts
+{
+    @Scripts.Render("~/Scripts.app/EMCS/FormProblem.cshtml.js")
+    <script>
+        var $hideAction = $("#HideAction").val();
+        var wizardState = @ViewBag.WizardData.Progress;
+        $(document).ready(function () {
+            tablearmada();
+            get_Grdocumentviewlist();
+        });
+        function tablearmada() {
+            $tablearmada = $('#tablearmadaview');
+            var columnArmada = [
+                //{
+                //    field: '',
+                //    title: 'Action',
+                //    halign: 'center',
+                //    align: 'center',
+                //    class: 'text-nowrap',
+                //    sortable: true,
+                //    events: operateEvents,
+                //    formatter: function () {
+                //        //var btnView = "<button type='button' class='btn viewarmada btn-xs btn-default'><i class='fa fa-search'></i></button>";
+                //        //var elm = ["<div>", btnView, "</div>"];
+                //        //return elm.join(" ");
+                //    }
+                //},
+                {
+                    field: 'DoNo',
+                    title: 'Edi No.',
+                    halign: 'center',
+                    align: 'center',
+                    class: 'text-nowrap',
+                    sortable: true,
+                },
+                {
+                    field: 'PicName',
+                    title: 'PIC Name',
+                    halign: 'center',
+                    align: 'center',
+                    class: 'text-nowrap',
+                    sortable: true,
+                },
+                {
+                    field: 'PhoneNumber',
+                    title: 'Contact',
+                    halign: 'center',
+                    align: 'center',
+                    class: 'text-nowrap',
+                    sortable: true,
+                },
+                {
+                    field: 'SimExpiryDate',
+                    title: 'License Expiry Date#',
+                    halign: 'center',
+                    align: 'center',
+                    class: 'text-nowrap',
+                    sortable: true,
+                    formatter: function (data, row, index) {
+                        return moment(data).format("DD MMM YYYY");
+                    }
+                },
+                {
+                    field: 'StnkNumber',
+                    title: 'No STNK',
+                    halign: 'center',
+                    align: 'center',
+                    class: 'text-nowrap',
+                    sortable: true,
+                },
+                {
+                    field: 'Bast',
+                    title: 'Bast',
+                    halign: 'center',
+                    align: 'center',
+                    class: 'text-nowrap',
+                    sortable: true,
+                },
+                {
+                    field: 'KirNumber',
+                    title: 'KIR Number',
+                    halign: 'center',
+                    align: 'center',
+                    class: 'text-nowrap',
+                    sortable: true,
+                },
+                {
+                    field: 'KirExpire',
+                    title: 'KIR Expiry Date',
+                    halign: 'center',
+                    align: 'center',
+                    class: 'text-nowrap',
+                    sortable: true,
+                    formatter: function (data, row, index) {
+                        return moment(data).format("DD MMM YYYY");
+                    }
+                },
+                {
+                    field: 'NopolNumber',
+                    title: 'Police Plate#',
+                    halign: 'center',
+                    align: 'center',
+                    class: 'text-nowrap',
+                    sortable: true,
+                },
+                {
+                    field: 'SimNumber',
+                    title: 'SIM',
+                    halign: 'center',
+                    align: 'center',
+                    class: 'text-nowrap',
+                    sortable: true,
+                },
+                {
+                    field: 'KtpNumber',
+                    title: 'KTP',
+                    halign: 'center',
+                    align: 'center',
+                    class: 'text-nowrap',
+                    sortable: true,
+                },
+                {
+                    field: 'Apar',
+                    title: 'APAR',
+                    halign: 'center',
+                    align: 'center',
+                    class: 'text-nowrap',
+                    sortable: true,
+                    formatter: function (data) {
+                        if (data == false) {
+                            return "No";
+                        }
+                        else {
+                            return "Yes";
+                        }
+                    }
+
+                },
+                {
+                    field: 'EstimationTimePickup',
+                    title: 'ATP',
+                    halign: 'center',
+                    align: 'center',
+                    class: 'text-nowrap',
+                    sortable: true,
+                    formatter: function (data, row, index) {
+                        return moment(data).format("DD MMM YYYY");
+                    }
+                },
+                {
+                    field: 'Apd',
+                    title: 'APD',
+                    halign: 'center',
+                    align: 'center',
+                    class: 'text-nowrap',
+                    sortable: true,
+                    formatter: function (data) {
+                        if (data == false) {
+                            return "No";
+                        }
+                        else {
+                            return "Yes";
+                        }
+                    }
+                },
+                {
+                    field: 'DaNo',
+                    title: 'DO Reference',
+                    halign: 'center',
+                    align: 'center',
+                    class: 'text-nowrap',
+                    sortable: true,
+                },
+                //{
+                //    field: '',
+                //    title: 'Attachment',
+                //    align: 'center',
+                //    valign: 'center',
+                //    halign: "center",
+                //    class: 'text-nowrap',
+                //    sortable: true,
+                //},
+                {
+                    field: 'FileName',
+                    title: 'Attachment',
+                    align: 'center',
+                    valign: 'center',
+                    halign: "center",
+                    sortable: true,
+                    events: operateEventRight,
+                    formatter: function (data, row) {
+                        if (row.FileName !== "" && row.FileName !== null) {
+                            var btnDownload = "<button class='btn btn-xs btn-success downloadarmadadoc' type='button'><i class='fa fa-download'></i></button>";
+                            var btnPreview = "<button class='btn btn-xs btn-primary btn-outline showDocumentarmadadoc' data-toggle='modal' data-target='#myModalUploadPreview' type='button'><i class='fa fa-file-pdf-o'></i></button>";
+                            return [btnDownload, btnPreview].join(' ');
+                        } else {
+                            return "-";
+                        }
+                    },
+                    class: 'text-nowrap'
+
+                }];
+            $tablearmada.bootstrapTable({
+                url: "/EMCS/GetListArmada",
+                columns: columnArmada,
+                pagination: true,
+                pagesize: '10',
+                cache: false,
+                search: false,
+                striped: false,
+                clickToSelect: true,
+                reorderableColumns: true,
+                toolbarAlign: 'left',
+                queryParams: function (params) {
+
+                    return {
+                        IdGr: $('#IdGr').val(),
+                        Id: 0,
+                    };
+                },
+                onClickRow: selectRow,
+                showColumns: false,
+                showRefresh: false,
+                smartDisplay: false,
+                loadingFontSize: "16px",
+                icons: {
+                    paginationSwitchDown: "fa-solid fa-circle-arrow-down",
+                    paginationSwitchUp: "fa-solid fa-circle-arrow-up",
+                    refresh: "fa-solid fa-arrows-rotate",
+                    toggleOff: "fa-solid fa-toggle-off",
+                    toggleOn: "fa-solid fa-toggle-on",
+                    columns: "fa-solid fa-table-columns",
+                    fullscreen: "fa-solid fa-maximize",
+                    detailOpen: "fa-solid fa-plus",
+                    detailClose: "fa-solid fa-minus",
+                },
+                paginationPreText: "<i class=\"fa fa-play fa-rotate-180\"></i>",
+                paginationNextText: "<i class=\"fa fa-play\"></i>",
+                formatNoMatches: function () {
+                    return '<span class="noMatches">Not Data Found</span>';
+                },
+                //success: function (data) {
+                //    /*edinoCount = data.length;*/
+                //}
+            });
+            $($tablearmada).bootstrapTable('refresh')
+        }
+        function ViewItemTable(Id) {
+            if (Id != 0) {
+                $('#Method').val('View');
+                var ciplids = [];
+                $.ajax({
+                    url: '/EMCS/GetListArmada?IdGr=0&Id=' + Id + '',
+                    success: function (getdata) {
+                        if (getdata.length != 0 && getdata.length != null && getdata.length != undefined) {
+                            $.ajax({
+                                url: '/EMCS/GetCiplIdFromDoNo?DoNo=' + getdata[0].DoNo,
+                                success: function (data1) {
+                                    for (var i = 0; i < data1.length; i++) {
+                                        ciplids.push(data1[i].Id);
+                                    }
+                                    $('#IdArmada').val(getdata[0].Id);
+                                    $('#IdCipl').val(ciplids.join(','));
+                                    text = [];
+                                    getid = [];
+                                    $tablearmadaitemview = $('#tablearmadaitem');
+                                    var columnarmadaitemview = [
+                                        [
+                                            {
+                                                field: "CiplNo",
+                                                title: "No.",
+                                                align: "center",
+                                                halign: "center",
+                                                rowspan: 2,
+                                                sortable: true,
+                                                formatter: runningFormatterNoPaging
+                                            },
+                                            {
+                                                field: "Name",
+                                                title: "Name",
+                                                rowspan: 2,
+                                                align: 'center',
+                                                sortable: true
+                                            }, {
+                                                field: "Quantity",
+                                                title: "Quantity",
+                                                rowspan: 2,
+                                                align: 'center',
+                                                sortable: true
+                                            }, {
+                                                field: "UnitUom",
+                                                title: "UOM",
+                                                rowspan: 2,
+                                                align: 'center',
+                                                sortable: true,
+                                                formatter: function (value, row, index) {
+                                                    return row.UnitUom;
+                                                }
+                                            }, {
+                                                field: "PartNumber",
+                                                title: "Part Number",
+                                                rowspan: 2,
+                                                align: 'center',
+                                                sortable: true
+                                            },
+                                            {
+                                                field: "Sn",
+                                                title: "Sn",
+                                                rowspan: 2,
+                                                align: 'center',
+                                                sortable: true
+                                            },
+                                            {
+                                                field: "JCode",
+                                                title: "J-Code",
+                                                rowspan: 2,
+                                                align: 'center',
+                                                sortable: true
+                                            },
+                                            {
+                                                field: "Ccr",
+                                                title: "CCR",
+                                                rowspan: 2,
+                                                align: 'center',
+                                                sortable: true
+                                            },
+                                            {
+                                                field: "CaseNumber",
+                                                title: "Case Number",
+                                                rowspan: 2,
+                                                align: 'center',
+                                                sortable: true
+                                            },
+                                            {
+                                                field: "ASNNumber",
+                                                title: "ASN Number",
+                                                rowspan: 2,
+                                                align: 'center',
+                                                sortable: true
+                                            },
+                                            {
+                                                field: "Category",
+                                                title: "Type",
+                                                rowspan: 2,
+                                                align: 'center',
+                                                sortable: true,
+                                            }, {
+                                                field: "UnitPrice",
+                                                title: "Unit Price",
+                                                rowspan: 2,
+                                                align: 'center',
+                                                sortable: true,
+                                                formatter: function (value, row, index) {
+                                                    return row.UnitPrice;
+                                                }
+                                            }, {
+                                                field: "ExtendedValue",
+                                                title: "Extended Value",
+                                                rowspan: 2,
+                                                align: 'center',
+                                                sortable: true,
+                                                filterControl: true,
+                                                formatter: function (value, row, index) {
+                                                    return row.ExtendedValue;
+                                                }
+                                            }, {
+                                                field: "dimension",
+                                                title: "Dimension (In CM)",
+                                                colspan: 3,
+                                                align: 'center',
+                                                sortable: true,
+                                                filterControl: true
+                                            }, {
+                                                field: "Volume",
+                                                title: "Volume",
+                                                colspan: 1,
+                                                align: 'center',
+                                                sortable: true,
+                                                filterControl: true
+                                            }, {
+                                                field: "NetWeight",
+                                                title: "Net Weight",
+                                                colspan: 1,
+                                                align: 'right',
+                                                sortable: true,
+                                                filterControl: true
+                                            }, {
+                                                field: "GrossWeight",
+                                                title: "Gross Weight",
+                                                colspan: 1,
+                                                align: 'right',
+                                                sortable: true,
+                                                filterControl: true
+                                            }],
+                                        [{
+                                            field: "Length",
+                                            title: "Length",
+                                            sortable: true,
+                                            align: 'center',
+                                            filterControl: true,
+                                            formatter: function (value, row, index) {
+                                                return row.Length;
+                                            }
+                                        }, {
+                                            field: "Width",
+                                            title: "Width",
+                                            sortable: true,
+                                            align: 'center',
+                                            filterControl: true,
+                                            formatter: function (value, row, index) {
+                                                return row.Width;
+                                            }
+                                        }, {
+                                            field: "Height",
+                                            title: "Height",
+                                            sortable: true,
+                                            align: 'center',
+                                            filterControl: true,
+                                            formatter: function (value, row, index) {
+                                                return row.Height;
+                                            }
+                                        }, {
+                                            field: "m3",
+                                            title: "(m3)",
+                                            sortable: true,
+                                            align: 'center',
+                                            filterControl: true,
+                                            formatter: function (value, row, index) {
+                                                return row.Volume;
+                                            }
+                                        }, {
+                                            field: "NetWeight",
+                                            title: "in KGa",
+                                            sortable: true,
+                                            align: 'right',
+                                            filterControl: true,
+                                            formatter: function (value, row, index) {
+                                                return row.NetWeight;
+                                            }
+                                        }, {
+                                            field: "GrossWeight",
+                                            title: "in KGa",
+                                            sortable: true,
+                                            align: 'right',
+                                            filterControl: true,
+                                            formatter: function (value, row, index) {
+                                                return row.GrossWeight;
+                                            }
+                                        }
+                                        ]
+                                    ];
+                                    if ($('#Method').val() == "View") {
+                                        $tablearmadaitemview.bootstrapTable('hideColumn', 'State')
+                                    }
+                                    $tablearmadaitemview.bootstrapTable({
+                                        url: "/EMCS/CiplItemAvailableInArmada",
+                                        columns: columnarmadaitemview,
+                                        pagination: false,
+                                        //pagesize: '10',
+                                        cache: false,
+                                        search: false,
+                                        striped: false,
+                                        clickToSelect: true,
+                                        reorderableColumns: true,
+                                        toolbar: '.toolbararmadaitem',
+                                        toolbarAlign: 'left',
+                                        queryParams: function (params) {
+
+                                            return {
+                                                Method: $('#Method').val(),
+                                                IdCipl: $('#IdCipl').val(),
+                                                IdGr: getdata[0].IdGr,
+                                                IdShippingFleet: $('#IdArmada').val(),
+                                            };
+                                        },
+                                        onClickRow: selectRow,
+                                        showColumns: false,
+                                        showRefresh: false,
+                                        smartDisplay: false,
+                                        loadingFontSize: "16px",
+                                        icons: {
+                                            paginationSwitchDown: "fa-solid fa-circle-arrow-down",
+                                            paginationSwitchUp: "fa-solid fa-circle-arrow-up",
+                                            refresh: "fa-solid fa-arrows-rotate",
+                                            toggleOff: "fa-solid fa-toggle-off",
+                                            toggleOn: "fa-solid fa-toggle-on",
+                                            columns: "fa-solid fa-table-columns",
+                                            fullscreen: "fa-solid fa-maximize",
+                                            detailOpen: "fa-solid fa-plus",
+                                            detailClose: "fa-solid fa-minus",
+                                        },
+                                        paginationPreText: "<i class=\"fa fa-play fa-rotate-180\"></i>",
+                                        paginationNextText: "<i class=\"fa fa-play\"></i>",
+                                        formatNoMatches: function () {
+                                            return '<span class="noMatches">Not Data Found</span>';
+                                        },
+                                        success: function (data) {
+
+                                            //if ($('#Mehthod').val() == "View") {
+                                            //    $tablearmadaitemview.column(0).visible(false);
+                                            //}
+                                        }
+                                    });
+                                    $($tablearmadaitemview).bootstrapTable('refresh');
+                                    $('#myModalItem').modal('show')
+                                }
+                            })
+                        }
+                    }
+                })
+            }
+        }
+    </script>
+    <script src="~/Scripts.app/EMCS/function.cshtml.js"></script>
+    @Scripts.Render("~/Scripts.app/EMCS/Wizard/ProgressWizard.js")
+    @* @Scripts.Render("~/Content/EMCS/SweetAlert/sweetalert2.min.js") *@
+    @Scripts.Render("~/Scripts.app/EMCS/GoodsReceivePreviewForm.cshtml.js")
+    @Scripts.Render("~/Scripts.app/EMCS/transaction/GoodReceiveHistory.cshtml.js")
+    <script>
+        function ReviseProblem(Status, IdRequest, Notes, statusName) {
+            IdRequest = $('#IdGr').val();
+            var dataForm = {
+                data: {
+                    Status: Status,
+                    Id: IdRequest
+                }
+            }
+            $.ajax({
+                url: myApp.fullPath + "EMCS/GRApprove",
+                type: "Post",
+                async: false,
+                data: dataForm,
+                success: function (resp) {
+                    // console.log(resp);
+                    if (resp.Status === 0) {
+                        switch (Status) {
+                            case  'Approve' :
+                                swalfire.success({ 
+                                    title: "SUCCESS !", body: 'Data Has Been Confirmed'
+                                }).then((result) => {
+                                    window.location.href = "/EMCS/MyTask";
+                                });
+                                break;
+                            case 'Reject' :
+                                swalfire.success2({ 
+                                    title: "SUCCESS !", body: 'Data Has Been Rejected'
+                                }).then((result) => {
+                                    window.location.href = "/EMCS/MyTask";
+                                });
+                                break;
+                            default : 
+                                swalfire.success({ 
+                                    title: "SUCCESS !", body: 'Data Has Been Saved'
+                                }).then((result) => {
+                                    window.location.href = "/EMCS/MyTask";
+                                });
+                        }
+                    } else {
+                        swalfire.error({ title: "ERROR !", body: 'Data Error. Please Try Again !' });
+                    }
+                },
+                error: function (resp) {
+                    swalfire.error({ title: "ERROR !", body: 'Data Error. Please Try Again !' });
+                }
+            })
+        }
+        function submitProblem(statusName) {
+
+            var status = false;
+            var data = $("#myModalProblemContent form").serializeArray();
+            data.push({ name: "Status", value: statusName });
+            console.log(data);
+            $.ajax({
+                url: myApp.fullPath + "EMCS/SaveProblemHistory",
+                type: "Post",
+                async: false,
+                data: data,
+                success: function (resp) {
+
+                    var result = resp.result;
+                    status = true;
+                    ReviseProblem(result.Status, result.IdRequest, result.Comment, statusName);
+                },
+                error: function (resp) {
+                    swalfire.error({ title: "ERROR !", body: 'Data Error. Please Try Again !' });
+                }
+            })
+            return status;
+        }
+        $("#YesRejectBtn").on("click", function () {
+            var status = $("#myModalProblemContent form").valid();
+            var StatusName = "Reject";
+            if (status) {
+                submitProblem(StatusName);
+            }
+        })
+        $("#YesReviseBtn").on("click", function () {
+            var status = $("#myModalProblemContent form").valid();
+            var StatusName = "Revise";
+            if (status) {
+                submitProblem(StatusName);
+            }
+        })
+        $tableDocuments1 = $('#tableGrDocuments1');
+        var columnDocument1 = [
+            {
+                field: '',
+                title: 'Action',
+                halign: 'center',
+                align: 'center',
+                class: 'text-nowrap',
+                sortable: true,
+                formatter: function (data, row, index) {
+                    return "-";
+                },
+
+            },
+            {
+                field: 'Id',
+                title: 'No',
+                halign: 'center',
+                align: 'center',
+                class: 'text-nowrap',
+                sortable: true,
+                visible: false
+            },
+            {
+                field: 'IdGr',
+                title: 'RG BAST Id',
+                halign: 'center',
+                align: 'center',
+                class: 'text-nowrap',
+                sortable: true,
+                visible: false
+            },
+            {
+                field: 'DocumentDate',
+                title: 'Date',
+                halign: 'center',
+                align: 'left',
+                class: 'text-nowrap',
+                sortable: true,
+                formatter: function (data, row, index) {
+                    return moment(data).format("DD MMM YYYY");
+                }
+            },
+            {
+                field: 'DocumentName',
+                title: 'Document Name',
+                halign: 'center',
+                align: 'left',
+                class: 'text-nowrap',
+                sortable: true
+            },
+            {
+                field: 'Filename',
+                title: 'Attachment',
+                align: 'center',
+                valign: 'center',
+                halign: "center",
+                class: 'text-nowrap',
+                sortable: true,
+                events: operateEventRight,
+                formatter: function (data, row) {
+                    if (row.FileName !== "" && row.FileName !== null) {
+                        var btnDownload = "<button class='btn btn-xs btn-success download' type='button'><i class='fa fa-download'></i></button>";
+                        var btnPreview = "<button class='btn btn-xs btn-primary btn-outline showDocument' type='button' data-toggle='modal' data-target='#myModalUploadPreview'><i class='fa fa-file-pdf-o'></i></button>";
+                        return [btnDownload, btnPreview].join(' ');
+                    }
+                    else {
+                        return "-";
+                    }
+                },
+                class: 'text-nowrap'
+            }];
+        $tableDocuments1.bootstrapTable({
+            /*            url: '/EMCS/GetGRDocumentList?IdGr=' + $('#IdGr').val(),*/
+            columns: columnDocument1,
+            cache: false,
+            search: false,
+            striped: false,
+            clickToSelect: true,
+            reorderableColumns: true,
+            toolbar: '.toolbarDocument',
+            toolbarAlign: 'left',
+            onClickRow: selectRow,
+            showColumns: true,
+            showRefresh: false,
+            smartDisplay: false,
+            pagination: true,
+            sidePagination: 'client',
+            pageSize: '5',
+            loadingFontSize: "16px",
+            icons: {
+                paginationSwitchDown: "fa-solid fa-circle-arrow-down",
+                paginationSwitchUp: "fa-solid fa-circle-arrow-up",
+                refresh: "fa-solid fa-arrows-rotate",
+                toggleOff: "fa-solid fa-toggle-off",
+                toggleOn: "fa-solid fa-toggle-on",
+                columns: "fa-solid fa-table-columns",
+                fullscreen: "fa-solid fa-maximize",
+                detailOpen: "fa-solid fa-plus",
+                detailClose: "fa-solid fa-minus",
+            },
+            paginationPreText: "<i class=\"fa fa-play fa-rotate-180\"></i>",
+            paginationNextText: "<i class=\"fa fa-play\"></i>",
+            formatNoMatches: function () {
+                return '<span class="noMatches">No data found</span>';
+            },
+            //responseHandler: function () {
+            //    return data;
+            //}
+        });
+        function get_Grdocumentviewlist() {
+            $.ajax({
+                url: '/EMCS/GetGRDocumentList',
+                data: {
+                    IdGr: $('#IdGr').val(),
+
+                },
+                cache: false,
+                async: false,
+                success: function (data, response) {
+                    var convert = GRDocumentConvert(data);
+                    convert.Id = 0;
+                    if (convert.length > 0) {
+                        $tableDocuments1.bootstrapTable('removeAll');
+                        $tableDocuments1.bootstrapTable('load', convert);
+                        $tableDocuments1.bootstrapTable('remove', convert.Id);
+                    } else {
+                        $tableDocuments1.bootstrapTable('removeAll');
+                    }
+                    convert.Id = 0;
+                },
+                error: function (e) {
+                    swalfire.error({ title: "ERROR !", body: 'Something went wrong! Fail Get Data' });
+                }
+            })
+
+        }
+        function GRDocumentConvert(data) {
+            var array = new Array();
+            $.each(data, function (index, element) {
+                var arraydata = {
+                    Id: element.Id,
+                    IdGr: element.IdGr,
+                    DocumentDate: moment(element.DocumentDate).format("DD MMM YYYY"),
+                    DocumentName: element.DocumentName,
+                    Filename: element.Filename
+                }
+                array.push(arraydata);
+            })
+            return array;
+        }
+    </script>
+    <script>
+        $(function () {
+            setTimeout(function () {
+                var tabs = $('.tabsNav');
+                var activeItem = tabs.find('.active');
+                var activeWidth = activeItem[0].offsetWidth;
+                $(".selector").css({
+                    "left": activeItem.position.left + "px",
+                    "width": activeWidth + "px"
+                });
+            }, 2000);
+            $(".tabsNav").on("click", "button", function (e) {
+                e.preventDefault();
+                $('.tabsNav button').removeClass("active");
+                $(this).addClass('active');
+                var href = $(this).attr('data-target').slice(1);
+                $('.tab-content .tab-pane').removeClass("active");
+                $('.tab-content #' + href).addClass("active");
+                var __this = this;
+                setTimeout( () => {
+                    var activeWidth = __this.offsetWidth;
+                    var itemPos = $(__this).position();
+                    $(".selector").css({
+                        "left": itemPos.left + "px",
+                        "width": activeWidth + "px"
+                    });
+                }, 100);
+            });
+        });
+    </script>
+}

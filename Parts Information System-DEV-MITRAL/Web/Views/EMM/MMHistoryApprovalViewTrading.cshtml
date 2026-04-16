@@ -1,0 +1,483 @@
+<link type="text/css" rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css" />
+<script src="~/Scripts/loadingoverlay.min.js" type="text/javascript"></script>
+<script src="~/Content/EMM/Script/ViewRequest.js" type="text/javascript"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+
+
+<style>
+    /* Style for the modal container */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: scroll;
+        background-color: rgba(0,0,0,0.5); /* Dim the background */
+    }
+    /* input[type=text] {
+        border-bottom: 2px solid black;
+        box-sizing: border-box;
+        border: none;
+        width: 100%;
+        padding: 12px 20px;
+        margin: 8px 0;
+    }*/
+    /* Style for the modal content */
+    .modal-content {
+        background-color: #fff;
+        padding: 20px;
+        width: 30%;
+        margin: 100px auto;
+    }
+
+    /* Close button style */
+    .close {
+        float: right;
+        cursor: pointer;
+    }
+
+    .dp {
+        display: flex;
+        flex-direction: row;
+    }
+
+    ul li {
+        list-style: none;
+    }
+
+    li {
+        padding: 0px;
+    }
+
+    .customcol {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+    }
+
+    .custom-left {
+        width: 50%;
+        margin-right: 15px;
+    }
+
+    .custom-leftx {
+        width: 30%;
+    }
+
+    .custom-lefts {
+        width: 30%;
+        margin-right: 15px;
+        padding: 10px;
+    }
+
+    .custom-right {
+        width: 50%;
+    }
+
+    .Custom-Container {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .Table-Content {
+        padding: 10px;
+        margin: 10px auto;
+        width: 100%;
+    }
+
+    .Approval-Section {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+    }
+
+    .View-Head-Left {
+        display: flex;
+        flex-direction: column;
+    }
+
+    button {
+        padding: 10px;
+    }
+
+    .button-approve {
+        display: flex;
+        flex-direction: row;
+        width: 200px;
+        padding: 15px;
+        margin-left: 0em;
+    }
+
+    input[type=text]:read-only {
+        /* border-bottom: 2px solid black;*/
+        box-sizing: border-box;
+        border: 1px solid;
+        background: white;
+        width: 100%;
+        padding: 12px 20px;
+        margin: 8px 0;
+    }
+
+    #dpMaterialCategory, #dpDisposisi, #dpSourcing {
+        border: none;
+    }
+
+    .tab-container {
+        width: 100%;
+        margin: 50px auto;
+    }
+
+    .Panel-Tab {
+        display: flex;
+        flex-direction: row;
+        width: 50%;
+    }
+
+    .tab {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: black;
+        color: #fff;
+        cursor: pointer;
+        border-top-left-radius: 5px;
+        border-top-right-radius: 5px;
+    }
+
+    .tab-content {
+        display: block;
+        padding: 1px;
+        border: 1px solid black;
+        border-radius: 5px;
+        margin-top: -1px;
+    }
+
+    .tab:hover {
+        background-color: darkorange;
+    }
+
+    .tab.active {
+        display: block;
+        background-color: darkorange;
+    }
+</style>
+
+
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="box box-warning">
+            <form role="form">
+                <div class="box-body collapse in" aria-expanded="true" style="">
+                    <div class="row">
+                        <strong style="margin-left: 15px; font-size: 15px;">@ViewData["Title"] <label id="lbRole"></label></strong>
+                        <div class="form-group">
+                            <button id="btnBack" type="button" class="btn btn-warning">Back To My Approval</button>
+                            <button id="btnBackRequest" type="button" class="btn btn-warning">Back To My Completed Request</button>
+
+                        </div>
+                        <div class="tab-container">
+                            <div class="Panel-Tab">
+                                <div class="tab" onclick="openTab('tab1')">Approval Data</div>
+                                <div class="tab" onclick="openTab('tab2')">Workflow Log</div>
+                            </div>
+
+
+                            <div class="Custom-Container">
+                                <div id="tab1" class="tab-content active">
+
+                                    <div class="form-group customcol">
+                                        <div class="custom-lefts">
+                                            <ul>
+                                                <li><label>Request Number</label></li>
+                                                <li><input type="text" style="width:300px;background:rgb(130, 127, 127, 0.63); color:white;" id="txtReqNumber" readonly placeholder="Request Number" class="form-control" /></li>
+                                                <li><label>Request Type Approval</label></li>
+                                                <li><input type="text" style="width:300px;background:rgb(130, 127, 127, 0.63); color:white;" id="txtReqType" readonly placeholder="Request Type Approval" class="form-control" /></li>
+                                                <li><label>Request Date</label></li>
+                                                <li><input type="text" style="width:300px;background:rgb(130, 127, 127, 0.63); color:white;" id="txtReqDated" readonly placeholder="Request Date" class="form-control" /> </li>
+                                                <li><label>Requestor Name</label></li>
+                                                <li><input type="text" style="width:300px;background:rgb(130, 127, 127, 0.63); color:white;" id="txtReqName" placeholder="Request Name" class="form-control" readonly /></li>
+                                                <li><label>Requestor Email</label></li>
+                                                <li><input type="text" style="width:300px;background:rgb(130, 127, 127, 0.63); color:white;" id="txtReqEmail" placeholder="Request Email" class="form-control" readonly /></li>
+                                                <li><label>Material Group</label></li>
+                                                <li><input type="text" style="width:300px;background:rgb(130, 127, 127, 0.63); color:white;" id="txtMaterialGroup" placeholder="Material Group" class="form-control" readonly /></li>
+                                                <li><label>Material Description Group</label></li>
+                                                <li><input type="text" style="width:300px;background:rgb(130, 127, 127, 0.63); color:white;" id="txtMatDescGroup" placeholder="Material Description Group" class="form-control" readonly /></li>
+
+                                                <li>
+
+                                                    <div id="btnControl" class="button-approve">
+
+
+                                                    </div>
+                                                </li>
+
+
+                                            </ul>
+                                        </div>
+                                        <div class="custom-left">
+                                            <table class="table table-striped-columns">
+                                                <div class="custom-right">
+                                                    <table class="table table-striped-columns">
+                                                        <tr>
+                                                            <td>SAP MM Number</td>
+                                                            <td><label id="lbSAPMMNumber"></label></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Request Number</td>
+                                                            <td><label id="lbReqNumber"></label></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Valuation Class</td>
+                                                            <td><label id="lbValuation"></label></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Purpose</td>
+                                                            <td><label id="lbPurpose"></label></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Material Description</td>
+                                                            <td><label id="lbMaterialDescription"></label></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Material Category</td>
+                                                            <td><label id="lbMaterialCategory"></label></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Plant Code</td>
+                                                            <td><label id="lbPlant"></label></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Purchasing Group</td>
+                                                            <td><label id="lbPurchasing"></label></td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td>UOM</td>
+                                                            <td><label id="lbUOM"></label></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Material Group</td>
+                                                            <td><label id="lbMaterialGroup"></label></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Material Type</td>
+                                                            <td><label id="lbMatType"></label></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Item Category Group</td>
+                                                            <td><label id="lbItemCatGroup"></label></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Acct Assmt Grp Mat</td>
+                                                            <td>
+                                                                <a id="lbAcct"></a>
+                                                            </td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td>
+                                                                Prod Hierarchy
+                                                            </td>
+                                                            <td>
+                                                                <label id="lbProdh"></label>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                Profit Centre
+                                                            </td>
+                                                            <td>
+                                                                <label id="lbProfitCentre"></label>
+                                                            </td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td>
+                                                                Serial No Profile
+                                                            </td>
+                                                            <td>
+                                                                <label id="lbSerialNo"></label>
+                                                            </td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td>
+                                                                Manufacturer Part Number
+                                                            </td>
+                                                            <td>
+                                                                <label id="lbManufPartNumber"></label>
+                                                            </td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td>
+                                                                External Manufacturer
+                                                            </td>
+                                                            <td>
+                                                                <label id="lbExtManuf"></label>
+                                                            </td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td>
+                                                                Sales Org
+                                                            </td>
+                                                            <td>
+                                                                <label id="lbSalesOrg"></label>
+                                                            </td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td>
+                                                                Tax Data
+                                                            </td>
+                                                            <td>
+                                                                <label id="lbTax"></label>
+                                                            </td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td>
+                                                                Trans Group
+                                                            </td>
+                                                            <td>
+                                                                <label id="lbTransGrp"></label>
+                                                            </td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td>
+                                                                Loading Group
+                                                            </td>
+                                                            <td>
+                                                                <label id="lbLoadingGrp"></label>
+                                                            </td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td>
+                                                                Distribution Channel
+                                                            </td>
+                                                            <td>
+                                                                <label id="lbDistr"></label>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Attachment</td>
+                                                            <td>
+                                                                <a class="btn btn-link" id="btnDoc"></a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                Availability Check
+                                                            </td>
+                                                            <td>
+                                                                <label id="lbAvail"></label>
+                                                            </td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td>
+                                                                MRP Type
+                                                            </td>
+                                                            <td>
+                                                                <label id="lbMRP"></label>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                Warehouse Number
+                                                            </td>
+                                                            <td>
+                                                                <label id="lbWarehouseNumber"></label>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+
+
+
+
+                                                </div>
+
+                                            </table>
+
+                                        </div>
+                                        <div class="custom-leftx">
+                                            <ul>
+                                            </ul>
+
+                                            <div class="View-Head-Left">
+
+
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div id="tab2" class="tab-content">
+
+
+                                    <table id="tbWorkflowLog" class="table table-bordered table-hover table-striped">
+                                        <th>RequestNumber</th>
+                                        <th>StatusWorkflow</th>
+                                        <th>Reason</th>
+                                        <th>ModifiedDated</th>
+                                        <th>PIC</th>
+                                        <tbody>
+                                        </tbody>
+                                    </table>
+
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        function getParameterByName(name, url) {
+            if (!url) url = window.location.href;
+            name = name.replace(/[\[\]]/g, "\\$&");
+            var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+                results = regex.exec(url);
+            if (!results) return null;
+            if (!results[2]) return '';
+            return decodeURIComponent(results[2].replace(/\+/g, " "));
+        }
+        GetHistoryMMDetailViewApproverTrading(getParameterByName('RequestNumber'), getParameterByName('RequestDated'));
+        ViewWorkflowLog(getParameterByName('RequestNumber'));
+        document.getElementById("tab2").style.display = "none";
+
+        $("#btnBack").click(function () {
+
+            open("/EMM/MMApprovalRequestView", "_self");
+
+
+        });
+        $("#btnBackRequest").click(function () {
+
+            open("/EMM/MMCompletedList", "_self");
+
+
+        });
+
+
+        //document.addEventListener("DOMContentLoaded", function () {
+        //    openTab('tab1');
+        //});
+    });
+</script>

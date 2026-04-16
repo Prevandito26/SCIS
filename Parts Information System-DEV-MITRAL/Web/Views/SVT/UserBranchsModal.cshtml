@@ -1,0 +1,149 @@
+@model App.Data.Domain.User
+
+@{
+    var mode = ViewBag.crudMode;
+    var title = mode == "I" ? "Add" : (mode == "U" ? "Update" : "Delete");
+}
+
+<div class="modal-header">
+    <h4 class="modal-title" id="myModalLabel">@title @ViewBag.Title</h4>
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="modal-body row g-3" id="myModalBody">
+
+        @*<div>
+                @Html.LabelFor(model => model.LanId, new { @class = "control-label" })
+                @Html.DropDownList("LanId", null, new { @class = "select2 form-select form-select-lg", placeholder = "Lan Id", id = "autoCompleteLanId" })
+                <div class="form-text" style="color:red;">@Html.ValidationMessageFor(m => m.LanId)</div>
+            </div>*@
+        <div>
+            @Html.LabelFor(model => model.LanId, new { @class = "control-label" })
+            @Html.TextBoxFor(m => m.LanId, new { @class = "form-control required bg-light", placeholder = "LanId", @readonly = "readonly" })
+            <div class="form-text" style="color:red;">@Html.ValidationMessageFor(m => m.LanId)</div>
+        </div>
+        @if(mode == "I") { 
+            <div>
+                @Html.LabelFor(model => model.Name, new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.Name, new { @readonly = "readonly", id = "Name", hidden = true, required = true })
+                @Html.DropDownList("Name", null, new { @class = "select2 form-select form-select-lg", placeholder = "Name", id = "autoCompleteName", required = true })
+                <div class="form-text" style="color:red;">@Html.ValidationMessageFor(m => m.Name)</div>
+            </div>
+        } else { 
+            <div>
+                @Html.LabelFor(model => model.Name, new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.Name, new { @class = "form-control required bg-light", placeholder = "Name", @readonly = "readonly" })
+                <div class="form-text" style="color:red;">@Html.ValidationMessageFor(m => m.Name)</div>
+            </div>
+        }
+        <div>
+            @Html.LabelFor(model => model.Email, new { @class = "control-label" })
+            @Html.TextBoxFor(m => m.Email, new { @class = "form-control required", placeholder = "Email", required = true})
+            <div class="form-text" style="color:red;">@Html.ValidationMessageFor(m => m.Email)</div>
+        </div>
+        <div>
+            @Html.LabelFor(model => model.Branchs, new { @class = "control-label" })
+            @Html.ListBox("Branchs", ViewBag.Branchs as List<SelectListItem>, new { @class = "form-select", data_placeholder = "Choose Branch...", id = "branchSelect", required = true })
+            <div class="form-text" style="color:red;">@Html.ValidationMessageFor(m => m.Branchs)</div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="reset"
+                class="btn btn-label-secondary btn-reset"
+                data-bs-dismiss="modal"
+                aria-label="Close">
+            Cancel
+        </button>
+
+        @if (mode == "I")
+        {
+            <button type="submit" class="btn btn-success me-3 waves-effect waves-light gap-2"><i class="fa fa-save"></i> Save</button>
+        }
+        else if (mode == "U")
+        {
+            <button type="submit" class="btn btn-success me-3 waves-effect waves-light gap-2"><i class="fa fa-save"></i> Update</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-danger me-3 waves-effect waves-light gap-2"><i class="fa fa-save"></i> Delete</button>
+        }
+
+    </div>
+
+    @Html.HiddenFor(a => a.Id)
+}
+
+
+<script>
+    $(document).ready(function () {
+        //$('#autoCompleteLanId').select2({
+        //    dropdownParent: $('#myModalBody'),
+        //    placeholder: '-Select Lan Id-',
+        //    minimumInputLength: 3,
+        //    ajax: {
+        //        url: "/SVT/UserBranchsGetEmployeeByLanId",
+        //        dataType: 'json',
+        //        data: function (params) {
+        //            return {
+        //                LanId: params.term
+        //            };
+        //        },
+        //        delay: 250,
+        //        processResults: function (data) {
+        //            return {
+        //                results: data
+        //            };
+        //        },
+        //        cache: true
+        //    }
+        //});
+
+        $('#autoCompleteName').select2({
+            dropdownParent: $('#myModalBody'),
+            placeholder: '-Select Employee-',
+            minimumInputLength: 3,
+            ajax: {
+                url: "/SVT/UserBranchsGetEmployeeByName",
+                dataType: 'json',
+                data: function (params) {
+                    return {
+                        Name: params.term
+                    };
+                },
+                delay: 250,
+                processResults: function (data) {
+                    return {
+                        results: data
+                    };
+                },
+                cache: true
+            }
+        });
+
+        //$('#autoCompleteLanId').on('select2:select', function (e) {
+        //    var data = e.params.data;
+        //    $('#Name').attr('value', data.name)
+        //    $('#Email').attr('value', data.email)
+        //});
+
+        $('#autoCompleteName').on('select2:select', function (e) {
+            var data = e.params.data;
+            //$('#LanId').val(data);
+            $('#LanId').attr('value', data.id)
+            $('#Name').attr('value', data.name)
+            $('#Email').attr('value', data.email)
+        });
+
+        $('#branchSelect').select2({
+            multiple: true,
+            dropdownParent: $('#myModalBody'),
+            placeholder: '-Select Branch/Site-',
+            minimumInputLength: 1,
+        });
+
+    });
+</script>

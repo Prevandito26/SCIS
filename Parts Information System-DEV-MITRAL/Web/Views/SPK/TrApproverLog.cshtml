@@ -1,0 +1,132 @@
+@model IEnumerable<App.Web.Controllers.SPK.LogController.LogFileViewModel>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var hasData = Model != null && Model.Any();
+}
+
+<h2>Log Files</h2>
+
+@using (Html.BeginForm("Download", "SPK/Log", FormMethod.Post, new { area = "", @class = "form-horizontal", id = "log-download-form" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-condensed">
+            <thead>
+                <tr>
+                    <th style="width:40px; text-align:center;">
+                        <input type="checkbox" id="chkAll" />
+                    </th>
+                    <th>File Name</th>
+                    <th style="width:120px; text-align:right;">Size (KB)</th>
+                    <th style="width:180px;">Last Modified</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!hasData)
+                {
+                    <tr>
+                        <td colspan="4">Tidak ada file log.</td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td style="text-align:center;">
+                                <input type="checkbox" name="selectedFiles" value="@item.FileName" class="chk-item" />
+                            </td>
+                            <td>@item.FileName</td>
+                            <td style="text-align:right;">@Math.Round(item.Size / 1024M, 2)</td>
+                            <td>@item.LastWriteTime.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Download Selected</button>
+}
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var chkAll = document.getElementById("chkAll");
+        if (chkAll) {
+            chkAll.addEventListener("change", function () {
+                var items = document.querySelectorAll(".chk-item");
+                for (var i = 0; i < items.length; i++) {
+                    items[i].checked = chkAll.checked;
+                }
+            });
+        }
+
+        var form = document.getElementById("log-download-form");
+        if (!form) return;
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            var checked = document.querySelectorAll(".chk-item:checked");
+            if (!checked || checked.length === 0) {
+                alert("Pilih minimal satu file.");
+                return;
+            }
+
+            var tokenInput = document.querySelector("input[name='__RequestVerificationToken']");
+            if (!tokenInput) {
+                alert("Token tidak ditemukan.");
+                return;
+            }
+
+            var formData = new FormData();
+            formData.append("__RequestVerificationToken", tokenInput.value);
+
+            for (var i = 0; i < checked.length; i++) {
+                formData.append("selectedFiles", checked[i].value);
+            }
+
+            var xhr = new XMLHttpRequest();
+            xhr.open("POST", form.action, true);
+            xhr.responseType = "blob";
+
+            xhr.onload = function () {
+                if (xhr.status !== 200) {
+                    alert("Download gagal. Status: " + xhr.status);
+                    return;
+                }
+
+                var disposition = xhr.getResponseHeader("Content-Disposition") || "";
+                var fileName = "download";
+                var match = /filename\*=UTF-8''([^;]+)|filename="?([^\";]+)"?/i.exec(disposition);
+                if (match) {
+                    if (match[1]) {
+                        fileName = decodeURIComponent(match[1]);
+                    } else if (match[2]) {
+                        fileName = match[2];
+                    }
+                }
+
+                var blob = xhr.response;
+                var url = window.URL || window.webkitURL;
+                var downloadUrl = url.createObjectURL(blob);
+
+                var a = document.createElement("a");
+                a.href = downloadUrl;
+                a.download = fileName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                url.revokeObjectURL(downloadUrl);
+            };
+
+            xhr.onerror = function () {
+                alert("Terjadi kesalahan saat mengirim permintaan.");
+            };
+
+            xhr.send(formData);
+        });
+    });
+</script>

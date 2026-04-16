@@ -1,0 +1,98 @@
+<div id="myModal" class="modal">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header ">
+                <h5 class="modal-title text-lg font-semibold ">Projection Delivery/ Incoming BOP</h5>
+                <button type="button" class="close text-gray-600" data-dismiss="modal">&times;</button>
+            </div>
+            <div id="modal-content-form">
+                <form id="modalForm">
+                    <div class="modal-body">
+                        <p>Terms of Payment</p>
+                        <div class="mb-2 flex flex-row">
+                            <label class="mr-4 flex items-center">
+                                <input type="radio" name="option" value="1" class="mr-2  h-6 w-6 cursor-pointer" checked>
+                                <span class="cursor-pointer">Full Payment</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="option" value="2" class="mr-2  h-6 w-6 cursor-pointer">
+                                <span class="cursor-pointer">Partial Payment</span>
+                            </label>
+                        </div>
+
+
+                        <div id="SOW" class="rounded rounded-lg"
+                            style="display: none;   background-color: #FFEECC;">
+                            <div class="d-flex flex-row" style="padding: 3px;">
+                                <p style="margin-left: 15px; margin-top: 10px;">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M15.8333 0H4.16667C1.86667 0 0 1.86667 0 4.16667V15.8333C0 18.1333 1.86667 20 4.16667 20H15.8333C18.1333 20 20 18.1333 20 15.8333V4.16667C20 1.86667 18.1333 0 15.8333 0ZM10 4.16667C10.6917 4.16667 11.25 4.725 11.25 5.41667C11.25 6.10833 10.6917 6.66667 10 6.66667C9.30833 6.66667 8.75 6.10833 8.75 5.41667C8.75 4.725 9.30833 4.16667 10 4.16667ZM11.6667 15.8333C11.6667 16.2917 11.2917 16.6667 10.8333 16.6667C10.375 16.6667 10 16.2917 10 15.8333V10.8333C10 10.375 9.625 10 9.16667 10C8.70833 10 8.33333 9.625 8.33333 9.16667C8.33333 8.70833 8.70833 8.33333 9.16667 8.33333C10.5417 8.33333 11.6667 9.45833 11.6667 10.8333V15.8333Z"
+                                            fill="#FFAF10" />
+                                    </svg>
+                                </p>&nbsp;
+                                <p style="margin-top: 10px;">please complete your payment plan as per above payment term agreed</p>
+                            </div>
+                            <ul class="ml-3">
+                                <li>Scope of work sesuai penawaran 033/SPH-PHS/III/2023</li>
+                                <li>Termin I 30% setelah PO / drawing approved</li>
+                                <li>Termin II 40% saat MOS</li>
+                                <li>Termin III 30% saat pekerjaan selesai</li>
+                            </ul>
+                        </div>
+                        <div id="isErrMsg" class="my-2 text-center text-md font-bold my-1" style="color: red;"></div>
+                        <div id="contentMilestone">
+                            <div class="overflow-x-auto">
+                                <table class="table table-striped text-center">
+                                    <thead class="thead-light ">
+                                    <tr>
+                                        <th class="w-1/12">No.</th>
+                                        <th class="w-3/12">Milestone Payment</th>
+                                        <th class="w-1/12">Currency</th>
+                                        <th class="w-2/12">Amount</th>
+                                        <th class="w-2/12">Percentage</th>
+                                        <th class="w-2/12">Payment Plan</th>
+                                        <th class="w-1/12"></th>
+                                    </tr>
+                                    </thead>
+                                    <tbody id="dynamicInputContainer">
+                                    <!-- Dynamic rows will be appended here -->
+                                    </tbody>
+                                    <tbody id="totalPayment" class="tbody-light text-center font-bold">
+                                    <tr>
+                                        <td class="w-1/12">Total</td>
+                                        <th class="w-3/12">&nbsp;</th>
+                                        <td class="w-2/12">&nbsp;</td>
+                                        <td class="w-2/12 text-left" id="totalPartialX"> </td>
+                                        <td class="w-2/12 text-left" id="isTotalPercentPartial"></td>
+                                        <td class="w-1/12">&nbsp;</td>
+                                        <td class="w-1/12">&nbsp;</td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <button style="widtd: 100%; display: none;" type="button" id="IDM" class="btn btn-warning text-white px-2 py-1 rounded w-full"  onclick="addInput()">+ Add Row Milestone</button>
+                            
+                        </div>
+
+                        <div class="modal-footer justify-content-center">
+                            <button id="back" type="button" onclick="hideModal()"
+                                    class="btn btn-outline-warning text-warning px-4 py-2 rounded" data-dismiss="modal">
+                                Back
+                            </button>
+                            <button id="confirmBtn" type="button" onclick="submitData()"
+                                    class="btn btn-success text-white px-4 py-2 rounded">
+                                PO Confirmed
+                            </button>
+                        </div>
+                    </div>
+            </div>
+        </div>
+        <br>
+        </form>
+    </div>
+</div>
+</div>
+</div>

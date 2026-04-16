@@ -1,0 +1,76 @@
+﻿@Styles.Render("~/Content/EMCS/Autocomplete/easy-autocomplete.css")
+@Styles.Render("~/Content/EMCS/Autocomplete/easy-autocomplete.themes.css")
+<div id="myModalProblem" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div id='myModalProblemContent'>
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="modal-header">
+                        <h4 class="modal-title"><strong>Problem Form</strong></h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group hidden">
+                            <input type="text" name="IdRequest" value="@ViewBag.IdReq" class="form-control hidden" />
+                            <input type="text" name="ReqType" value="@ViewBag.TypeReq" class="form-control hidden" />
+                            <input type="text" name="IdStep" value="@ViewBag.IdStep" class="form-control hidden" />
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full lg:w-1/3" for="ProblemCategory">Problem Category</label>
+                            <div class="w-full lg:w-2/3">
+                            <select id="ProblemCategory" name="Category" class="form-control select2" required placeholder="Select Category">
+                                <option value="" selected>Select Category</option>
+                            </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full lg:w-1/3" for="ProblemCases">Problem Case</label>
+                            <div class="w-full lg:w-2/3">
+                            <select id="ProblemCases" name="Case" class="form-control select2" required placeholder="Select Case">
+                                <option value="" selected>Select Case</option>
+                            </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full lg:w-1/3" for="ProblemDate">Problem Date</label>
+                            <div class="w-full lg:w-2/3">
+                            <input id="ProblemDate" name="CaseDate" placeholder="Problem Date" required autocomplete="off" class="date form-control">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full lg:w-1/3" for="ProblemCauses">Problem Causes</label>
+                            <div class="w-full lg:w-2/3">
+                            <input id="ProblemCauses" name="Causes" placeholder="Causes" required class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full lg:w-1/3" for="ProblemImpact">Problem Impact</label>
+                            <div class="w-full lg:w-2/3">
+                            <textarea id="ProblemImpact" name="Impact" placeholder="Problem Impact" cols="4" rows="4" required class="form-control"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label w-full lg:w-1/3" for="ProblemNote">Note</label>
+                            <div class="w-full lg:w-2/3">
+                            <textarea id="ProblemNote" name="Comment" placeholder="Notes" cols="4" rows="4" required class="form-control"></textarea>
+                            </div>
+                        </div>
+                        <p>By approving this document, you are responsible for the authenticity of the documents and data entered. Are you sure you want to process this document?</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal" data-toggle="modal"><i class="fa fa-times"></i>&nbsp;Close</button>
+                        <button type="button" id="YesApproveBtn" class="btn btn-primary"><i class="fa fa-paper-plane"></i>&nbsp;Yes, Approve!</button>
+                        <button type="button" id="YesRejectBtn" class="btn btn-primary"><i class="fa fa-trash"></i>&nbsp;Yes, Reject!</button>
+                        <button type="button" id="YesReviseBtn" class="btn btn-primary"><i class="fa fa-undo"></i>&nbsp;Yes, Revise!</button>
+                        <button type="button" id="YesCancelBtn" class="btn btn-primary"><i class="fa fa-times"></i>&nbsp;Yes, Cancel!</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

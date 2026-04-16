@@ -1,0 +1,168 @@
+@model App.Web.Models.SVT.ExportFiltersModel
+
+@{
+    Layout = "~/Views/SVT/_Layout.cshtml";
+}
+
+<style>
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+</style>
+
+@using (Html.BeginForm(null, null, FormMethod.Post, new { @id = "filters-form" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="card mb-3">
+        <div class="card-body">
+            <div class="row" id="formBody">
+                <div class="mb-3 col-lg-6 col-xl-3 col-12 mb-0">
+                    @Html.LabelFor(model => model.VendorId, new { @class = "control-label" })
+                    @Html.DropDownList("Vendor", null, new { @class = "", placeholder = "Vendor Name", id = "vendorSelect", multiple = "multiple" })
+                </div>
+                <div class="mb-3 col-lg-6 col-xl-2 col-12 mb-0">
+                    @Html.LabelFor(model => model.Plant, new { @class = "control-label" })
+                    @Html.DropDownList("Plant", null, new { @class = "select2 form-select form-select-lg", placeholder = "Plant", id = "plantSelect", multiple = "multiple" })
+                </div>
+                <div class="mb-3 col-lg-6 col-xl-2 col-12 mb-0 pt-1">
+                    @Html.LabelFor(model => model.StartDate, new { @class = "control-label" })
+                    @Html.TextBoxFor(model => model.StartDate, null, new { @class = "form-control", type = "date", id = "startDate", placeholder = "Select Start Date", autocomplete = "off" })
+                </div>
+                <div class="mb-3 col-lg-6 col-xl-2 col-12 mb-0 pt-1">
+                    @Html.LabelFor(model => model.EndDate, new { @class = "control-label" })
+                    @Html.TextBoxFor(model => model.EndDate, null, new { @class = "form-control", type = "date", id = "endDate", placeholder = "Select End Date", autocomplete = "off" })
+                </div>
+                <div class="mb-3 col-lg-12 col-xl-3 col-12 d-flex align-items-center flex-row gap-3 mb-0">
+                    <button class="btn btn-label-secondary mt-4 waves-effect" type="button" id="btnReset">
+                        <i class="ti ti-refresh ti-xs me-1"></i>
+                        <span class="align-middle">Reset</span>
+                    </button>
+                    <button class="btn btn-label-warning mt-4 waves-effect" type="button" id="btnSearch">
+                        <i class="ti ti-refresh ti-xs me-1"></i>
+                        <span class="align-middle">Search</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-bordered" id="table-export"></table>
+    </div>
+</div>
+
+
+@section scripts
+{
+    <script src="~/Scripts.app/svt/ExportRawData.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#vendorSelect").multiselect().multiselectfilter();
+            $("#plantSelect").multiselect().multiselectfilter();
+
+            $.ajax({
+                type: "GET",
+                url: "/SVT/GetVendors",
+                dataType: "json",
+                success: function (data) {
+                    var datas = []
+                    var items = '';
+                    $.each(data, function (i, region) {
+                        items += "<option value='" + region.Value + "'>" + region.Text + "</option>";
+                        datas.push({ id: region.Value, text: region.Text })
+                    });
+                    $('#vendorSelect').html(items);
+                    $('#vendorSelect').multiselect('refresh');
+                }
+            });
+
+            $.ajax({
+                type: "GET",
+                url: "/SVT/GetAllRegions",
+                dataType: "json",
+                success: function (data) {
+                    var datas = []
+                    var items = '';
+                    $.each(data, function (i, region) {
+                        items += "<option value='" + region.Value + "'>" + region.Text + "</option>";
+                        datas.push({ id: region.Value, text: region.Text })
+                    });
+                    $('#plantSelect').html(items);
+                    $('#plantSelect').multiselect('refresh');
+                }
+            });
+
+            //$('#vendorSelect').select2({
+            //    dropdownParent: $('#formBody'),
+            //    multiple: true,
+            //    placeholder: '- All -',
+            //    minimumInputLength: 3,
+            //    ajax: {
+            //        url: "/SVT/GetVendorsByName",
+            //        dataType: 'json',
+            //        data: function (params) {
+            //            return {
+            //                Name: params.term
+            //            };
+            //        },
+            //        delay: 250,
+            //        processResults: function (data) {
+            //            return {
+            //                results: data
+            //            };
+            //        },
+            //        cache: true
+            //    }
+            //});
+
+            //$('#vendorSelect').on('select2:select', function (e) {
+            //    var data = e.params.data;
+            //});
+
+            //$('#plantSelect').select2({
+            //    dropdownParent: $('#formBody'),
+            //    multiple: true,
+            //    placeholder: '- All -',
+            //    minimumInputLength: 3,
+            //    ajax: {
+            //        url: "/SVT/GetPlantByName",
+            //        dataType: 'json',
+            //        data: function (params) {
+            //            return {
+            //                Name: params.term
+            //            };
+            //        },
+            //        delay: 250,
+            //        processResults: function (data) {
+            //            return {
+            //                results: data
+            //            };
+            //        },
+            //        cache: true
+            //    }
+            //});
+
+            //$('#plantSelect').on('select2:select', function (e) {
+            //    var data = e.params.data;
+            //});
+
+            //$("#startDate").datepicker({
+            //    dateFormat: "yy-mm-dd",
+            //    changeMonth: true,
+            //    changeYear: true,
+            //    showAnim: "fadeIn",
+            //});
+
+            //$("#endDate").datepicker({
+            //    dateFormat: "yy-mm-dd",
+            //    changeMonth: true,
+            //    changeYear: true,
+            //    showAnim: "fadeIn",
+            //});
+        })
+    </script>
+}

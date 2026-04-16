@@ -1,0 +1,136 @@
+@model App.Web.Models.SVT.StrategicVendorFormModel
+
+@{
+    var mode = ViewBag.crudMode;
+    var title = mode == "I" ? "Add" : (mode == "U" ? "Update" : "Delete");
+}
+<div class="overlay modals hidden">
+    <div class="alert alert-light" role="alert" style="margin-top: 80%; font-weight: bold; text-align:center; color: #000000; --bs-alert-bg: #ffffff; --bs-alert-border-color: #000000; --bs-alert-border: 1px solid #000000; background-color: #ffffff; ">
+        proses ini membutuhkan kurang lebih 1 menit
+    </div>
+</div>
+<div class="modal-header">
+    <h4 class="modal-title" id="myModalLabel">@title Strategic Vendor</h4>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+
+@using (Html.BeginForm(null, null, FormMethod.Post, new { id = "submitForm" }))
+{
+    @*@Html.AntiForgeryToken()*@
+
+<div class="modal-body row g-3">
+    <div>
+        @Html.LabelFor(model => model.Type, new { @class = "control-label" })
+        @Html.TextBoxFor(m => m.Type, new { @class = "form-control required bg-light", placeholder = "Type", @readonly = "readonly" })
+        <div>@Html.ValidationMessageFor(m => m.Type)</div>
+    </div>
+    <div>
+        @Html.LabelFor(model => model.Name, new { @class = "control-label" })
+        @Html.TextBoxFor(m => m.Name, new { @class = "form-control required bg-light", placeholder = "Name", @readonly = "readonly" })
+        <div>@Html.ValidationMessageFor(m => m.Name)</div>
+    </div>
+    <!--<div>
+        @Html.LabelFor(model => model.Area, new { @class = "control-label" })
+        @Html.TextBoxFor(m => m.Area, new { @class = "form-control required bg-light", placeholder = "Area", @readonly = "readonly" })-->
+        @*@Html.DropDownList("Area", null, new { @class = "form-control required", placeholder = "Area" })*@
+        <!--<div>@Html.ValidationMessageFor(m => m.Area)</div>
+    </div>-->
+    <div>
+        @Html.LabelFor(model => model.Branch, new { @class = "control-label" })
+        @Html.DropDownList("Branch", null, new { @class = "select2 form-select required", placeholder = "Branch", id = "selectBranch" })
+        <div>@Html.ValidationMessageFor(m => m.Branch)</div>
+    </div>
+    <div>
+        @Html.LabelFor(model => model.Period, new { @class = "control-label" })
+        @Html.TextBoxFor(m => m.Period, new { @class = "form-control required bg-light", placeholder = "Period", @readonly = "readonly" })
+        <div>@Html.ValidationMessageFor(m => m.Period)</div>
+    </div>
+    <div>
+        @Html.LabelFor(model => model.Month, new { @class = "control-label" })
+        @*<label class="control-label">End of Month</label>*@
+        @Html.DropDownList("Month", null, new { @class = "form-select required", placeholder = "Month", @onchange = "onMonthChangefunc(this.value)", id = "selectMonth" })
+        <div>@Html.ValidationMessageFor(m => m.Month)</div>
+    </div>
+</div>
+
+
+    <div class="modal-footer">
+        @*<span id="progress" class="text-center" style="display: none;">
+                <img src="@Url.Content("~/Content/images/wait.gif")" alt="wait" />
+                Wait..
+            </span>*@
+        @*<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>*@
+        <button type="button" class="btn btn-label-secondary btn-reset waves-effect" data-bs-dismiss="modal" aria-label="Close">Close</button>
+        @if (mode == "I")
+        {
+            <button type="button" id="btnAddPotentialSV" class="btn btn-success me-3 waves-effect waves-light gap-2">Submit <i class="fa fa-long-arrow-right"></i></button>
+        }
+        else if (mode == "U")
+        {
+            <button type="submit" class="btn btn-success me-3 waves-effect waves-light gap-2"><i class="fa fa-save"></i> Update</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-danger me-3 waves-effect waves-light gap-2"><i class="fa fa-save"></i> Delete</button>
+        }
+
+    </div>
+
+    @*@Html.HiddenFor(a => a.Id)*@
+    @Html.HiddenFor(model => model.StartPeriod, new { id = "startPeriod" })
+    @Html.HiddenFor(model => model.EndPeriod, new { id = "endPeriod" })
+    @*@Html.HiddenFor(model => model.BranchName, new { id = "branchName" })
+    @Html.HiddenFor(model => model.Area, new { id = "area" })*@
+}
+
+<script>
+    //$("#selectBranch").on("change", (e) => {
+    //    console.log($("#selectBranch").prop("selectedIndex"))
+    //    $("#selectBranchType").prop("selectedIndex", $("#selectBranch").prop("selectedIndex"))
+    //})
+
+    function onMonthChangefunc(val) {
+        const month = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        var year = new Date().getFullYear();
+        var d
+            = new Date(year, Number(val) + 1, 0);
+        $("#startPeriod").val(new Date(`${new Date().getFullYear()}-01-01`).toISOString().split('T')[0]);
+        $("#endPeriod").val(new Date(`${new Date().getFullYear()}-${month.findIndex(i => i == month[val]) + 1}-31`).toISOString().split('T')[0]);
+        $('#Period').attr('value', "01 Jan " + year + " - " + d.getDate().toString() + " " + month[val] + " " + year);
+    }
+
+    $("#btnAddPotentialSV").on("click", (e) => {
+        $('.modals').removeClass('hidden')
+        let branch = $("#selectBranch").val();
+        let month = $("#selectMonth").val();
+
+        if (branch == "" || month == "") return Swal.fire({ title: "Warning !", icon: "warning", text: "Branch and Month is Required!" })
+
+        var form = $("#submitForm").serialize();
+
+        $.ajax({
+            url: "/SVT/AddPotentialVendor",
+            type: "POST",
+            dataType: "json",
+            data: form,
+            success: function (result) {
+                if (result.Status === 0) {
+                    $("#myModalPlace").modal("hide");
+                    if (result.Msg !== undefined) {
+                        Swal.fire({ title: "Success", icon: "success", text: result.Msg })
+                    }
+                    $("#progress").hide();
+                    $("[name=refresh]").trigger("click");
+                    $table.DataTable().ajax.reload();
+                } else {
+                    $("#myModalPlace").modal("hide");
+                    if (result.Msg !== undefined) Swal.fire({ title: "Error", icon: "error", text: result.Msg })
+                    $("#progress").hide();
+                }
+                $('.modals').addClass('hidden')
+                return false;
+            },
+        });
+    })
+
+</script>

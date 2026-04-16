@@ -1,0 +1,629 @@
+@model App.Web.Models.EMCS.BlAwbModel
+@{
+    Layout = "~/Views/EMCS/_Layout.cshtml";
+    ViewBag.Title = "Bl Awb Approval";
+    ViewBag.TypeReq = "BlAwb";
+    ViewBag.IdReq = Model.BlAwb.IdCl;
+    ViewBag.IdStep = Model.Request.IdStep;
+}
+
+@* @Styles.Render("~/Content/EMCS/SweetAlert/sweetalert2.min.css") *@
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+<style>
+    .help-block {
+        color: #a94442;
+        display: inline;
+        font-weight: bolder;
+    }
+
+    .table-sticky-header .fixed-table-body {
+        max-height: 70vh;
+    }
+
+    .bootstrap-table .fixed-table-container .fixed-table-body .fixed-table-loading {
+        visibility: hidden;
+        opacity: 0;
+    }
+</style>
+<div class="!px-8 !pt-8 !pb-2">
+    <div class="tab" role="tabpanel" style="box-shadow:none !important;background:none;">
+        <nav class="tabs tabsNav mb-8 text-base bg-white">
+            <div class="selector"></div>
+            <button type="button" data-target="#invoice" class="tabsNav--item active" aria-controls="home" role="tab"
+                    data-toggle="tab">
+                <span class="tabsNav--item-label">BL / AWB</span>
+            </button>
+            <button type="button" data-target="#history" class="tabsNav--item" aria-controls="profile" role="tab"
+                    data-toggle="tab" style="z-index:9;">
+                <span class="tabsNav--item-label">Action History</span>
+            </button>
+            <button type="button" data-target="#problemhistory" class="tabsNav--item" aria-controls="profile" role="tab"
+                    data-toggle="tab" style="z-index:8;">
+                <span class="tabsNav--item-label">Problem History</span>
+            </button>
+        </nav>
+
+        <div class="tab-content tabs-custom">
+            <div role="tabpanel" class="tab-pane active" id="invoice">
+                <form id="FormUploadBlAwb">
+                    <div class="card mb-8">
+                        <div class="p-0 text-sm">
+                            <div class="table-responsive table-sticky-header">
+                                <input type="hidden" name="idCargo" id="idCargo" value="@Model.Data.Id" />
+                                <input type="hidden" id="CargoID" name="CargoID" value="@Model.Data.Id" disabled />
+                                <table id="tableBlAwbItems" data-toolbar=".toolbar"
+                                       class="table table-bordered"></table>
+                            </div>
+                            <div>
+                                <iframe title="File Name Cipl File" id="framePreview" name="framePreview" src=""
+                                        style="width:100%;height:800px;display:none;"></iframe>
+                            </div>
+                        </div>
+                        <div class="mt-4 mb-0 separator-border"></div>
+                        <div class="flex justify-between items-center p-6">
+                            <div>
+                                <a href="~/EMCS/MyTask"
+                                   class="inline-flex items-center gap-x-2 text-gray-500 hover:text-gray-900">
+                                    <i class="fa-solid fa-backward-step"></i><span class="font-medium">Back</span>
+                                </a>
+                            </div>
+                            <div class="flex gap-x-5">
+                                <button class="btn"
+                                        id="btnReject" value="Reject">
+                                    <i class="fa-solid fa-xmark"></i><span class="font-medium">Reject</span>
+                                </button>
+                                <button class="btn"
+                                        id="btnRevise" value="Revise">
+                                    <i class="fa-solid fa-pen-to-square"></i><span class="font-medium">Revise</span>
+                                </button>
+                                <button type="button"
+                                        class="btn btn-primary"
+                                        id="btnApproveBlAwb" value="Submit">
+                                    <i class="fa-solid fa-paper-plane"></i><span>Approve</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div role="tabpanel" class="tab-pane" id="history">
+                <div class="card">
+                    <div class="table-responsive table-sticky-header">
+                        <input type="hidden" name="idCargo" id="idCargo" value="@Model.Data.Id" />
+                        <table id="tableCargoHistory" data-toolbar=".toolbar" class="table table-bordered"></table>
+                    </div>
+                </div>
+            </div>
+
+            <div role="tabpanel" class="tab-pane" id="problemhistory">
+                <div class="card">
+                    <div class="table-responsive table-sticky-header">
+                        <table id="tableBlAwbProblemHistory" data-toolbar=".toolbar" class="table table-bordered">
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            @*<div role="tabpanel" class="tab-pane" id="documents">
+                <div class="card">
+                <div class="table-responsive table-sticky-header">
+                <table id="tableCargoDocuments" data-toolbar=".toolbar" class="table table-bordered"></table>
+                </div>
+                </div>
+                </div>*@
+        </div>
+    </div>
+</div>
+<div id='myModalUploadPlace' class='modal fade in'>
+    <div class="modal-dialog" style="width:800px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title"><i class="fa fa-edit"></i>&nbsp;Upload File Document</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="row text-center divUploadFile dropzone" id="FormUploadDocumentContainer">
+                        </div>
+                    </div>
+                    <div class="form-group hidden">
+                        <label class="control-label col-md-3 col-xs-12">IdDocument</label>
+                        <div class="input-group col-md-9 col-xs-12">
+                            <input type="text" class="form-control" id="IdDocumentUpload" name="IdDocumentUpload">
+                            @Html.HiddenFor(m => m.BlAwb.Id, new { @class = "form-control ", @id = "BLAWBID" })
+                            @Html.HiddenFor(m => m.BlAwb.Number, new { @class = "form-control ", @id = "Number" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+
+            <div id="template-dropzone" class="hidden">
+                <div id="template" class="file-row text-left" style="padding:20px;">
+                    <!-- This is used as the file preview template -->
+                    <div class="col-md-2">
+                        <div class="row">
+                            <span class="preview">
+                                <img alt="Data Thumbnail" style="width:65%;height:auto;" data-dz-thumbnail>
+                            </span>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="name" data-dz-name></p>
+                        <strong class="error text-danger" data-dz-errormessage></strong>
+                    </div>
+                    <div class="col-md-10">
+                        <div class="row">
+                            <p class="size" data-dz-size></p>
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="progress progress-striped active" role="progressbar" aria-valuemin="0"
+                                         aria-valuemax="100" aria-valuenow="0">
+                                        <div class="progress-bar progress-bar-success" style="width:0%;"
+                                             data-dz-uploadprogress></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <span data-dz-uploadprogress id="progressPercent"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix">&nbsp;</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@Html.Partial("Modal.FormProblem")
+
+@section scripts{
+    <script src="@Url.Content("~/Content/EMCS/DropZone/dropzone.js")"></script>
+    @* <script src="@Url.Content("~/Content/EMCS/SweetAlert/sweetalert2.min.js")"></script> *@
+    @Scripts.Render("~/Scripts.app/EMCS/function.cshtml.js")
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CargoHistory.cshtml.js")"></script>
+    @*<script src="@Url.Content("~/Scripts.app/EMCS/mytask/BlAwb.cshtml.js")"></script>*@
+    @Scripts.Render("~/Scripts.app/EMCS/FormProblem.cshtml.js")
+    <script>
+        var wizardState = "@ViewBag.WizardData.Progress";
+        var CargoTypeName = "@Model.Data.CargoTypeName";
+    </script>
+
+    <script>
+        var tabledata = [];
+        var $table = $('#tableBlAwbItems');
+        var $AllowDelete = true;
+        var $AllowUpdate = true;
+        Dropzone.autoDiscover = false
+        var myDropzoneDocument = new Dropzone("#FormUploadDocumentContainer", { // Make the bodyFormUpload a dropzone
+            url: "/EMCS/UploadDocumentBlAwb", // Set the url
+            thumbnailHeight: 100,
+            thumbnailWeight: 100,
+            timeout: "80000",
+            method: 'POST',
+            dictDefaultMessage: "<h4>Click this Section for Browse the Import File.</h4>",
+            acceptedFiles: '.pdf, .jpeg, .jpg, .png',
+            filesizeBase: 1024,
+            autoProcessQueue: true,
+            maxFiles: 1,
+            maxFilesize: 100, // MB
+            parallelUploads: 1,
+            previewTemplate: $("#template-dropzone").html(),
+            uploadMultiple: false
+            //previewsContainer: "#FormUploadMaterial", // Define the container to display the previews
+            //clickable: ".fileinput-button" // Define the element that should be used as click trigger to select files.
+        });
+
+        myDropzoneDocument.on("addedfile", function (file) {
+
+            // Hookup the start button
+            $("#actions .start").on("click", function () {
+                myDropzone.enqueueFile(file);
+            });
+            $("#placeholderUpload").hide();
+        });
+
+        myDropzoneDocument.on("totaluploadprogress", function (progress) {
+
+            $("#total-progress .progress-bar").css("width", progress + "%");
+            $("#progressPercent").html(progress + "%");
+        });
+
+        myDropzoneDocument.on("sending", function (file, xhr, formData) {
+
+            formData.append("blawbid", $("#BLAWBID").val());
+            formData.append("idCargo", $("#idCargo").val());
+            formData.append("blAwbNo", $("#Number").val());
+            formData.append("typeDoc", "DOC");
+
+            // Show the total progress bar when upload starts
+            $("#total-progress").css("opacity", 1);
+            // And disable the start button
+            $("#actions .delete").attr("disabled", "disabled");
+            $(".start").attr("disabled", "disabled");
+        });
+
+        myDropzoneDocument.on("complete", function (resp) {
+            if (resp.status === "success") {
+                $("#actions .delete").prop("disabled", false);
+                if (resp.size >= 9785 && resp.size <= 9800) {
+                    swalfire.error({ title: "ERROR !", body: "Empty files will not be uploaded." });
+                }
+                else {
+
+                    var respText = resp.xhr.response;
+                    var respData = JSON.parse(respText);
+                    @* console.log(respData);
+                    var type = respData.status ? "success" : "error";
+                    swal.fire("Upload Status", respData.msg, type); *@
+                    if (respData.status) {
+                        swalfire.success({ title: "SUCCESS !", body: respData.msg });
+                    } else {
+                        swalfire.error({ title: "ERROR !", body: respData.msg });
+                    }
+                    $table.bootstrapTable('refresh')
+                }
+            }
+        });
+
+        myDropzoneDocument.on("queuecomplete", function (progress) {
+            $("#total-progress").css("opacity", "0");
+            setTimeout(function () {
+                myDropzoneDocument.removeAllFiles(true);
+            }, 400);
+        });
+
+        $("#actions .start").on("click", function () {
+            myDropzoneDocument.enqueueFiles(myDropzoneDocument.getFilesWithStatus(Dropzone.QUEUED));
+        });
+
+        $("#actions .cancel").on("click", function () {
+            myDropzoneDocument.removeAllFiles(true);
+            $("#placeholderUpload").hide();
+        });
+        function getbyid(row) {
+
+            $('#BLAWBID').val(row.Id);
+            $('#CargoID').val(row.IdCl);
+            $('#Number').val(row.Number);
+        }
+        $(function () {
+            var blawbcolumns = [
+                {
+                    field: 'Number',
+                    title: 'Master BL/AWB Number',
+                    halign: 'center',
+                    align: 'center',
+                    class: 'text-nowrap',
+                    sortable: true,
+                },
+                {
+                    field: 'MasterBlDate',
+                    title: 'Master Bl Date',
+                    halign: 'center',
+                    align: 'left',
+                    class: 'text-nowrap',
+                    sortable: true,
+                    formatter: function (data, row, index) {
+                        return moment(data).format("DD MMM YYYY");
+                    }
+                },
+                {
+                    field: 'HouseBlNumber',
+                    title: 'House Bl Number',
+                    halign: 'center',
+                    align: 'left',
+                    class: 'text-nowrap',
+                    sortable: true
+                },
+                {
+                    field: 'HouseBlDate',
+                    title: 'House Bl Date',
+                    halign: 'center',
+                    align: 'left',
+                    class: 'text-nowrap',
+                    sortable: true,
+                    formatter: function (data, row, index) {
+                        return moment(data).format("DD MMM YYYY");
+                    }
+                },
+                {
+                    field: 'Publisher',
+                    title: 'Publish',
+                    halign: 'center',
+                    align: 'left',
+                    class: 'text-nowrap',
+                    sortable: true
+                },
+                {
+                    field: 'FileName',
+                    title: 'Attachment',
+                    align: 'center',
+                    valign: 'center',
+                    halign: "center",
+                    class: 'text-nowrap',
+                    sortable: true,
+                    events: operateEventBlAWbUploaded,
+                    formatter: function (data, row) {
+                        var btnUpload = '<button type="button" class="btn-action btn-blue uploadDocument" data-toggle="modal" data-target="#myModalUploadPlace" title="Upload"><i class="fa fa-upload"></i></button>';
+                        if (row.FileName !== "") {
+                            var btnDownload = "<button class='btn-action btn-green download' type='button'><i class='fa fa-download'></i></button>";
+                            var btnPreview = "<button class='btn-action btn-amber showDocument' type='button' data-toggle='modal' data-target='#myModalUploadPreview'><i class='fa fa-file-pdf-o'></i></button>";
+                            return ["<div class='btn-group'>", btnUpload, btnDownload, btnPreview, "</div>"].join(' ');
+                        } else {
+                            return [btnUpload].join(' ');;
+                        }
+                    },
+                    class: 'text-nowrap'
+                }
+            ]
+
+            $table.bootstrapTable(
+                {
+                    url: "/EMCS/GetBlAwbListByCargo",
+                    columns: blawbcolumns,
+                    cache: false,
+                    pagination: true,
+                    search: false,
+                    striped: true,
+                    clickToSelect: true,
+                    reorderableColumns: true,
+                    toolbar: '.toolbar',
+                    toolbarAlign: 'left',
+                    onClickRow: selectRow,
+                    sidePagination: 'server',
+                    showColumns: true,
+                    showRefresh: true,
+                    smartDisplay: false,
+                    pageSize: '5',
+                    loadingFontSize: "16px",
+                    icons: {
+                        paginationSwitchDown: "fa-solid fa-circle-arrow-down",
+                        paginationSwitchUp: "fa-solid fa-circle-arrow-up",
+                        refresh: "fa-solid fa-arrows-rotate",
+                        toggleOff: "fa-solid fa-toggle-off",
+                        toggleOn: "fa-solid fa-toggle-on",
+                        columns: "fa-solid fa-table-columns",
+                        fullscreen: "fa-solid fa-maximize",
+                        detailOpen: "fa-solid fa-plus",
+                        detailClose: "fa-solid fa-minus",
+                    },
+                    paginationPreText: "<i class=\"fa fa-play fa-rotate-180\"></i>",
+                    paginationNextText: "<i class=\"fa fa-play\"></i>",
+                    queryParams: function (params) {
+                        return {
+                            limit: params.limit,
+                            offset: params.offset,
+                            Cargoid: $("#idCargo").val(),
+                            sort: params.sort,
+                            order: params.order,
+                        };
+                    },
+                    responseHandler: function (resp) {
+                        var data = {};
+                        $.map(resp, function (value, key) {
+                            data[value.Key] = value.Value;
+                        });
+                        return data;
+                    },
+                    formatNoMatches: function () {
+                        return '<span class="noMatches">No Data Found</span>';
+                    },
+
+                });
+
+            /* $("#mySearch").insertBefore($("[name=refresh]"));*/
+
+        });
+
+        window.operateEventBlAWbUploaded = {
+            'click .download': function (e, value, row) {
+
+                var fileNameWithoutExtension = row.FileName.substring(0, row.FileName.lastIndexOf('.')) || row.FileName;
+                location.href = "/EMCS/BlAWBDocument/" + fileNameWithoutExtension;
+            },
+            'click .uploadDocument': function (e, value, row, index) {
+                getbyid(row);
+            },
+            'click .showDocument': function (e, value, row) {
+                document.getElementById('framePreview').src = myApp.fullPath + "Upload/EMCS/BLAWB/" + row.FileName;
+                $("#framePreview").show();
+            }
+        };
+        $("#btnApproveBlAwb").on("click", function () {
+            swalfire.question({
+                title: "APPROVE CONFIRMATION",
+                body: "Send data to SAP. Are you sure to proceed this document?"
+            }).then((result) => {
+                if (result.value) {
+                    swalfire.textarea({ 
+                        body: 'Type your notes here' 
+                    }).then((result) => {
+                        var Notes = result.value;
+                        var Status = "Approve";
+                        var Id = $('#idCargo').val();
+                        var data = { Notes: Notes, Status: Status, Id: Id };
+                        ApproveBlAwb(data);
+                    });
+                }
+                return false;
+            });
+        });
+
+        function ApproveBlAwb(obj) {
+            var item = {
+                Id: obj.Id,
+                Status: obj.Status,
+                Notes: obj.Notes,
+                Detail: {
+                    obj
+                }
+            };
+            console.log(item);
+            $.ajax({
+                url: "/EMCS/ApprovalBlAwb",
+                type: "POST",
+                data: {
+                    Id: obj.Id,
+                    Status: obj.Status,
+                    Notes: obj.Notes,
+                    Detail: obj
+                },
+                beforeSend: function () {
+                    swal.fire({
+                        html: '<h5>Loading Approval & Send Data to SAP...</h5>',
+                        showConfirmButton: false,
+                        icon: 'warning',
+                        allowOutsideClick: false,
+                        //onRender: function () {
+                        //    // there will only ever be one sweet alert open.
+                        //    $('.swal2-content').prepend(sweet_loader);
+                        //}
+                    });
+                },
+                success: function (resp) {
+                    if (resp.Status == 0) {
+                        swalfire.success({
+                            title: "SUCCESS !",
+                            body: resp.Msg
+                            //body: 'Data Has Been Confirmed'
+                        }).then((result) => {
+                            window.location.href = "/EMCS/MyTask";
+                        });
+                    }
+                    else {
+                        swalfire.error({
+                            title: "ERROR !",
+                            body: resp.Msg
+                            //body: 'Data Has Been Confirmed'
+                        }).then((result) => {
+                            window.location.href = "/EMCS/MyTask";
+                        });
+                    }
+                }
+            });
+        }
+
+        $("#YesReviseBtn").on("click", function () {
+            var status = $("#myModalProblemContent form").valid();
+            var StatusName = "Revise";
+            if (status) {
+                submitProblem(StatusName);
+            }
+        })
+
+        $("#YesRejectBtn").on("click", function () {
+            var status = $("#myModalProblemContent form").valid();
+            var StatusName = "Reject";
+            if (status) {
+                submitProblem(StatusName);
+            }
+        })
+
+        function submitProblem(statusName) {
+            var status = false;
+            var data = $("#myModalProblemContent form").serializeArray();
+            data.push({ name: "Status", value: statusName });
+            $.ajax({
+                url: myApp.fullPath + "EMCS/SaveProblemHistory",
+                type: "Post",
+                async: false,
+                data: data,
+                success: function (resp) {
+                    var result = resp.result;
+                    status = true;
+                    ReviseProblem(result.Status, result.IdRequest, result.Comment, statusName);
+                },
+                error: function (resp) {
+                    swalfire.error({ title: "ERROR !", body: 'Data Error. Please Try Again !' });
+                }
+            })
+            return status;
+        }
+
+        function ReviseProblem(Status, IdRequest, Notes, statusName) {
+            $.ajax({
+                url: myApp.fullPath + "EMCS/ApprovalBlAwb",
+                type: "Post",
+                async: false,
+                data: {
+                    Status: Status,
+                    Id: IdRequest,
+                    Notes: Notes
+                },
+                success: function (resp) {
+                    console.log(resp);
+                    /* Swal.fire({
+                        title: statusName + '!',
+                        text: 'Data Confirmed Successfully',
+                        type: 'success',
+                    }) */
+                    switch (Status) {
+                        case  'Approve' :
+                            swalfire.success({ 
+                                title: "SUCCESS !", body: 'Data Has Been Confirmed'
+                            }).then((result) => {
+                                window.location.href = "/EMCS/MyTask";
+                            });
+                            break;
+                        case 'Reject' :
+                            swalfire.success2({ 
+                                title: "SUCCESS !", body: 'Data Has Been Rejected'
+                            }).then((result) => {
+                                window.location.href = "/EMCS/MyTask";
+                            });
+                            break;
+                        default : 
+                            swalfire.success({ 
+                                title: "SUCCESS !", body: 'Data Has Been Saved'
+                            }).then((result) => {
+                                window.location.href = "/EMCS/MyTask";
+                            });
+                    }
+                },
+                error: function (resp) {
+                    swalfire.error({ title: "ERROR !", body: 'Data Error. Please Try Again !' });
+                }
+            })
+        }
+
+
+    </script>
+
+    <script>
+        $(function () {
+            setTimeout(function () {
+                var tabs = $('.tabsNav');
+                var activeItem = tabs.find('.active');
+                var activeWidth = activeItem[0].offsetWidth;
+                $(".selector").css({
+                    "left": activeItem.position.left + "px",
+                    "width": activeWidth + "px"
+                });
+            }, 1500);
+            $(".tabsNav").on("click", "button", function (e) {
+                e.preventDefault();
+                $('.tabsNav button').removeClass("active");
+                $(this).addClass('active');
+                var href = $(this).attr('data-target').slice(1);
+                $('.tab-content .tab-pane').removeClass("active");
+                $('.tab-content #' + href).addClass("active");
+                var __this = this;
+                setTimeout( () => {
+                    var activeWidth = __this.offsetWidth;
+                    var itemPos = $(__this).position();
+                    $(".selector").css({
+                        "left": itemPos.left + "px",
+                        "width": activeWidth + "px"
+                    });
+                }, 100);
+            });
+        });
+    </script>
+}

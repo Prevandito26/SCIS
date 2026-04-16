@@ -1,0 +1,383 @@
+<script src="~/Scripts/Highcharts-11.2.0/js/highcharts.js"></script>
+<script src="~/Scripts/Highcharts-11.2.0/js/highcharts-more.js"></script>
+<script type="text/javascript" src="~/Scripts/jquery.dataTables.min.js"></script>
+<link rel="stylesheet" type="text/css" href="~/Content/jquery.dataTables.min.css">
+<script src="~/Scripts/sweetalert2@11.js"></script>
+<script src="~/Content/EPR/Script/ViewTableReportDetail.js"></script>
+<script src="~/Scripts/loadingoverlay.min.js" type="text/javascript"></script>
+<style>
+    .bootstrap-table .table thead > tr > th {
+        padding: 10px;
+        margin: 10px;
+    }
+
+    .clickable-reject {
+        color: #3c8dbc;
+        cursor: pointer;
+    }
+
+    .action-cell {
+        display: flex;
+        /*        flex-direction: column;*/
+        align-items: center;
+        /*        align: center;*/
+        justify-content: start;
+    }
+
+    .btn-row {
+        display: flex;
+        justify-content: center;
+        margin-top: 3px;
+    }
+
+    .btn-detail {
+        width: 36.6px;
+        margin: 0 2px;
+    }
+
+    .card {
+        position: relative;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        min-width: 0;
+        word-wrap: break-word;
+        background-color: #fff;
+        background-clip: border-box;
+        border: 1px solid rgba(0,0,0,.125);
+        border-radius: .25rem;
+    }
+
+    .card-title {
+        margin-bottom: .75rem;
+    }
+
+    .card-body {
+        -webkit-box-flex: 1;
+        -ms-flex: 1 1 auto;
+        flex: 1 1 auto;
+        padding: 1.25rem;
+    }
+
+    .card-header {
+        margin-left: 20px;
+        margin-right: 20px;
+        margin-bottom: 15px;
+        margin-top: 15px;
+    }
+
+    .card-footer {
+        margin-left: 20px;
+        margin-right: 20px;
+        margin-bottom: 15px;
+        margin-top: 0px;
+    }
+
+    .bg-card {
+        background-color: #f39c12 !important;
+    }
+
+    hr {
+        width: 96%;
+        border: none;
+        border-bottom: 1px solid #88888855;
+        margin-top: 0;
+        margin-left: 2%;
+    }
+
+    .text-bold {
+        font-weight: bold;
+    }
+
+    .d-flex {
+        display: flex;
+    }
+
+    .justify-content-between {
+        justify-content: space-between;
+    }
+
+    .text-white {
+        color: #fff;
+    }
+
+    .bg-white {
+        background-color: #fff;
+    }
+
+    .mt-25 {
+        margin-top: 25px;
+    }
+
+    .br-50 {
+        border-radius: 50%;
+    }
+
+    .ps-12 {
+        padding-left: 12px;
+    }
+
+    .ps-14 {
+        padding-left: 14px;
+    }
+
+    .primary-color {
+        color: #f39c12;
+    }
+</style>
+<div class="row">
+    <div class="col-md-12">
+        <div id="purchaseRequestData" data-purchase-request-url="@Url.Action("PurchaseRequest", "EPR")" style="display: none;"></div>
+        <div id="search" data-search="@ViewData["Search"]" style="display: none;"></div>
+        <div class="box box-warning">
+            <form role="form">
+                <div class="box-body collapse in" aria-expanded="true" style="">
+                    <div class="row">
+                        <strong style="margin-left: 15px; font-size: 15px;">@ViewData["Title"]</strong>
+                        <div class="col-lg-12" style="margin-top: 30px; margin-bottom: 15px;">
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">User</label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <select class="form-control" multiple id="dpCreatedBy" name="dpCreatedBy" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true" disabled>
+                                            <option value="">-- Please Type to Search --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">Request Date</label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <input class="form-control" data-val="true" id="dpRequestDate" name="dpRequestDate" placeholder="Request Date" type="text" value="" autocomplete="off">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">PR Status</label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <select class="js-states form-control select2-hidden-accessible" data-placeholder="Select an option" data-allow-clear="true" id="dpPRStatus" name="dpPRStatus" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Type to Search --</option>
+                                            <option value="Approved">Approved</option>
+                                            <option value="Rejected">Rejected</option>
+                                            <option value="Waiting For Approval" @(ViewData["Search"] != null && ViewData["Search"].ToString() == "inprocess" ? "selected" : "")>Waiting For Approval</option>
+                                            <option value="Waiting For Deletion">Waiting For Deletion</option>
+                                            <option value="Save as Draft">Save as Draft</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">SAP Status</label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <select class="js-states form-control select2-hidden-accessible" data-placeholder="Select an option" data-allow-clear="true" id="dpSAPStatus" name="dpSAPStatus" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Type to Search --</option>
+                                            <option value="Approved" @(ViewData["Search"] != null && ViewData["Search"].ToString() == "completed" ? "selected" : "")>Approved</option>
+                                            <option value="Rejected By SAP" @(ViewData["Search"] != null && ViewData["Search"].ToString() == "rejected" ? "selected" : "")>Rejected By SAP</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">Dept/Branch</label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <select class="form-control" multiple id="dpDeptBranch" name="dpDeptBranch" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true" disabled>
+                                            <option value="">-- Please Type to Search --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">Purch Group</label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <select class="form-control" multiple id="dpPurchasingGroup" name="dpPurchasingGroup" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Type to Search --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">Business Area</label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <select class="form-control" multiple id="dpBusinessArea" name="dpBusinessArea" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Type to Search --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">Plant</label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <select class="form-control" multiple id="dpPlant" name="dpPlant" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Type to Search --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">Material Group</label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <select class="form-control" multiple id="dpMaterialGroup" name="dpMaterialGroup" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Type to Search --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">Valuation Class</label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <select class="form-control" multiple id="dpValuationClass" name="dpValuationClass" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Type to Search --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <a href="javascript:void(0)" class="btn btn-info" id="btnFilter">
+                                    <i class="fa fa-filter"></i> Filter
+                                </a>
+                                <a href="javascript:void(0)" class="btn btn-warning" id="btnExport">
+                                    <i class="fa fa-download"></i> Export PR
+                                </a>
+                                <button type="button" id="btnDashboard" class="btn btn-light"><i class="fa fa-refresh"> Back To Dashboard</i></button>
+                            </div>
+                        </div>
+                        <div class="col-lg-12" style="margin-top: 30px; margin-bottom: 15px;">
+                            <div class="row" style="margin-bottom: 15px;">
+                                <div class="col-lg-12">
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                            <h6 class="text-bold">Trend Total PR</h6>
+                                        </div>
+                                        <hr />
+                                        <div class="card-body">
+                                            <div id="container"></div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="bootstrap-table">
+                                    <div class="fixed-table-toolbar">
+                                        <div class="bars pull-left">
+                                            <div class="toolbar">
+                                                <div class="form-inline" role="form">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="fixed-table-container" style="padding-bottom: 0px;">
+                                        <div class="fixed-table-header" style="display: none;">
+                                            <table></table>
+                                        </div>
+                                        <div class="">
+                                            <div class="fixed-table-loading" style="top: 42px; color: rgb(255, 0, 0); display: none;"><img class="loadingImg" src="/Content/images/ajax-loading.gif">&nbsp;Loading, please wait...</div>
+                                            <table id="tableUser" class="bootstrap-table table table-bordered table-hover table-striped compact">
+                                                <thead>
+                                                    <tr>
+                                                        <th colspan="32"></th>
+                                                        <th colspan="3" style="text-align: center; height:20px;">DIRECT SUPPERIOR</th>
+                                                        <th colspan="3" style="text-align: center; height:20px;">Approver 1</th>
+                                                        <th colspan="3" style="text-align: center; height:20px;">Approver 2</th>
+                                                        <th colspan="3" style="text-align: center; height:20px;">Approver 3</th>
+                                                        <th colspan="3" style="text-align: center; height:20px;">Approver 4</th>
+                                                        <th colspan="3" style="text-align: center; height:20px;">Approver 5</th>
+                                                        <th colspan="3" style="text-align: center; height:20px;">Approver 6</th>
+                                                        <th colspan="3" style="text-align: center; height:20px;">Approver 7</th>
+                                                        <th></th>
+                                                    </tr>
+                                                    <tr>
+                                                        <th style="text-align: center; padding-right: 10px;">No.</th>
+                                                        <th style="text-align: center; padding-right: 10px;">E-PR STATUS</th>
+                                                        <th style="text-align: center; padding-right: 10px;">SAP STATUS</th>
+                                                        <th style="text-align: center; padding-right: 10px;">CREATED BY</th>
+                                                        <th style="text-align: center; padding-right: 10px;">AREA</th>
+                                                        <th style="text-align: center; padding-right: 10px;">PLANT</th>
+                                                        <th style="text-align: center; padding-right: 10px;">DEPT/BRANCH</th>
+                                                        <th style="text-align: center; padding-right: 10px;">PURCHASING GROUP</th>
+                                                        <th style="text-align: center; padding-right: 10px;">ACCOUNT GROUP</th>
+                                                        <th style="text-align: center; padding-right: 10px;">E-PR REQUEST #</th>
+                                                        <th style="text-align: center; padding-right: 10px;">SAP PR #</th>
+                                                        <th style="text-align: center; padding-right: 10px;">PR TYPE</th>
+                                                        <th style="text-align: center; padding-right: 10px;">REQUEST DATE</th>
+                                                        <th style="text-align: center; padding-right: 10px;">CREATED ON</th>
+                                                        <th style="text-align: center; padding-right: 10px;">FINAL APPROVAL DATE</th>
+                                                        <th style="text-align: center; padding-right: 10px;">PR ITEM NO.</th>
+                                                        <th style="text-align: center; padding-right: 10px;">MATERIAL GROUP</th>
+                                                        <th style="text-align: center; padding-right: 10px;">MATERIAL / SERVICE NO.</th>
+                                                        <th style="text-align: center; padding-right: 10px;">DESCRIPTION ITEM</th>
+                                                        <th style="text-align: center; padding-right: 10px;">QTY</th>
+                                                        <th style="text-align: center; padding-right: 10px;">UoM</th>
+                                                        <th style="text-align: center; padding-right: 10px;">CURRENCY</th>
+                                                        <th style="text-align: center; padding-right: 10px;">UNIT PRICE</th>
+                                                        <th style="text-align: center; padding-right: 10px;">TOTAL PRICE</th>
+                                                        <th style="text-align: center; padding-right: 10px;">NAKISA#</th>
+                                                        <th style="text-align: center; padding-right: 10px;">ACCOUNT ASSIGNMENT</th>
+                                                        <th style="text-align: center; padding-right: 10px;">ITEM CATEGORY</th>
+                                                        <th style="text-align: center; padding-right: 10px;">VALUATION CLASS</th>
+                                                        <th style="text-align: center; padding-right: 10px;">GL NUMBER</th>
+                                                        <th style="text-align: center; padding-right: 10px;">RTN</th>
+                                                        <th style="text-align: center; padding-right: 10px;">DELIVERY ADDRESS</th>
+                                                        <th style="text-align: center; padding-right: 10px;">SOURCE OF SUPPLY</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Name</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Date</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Lead Time</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Name</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Date</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Lead Time</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Name</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Date</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Lead Time</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Name</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Date</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Lead Time</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Name</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Date</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Lead Time</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Name</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Date</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Lead Time</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Name</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Date</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Lead Time</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Name</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Date</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Lead Time</th>
+                                                        <th style="text-align: center; padding-right: 10px;">Total PR Lead Time</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h5 class="modal-title" id="exampleModalLabel">Approval Log</h5>
+            </div>
+            <div class="modal-body">
+                <table id="modalTable" class="display" style="width:100%"></table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+

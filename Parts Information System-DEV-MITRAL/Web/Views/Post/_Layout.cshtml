@@ -1,0 +1,624 @@
+@using App.Web
+@using App.Web.Helper
+@using App.Web.Controllers.POST
+@{
+    string userName = "", userId = "", userType = "", userRolesMode = "", controllerName = "", Role = "", RoleUser = "";
+    string isAdmin = "false";
+    string isReadOnly = "false";
+    string baseUrl = "";
+    int unixTimestamp = (int)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1, 0, 0, 0, 0))).TotalSeconds;
+    var secretCode = "";
+    var boCode = "";
+    var urlDanaSakti = "";
+    var urlDanaSaktiLink = "";
+    try
+    {
+        baseUrl = string.Format("{0}://{1}{2}", Request.Url.Scheme, Request.Url.Authority, Url.Content("~"));
+        var UserID = ViewBag.TestingData;
+        userName = User.Identity.GetEmployeeName();
+        userId = User.Identity.GetUserId();
+        userType = User.Identity.GetUserType();
+        userRolesMode = (User.Identity.GetUserRolesMode() + "").ToLower();
+        Role = User.Identity.GetUserRoles();
+        RoleUser = User.IsInRole("Viewer") ? "true" : "false";
+        controllerName = HttpContext.Current.Request.RequestContext.RouteData.Values["controller"].ToString().ToLower().Replace("imexdata", "imex");
+
+        secretCode = (System.Configuration.ConfigurationManager.AppSettings["secretCode"]).ToString();
+        boCode = (System.Configuration.ConfigurationManager.AppSettings["BouwheerCode"]).ToString();
+        urlDanaSakti = (System.Configuration.ConfigurationManager.AppSettings["urlDanaSakti"]).ToString();
+
+        if (userRolesMode.Contains(controllerName + "_read") && !User.IsInRole("Administrator"))
+        {
+            isReadOnly = "true";
+        }
+
+        isAdmin = User.IsInRole("Administrator") ? "true" : "false";
+        if (User.IsInRole("Administrator"))
+        {
+            RoleUser = "Administrator";
+        }
+        if (Role.Contains("POSTFINANCE"))
+        {
+            RoleUser = "FINANCE";
+        }
+        else if (Role.Contains("POSTBRANCH"))
+        {
+            RoleUser = "USER PUREP BRANCH";
+        }
+        else if (Role.Contains("POSTVENDOR"))
+        {
+            RoleUser = "VENDOR";
+        }
+        else if (Role == "POST")
+        {
+            RoleUser = "POST";
+        }
+        else if (Role.Contains("POSTHOVIEWER"))
+        {
+            RoleUser = "HO VIEWER";
+        }
+        else if (Role.Contains("POSTEXPEDITOR"))
+        {
+            RoleUser = "EXPEDITOR";
+        }
+        else if (Role.Contains("POSTBOP"))
+        {
+            RoleUser = "POST BOP";
+        }
+    }
+    catch { }
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv='cache-control' content='no-cache'>
+    <meta http-equiv='expires' content='0'>
+    <meta http-equiv='pragma' content='no-cache'>
+    <title>.:: PT. TRAKINDO UTAMA ::.</title>
+    <link href="favicon.ico" rel="shortcut icon" type="image/x-icon" />
+    <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
+    <script src="~/Scripts/crypto-js.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="~/Content/tailwind.css" rel="stylesheet" asp-append-version="true" />
+    <link href="~/Content/POST/Bootstrap/css/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/POST/FontAwesome/css/all.css" rel="stylesheet" />
+    <link href="~/Content/select2.min.css" rel="stylesheet" />
+    <link href="~/Content/POST/Dropzone/css/dropzone.css" rel="stylesheet" />
+    <!-- SweetAlert2 -->
+    <link href="~/Content/sweetalert.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap-datepicker.css" rel="stylesheet" />
+    <link href="~/Content/daterangepicker-bs3.css" rel="stylesheet" />
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/AppScript")
+    @Scripts.Render("~/Content/POST/Bootstrap/js/popper.min.js")
+    @Scripts.Render("~/Content/POST/Bootstrap/js/bootstrap.js")
+
+    @Scripts.Render("~/Scripts/daterangepicker.js")
+    @Scripts.Render("~/Scripts/bootstrap-datepicker.js")
+    @Scripts.Render("~/Content/POST/FontAwesome/js/all.js")
+
+    @Styles.Render("~/Content/POST/Pages/General.css?_id=" + (unixTimestamp))
+    <link href="~/Content/POST/Custom.css?_id=@(unixTimestamp)" rel="stylesheet" />
+    @RenderSection("styles", required: false)
+</head>
+<body>
+    @{
+        int IdMenu = ViewBag.Menu == null ? 0 : Convert.ToInt32(ViewBag.Menu);
+    }
+    <div class="container-fluid">
+        <div class="navbar fixed-top navbar-expand navbar-dark flex-column flex-md-row bd-navbar">
+            <a class="navbar-brand mr-0 mr-md-2" href="/" aria-label="Bootstrap">
+                <img src="~/Images/trakindo_logo.jpg" class="img-responsive" style="border:solid 2px white; width:175px;" />
+            </a>
+            <div class="navbar-nav-scroll">
+                @{
+                    var link = "";
+                    if (Role.Contains("POSTFINANCE"))
+                    {
+                        link = baseUrl + "/Content/POST/Manual/UserManualPOST_v1.3.1.pdf";
+                    }
+                    else if (Role.Contains("POSTBRANCH"))
+                    {
+                        link = baseUrl + "/Content/POST/Manual/UserManualPOST_v1.3.1.pdf";
+                    }
+                    else if (Role.Contains("POSTVENDOR"))
+                    {
+                        link = baseUrl + "/Content/POST/Manual/UserManualPOST_v1.3.1.pdf";
+                    }
+                    else
+                    {
+                        link = baseUrl + "/Content/POST/Manual/UserManualPOST_v1.3.1.pdf";
+                    }
+                }
+                <ul class="navbar-nav bd-navbar-nav flex-row">
+                    @if (Role.Contains("POSTEXPEDITOR")
+                            || Role.Contains("POSTBRANCH")
+                            //|| Role.Contains("E_PR_Requestor")
+                            //|| Role.Contains("E_PR_Approval")
+                            //|| Role.Contains("E_PR_Requestor + E_PR_Approval")
+                            || Role.Contains("POSTFINANCEBRANCH")
+                            || Role.Contains("POSTFINANCEVIEWER")
+                            )
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 4 ? "active" : "")" href="~/Post/dashboard">HIT RATE</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 0 ? "active" : "")" href="~/Post/HomeVendor">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 1 ? "active" : "")" href="~/Post/QuickSearch">Quick Search</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 2 ? "active" : "")" href="~/Post/AdvanceSearch" onclick="ga('send', 'event', 'Navbar', 'Community links', 'Docs');">Advance Search</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 7 ? "active" : "")" href="~/Post/ShipmentView">Shipment</a>
+                        </li>
+                        if (Role.Contains("POSTFINANCEBRANCH") || Role.Contains("POSTBRANCH") || Role.Contains("POSTFINANCEVIEWER"))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle @(IdMenu == 19 ? "active" : "")" href="#" id="navbarDropdownInvoiceCKB" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Invoice CKB
+                                </a>
+                                <div class="dropdown-menu dropDownInvoiceCKB" aria-labelledby="navbarDropdownInvoiceCKB">
+                                    <a class="dropdown-item" href="~/Post/InvoiceCKBApproval">Invoice CKB Approval</a>
+                                </div>
+                            </li>
+                        }
+                        if (Role.Contains("POSTEXPEDITOR"))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle @(IdMenu == 19 ? "active" : "")" href="#" id="navbarDropdownInvoiceCKB" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Invoice CKB
+                                </a>
+                                <div class="dropdown-menu dropDownInvoiceCKB" aria-labelledby="navbarDropdownInvoiceCKB">
+                                    <a class="dropdown-item" href="~/Post/InvoiceCKBApproval">Invoice CKB Approval</a>
+                                    <a class="dropdown-item" href="~/Post/InvoiceCKBToSAP">Invoice CKB to SAP</a>
+                                </div>
+                            </li>
+                        }
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle @(IdMenu == 3 ? "active" : "")" href="#" id="navbarDropdownReports" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Reports
+                            </a>
+                            <div class="dropdown-menu dropDownReport" aria-labelledby="navbarDropdownReports">
+                                <a class="dropdown-item" href="~/Post/LeadTime" onclick="ga('send', 'event', 'Navbar', 'Community links', 'Examples');">Delivery Progress</a>
+                                <a class="dropdown-item" href="~/Post/ReportVendorPerformance">Vendor Performance</a>
+                                <a class="dropdown-item" href="~/Post/ReportFeedbackVendorPerformance">Report Vendor Performance</a>
+                                <a class="dropdown-item" href="~/Post/BopMonthlyReportNewIndex">BOP Plan vs Actual</a>
+                                <a class="dropdown-item" href="~/Post/PaymentProgressReport">Payment Progress Report</a>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 5 ? "active" : "")" href="@link">User Manual</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 6 ? "active" : "")" href="~/Post/PageViewer">Viewer</a>
+                        </li>
+                        <li class="nav-item" id="logout">
+                            <a class="nav-link " href="@Url.Action("SignOut", "account")">Log Off</a>
+                        </li>
+                    }
+                    @if (Role.Contains("POSTBOP"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 0 ? "active" : "")" href="~/Post/HomeVendor">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 1 ? "active" : "")" href="~/Post/QuickSearch">Quick Search</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 2 ? "active" : "")" href="~/Post/AdvanceSearch" onclick="ga('send', 'event', 'Navbar', 'Community links', 'Docs');">Advance Search</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 7 ? "active" : "")" href="~/Post/ShipmentView">Shipment</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle @(IdMenu == 19 ? "active" : "")" href="#" id="navbarDropdownInvoiceCKB" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Invoice CKB
+                            </a>
+                            <div class="dropdown-menu dropDownInvoiceCKB" aria-labelledby="navbarDropdownInvoiceCKB">
+                                <a class="dropdown-item" href="~/Post/InvoiceCKBApproval">Invoice CKB Approval</a>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle @(IdMenu == 3 ? "active" : "")" href="#" id="navbarDropdownReports" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Reports
+                            </a>
+                            <div class="dropdown-menu dropDownReport" aria-labelledby="navbarDropdownReports">
+                                <a class="dropdown-item" href="~/Post/LeadTime" onclick="ga('send', 'event', 'Navbar', 'Community links', 'Examples');">Delivery Progress</a>
+                                <a class="dropdown-item" href="~/Post/ReportVendorPerformance">Vendor Performance</a>
+                                <a class="dropdown-item" href="~/Post/ReportFeedbackVendorPerformance">Tracking Report Vendor Performance</a>
+                                <a class="dropdown-item" href="~/Post/BopMonthlyReportNewIndex">BOP Plan vs Actual</a>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 5 ? "active" : "")" href="@link">User Manual</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 6 ? "active" : "")" href="~/Post/PageViewer">Viewer</a>
+                        </li>
+                        <li class="nav-item" id="logout">
+                            <a class="nav-link " href="@Url.Action("SignOut", "account")">Log Off</a>
+                        </li>
+                    }
+
+                    <!-- HO SCIS Role Multiple Role (POST & Administrator)-->
+                    @if (Role.Split(',').Contains("POST") && Role.Split(',').Contains("Administrator") || Role == "POST")//HO
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 4 ? "active" : "")" href="~/Post/dashboard">HIT RATE</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 0 ? "active" : "")" href="~/Post/HomeVendor">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 1 ? "active" : "")" href="~/Post/QuickSearch">Quick Search</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 2 ? "active" : "")" href="~/Post/AdvanceSearch" onclick="ga('send', 'event', 'Navbar', 'Community links', 'Docs');">Advance Search</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 7 ? "active" : "")" href="~/Post/ShipmentView">Shipment</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle @(IdMenu == 19 ? "active" : "")" href="#" id="navbarDropdownInvoiceCKB" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Invoice CKB
+                            </a>
+                            <div class="dropdown-menu dropDownInvoiceCKB" aria-labelledby="navbarDropdownInvoiceCKB">
+                                <a class="dropdown-item" href="~/Post/InvoiceCKBApproval">Invoice CKB Approval</a>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle @(IdMenu == 3 ? "active" : "")" href="#" id="navbarDropdownReports" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Reports
+                            </a>
+                            <div class="dropdown-menu dropDownReport" aria-labelledby="navbarDropdownReports">
+                                <a class="dropdown-item" href="~/Post/LeadTime" onclick="ga('send', 'event', 'Navbar', 'Community links', 'Examples');">Delivery Progress</a>
+                                <a class="dropdown-item" href="~/Post/ReportVendorPerformance">Vendor Performance</a>
+                                <a class="dropdown-item" href="~/Post/ReportFeedbackVendorPerformance">Tracking Report Vendor Performance</a>
+                                <a class="dropdown-item" href="~/Post/BopMonthlyReportNewIndex">BOP Plan vs Actual</a>
+                                <a class="dropdown-item" href="~/Post/PaymentProgressReport">Payment Progress Report</a>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 6 ? "active" : "")" href="~/Post/PageViewer">Viewer</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 5 ? "active" : "")" href="@link">User Manual</a>
+                        </li>
+                        <li class="nav-item" id="logout">
+                            <a class="nav-link " href="@Url.Action("SignOut", "account")">Log Off</a>
+                        </li>
+                    }
+
+                    <!-- HO SCIS Role Administrator Only-->
+                    @if (Role.Split(',').ToList().Count == 1)
+                    {
+                        if (Role.Split(',')[0].Contains("Administrator"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @(IdMenu == 4 ? "active" : "")" href="~/Post/dashboard">HIT RATE</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(IdMenu == 0 ? "active" : "")" href="~/Post/HomeVendor">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(IdMenu == 1 ? "active" : "")" href="~/Post/QuickSearch">Quick Search</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(IdMenu == 2 ? "active" : "")" href="~/Post/AdvanceSearch" onclick="ga('send', 'event', 'Navbar', 'Community links', 'Docs');">Advance Search</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(IdMenu == 7 ? "active" : "")" href="~/Post/ShipmentView">Shipment</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle @(IdMenu == 3 ? "active" : "")" href="#" id="navbarDropdownReports" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Reports
+                                </a>
+                                <div class="dropdown-menu dropDownReport" aria-labelledby="navbarDropdownReports">
+                                    <a class="dropdown-item" href="~/Post/LeadTime" onclick="ga('send', 'event', 'Navbar', 'Community links', 'Examples');">Delivery Progress</a>
+                                    <a class="dropdown-item" href="~/Post/ReportVendorPerformance">Vendor Performance</a>
+                                    <a class="dropdown-item" href="~/Post/ReportFeedbackVendorPerformance">Tracking Report Vendor Performance</a>
+                                    <a class="dropdown-item" href="~/Post/BopMonthlyReportNewIndex">BOP Plan vs Actual</a>
+                                    <a class="dropdown-item" href="~/Post/PaymentProgressReport">Payment Progress Report</a>
+                                </div>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(IdMenu == 6 ? "active" : "")" href="~/Post/PageViewer">Viewer</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(IdMenu == 5 ? "active" : "")" href="@link">User Manual</a>
+                            </li>
+                            <li class="nav-item" id="logout">
+                                <a class="nav-link " href="@Url.Action("SignOut", "account")">Log Off</a>
+                            </li>
+                        }
+                    }
+
+
+
+                    @if (Role.Contains("POSTVENDOR"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 0 ? "active" : "")" href="~/Post/HomeVendor">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 1 ? "active" : "")" href="~/Post/QuickSearch">Quick Search</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle @(IdMenu == 3 ? "active" : "")" href="#" id="navbarDropdownReports" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Reports
+                            </a>
+                            <div class="dropdown-menu dropDownReport" aria-labelledby="navbarDropdownReports">
+                                <a class="dropdown-item" href="~/Post/ReportFeedbackVendorPerformance">Vendor Performance</a>
+                                <a class="dropdown-item" href="~/Post/PaymentProgressReport">Payment Progress Report</a>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 4 ? "active" : "")" href="@link">User Manual</a>
+                        </li>
+                        <li class="nav-item" id="logout">
+                            <a class="nav-link " href="@Url.Action("SignOut", "account")">Log Off</a>
+                        </li>
+                    }
+                    @if (Role.Contains("POSTVIEWER") || Role.Contains("POSTHOVIEWER"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 0 ? "active" : "")" href="~/Post/HomeVendor">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 1 ? "active" : "")" href="~/Post/QuickSearch">Quick Search</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 7 ? "active" : "")" href="~/Post/ShipmentView">Shipment</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle @(IdMenu == 19 ? "active" : "")" href="#" id="navbarDropdownInvoiceCKB" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Invoice CKB
+                            </a>
+                            <div class="dropdown-menu dropDownInvoiceCKB" aria-labelledby="navbarDropdownInvoiceCKB">
+                                <a class="dropdown-item" href="~/Post/InvoiceCKBApproval">Invoice CKB Approval</a>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 6 ? "active" : "")" href="~/Post/PageViewer">Viewer</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 4 ? "active" : "")" href="@link">User Manual</a>
+                        </li>
+                        <li class="nav-item" id="logout">
+                            <a class="nav-link " href="@Url.Action("SignOut", "account")">Log Off</a>
+                        </li>
+                    }
+                    @if (Role.Contains("POSTPLANTVIEWERFINANCE"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 0 ? "active" : "")" href="~/Post/HomeFinance">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 1 ? "active" : "")" href="~/Post/QuickSearch">Quick Search</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 7 ? "active" : "")" href="~/Post/ShipmentView">Shipment</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle @(IdMenu == 19 ? "active" : "")" href="#" id="navbarDropdownInvoiceCKB" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Invoice CKB
+                            </a>
+                            <div class="dropdown-menu dropDownInvoiceCKB" aria-labelledby="navbarDropdownInvoiceCKB">
+                                <a class="dropdown-item" href="~/Post/InvoiceCKBApproval">Invoice CKB Approval</a>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 4 ? "active" : "")" href="@link">User Manual</a>
+                        </li>
+                        <li class="nav-item" id="logout">
+                            <a class="nav-link " href="@Url.Action("SignOut", "account")">Log Off</a>
+                        </li>
+                    }
+
+                    @if (Role.Split(',').ToList().Count > 1)
+                    {
+                        if (Role.Split(',').ToList().Contains("POSTFINANCE"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @(IdMenu == 0 ? "active" : "")" href="~/Post/HomeFinance">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(IdMenu == 1 ? "active" : "")" href="~/Post/QuickSearch">Quick Search</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(IdMenu == 7 ? "active" : "")" href="~/Post/ShipmentView">Shipment</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle @(IdMenu == 19 ? "active" : "")" href="#" id="navbarDropdownInvoiceCKB" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Invoice CKB
+                                </a>
+                                <div class="dropdown-menu dropDownInvoiceCKB" aria-labelledby="navbarDropdownInvoiceCKB">
+                                    <a class="dropdown-item" href="~/Post/InvoiceCKBApproval">Invoice CKB Approval</a>
+                                    <a class="dropdown-item" href="~/Post/InvoiceCKBToSAP">Invoice CKB to SAP</a>                                   
+                                </div>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle @(IdMenu == 3 ? "active" : "")" href="#" id="navbarDropdownReports" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Reports
+                                </a>
+                                <div class="dropdown-menu dropDownReport" aria-labelledby="navbarDropdownReports">                                    
+                                    <a class="dropdown-item" href="~/Post/PaymentProgressReport">Payment Progress Report</a>
+                                </div>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(IdMenu == 4 ? "active" : "")" href="@link">User Manual</a>
+                            </li>
+                            <li class="nav-item" id="logout">
+                                <a class="nav-link " href="@Url.Action("SignOut", "account")">Log Off</a>
+                            </li>
+                        }
+                    }
+
+
+                    @if (Role.Contains("POSTTAX"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 0 ? "active" : "")" href="~/Post/HomeFinance">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 1 ? "active" : "")" href="~/Post/QuickSearch">Quick Search</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 7 ? "active" : "")" href="~/Post/ShipmentView">Shipment</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle @(IdMenu == 19 ? "active" : "")" href="#" id="navbarDropdownInvoiceCKB" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Invoice CKB
+                            </a>
+                            <div class="dropdown-menu dropDownInvoiceCKB" aria-labelledby="navbarDropdownInvoiceCKB">
+                                <a class="dropdown-item" href="~/Post/InvoiceCKBApproval">Invoice CKB Approval</a>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 4 ? "active" : "")" href="@link">User Manual</a>
+                        </li>
+                        <li class="nav-item" id="logout">
+                            <a class="nav-link " href="@Url.Action("SignOut", "account")">Log Off</a>
+                        </li>
+                    }
+                    @if (Role.Contains("POSTPAGEVIEWER"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link @(IdMenu == 6 ? "active" : "")" href="~/Post/PageViewer">Viewer</a>
+                        </li>
+                        <li class="nav-item" id="logout">
+                            <a class="nav-link " href="@Url.Action("SignOut", "account")">Log Off</a>
+                        </li>
+                    }
+
+
+                </ul>
+            </div>
+            <ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex">
+                @if (Role.Contains("POSTVENDOR"))
+                {
+
+                    @*<li class="nav-item cursor-pointer" id="danaSakti">
+                        <button id="danaSaktiLink" class="nav-link p-0 bg-transparent border-none" onclick="openInNewTab()">
+                            <img src="~/Images/logoDanaSakti.png" class="img-responsive cursor-pointer border-2 border-white" style="width:175px;" />
+                        </button>
+
+
+                    </li>*@
+
+                }
+
+                <li class="nav-item separator" style="border-right: 1px solid #EDEDED;height: 34px;margin-top: 11px;margin-right: 30px;">
+                    <a href="#" style="height:30px;">&nbsp;</a>
+                </li>
+                <li class="nav-item">
+                    <a style="border:1px solid #EDEDED;text-align: center;padding: 3px;margin-top:8px;border-radius:50%;width:40px;height:40px;" class="nav-item nav-link mr-md-2" href="#" id="bd-icon" aria-haspopup="true" aria-expanded="false">
+                        <i class="fa fa-user-circle fa-2x"></i>
+                    </a>
+                </li>
+                <li class="nav-item dropdown" style="margin-left:-15px;line-height:21px;padding-top:5px;">
+                    <a style="line-height:17px;" class="nav-link mr-md-2" href="#" id="bd-versions" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <div>
+                            @userName
+                        </div>
+                        <div style="font-size:10px;">
+                            <i>@RoleUser</i>
+                        </div>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right" aria-labelledby="bd-versions">
+                        <a class="dropdown-item" href="@Url.Action("SignOut", "account")">Log Off</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <input id="Role" value="@Role" style="display:none;">
+        @{
+            ViewBag.TypePage = "HasTabs";
+        }
+
+        @if (ViewBag.TypePage == "HasTabs")
+        {
+            @RenderBody()
+        }
+        else
+        {
+            <!-- Main content -->
+            <div class="row" style="margin-top:110px;">
+                @RenderBody()
+            </div>
+        }
+
+    </div>
+    <script src="~/Scripts/select2.full.js" type="text/javascript"></script>
+    <script src="~/Scripts.app/POST/Custom.js?_id=@(unixTimestamp)" type="text/javascript"></script>
+    <script src="~/Content/POST/Dropzone/js/dropzone.js"></script>
+    <script src="~/Content/POST/SmoothScrollbar/smooth-scrollbar.js"></script>
+    <script>
+        var user = "@Html.Raw(ViewBag.UserLogin)";
+        var Role = "@Html.Raw(ViewBag.Role)";
+        var isUser = "@Html.Raw(@userId)";
+        var Role = "@Html.Raw(ViewBag.Role)";
+        var sCode = "@Html.Raw(@secretCode)";
+        var bCode = "@Html.Raw(@boCode)";
+        var urlDanaSaktiLinkA = "@Html.Raw(urlDanaSaktiLink)";
+        var urlDanaSakti = "@Html.Raw(@urlDanaSakti)" || 'danasakti.csulfinance.com';
+
+
+        function openInNewTab() {
+            var url = generateToken(formatDateTimeNow());
+            window.open(url || urlDanaSaktiLinkA, '_blank');
+
+        }
+
+        function generateUrl() {
+            return "https://example.com";
+        }
+        function generateToken(params) {
+            const objTokenDanaSakti = {
+                "BouwheerCode": bCode,
+                "VendorCode": isUser,
+                "CreateDateString": params,
+            };
+            const base64UrlEncode = (data) => {
+                const jsonString = JSON.stringify(data);
+                const base64String = btoa(jsonString);
+                return base64String.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            };
+
+            const MD5 = (string) => {
+                return CryptoJS.MD5(string).toString();
+            };
+
+            const base64 = base64UrlEncode(objTokenDanaSakti);
+            const encrypt = MD5(base64 + "." + sCode);
+            const token = base64 + "." + encrypt;
+
+            const url = `${urlDanaSakti}/lead/loan-submission?token=${token}`;
+            urlDanaSaktiLink = url;
+            return url;
+        }
+        Scrollbar.initAll();
+
+        function formatDateTimeNow() {
+            const now = new Date();
+
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0'); // Months are zero-based
+            const day = String(now.getDate()).padStart(2, '0');
+
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+
+            return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+        }
+    </script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

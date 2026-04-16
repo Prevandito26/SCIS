@@ -1,0 +1,102 @@
+﻿@model  App.Web.Models.EMCS.VideoModel
+@{
+    var mode = ViewBag.crudMode;
+    var title = mode == "I" ? "Add" : (mode == "U" ? "Update" : "Delete");
+    var statusList = new List<string>();
+}
+
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+    </button>
+    <h4 class="modal-title" id="myModalLabel"><i class="fa @((mode == "I") ? "fa-plus" : "fa-edit")"></i>&nbsp;@title Video</h4>
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="form-group">
+                    <label class="control-label col-md-4 col-xs-12">Name</label>
+                    <div class="col-md-8 col-xs-12">
+                        @Html.TextBoxFor(m => m.Video.Name, new { @class = "form-control required", placeholder = "Name" })
+                        <div>@Html.ValidationMessageFor(m => m.Video.Name)</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-md-4 col-xs-12">Start Date</label>
+                    <div class="col-md-8 col-xs-12">
+                        @Html.EditorFor(m => m.Video.StartedDate, new { htmlAttributes = new { @class = "form-control required date", autocomplete = "off", placeholder = "Start Date" } })
+                        <div>@Html.ValidationMessageFor(m => m.Video.StartedDate)</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-md-4 col-xs-12">End Date</label>
+                    <div class="col-md-8 col-xs-12">
+                        @Html.EditorFor(m => m.Video.FinishedDate, new { htmlAttributes = new { @class = "form-control required date", autocomplete = "off", placeholder = "End Date" } })
+                        <div>@Html.ValidationMessageFor(m => m.Video.FinishedDate)</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-md-4 col-xs-12">Is Active</label>
+                    <div class="col-md-8 col-xs-12">
+                        @Html.DropDownListFor(m => m.Video.IsActive, new SelectList(Model.StatusList, "Value", "Text"), new { @class = "js-states form-control" })
+                        <div>@Html.ValidationMessageFor(m => m.Video.IsActive)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <span id="progress" class="text-center" style="display: none;">
+            <img src="@Url.Content("~/Content/images/wait.gif")" alt="wait" />
+            Wait..
+        </span>
+        <button type="button" class="btn btn-default btn-round mr-2" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+        @if (mode == "I")
+        {
+            <button type="submit" class="btn btn-primary btn-round"><i class="fa fa-save"></i> Save</button>
+        }
+        else if (mode == "U")
+        {
+            <button type="submit" class="btn btn-primary btn-round"><i class="fa fa-save"></i> Update</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-red btn-round"><i class="fa fa-remove"></i> Delete</button>
+        }
+    </div>
+
+    @Html.HiddenFor(a => a.Video.Id)
+    @*@Html.HiddenFor(a => a.Menu.EntryBy)
+        @Html.HiddenFor(a => a.Menu.ModifiedBy)
+        @Html.HiddenFor(a => a.Menu.EntryDate)
+        @Html.HiddenFor(a => a.Menu.ModifiedDate)*@
+    @*@Html.HiddenFor(a => a.Menu.IsActive)
+        @Html.HiddenFor(a => a.Menu.IsDefault)*@
+
+
+}
+
+<script>
+    var mode = '@mode';
+    if (mode != 'I')
+        $("#ID").attr('readonly', 'readonly');
+
+    $(document).ready(function () {
+        $(".date").datepicker({
+            autoclose: true,
+            format: "dd M yyyy"
+        });
+        $("form").removeData("validator");
+        $("form").removeData("unobtrusiveValidation");
+        $.validator.unobtrusive.parse("form");
+    });
+</script>
+
+
+

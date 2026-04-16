@@ -1,0 +1,157 @@
+﻿@{
+    ViewBag.Title = "Commercial Invoice Packing List Edit";
+    Layout = "~/Views/EMCS/_Layout.cshtml";
+}
+
+@Styles.Render("~/Content/EMCS/dropzone.css")
+@* @Styles.Render("~/Content/EMCS/SweetAlert/sweetalert2.min.css") *@
+@Styles.Render("~/Content/EMCS/Autocomplete/easy-autocomplete.css")
+@Styles.Render("~/Content/EMCS/Autocomplete/easy-autocomplete.themes.css")
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+
+<style>
+    .table-sticky-header .fixed-table-body {
+        max-height: 70vh;
+    }
+
+    .bootstrap-table .fixed-table-container .fixed-table-body .fixed-table-loading {
+        visibility: hidden;
+        opacity: 0;
+    }
+</style>
+<input type="hidden" id="idcipl" value="@ViewBag.Id" />
+@if (ViewBag.IsImexUser && ViewBag.CanRequestForChange)
+{
+    <input type="hidden" id="RequestForChangeHistoryCIPLItems" value="true" />
+}
+else
+{
+    <input type="hidden" id="RequestForChangeHistoryCIPLItems" value="false" />
+}
+@Html.Partial("~/Views/EMCS/CiplFormTemplate.cshtml")
+
+@section scripts
+    {
+    @* <script src="@Url.Content("~/Content/EMCS/SweetAlert/sweetalert2.min.js")"></script> *@
+    <script src="@Url.Content("~/Content/EMCS/DropZone/dropzone.js")"></script>
+    @Scripts.Render("~/Content/EMCS/Autocomplete/jquery.easy-autocomplete.js")
+    <script src="@Url.Content("~/Scripts.app/EMCS/function.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CiplGlobal.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CiplEdit.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CiplProblemHistory.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CiplApprove.cshtml.js")"></script>
+    <script>
+        var requestForChange = [];
+        $('.requestChange').on('focusin', function () {
+            //console.log("Saving value " + $(this).val());
+            $(this).data('val', $(this).val());
+        });
+
+
+        $('.requestChange').on('change', function () {
+            var prev = $(this).data('val');
+            var current = $(this).val();
+            if (prev != undefined && prev != "" && current != undefined && current != "") {
+                if (prev != current) {
+                    if (requestForChange.filter(e => e.FieldName === this.dataset.name).length > 0) {
+                        objIndex = requestForChange.findIndex((obj => obj.FieldName == this.dataset.name));
+                        requestForChange[objIndex].AfterValue = current;
+                    }
+                    else {
+                        requestForChange.push({ "FieldName": this.dataset.name, "LableName": this.dataset.lable, "BeforeValue": prev, "AfterValue": current });
+                    }
+                }
+
+            }
+        });
+
+    </script>
+    <script>
+        var requestForChange = [];
+        $('.requestChange').on('focusin', function () {
+            console.log("Saving value " + $(this).val());
+            $(this).data('val', $(this).val());
+        });
+
+
+        $('.requestChange').on('change', function () {
+            var prev = $(this).data('val');
+            var current = $(this).val();
+            if (prev != undefined && prev != "" && current != undefined && current != "") {
+                if (prev != current) {
+                    if (requestForChange.filter(e => e.FieldName === this.dataset.name).length > 0) {
+                        objIndex = requestForChange.findIndex((obj => obj.FieldName == this.dataset.name));
+                        requestForChange[objIndex].AfterValue = current;
+                    }
+                    else {
+                        requestForChange.push({ "FieldName": this.dataset.name, "LableName": this.dataset.lable, "BeforeValue": prev, "AfterValue": current });
+                    }
+                }
+
+            }
+        });
+
+    </script>
+    <script>
+        var optionsConsignee = {
+            url: myApp.fullPath + "EMCS/GetConsigneeHistory",
+            listLocation: "data",
+            getValue: "ConsigneeName",
+            template: {
+                type: "ConsigneeName",
+                fields: {
+                    description: "email"
+                }
+            },
+            list: {
+                match: {
+                    enabled: true
+                }
+                , onChooseEvent: function () {
+                    console.log(this);
+                    var value = $("#consigneeNameCipl").getSelectedItemData();
+                    $("#consigneeAddressCipl").val(value.ConsigneeAddress);
+                    $("#consigneeCountryCipl").val(value.ConsigneeCountry);
+                    $("#consigneeTelpCipl").val(value.ConsigneeTelephone);
+                    $("#consigneeFaxCipl").val(value.ConsigneeFax);
+                    $("#consigneePicCipl").val(value.ConsigneePic);
+                    $("#consigneeEmailCipl").val(value.ConsigneeEmail);
+                }
+            },
+            theme: "plate-dark"
+        };
+
+        $("#consigneeNameCipl").easyAutocomplete(optionsConsignee);
+
+
+        var optionsNotify = {
+            url: myApp.fullPath + "EMCS/GetConsigneeHistory",
+            listLocation: "data",
+            getValue: "ConsigneeName",
+            template: {
+                type: "ConsigneeName",
+                fields: {
+                    description: "email"
+                }
+            },
+            list: {
+                match: {
+                    enabled: true
+                }
+                , onChooseEvent: function () {
+                    console.log(this);
+                    var value = $("#notifyNameCipl").getSelectedItemData();
+                    $("#notifyAddressCipl").val(value.ConsigneeAddress);
+                    $("#notifyCountryCipl").val(value.ConsigneeCountry);
+                    $("#notifyTelpCipl").val(value.ConsigneeTelephone);
+                    $("#notifyFaxCipl").val(value.ConsigneeFax);
+                    $("#notifyPicCipl").val(value.ConsigneePic);
+                    $("#notifyEmailCipl").val(value.ConsigneeEmail);
+                }
+            },
+            theme: "plate-dark"
+        };
+
+        $("#notifyNameCipl").easyAutocomplete(optionsNotify);
+    </script>
+}

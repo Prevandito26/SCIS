@@ -1,0 +1,1188 @@
+﻿@model  App.Web.Models.EMCS.BlAwbModel
+@{
+    ViewBag.Title = "RFC Bl Awb";
+    Layout = "~/Views/EMCS/_Layout.cshtml";
+}
+
+@* @Styles.Render("~/Content/EMCS/SweetAlert/sweetalert2.min.css") *@
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+<style>
+    .table-sticky-header .fixed-table-body {
+        max-height: 70vh;
+    }
+
+    .bootstrap-table .fixed-table-container .fixed-table-body .fixed-table-loading {
+        visibility: hidden;
+        opacity: 0;
+    }
+</style>
+<div class="!px-8 !pt-8 !pb-2">
+    <div class="tab" role="tabpanel" style="box-shadow:none !important;background:none;">
+        <!-- Nav tabs -->
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" class="active">
+                <a style="z-index:5" href="#invoice" aria-controls="home" role="tab" data-toggle="tab">BL / AWB </a>
+            </li>
+            <li role="presentation">
+                <a style="z-index:4" href="#history" aria-controls="profile" role="tab" data-toggle="tab">Action History</a>
+            </li>
+            <li role="presentation">
+                <a style="z-index:3" href="#problemhistory" aria-controls="profile" role="tab" data-toggle="tab">Problem History</a>
+            </li>
+        </ul>
+
+        <nav class="tabs tabsNav mb-8 text-base bg-white">
+            <div class="selector"></div>
+            <button type="button" data-target="#invoice" class="tabsNav--item active" role="tab" data-toggle="tab">
+                <span class="tabsNav--item-label">BL / AWB</span>
+            </button>
+            <button type="button" data-target="#history" class="tabsNav--item" role="tab" data-toggle="tab">
+                <span class="tabsNav--item-label">Action History</span>
+            </button>
+            <button type="button" data-target="#problemhistory" class="tabsNav--item" role="tab" data-toggle="tab">
+                <span class="tabsNav--item-label">Problem History</span>
+            </button>
+        </nav>
+
+        <div class="tab-content tabs-custom">
+            <div role="tabpanel" class="tab-pane active" id="invoice">
+                <form id="FormUploadBlAwb">
+                    <div class="card mb-8">
+                        <div class="p-0 text-sm">
+                            <div class="p-6">
+                                <div class="form-group hide">
+                                    <label class="control-label w-full md:w-1/3">ID</label>
+                                    <div class="input-group w-full md:w-2/3">
+                                        <input type="text" class="form-control" id="CargoID" name="CargoID" value="@Model.Data.Id" disabled>
+                                        @Html.TextBoxFor(m => m.BlAwb.Id, new { @class = "form-control disabled", @id = "BLAWBID" })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label w-full md:w-1/3">Master BL/AWB Number</label>
+                                    <div class="input-group col-xs-8 col-lg-8">
+                                        @Html.TextBoxFor(m => m.BlAwb.Number, new { @class = "form-control", @id = "Number", @placeholder = "BL/AWB Awb Number", @name = "Number" })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label w-full md:w-1/3">Master BL/AWB Date</label>
+                                    <div class="input-group col-xs-8 col-lg-8">
+                                        @Html.TextBoxFor(m => m.BlAwb.MasterBlDate, new { @class = "form-control date", @id = "MasterBlDate", @placeholder = "Master BL/AWB Date ", @name = "MasterBlDate" })
+                                        <span class="input-group-addon">
+                                            <i class="fa fa-calendar"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label w-full md:w-1/3">House BL/AWB Number</label>
+                                    <div class="input-group col-xs-8 col-lg-8">
+                                        @Html.TextBoxFor(m => m.BlAwb.HouseBlNumber, new { @class = "form-control required", @id = "HouseBlNumber", @placeholder = "House BL/AWB Number", @name = "HouseBlNumber" })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label w-full md:w-1/3">House BL/AWB Date</label>
+                                    <div class="input-group col-xs-8 col-lg-8">
+                                        @Html.TextBoxFor(m => m.BlAwb.HouseBlDate, new { @class = "form-control date required", @id = "HouseBlDate", @placeholder = "House BL/AWB Date", @name = "HouseBlDate" })
+                                        <span class="input-group-addon">
+                                            <i class="fa fa-calendar"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label w-full md:w-1/3">Publisher</label>
+                                    <div class="input-group col-xs-8 col-lg-8">
+                                        @Html.TextBoxFor(m => m.BlAwb.Publisher, new { @class = "form-control required", @id = "Publisher", @placeholder = "Publisher", @name = "Publisher" })
+                                    </div>
+                                </div>
+                                <div class="form-group hide">
+                                    <label class="control-label w-full md:w-1/3" id="cc_num">Description</label>
+                                    <div class="input-group w-full md:w-2/3">
+                                        @Html.TextAreaFor(m => m.BlAwb.Description, new { @class = "form-control required", @id = "Description", @placeholder = "Description", @name = "Description" })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="w-full md:w-1/3"></div>
+                                    <div class="w-full md:w-2/3">
+                                        <div class="flex gap-x-3">
+                                            <button id="SaveData" onclick="SaveRFCBlAwbData('Created')" type="button" class="btn btn-primary" value="Submit" style="min-width:120px;"><i class="fa-solid fa-floppy-disk"></i>Add New</button>
+                                            <button id="UpdateData" onclick="SaveRFCBlAwbData('Updated')" type="button" class="btn btn-primary" value="Submit" style="min-width:120px; display:none"><i class="fa-solid fa-floppy-disk"></i>Update</button>
+                                            <button onclick="Reset();" type="button" class="btn" value="Submit" style="min-width:120px;"><i class="fa-solid fa-refresh"></i>Reset</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-0 mb-0 separator-border"></div>
+                            <div class="table-responsive table-sticky-header">
+                                <input type="hidden" name="idCargo" id="idCargo" value="@Model.Data.Id" />
+                                <table id="tableBlAwbItems" data-toolbar=".toolbar" class="table table-bordered"></table>
+                            </div>
+                            <div class="mt-0 mb-0 separator-border"></div>
+                            <div class="pt-4 pb-2 px-4">
+                                <h4 class="font-bold text-lg">Requested Change</h4>
+                            </div>
+                            <div class="table-responsive table-sticky-header">
+                                <table class="table table-bordered" id="tableBlAwbItemForRFC" data-maintain-selected="true" data-unique-id="Id" data-checkbox="true"></table>
+                            </div>
+                            <div class="w-full border-b border-solid border-slate-300">
+                                <iframe title="File Name Cipl File" id="framePreview" name="framePreview" src="" style="width:100%; height:800px; display:none;"></iframe>
+                            </div>
+                            <div class="flex justify-between items-center p-6">
+                                <div>
+                                    <a href="~/EMCS/BLAWBList" class="inline-flex items-center gap-x-2 text-gray-500 hover:text-gray-900">
+                                        <i class="fa-solid fa-backward-step"></i><span class="font-medium">Back</span>
+                                    </a>
+                                </div>
+                                <div>
+                                    @*<button id="SaveDocumentBlAwb" type="button" class="btn btn-success" style="min-width:120px;"><i class="fa fa-save"></i>&nbsp;Submit</button>*@
+                                    <button id="SaveRFCDocumentBlAwb" type="button" class="btn btn-primary" style="min-width:120px;"><i class="fa fa-save"></i>&nbsp;Request For Change</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+
+            <div role="tabpanel" class="tab-pane" id="history">
+                <div class="card">
+                    <div class="table-responsive table-sticky-header">
+                        <input type="hidden" name="idCargo" id="idCargo" value="@Model.Data.Id" />
+                        <table id="tableCargoHistory" data-toolbar=".toolbar" class="table table-bordered"></table>
+                    </div>
+                </div>
+            </div>
+
+            <div role="tabpanel" class="tab-pane" id="problemhistory">
+                <div class="card">
+                    <div class="table-responsive table-sticky-header">
+                        <table id="tableBlAwbProblemHistory" data-toolbar=".toolbar" class="table table-bordered"></table>
+                    </div>
+                </div>
+            </div>
+
+            @*<div role="tabpanel" class="tab-pane" id="documents">
+                    <div class="row">
+                        <div class="col-xs-12 table-responsive table-sticky-header">
+                            <table id="tableCargoDocuments" data-toolbar=".toolbar" class="table table-bordered"></table>
+                        </div>
+                    </div>
+                </div>*@
+        </div>
+    </div>
+</div>
+<a data-modal="myModalPlace" href="/EMCS/UploadGrItem/1" class="uploadRecord" style="display:none;">
+    <i class="fa fa-edit"></i> Upload Item
+</a>
+<div id='myModalUploadPlace' class='modal fade in'>
+    <div class="modal-dialog" style="width:800px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title"><i class="fa fa-edit"></i>&nbsp;Upload File Document</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="row text-center divUploadFile dropzone" id="FormUploadDocumentContainer">
+                        </div>
+                    </div>
+                    <div class="form-group hidden">
+                        <label class="control-label col-md-3 col-xs-12">IdDocument</label>
+                        <div class="input-group col-md-9 col-xs-12">
+                            <input type="text" class="form-control" id="IdDocumentUpload" name="IdDocumentUpload">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+
+            <div id="template-dropzone" class="hidden">
+                <div id="template" class="file-row text-left" style="padding:20px;">
+                    <!-- This is used as the file preview template -->
+                    <div class="col-md-2">
+                        <div class="row">
+                            <span class="preview">
+                                <img alt="Data Thumbnail" style="width:65%;height:auto;" data-dz-thumbnail>
+                            </span>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="name" data-dz-name></p>
+                        <strong class="error text-danger" data-dz-errormessage></strong>
+                    </div>
+                    <div class="col-md-10">
+                        <div class="row">
+                            <p class="size" data-dz-size></p>
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="progress progress-striped active" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                                        <div class="progress-bar progress-bar-success" style="width:0%;" data-dz-uploadprogress></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <span data-dz-uploadprogress id="progressPercent"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix">&nbsp;</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id='myModalUploadPlaceForRFC' class='modal fade in'>
+    <div class="modal-dialog" style="width:800px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title"><i class="fa fa-edit"></i>&nbsp;Upload File Document</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="row text-center divUploadFile dropzone" id="FormUploadDocumentContainerForRFC">
+                        </div>
+                    </div>
+                    <div class="form-group hidden">
+                        <label class="control-label col-md-3 col-xs-12">IdDocument</label>
+                        <div class="input-group col-md-9 col-xs-12">
+                            <input type="text" class="form-control" id="IdDocumentUpload" name="IdDocumentUpload">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+
+            <div id="template-dropzone" class="hidden">
+                <div id="template" class="file-row text-left" style="padding:20px;">
+                    <!-- This is used as the file preview template -->
+                    <div class="col-md-2">
+                        <div class="row">
+                            <span class="preview">
+                                <img alt="Data Thumbnail" style="width:65%;height:auto;" data-dz-thumbnail>
+                            </span>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="name" data-dz-name></p>
+                        <strong class="error text-danger" data-dz-errormessage></strong>
+                    </div>
+                    <div class="col-md-10">
+                        <div class="row">
+                            <p class="size" data-dz-size></p>
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="progress progress-striped active" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                                        <div class="progress-bar progress-bar-success" style="width:0%;" data-dz-uploadprogress></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <span data-dz-uploadprogress id="progressPercent"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix">&nbsp;</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts{
+    <script src="@Url.Content("~/Content/EMCS/DropZone/dropzone.js")"></script>
+    @* <script src="@Url.Content("~/Content/EMCS/SweetAlert/sweetalert2.min.js")"></script> *@
+    @Scripts.Render("~/Scripts.app/EMCS/function.cshtml.js")
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CargoHistory.cshtml.js")"></script>
+    @*<script src="@Url.Content("~/Scripts.app/EMCS/mytask/BlAwb.cshtml.js")"></script>*@
+    <script>
+            var tabledata = [];
+            var IsRFC = "@ViewBag.CanRequestForChange";
+            var $table = $('#tableBlAwbItems');
+            var $tableRFC = $('#tableBlAwbItemForRFC');
+            var $AllowDelete = true;
+            var $AllowUpdate = true;
+            Dropzone.autoDiscover = false
+            var myDropzoneDocument = new Dropzone("#FormUploadDocumentContainer", { // Make the bodyFormUpload a dropzone
+                url: "/EMCS/DraftRFCBlAwb", // Set the url
+                thumbnailHeight: 100,
+                thumbnailWeight: 100,
+                timeout: "80000",
+                method: 'POST',
+                dictDefaultMessage: "<h4>Click this Section for Browse the Import File.</h4>",
+                acceptedFiles: '.pdf, .jpeg, .jpg, .png',
+                filesizeBase: 1024,
+                autoProcessQueue: true,
+                maxFiles: 1,
+                maxFilesize: 100, // MB
+                parallelUploads: 1,
+                previewTemplate: $("#template-dropzone").html(),
+                uploadMultiple: false
+                //previewsContainer: "#FormUploadMaterial", // Define the container to display the previews
+                //clickable: ".fileinput-button" // Define the element that should be used as click trigger to select files.
+            });
+
+            myDropzoneDocument.on("addedfile", function (file) {
+
+                // Hookup the start button
+                $("#actions .start").on("click", function () {
+                    myDropzone.enqueueFile(file);
+                });
+                $("#placeholderUpload").hide();
+            });
+
+            myDropzoneDocument.on("totaluploadprogress", function (progress) {
+
+                $("#total-progress .progress-bar").css("width", progress + "%");
+                $("#progressPercent").html(progress + "%");
+            });
+
+            myDropzoneDocument.on("sending", function (file, xhr, formData) {
+
+                formData.append("form.IdBlAwb", $("#BLAWBID").val());
+                formData.append("form.IdCl", $("#CargoID").val());
+                formData.append("form.Number", $("#Number").val());
+                formData.append("form.MasterBlDate", $('#MasterBlDate').val());
+                formData.append("form.HouseBlNumber", $('#HouseBlNumber').val());
+                formData.append("form.HouseBlDate", $('#HouseBlDate').val());
+                formData.append("form.Publisher", $('#Publisher').val());
+                formData.append("form.Description", $('#Description').val());
+                formData.append("form.Status", "UploadFile");
+                // Show the total progress bar when upload starts
+                $("#total-progress").css("opacity", 1);
+                // And disable the start button
+                $("#actions .delete").attr("disabled", "disabled");
+                $(".start").attr("disabled", "disabled");
+            });
+
+            myDropzoneDocument.on("complete", function (resp) {
+                if (resp.status === "success") {
+                    $("#actions .delete").prop("disabled", false);
+                    if (resp.size >= 9785 && resp.size <= 9800) {
+                        swalfire.error({ title: "ERROR !", body: "Empty files will not be uploaded." });
+                    }
+                    else {
+
+                        var respText = resp.xhr.response;
+                        var respData = JSON.parse(respText);
+                        @* console.log(respData);
+                        var type = respData.status ? "success" : "error";
+                        swal.fire("Upload Status", respData.msg, type); *@
+                        if (respData.status) {
+                            swalfire.success({ title: "SUCCESS !", body: respData.msg });
+                        } else {
+                            swalfire.error({ title: "ERROR !", body: respData.msg });
+                        }
+                        Reset();
+                        $table.bootstrapTable('refresh')
+                        $tableRFC.bootstrapTable('refresh')
+                    }
+                }
+            });
+
+            myDropzoneDocument.on("queuecomplete", function (progress) {
+                $("#total-progress").css("opacity", "0");
+                setTimeout(function () {
+                    myDropzoneDocument.removeAllFiles(true);
+                }, 400);
+            });
+            }, 400);
+        });
+
+            $("#actions .start").on("click", function () {
+                myDropzoneDocument.enqueueFiles(myDropzoneDocument.getFilesWithStatus(Dropzone.QUEUED));
+            });
+
+            $("#actions .cancel").on("click", function () {
+                myDropzoneDocument.removeAllFiles(true);
+                $("#placeholderUpload").hide();
+            });
+            function clearcontrol() {
+                $('#BLAWBID').val('');
+            }
+            function Reset() {
+                $('#BLAWBID').val('');
+                $('#Number').val('');
+                $('#MasterBlDate').val('');
+                $('#HouseBlNumber').val('');
+                $('#HouseBlDate').val('');
+                $('#Publisher').val('');
+                $('#Description').val('');
+                $('#SaveData').show();
+                $("#UpdateData").hide();
+
+            }
+            $(function () {
+                var blawbcolumns = [
+                    {
+                        field: "Id",
+                        title: "Action",
+                        align: "center",
+                        class: "text-nowrap",
+                        sortable: true,
+                        width: "125",
+                        formatter: function (data, row, index) {
+                            return operateFormatter({ Edit: Boolean($AllowUpdate), Delete: Boolean($AllowDelete), Data: row });
+                        },
+                        events: operateEvents
+                    },
+                    {
+                        field: 'Number',
+                        title: 'Master BL/AWB Number',
+                        halign: 'center',
+                        align: 'center',
+                        class: 'text-nowrap',
+                        sortable: true,
+                    },
+                    {
+                        field: 'MasterBlDate',
+                        title: 'Master BL/AWB Date',
+                        halign: 'center',
+                        align: 'left',
+                        class: 'text-nowrap',
+                        sortable: true,
+                        formatter: function (data, row, index) {
+                            return moment(data).format("DD MMM YYYY");
+                    events: operateEvents
+                },
+                {
+                    field: 'Number',
+                    title: 'Master BL/AWB Number',
+                    halign: 'center',
+                    align: 'center',
+                    class: 'text-nowrap',
+                    sortable: true,
+                },
+                {
+                    field: 'MasterBlDate',
+                    title: 'Master BL/AWB Date',
+                    halign: 'center',
+                    align: 'left',
+                    class: 'text-nowrap',
+                    sortable: true,
+                    formatter: function (data, row, index) {
+                        return moment(data).format("DD MMM YYYY");
+                    }
+                },
+                {
+                    field: 'HouseBlNumber',
+                    title: 'House BL/AWB Number',
+                    halign: 'center',
+                    align: 'left',
+                    class: 'text-nowrap',
+                    sortable: true
+                },
+                {
+                    field: 'HouseBlDate',
+                    title: 'House BL/AWB Date',
+                    halign: 'center',
+                    align: 'left',
+                    class: 'text-nowrap',
+                    sortable: true,
+                    formatter: function (data, row, index) {
+                        return moment(data).format("DD MMM YYYY");
+                    }
+                },
+                {
+                    field: 'Publisher',
+                    title: 'Publish',
+                    halign: 'center',
+                    align: 'left',
+                    class: 'text-nowrap',
+                    sortable: true
+                },
+                {
+                    field: 'FileName',
+                    title: 'Attachment',
+                    align: 'center',
+                    valign: 'center',
+                    halign: "center",
+                    class: 'text-nowrap',
+                    sortable: true,
+                    events: operateEventBlAWbUpload,
+                    formatter: function (data, row) {
+                        if (row.FileName !== "") {
+                            var btnDownload = "<button class='btn btn-xs btn-success download' type='button'><i class='fa fa-download'></i></button>";
+                            var btnPreview = "<button class='btn btn-xs btn-primary btn-outline showDocument' type='button' data-toggle='modal' data-target='#myModalUploadPreview'><i class='fa fa-file-pdf-o'></i></button>";
+                            return [btnDownload, btnPreview].join(' ');
+                        } else {
+                            return "-";
+                        }
+                    },
+                    {
+                        field: 'HouseBlNumber',
+                        title: 'House BL/AWB Number',
+                        halign: 'center',
+                        align: 'left',
+                        class: 'text-nowrap',
+                        sortable: true
+                    },
+                    {
+                        field: 'HouseBlDate',
+                        title: 'House BL/AWB Date',
+                        halign: 'center',
+                        align: 'left',
+                        class: 'text-nowrap',
+                        sortable: true,
+                        formatter: function (data, row, index) {
+                            return moment(data).format("DD MMM YYYY");
+                        }
+                    },
+                    {
+                        field: 'Publisher',
+                        title: 'Publish',
+                        halign: 'center',
+                        align: 'left',
+                        class: 'text-nowrap',
+                        sortable: true
+                    },
+                    {
+                        field: 'FileName',
+                        title: 'Attachment',
+                        align: 'center',
+                        valign: 'center',
+                        halign: "center",
+                        class: 'text-nowrap',
+                        sortable: true,
+                        events: operateEventBlAWbUpload,
+                        formatter: function (data, row) {
+                            if (row.FileName !== "") {
+                                var btnDownload = "<button class='btn-action btn-blue download' type='button'><i class='fa fa-download'></i></button>";
+                                var btnPreview = "<button class='btn-action btn-amber showDocument' type='button' data-toggle='modal' data-target='#myModalUploadPreview'><i class='fa fa-file-pdf-o'></i></button>";
+                                return ["<div class='btn-group'>", btnDownload, btnPreview, "</div>"].join(' ');
+                            } else {
+                                return "-";
+                            }
+                        },
+                        class: 'text-nowrap'
+                    }
+                ]
+
+                $table.bootstrapTable(
+                    {
+                        url: "/EMCS/GetBlAwbListByCargo",
+                        columns: blawbcolumns,
+                        cache: false,
+                        pagination: true,
+                        search: false,
+                        striped: true,
+                        clickToSelect: true,
+                        reorderableColumns: true,
+                        toolbar: '.toolbar',
+                        toolbarAlign: 'left',
+                        onClickRow: selectRow,
+                        sidePagination: 'server',
+                        showColumns: true,
+                        showRefresh: true,
+                        smartDisplay: false,
+                        pageSize: '5',
+                        loadingFontSize: "16px",
+                        icons: {
+                            paginationSwitchDown: "fa-solid fa-circle-arrow-down",
+                            paginationSwitchUp: "fa-solid fa-circle-arrow-up",
+                            refresh: "fa-solid fa-arrows-rotate",
+                            toggleOff: "fa-solid fa-toggle-off",
+                            toggleOn: "fa-solid fa-toggle-on",
+                            columns: "fa-solid fa-table-columns",
+                            fullscreen: "fa-solid fa-maximize",
+                            detailOpen: "fa-solid fa-plus",
+                            detailClose: "fa-solid fa-minus",
+                        },
+                        paginationPreText: "<i class=\"fa fa-play fa-rotate-180\"></i>",
+                        paginationNextText: "<i class=\"fa fa-play\"></i>",
+                        queryParams: function (params) {
+                            return {
+                                limit: params.limit,
+                                offset: params.offset,
+                                Cargoid: $("#CargoID").val(),
+                                sort: params.sort,
+                                order: params.order,
+                            };
+                        },
+                        responseHandler: function (resp) {
+                            var data = {};
+                            $.map(resp, function (value, key) {
+                                data[value.Key] = value.Value;
+                            });
+                            return data;
+                        },
+                        formatNoMatches: function () {
+                            return '<span class="noMatches">No Data Found</span>';
+                        },
+
+                    });
+                var blawbcolumnsRFC = [
+                    {
+                        field: "Id",
+                        title: "Action",
+                        align: "center",
+                        class: "text-nowrap",
+                        sortable: true,
+                        width: "125",
+                        formatter: function (data, row, index) {
+                            if (row.Status == 'Created') {
+                                var btnUpload = '<div><button type="button" class="btn btn-primary btn-xs uploadDocument" data-toggle="modal" data-target="#myModalUploadPlaceForRFC" title="Upload"><i class="fa fa-upload"></i></button></div>'
+                                return btnUpload;
+                            }
+                            else {
+                                return '-';
+                            }
+                        },
+                        events: operateEvents
+                    },
+                    {
+                        field: 'Number',
+                        title: 'Master BL/AWB Number',
+                        halign: 'center',
+                        align: 'center',
+                        class: 'text-nowrap',
+                        sortable: true,
+                    },
+                    {
+                        field: 'MasterBlDate',
+                        title: 'Master BL/AWB Date',
+                        halign: 'center',
+                        align: 'left',
+                        class: 'text-nowrap',
+                        sortable: true,
+                        formatter: function (data, row, index) {
+                            return moment(data).format("DD MMM YYYY");
+                        }
+                    },
+                    {
+                        field: 'HouseBlNumber',
+                        title: 'House BL/AWB Number',
+                        halign: 'center',
+                        align: 'left',
+                        class: 'text-nowrap',
+                        sortable: true
+                    },
+                    {
+                        field: 'HouseBlDate',
+                        title: 'House BL/AWB Date',
+                        halign: 'center',
+                        align: 'left',
+                        class: 'text-nowrap',
+                        sortable: true,
+                        formatter: function (data, row, index) {
+                            return moment(data).format("DD MMM YYYY");
+                        }
+                    },
+                    {
+                        field: 'Publisher',
+                        title: 'Publish',
+                        halign: 'center',
+                        align: 'left',
+                        class: 'text-nowrap',
+                        sortable: true
+                    },
+                    {
+                        field: 'Status',
+                        title: 'Status',
+                        halign: 'center',
+                        align: 'left',
+                        class: 'text-nowrap',
+                        sortable: true
+                    },
+                    {
+                        field: 'FileName',
+                        title: 'Attachment',
+                        align: 'center',
+                        valign: 'center',
+                        halign: "center",
+                        class: 'text-nowrap',
+                        sortable: true,
+                        events: operateEventBlAWbUpload,
+                        formatter: function (data, row) {
+                            if (row.FileName !== ""  && row.FileName != null && row.Status != "Deleted") {
+                                var btnDownload = "<button class='btn btn-xs btn-success downloadRFC' type='button'><i class='fa fa-download'></i></button>";
+                                var btnPreview = "<button class='btn btn-xs btn-primary btn-outline showDocument' type='button' data-toggle='modal' data-target='#myModalUploadPreview'><i class='fa fa-file-pdf-o'></i></button>";
+                                return [btnDownload, btnPreview].join(' ');
+                            } else {
+                                return "-";
+                            }
+                        },
+                        class: 'text-nowrap'
+                    }
+                ]
+
+                $tableRFC.bootstrapTable({
+                    url: "/EMCS/GetBlAwbRFCChangeList",
+                    columns: blawbcolumnsRFC,
+                    pagination: true,
+                    pagesize: '5',
+                    cache: false,
+                    search: false,
+                    striped: false,
+                    clickToSelect: true,
+                    reorderableColumns: true,
+                    toolbarAlign: 'left',
+                    loadingFontSize: "16px",
+                    icons: {
+                        paginationSwitchDown: "fa-solid fa-circle-arrow-down",
+                        paginationSwitchUp: "fa-solid fa-circle-arrow-up",
+                        refresh: "fa-solid fa-arrows-rotate",
+                        toggleOff: "fa-solid fa-toggle-off",
+                        toggleOn: "fa-solid fa-toggle-on",
+                        columns: "fa-solid fa-table-columns",
+                        fullscreen: "fa-solid fa-maximize",
+                        detailOpen: "fa-solid fa-plus",
+                        detailClose: "fa-solid fa-minus",
+                    },
+                    paginationPreText: "<i class=\"fa fa-play fa-rotate-180\"></i>",
+                    paginationNextText: "<i class=\"fa fa-play\"></i>",
+                    queryParams: function (params) {
+                        return {
+                            //limit: params.limit,
+                            //offset: params.offset,
+                            id: $("#CargoID").val(),
+                            //sort: params.sort,
+                            //order: params.order,
+                        };
+                    },
+                    onClickRow: selectRow,
+                    showColumns: false,
+                    showRefresh: false,
+                    smartDisplay: false,
+                    formatNoMatches: function () {
+                        return '<span class="noMatches">Not Data Found</span>';
+                    },
+                    responseHandler: function (resp) {
+                        //var data = {};
+                        //$.map(resp, function (value, key) {
+                        //    data[value.Key] = value.Value;
+                        //});
+                        return resp;
+                    },
+                    success: function (data) {
+
+                    }
+
+                });
+                $($tableRFC).bootstrapTable('refresh');
+                /* $("#mySearch").insertBefore($("[name=refresh]"));*/
+        window.operateEvents = {
+            'click .edit': function (e, value, row, index) {
+                $('#SaveData').hide();
+                $("#UpdateData").show();
+                getbyid(row);
+            },
+            'click .uploadDocument': function (e, value, row, index) {
+                getbyid(row);
+            },
+            'click .remove': function (e, value, row, index) {
+                Swal.fire({
+                    title: "Are you sure want to delete this data?",
+                    type: "warning",
+                    showCancelButton: true,
+                    cancelButtonColor: '#d33',
+                    confirmButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, Remove!',
+                    allowEscapeKey: false,
+                    allowOutsideClick: false,
+                    showCloseButton: true
+                }).then((result) => {
+                    if (result.value) {
+                        getbyid(row);
+                        RemoveBlAwb(row.Id);
+                        Swal.fire({
+                            type: 'success',
+                            title: 'Success',
+                            text: 'Data Has Been Remvoed',
+                        });
+                    }
+                    return false;
+                });
+            },
+        };
+
+            });
+            function operateFormatter(options) {
+                var btnEdit;
+                var btnDelete;
+                var btnUpload;
+                btnEdit = '<a type="button" class="btn-action btn-amber edit" title="Edit"><i class="fa fa-edit"></i></a>'
+                btnUpload = '<button type="button" class="btn-action btn-blue uploadDocument" data-toggle="modal" data-target="#myModalUploadPlace" title="Upload"><i class="fa fa-upload"></i></button>'
+                btnDelete = '<button type="button" class="btn-action btn-red remove" title="Delete"><i class="fa-solid fa-trash-can"></i></button>'
+                return ['<div class="btn-group">', btnEdit, btnUpload, btnDelete, '</div>'].join(' ');
+            }
+            operateFormatter.DEFAULTS = {
+                Add: false,
+                Edit: false,
+                Delete: false,
+                Info: false,
+                View: false,
+                History: false
+            }
+
+            window.operateEvents = {
+                'click .edit': function (e, value, row, index) {
+                    $('#SaveData').hide();
+                    $("#UpdateData").show();
+                    getbyid(row);
+                },
+                'click .uploadDocument': function (e, value, row, index) {
+                    getbyid(row);
+                },
+                'click .remove': function (e, value, row, index) {
+                    swalfire.question({
+                        title: "DELETE CONFIRMATION",
+                        body: "Are you sure want to delete this data?"
+                    }).then((result) => {
+                        if (result.value) {
+                            getbyid(row);
+                            RemoveBlAwb(row.Id);
+                            swalfire.success2({ title: "DELETED !", body: 'Data Has Been Deleted' });
+                        }
+                        return false;
+                    });
+                },
+            };
+
+            window.operateEventBlAWbUpload = {
+                'click .download': function (e, value, row) {
+                    location.href = "/EMCS/BlAWBDocument/" + row.Id;
+                    loadingAnimationHide();
+                },
+                'click .downloadRFC': function (e, value, row) {
+                    location.href = "/EMCS/BlAWBRFCDocument/" + row.Id;
+                    loadingAnimationHide();
+                },
+                'click .showDocument': function (e, value, row) {
+                    document.getElementById('framePreview').src = myApp.fullPath + "Upload/EMCS/BLAWB/" + row.FileName;
+                }
+            };
+
+            function RemoveBlAwb(id) {
+                if (IsRFC = "True") {
+                    SaveRFCBlAwbData('Deleted');
+                }
+                else {
+                    $.ajax({
+                        url: '/EMCS/RemoveBlAwb',
+                        type: 'POST',
+                        data: {
+                            Id: id,
+                        },
+
+                        cache: false,
+                        async: false,
+                        success: function (data, response) {
+                            swalfire.success2({ title: "DELETED !", body: 'Data Has Been Deleted' });
+                            $table.bootstrapTable('refresh')
+                        },
+
+                        error: function (e) {
+                            swalfire.error({ title: "ERROR !", body: 'Something went wrong! Fail Get Data' });
+                        }
+
+                    })
+                }
+
+            }
+
+
+            function getbyid(row) {
+                $('#BLAWBID').val(row.Id);
+                $('#CargoID').val(row.IdCl);
+                $('#Number').val(row.Number);
+                $('#MasterBlDate').val(moment(row.MasterBlDate).format("DD MMM YYYY"));
+                $('#HouseBlNumber').val(row.HouseBlNumber);
+                $('#HouseBlDate').val(moment(row.HouseBlDate).format("DD MMM YYYY"));
+                $('#Publisher').val(row.Publisher);
+                $('#Description').val(row.Description);
+            }
+            ///////////////////////////////////////////////////////
+            $("#FormUploadBlAwb").validate({
+                onkeyup: false,
+                errorClass: "error",
+                ignore: ':hidden:not(.do-not-ignore)',
+
+                //put error message behind each form element
+                errorPlacement: function (error, element) {
+                    if (element.hasClass("select2") && element.hasClass("input-validation-error")) {
+                        element.next("span").addClass("input-validation-error");
+                    } else if (element.hasClass("select2-hidden-accessible")) {
+                        error.insertAfter(element.parent('span.select2'));
+                    }
+                },
+                errorElement: 'span',
+                onError: function () {
+                    $('.input-group.error').find('.help-block.form-error').each(function () {
+                        $(this).closest('.form-group').addClass('error-class').append($(this));
+                    });
+                },
+                highlight: function (element, errorClass, valCargoIDass) {
+                    $(element).addClass(errorClass); //.removeClass(errorClass);
+                    $(element).closest('.form-group').removeClass('has-success').addClass('has-error');
+                },
+                //When removing make the same adjustments as when adding
+                unhighlight: function (element, errorClass, valCargoIDass) {
+                    $(element).removeClass(errorClass); //.addClass(valCargoIDass);
+                    $(element).closest('.form-group').removeClass('has-error').addClass('has-success');
+                    $(element).next("span").removeClass("input-validation-error");
+                },
+            });
+            function SaveRFCBlAwbData(Status) {
+                $.ajax({
+                    url: '/EMCS/DraftRFCBlAwb',
+                    type: 'POST',
+                    data: {
+                        IdBlAwb: $('#BLAWBID').val(),
+                        IdCl: $('#CargoID').val(),
+                        Number: $('#Number').val(),
+                        MasterBlDate: $('#MasterBlDate').val(),
+                        HouseBlNumber: $('#HouseBlNumber').val(),
+                        HouseBlDate: $('#HouseBlDate').val(),
+                        Publisher: $('#Publisher').val(),
+                        Description: $('#Description').val(),
+                        Status:Status,
+                    },
+                    cache: false,
+                    async: false,
+                    success: function (data, response) {
+                        /*if (status == "Draft") {*/
+                        swalfire.success({
+                            title: "SUCCESS !",
+                            body: 'Data Has Been Saved'
+                        })
+                        //    .then((result) => {
+                        //    window.location.href = "/EMCS/BLAWBList";
+                        //});
+                        //}
+                        //else {
+                        //    Swal.fire({
+                        //        title: 'Submit!',
+                        //        text: 'Data Confirmed Successfully',
+                        //        type: 'success'
+                        //    })
+                    //    .then((result) => {
+                    //    window.location.href = "/EMCS/BLAWBList";
+                    //});
+                    //}
+                    //else {
+                    //    Swal.fire({
+                    //        title: 'Submit!',
+                    //        text: 'Data Confirmed Successfully',
+                    //        type: 'success'
+                    //    })
+
+                        /*}*/
+                        $($table).bootstrapTable('refresh')
+                        $($tableRFC).bootstrapTable('refresh')
+                        Reset();
+                    },
+                    error: function (e) {
+                        swalfire.error({ title: "ERROR !", body: 'Something went wrong! Fail Adding Data' });
+                    }
+                })
+            }
+            $('#SaveRFCDocumentBlAwb').click(function (e) {
+                $.ajax({
+                    url: '/EMCS/GetBlAwbRFCChangeList',
+                    data: {
+                        Id: $('#CargoID').val()
+                    },
+                    success: function (data) {
+                        var FileName = true;
+                        for (var i = 0; i < data.length; i++) {
+                            if (data[i].Status == 'Created' &&( data[i].FileName == null || data[i].FileName == '')) {
+
+                                FileName = false;
+                                break;
+                            }
+                        }
+                        if (FileName == true) {
+                            swalfire.question({
+                                title: 'Request this change?',
+                                body: 'Are you sure you want to process this request of change?',
+                            }).then((result) => {
+                                if (result.value) {
+                                    swalfire.textarea({
+                                        body: 'Please add reason for this request for change'
+                                    }).then((result1) => {
+                                        if (result1.value !== '') {
+                                            //var model = {
+                                            //    FormType: "BlAwb",
+                                            //    FormId: $("#CargoID").val(),
+                                            //    FormNo: 1,
+                                            //    Reason: result.value,
+                                            //}
+                                            var modelObj = {
+                                                FormType: "BlAwb",
+                                                FormId: $("#CargoID").val(),
+                                                Status: "Approve",
+                                                Reason: result1.value,
+                                            }
+                                            RequestForChangeBlAwb(modelObj);
+                                        }
+                                        else {
+                                            swalfire.error({ title: "ERROR !", body: "Please complete all required field in this form and please complete all document required before submit! Thanks" });
+                                        }
+
+                                    })
+                                }
+                            });
+
+                        } else {
+                            swalfire.error({ title: "ERROR !", body: "Please Upload Document In Required Item" });
+                        }
+
+                    }
+
+
+                })
+
+            })
+
+        function RequestForChangeBlAwb(model) {
+            $.ajax({
+                url: '/EMCS/RequestForChangeBl',
+                type: 'POST',
+                data: { form: model },
+                success: function () {
+                    swalfire.success({ 
+                        // title: "SUCCESS !", body: "Request for change is successfully added" 
+                        title: "SUCCESS !", body: "Data Has Been Saved" 
+                    }).then((result) => {
+                        location.href = myApp.fullPath + "EMCS/BlAwbList";
+                    })
+                },
+                error: function (e) {
+                    swalfire.error({ title: "ERROR !", body: 'Something went wrong! Fail Submit Data' });
+                }
+            })
+        }
+            //For RFC
+            var myDropzoneDocument1 = new Dropzone("#FormUploadDocumentContainerForRFC", { // Make the bodyFormUpload a dropzone
+                url: "/EMCS/DraftRFCBlAwb", // Set the url
+                thumbnailHeight: 100,
+                thumbnailWeight: 100,
+                timeout: "80000",
+                method: 'POST',
+                dictDefaultMessage: "<h4>Click this Section for Browse the Import File.</h4>",
+                acceptedFiles: '.pdf, .jpeg, .jpg, .png',
+                filesizeBase: 1024,
+                autoProcessQueue: true,
+                maxFiles: 1,
+                maxFilesize: 100, // MB
+                parallelUploads: 1,
+                previewTemplate: $("#template-dropzone").html(),
+                uploadMultiple: false
+                //previewsContainer: "#FormUploadMaterial", // Define the container to display the previews
+                //clickable: ".fileinput-button" // Define the element that should be used as click trigger to select files.
+            });
+
+            myDropzoneDocument1.on("addedfile", function (file) {
+
+                // Hookup the start button
+                $("#actions .start").on("click", function () {
+                    myDropzone.enqueueFile(file);
+                });
+                $("#placeholderUpload").hide();
+            });
+
+            myDropzoneDocument1.on("totaluploadprogress", function (progress) {
+
+                $("#total-progress .progress-bar").css("width", progress + "%");
+                $("#progressPercent").html(progress + "%");
+            });
+
+            myDropzoneDocument1.on("sending", function (file, xhr, formData) {
+                formData.append("form.Id", $("#BLAWBID").val());
+                //formData.append("IdCl", $("#CargoID").val());
+                //formData.append("Number", $("#Number").val());
+                formData.append("form.Status", "UploadFile");
+
+                // Show the total progress bar when upload starts
+                $("#total-progress").css("opacity", 1);
+                // And disable the start button
+                $("#actions .delete").attr("disabled", "disabled");
+                $(".start").attr("disabled", "disabled");
+            });
+
+            myDropzoneDocument1.on("complete", function (resp) {
+                if (resp.status === "success") {
+                    $("#actions .delete").prop("disabled", false);
+                    if (resp.size >= 9785 && resp.size <= 9800) {
+                        swalfire.error({ title: "ERROR !", body: "Empty files will not be uploaded." });
+                    }
+                    else {
+
+                        var respText = resp.xhr.response;
+                        var respData = JSON.parse(respText);
+                        @* console.log(respData);
+                        var type = respData.status ? "success" : "error";
+                        swal.fire("Upload Status", respData.msg, type); *@
+                        if (respData.status) {
+                            swalfire.success({ title: "SUCCESS !", body: respData.msg });
+                        } else {
+                            swalfire.error({ title: "ERROR !", body: respData.msg });
+                        }
+                        Reset();
+                        $table.bootstrapTable('refresh');
+                        $tableRFC.bootstrapTable('refresh');
+                    }
+                }
+            });
+
+            myDropzoneDocument1.on("queuecomplete", function (progress) {
+                $("#total-progress").css("opacity", "0");
+                setTimeout(function () {
+                    myDropzoneDocument1.removeAllFiles(true);
+                }, 400);
+            });
+
+            $("#actions .start").on("click", function () {
+                myDropzoneDocument1.enqueueFiles(myDropzoneDocument1.getFilesWithStatus(Dropzone.QUEUED));
+            });
+
+            $("#actions .cancel").on("click", function () {
+                myDropzoneDocument1.removeAllFiles(true);
+                $("#placeholderUpload").hide();
+            });
+    </script>
+    <script>
+        $(function () {
+            setTimeout(function () {
+                var tabs = $('.tabsNav');
+                var activeItem = tabs.find('.active');
+                var activeWidth = activeItem[0].offsetWidth;
+                $(".selector").css({
+                    "left": activeItem.position.left + "px",
+                    "width": activeWidth + "px"
+                });
+            }, 1500);
+            $(".tabsNav").on("click", "button", function (e) {
+                e.preventDefault();
+                $('.tabsNav button').removeClass("active");
+                $(this).addClass('active');
+                var href = $(this).attr('data-target').slice(1);
+                $('.tab-content .tab-pane').removeClass("active");
+                $('.tab-content #' + href).addClass("active");
+                var __this = this;
+                setTimeout( () => {
+                    var activeWidth = __this.offsetWidth;
+                    var itemPos = $(__this).position();
+                    $(".selector").css({
+                        "left": itemPos.left + "px",
+                        "width": activeWidth + "px"
+                    });
+                }, 100);
+            });
+
+            $('.input-group-addon:has(i.fa-calendar)').on('click', 
+                (e) => {
+                    $(e.target).siblings().focus();
+                }
+            );
+        });
+    </script>
+}

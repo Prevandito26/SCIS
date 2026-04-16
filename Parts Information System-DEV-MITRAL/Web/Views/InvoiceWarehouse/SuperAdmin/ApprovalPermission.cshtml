@@ -1,0 +1,290 @@
+﻿@{
+    Layout = "~/Views/InvoiceWarehouse/Shared/_Layout.cshtml";
+}
+<main class="max-w-screen-2xl mx-auto">
+    <div class="md:ml-[353px]">
+        <div class="pt-16 pb-24 md:pt-20 md:pb-32">
+
+            <div class="flex flex-col gap-8 border-b border-cloudy-140 px-4 py-6 md:px-8 md:py-8">
+                <!-- title  -->
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-medium text-cloudy-120 mb-2">Approval Permission</h2>
+                    <span class="block text-base md:text-lg text-cloudy-90">Set up what kind of files get reviewed by each roles.</span>
+                </div>
+
+                <!-- section rules  -->
+                <section class="flex flex-col gap-5">
+                    <!-- head rules  -->
+                    <div>
+                        <h3 class="text-lg font-semibold text-cloudy-120 mb-2">Invoice Approval Rules</h3>
+                        <span class="block text-base font-medium md:font-normal text-cloudy-90">Each role must have at least one file type tp take action (<span class="italic">to approve, reject, or ask for revision</span>).</span>
+                    </div>
+                </section>
+            </div>
+
+            <div class="flex flex-col gap-8 px-4 py-6 md:px-8 md:py-8">
+                <!-- section permissions  -->
+                <section class="flex flex-col gap-4">
+                    <ul class="flex flex-col gap-4 md:gap-6">
+                        <li class="text-lg text-cloudy-90 font-medium hidden md:block">
+                            <div class="flex items-center gap-16">
+                                <div class="flex">
+                                    <div class="w-[180px]">
+                                        <span class="block">Roles</span>
+                                    </div>
+                                </div>
+                                <div class="flex gap-8">
+                                    <div class="w-[160px]">
+                                        <span class="block w-[111px]">Invoice &amp; Faktur Pajak</span>
+                                    </div>
+                                    <div class="w-[160px]">
+                                        <span class="block w-[50px]">BAST File</span>
+                                    </div>
+                                    <div class="w-[160px]">
+                                        <span class="block w-[50px]">Other File</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="text-lg font-semibold text-cloudy-120">
+                            <div class="flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-16">
+                                <div class="flex">
+                                    <div class="w-[180px]">
+                                        <span class="block ">Warehouse PIC</span>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col items-start pb-4 border-b border-b-cloudy-30 md:border-none md:pb-0 w-full md:w-auto md:flex-row md:items-center gap-4 md:gap-8">
+                                    <div class="flex w-full md:w-[160px]">
+                                        <div class="flex flex-1 text-base md:text-lg text-cloudy-90 font-medium md:hidden">Invoice &amp; Faktur Pajak</div>
+                                        <div class="flex items-center justify-start">
+                                            <label for="toggle-1" class="flex items-center cursor-pointer">
+                                                <div class="relative">
+                                                    <input type="checkbox" id="toggle-1" class="sr-only" checked="">
+                                                    <div class="toggle-line block bg-gray-60 w-11 h-6 rounded-full"></div>
+                                                    <div class="dot absolute left-[0.1rem] top-[0.13rem] bg-white w-5 h-5 rounded-full transition"></div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="flex w-full md:w-[160px]">
+                                        <div class="flex flex-1 text-base md:text-lg text-cloudy-90 font-medium md:hidden">BAST File</div>
+                                        <div class="flex items-center justify-start">
+                                            <label for="toggle-2" class="flex items-center cursor-pointer">
+                                                <div class="relative">
+                                                    <input type="checkbox" id="toggle-2" class="sr-only" checked="">
+                                                    <div class="toggle-line block bg-gray-60 w-11 h-6 rounded-full"></div>
+                                                    <div class="dot absolute left-[0.1rem] top-[0.13rem] bg-white w-5 h-5 rounded-full transition"></div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="flex w-full md:w-[160px]">
+                                        <div class="flex flex-1 text-base md:text-lg text-cloudy-90 font-medium md:hidden">Other File</div>
+                                        <div class="flex items-center justify-start">
+                                            <label for="toggle-3" class="flex items-center cursor-pointer">
+                                                <div class="relative">
+                                                    <input type="checkbox" id="toggle-3" class="sr-only" checked="">
+                                                    <div class="toggle-line block bg-gray-60 w-11 h-6 rounded-full"></div>
+                                                    <div class="dot absolute left-[0.1rem] top-[0.13rem] bg-white w-5 h-5 rounded-full transition"></div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="text-lg font-semibold text-cloudy-120">
+                            <div class="flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-16">
+                                <div class="flex">
+                                    <div class="w-[180px]">
+                                        <span class="block ">Yard Leader</span>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col items-start pb-4 border-b border-b-cloudy-30 md:border-none md:pb-0 w-full md:w-auto md:flex-row md:items-center gap-4 md:gap-8">
+                                    <div class="flex w-full md:w-[160px]">
+                                        <div class="flex flex-1 text-base md:text-lg text-cloudy-90 font-medium md:hidden">Invoice &amp; Faktur Pajak</div>
+                                        <div class="flex items-center justify-start">
+                                            <label for="toggle-4" class="flex items-center cursor-pointer">
+                                                <div class="relative">
+                                                    <input type="checkbox" id="toggle-4" class="sr-only">
+                                                    <div class="toggle-line block bg-gray-60 w-11 h-6 rounded-full"></div>
+                                                    <div class="dot absolute left-[0.1rem] top-[0.13rem] bg-white w-5 h-5 rounded-full transition"></div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="flex w-full md:w-[160px]">
+                                        <div class="flex flex-1 text-base md:text-lg text-cloudy-90 font-medium md:hidden">BAST File</div>
+                                        <div class="flex items-center justify-start">
+                                            <label for="toggle-5" class="flex items-center cursor-pointer">
+                                                <div class="relative">
+                                                    <input type="checkbox" id="toggle-5" class="sr-only" checked="" disabled="">
+                                                    <div class="toggle-line block bg-gray-60 w-11 h-6 rounded-full"></div>
+                                                    <div class="dot absolute left-[0.1rem] top-[0.13rem] bg-white w-5 h-5 rounded-full transition"></div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="flex w-full md:w-[160px]">
+                                        <div class="flex flex-1 text-base md:text-lg text-cloudy-90 font-medium md:hidden">Other File</div>
+                                        <div class="flex items-center justify-start">
+                                            <label for="toggle-6" class="flex items-center cursor-pointer">
+                                                <div class="relative">
+                                                    <input type="checkbox" id="toggle-6" class="sr-only">
+                                                    <div class="toggle-line block bg-gray-60 w-11 h-6 rounded-full"></div>
+                                                    <div class="dot absolute left-[0.1rem] top-[0.13rem] bg-white w-5 h-5 rounded-full transition"></div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="text-lg font-semibold text-cloudy-120">
+                            <div class="flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-16">
+                                <div class="flex">
+                                    <div class="w-[180px]">
+                                        <span class="block ">Warehouse Manager</span>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col items-start pb-4 border-b border-b-cloudy-30 md:border-none md:pb-0 w-full md:w-auto md:flex-row md:items-center gap-4 md:gap-8">
+                                    <div class="flex w-full md:w-[160px]">
+                                        <div class="flex flex-1 text-base md:text-lg text-cloudy-90 font-medium md:hidden">Invoice &amp; Faktur Pajak</div>
+                                        <div class="flex items-center justify-start">
+                                            <label for="toggle-7" class="flex items-center cursor-pointer">
+                                                <div class="relative">
+                                                    <input type="checkbox" id="toggle-7" class="sr-only" checked="" disabled="">
+                                                    <div class="toggle-line block bg-gray-60 w-11 h-6 rounded-full"></div>
+                                                    <div class="dot absolute left-[0.1rem] top-[0.13rem] bg-white w-5 h-5 rounded-full transition"></div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="flex w-full md:w-[160px]">
+                                        <div class="flex flex-1 text-base md:text-lg text-cloudy-90 font-medium md:hidden">BAST File</div>
+                                        <div class="flex items-center justify-start">
+                                            <label for="toggle-8" class="flex items-center cursor-pointer">
+                                                <div class="relative">
+                                                    <input type="checkbox" id="toggle-8" class="sr-only" checked="">
+                                                    <div class="toggle-line block bg-gray-60 w-11 h-6 rounded-full"></div>
+                                                    <div class="dot absolute left-[0.1rem] top-[0.13rem] bg-white w-5 h-5 rounded-full transition"></div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="flex w-full md:w-[160px]">
+                                        <div class="flex flex-1 text-base md:text-lg text-cloudy-90 font-medium md:hidden">Other File</div>
+                                        <div class="flex items-center justify-start">
+                                            <label for="toggle-9" class="flex items-center cursor-pointer">
+                                                <div class="relative">
+                                                    <input type="checkbox" id="toggle-9" class="sr-only" checked="">
+                                                    <div class="toggle-line block bg-gray-60 w-11 h-6 rounded-full"></div>
+                                                    <div class="dot absolute left-[0.1rem] top-[0.13rem] bg-white w-5 h-5 rounded-full transition"></div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="text-lg font-semibold text-cloudy-120">
+                            <div class="flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-16">
+                                <div class="flex">
+                                    <div class="w-[180px]">
+                                        <span class="block ">Division Head</span>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col items-start pb-4 border-b border-b-cloudy-30 md:border-none md:pb-0 w-full md:w-auto md:flex-row md:items-center gap-4 md:gap-8">
+                                    <div class="flex w-full md:w-[160px]">
+                                        <div class="flex flex-1 text-base md:text-lg text-cloudy-90 font-medium md:hidden">Invoice &amp; Faktur Pajak</div>
+                                        <div class="flex items-center justify-start">
+                                            <label for="toggle-10" class="flex items-center cursor-pointer">
+                                                <div class="relative">
+                                                    <input type="checkbox" id="toggle-10" class="sr-only" checked="">
+                                                    <div class="toggle-line block bg-gray-60 w-11 h-6 rounded-full"></div>
+                                                    <div class="dot absolute left-[0.1rem] top-[0.13rem] bg-white w-5 h-5 rounded-full transition"></div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="flex w-full md:w-[160px]">
+                                        <div class="flex flex-1 text-base md:text-lg text-cloudy-90 font-medium md:hidden">BAST File</div>
+                                        <div class="flex items-center justify-start">
+                                            <label for="toggle-11" class="flex items-center cursor-pointer">
+                                                <div class="relative">
+                                                    <input type="checkbox" id="toggle-11" class="sr-only" checked="">
+                                                    <div class="toggle-line block bg-gray-60 w-11 h-6 rounded-full"></div>
+                                                    <div class="dot absolute left-[0.1rem] top-[0.13rem] bg-white w-5 h-5 rounded-full transition"></div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="flex w-full md:w-[160px]">
+                                        <div class="flex flex-1 text-base md:text-lg text-cloudy-90 font-medium md:hidden">Other File</div>
+                                        <div class="flex items-center justify-start">
+                                            <label for="toggle-12" class="flex items-center cursor-pointer">
+                                                <div class="relative">
+                                                    <input type="checkbox" id="toggle-12" class="sr-only" checked="">
+                                                    <div class="toggle-line block bg-gray-60 w-11 h-6 rounded-full"></div>
+                                                    <div class="dot absolute left-[0.1rem] top-[0.13rem] bg-white w-5 h-5 rounded-full transition"></div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="text-lg font-semibold text-cloudy-120">
+                            <div class="flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-16">
+                                <div class="flex">
+                                    <div class="w-[180px]">
+                                        <span class="block ">Authorization Limit</span>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col items-start pb-4 border-b border-b-cloudy-30 md:border-none md:pb-0 w-full md:w-auto md:flex-row md:items-center gap-4 md:gap-8">
+                                    <div class="flex w-full md:w-[160px]">
+                                        <div class="flex flex-1 text-base md:text-lg text-cloudy-90 font-medium md:hidden">Invoice &amp; Faktur Pajak</div>
+                                        <div class="flex items-center justify-start">
+                                            <label for="toggle-13" class="flex items-center cursor-pointer">
+                                                <div class="relative">
+                                                    <input type="checkbox" id="toggle-13" class="sr-only" checked="">
+                                                    <div class="toggle-line block bg-gray-60 w-11 h-6 rounded-full"></div>
+                                                    <div class="dot absolute left-[0.1rem] top-[0.13rem] bg-white w-5 h-5 rounded-full transition"></div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="flex w-full md:w-[160px]">
+                                        <div class="flex flex-1 text-base md:text-lg text-cloudy-90 font-medium md:hidden">BAST File</div>
+                                        <div class="flex items-center justify-start">
+                                            <label for="toggle-14" class="flex items-center cursor-pointer">
+                                                <div class="relative">
+                                                    <input type="checkbox" id="toggle-14" class="sr-only" checked="">
+                                                    <div class="toggle-line block bg-gray-60 w-11 h-6 rounded-full"></div>
+                                                    <div class="dot absolute left-[0.1rem] top-[0.13rem] bg-white w-5 h-5 rounded-full transition"></div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="flex w-full md:w-[160px]">
+                                        <div class="flex flex-1 text-base md:text-lg text-cloudy-90 font-medium md:hidden">Other File</div>
+                                        <div class="flex items-center justify-start">
+                                            <label for="toggle-15" class="flex items-center cursor-pointer">
+                                                <div class="relative">
+                                                    <input type="checkbox" id="toggle-15" class="sr-only" checked="">
+                                                    <div class="toggle-line block bg-gray-60 w-11 h-6 rounded-full"></div>
+                                                    <div class="dot absolute left-[0.1rem] top-[0.13rem] bg-white w-5 h-5 rounded-full transition"></div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </div>
+</main>
+@Html.Partial("~/Views/InvoiceWarehouse/SuperAdmin/_ActionBottom.cshtml")

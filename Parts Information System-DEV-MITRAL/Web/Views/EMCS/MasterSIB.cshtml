@@ -1,0 +1,206 @@
+﻿@{
+    Layout = "~/Views/EMCS/_Layout.cshtml";
+    ViewBag.Title = "Master SIB";
+}
+
+@using System.Web.Mvc
+<script type="text/javascript">
+    var allowCreate = "@(ViewBag.allowCreate)";
+    var allowUpdate = "@(ViewBag.allowUpdate)";
+    var allowDelete = "@(ViewBag.allowDelete)";
+</script>
+
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+<style type="text/css">
+    .table-sticky-header .fixed-table-body {
+        max-height: 70vh;
+    }
+</style>
+
+@{
+    if (ViewBag.AllowDelete)
+    {
+        <input type="hidden" name="AllowDelete" id="AllowDelete" class="form-control" value="True">
+    }
+
+    if (ViewBag.AllowUpdate)
+    {
+        <input type="hidden" name="AllowUpdate" id="AllowUpdate" class="form-control" value="True">
+    }
+}
+
+<div class="!px-8 !pt-8 !pb-2">
+    @{
+        if (ViewBag.AllowCreate)
+        {
+            <div class="card">
+                @Html.Partial("~/Views/EMCS/UploadSIB.cshtml")
+            </div>
+        }
+        else
+        {
+            <div class="hidden" id="FormUploadSIB"></div>
+        }
+    }
+    <div class="mt-8">
+        <div class="toolbar" id="toolbar">
+            @{
+                @*if (ViewBag.AllowCreate)
+                    {
+                    <button id="AddSIB" type="submit" class="btn btn-sm btn-success" title="Create New SIB Manually">Add New <i
+                    class="fa fa-plus-circle"></i></button>
+                    }*@
+            }
+            <a href="/EMCS/DownloadSIB" id="DownloadSIB" class="btn btn-primary !gap-x-2" title="Download SIB Data">
+                <i class="fa fa-file-excel-o"></i> <span>Export to Excel</span>
+            </a>
+        </div>
+        <div class="card">
+            <div id="btnSearch" style="padding-right:2px">
+                <a class="btn btn-secondary" data-toggle="modal" data-target="#modalFilterIndex" href="#" role="button" id="dropdownMenuLink" aria-haspopup="true" aria-expanded="false" data-offset="-310,10">
+                    <i class="fa fa-filter" aria-hidden="true" style="margin-right:5px;"></i>
+                </a>
+            </div>
+            <div class="table-responsive table-sticky-header">
+                <table id="tableSIB" data-toolbar=".toolbar" class="table"></table>
+            </div>
+        </div>
+        <button id="autoRefreshForEMCS" class="btn" name="autoRefreshForEMCS" hidden></button>
+    </div>
+</div>
+
+<a data-modal="" href="/EMCS/MasterSIBEdit/1" class="editRecord" style="display:none;">
+    <i class="fa fa-edit"></i> Update SIB
+</a>
+
+<div id='myModalPlace' class='modal fade in'>
+    <div class="modal-dialog" style="width:800px">
+        <div class="modal-content">
+            <div id='myModalContent'></div>
+        </div>
+    </div>
+</div>
+
+<!--Modal Advance Search-->
+<div class="modal fade" id="modalFilterIndex" tabindex="-1" role="dialog" aria-labelledby="modalFilterIndex" style="display: none; padding-right: 15px; backdrop-filter: blur(2.5px);" aria-modal="true">
+    <div class="modal-dialog" style="top: 22vh; left: 5vw;">
+        <div class="modal-content" style="width:900px;">
+            <div class="modal-body">
+                <div class="container" style="margin-top:10px;">
+                    <div class="row">
+                        <div class="col-sm">
+                            <label for="ReqNumber">Req Number</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="ReqNumber" placeholder="Req Number">
+                        </div>
+                        <div class="col-sm">
+                            <label for="DlrCode">DLR Code</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="DlrCode" placeholder="DLR Code">
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="DlrWO">DLRWO</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="DlrWO" placeholder="DLRWO">
+                        </div>
+                        <div class="col-sm">
+                            <label for="UnitPrice">Unit Price</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="UnitPrice" placeholder="Unit Price">
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="DlrClm">DLRCLM</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="DlrClm" placeholder="DLRCLM">
+                        </div>
+                        <div class="col-sm">
+                            <label for="Currency">Currency</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="Currency" placeholder="Currency">
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="SvcClm">SVCCLM</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="SvcClm" placeholder="SVCCLM">
+                        </div>
+                        <div class="col-sm">
+                            <label for="Qty">Quantity</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="Qty" placeholder="Quantity">
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="PartNo">Part No</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="PartNo" placeholder="Part No">
+                        </div>
+                        <div class="col-sm">
+                            <label for="CreateBy">Create By</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="CreateBy" placeholder="Create By">
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="SerialNumber">Serial Number</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="SerialNumber" placeholder="Serial Number">
+                        </div>
+                        <div class="col-sm">
+                            <label for="CreateDate">Create Date</label>
+                        </div>
+                        <div class="col-sm">
+                            <div class="input-group">
+                                <input class="form-control date" id="CreateDate" placeholder="Create Date">
+                                <div class="input-group-addon cal-CreateDate">
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="Description">Description</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="Description" placeholder="Description">
+                        </div>
+                        <div class="col-sm">
+                        </div>
+                        <div class="col-sm">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" data-dismiss="modal" onclick="location.reload();">Reset</button>
+                <button class="btn btn-primary" id="btnAdvanceSearch" onclick="searchData()">Apply</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts
+    {
+    <script src="/Scripts/loadingoverlay.min.js"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/SIBList.cshtml.js")"></script>
+    @* <script src="@Url.Content("~/Content/EMCS/SweetAlert/sweetalert2.min.js")"></script> *@
+}

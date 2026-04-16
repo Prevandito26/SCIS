@@ -1,0 +1,108 @@
+﻿@{
+    Layout = "~/Views/InvoiceWarehouse/Shared/_Layout.cshtml";
+}
+<main class="pt-[8rem] md:pt-[5.25rem]">
+
+    <!-- report dashboard -->
+    <section class="py-[20px]">
+        <div class="max-w-screen-2xl mx-auto px-4 py-0 md:px-7">
+
+            <!-- title  -->
+            <div class="flex flex-col items-start justify-start gap-3 md:flex-row md:items-center md:justify-between mb-5">
+                <h3 class="text-2xl font-bold font-roboto_condensed">Invoice Overview</h3>
+                <div class="relative w-[280px]">
+                    <div class="absolute inset-y-0 right-[12px] flex items-center ps-3.5 pointer-events-none">
+                        <img src="~/Images/InvoiceWarehouse/images/icons/icon-park-solid_down-one.svg" alt="down solid">
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 20 20" fill="none" class="absolute inset-y-2.5 left-[10px]">
+                        <path d="M13.3333 1.66797V5.0013M6.66667 1.66797V5.0013M2.5 8.33464H17.5M4.16667 3.33464H15.8333C16.7538 3.33464 17.5 4.08083 17.5 5.0013V16.668C17.5 17.5884 16.7538 18.3346 15.8333 18.3346H4.16667C3.24619 18.3346 2.5 17.5884 2.5 16.668V5.0013C2.5 4.08083 3.24619 3.33464 4.16667 3.33464Z" stroke="#FDBA12" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span class="w-2.5 h-[1.2px] bg-secondary-500 absolute inset-y-5 inset-0 right-10 left-4 mx-auto"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 20 20" fill="none" class="absolute inset-y-2.5 inset-0 left-4 mx-auto">
+                        <path d="M13.3333 1.66797V5.0013M6.66667 1.66797V5.0013M2.5 8.33464H17.5M4.16667 3.33464H15.8333C16.7538 3.33464 17.5 4.08083 17.5 5.0013V16.668C17.5 17.5884 16.7538 18.3346 15.8333 18.3346H4.16667C3.24619 18.3346 2.5 17.5884 2.5 16.668V5.0013C2.5 4.08083 3.24619 3.33464 4.16667 3.33464Z" stroke="#FDBA12" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <input type="text" id="from" class="text-sm font-medium border rounded-lg block w-full pl-9 p-2.5 bg-white border-secondary-100 focus:outline-none focus:border-primary-500 focus:ring-0 focus:ring-primary-500">
+                </div>
+            </div>
+
+            <!-- chart -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-6">
+
+                <!-- invoice values vendor - Doughnut  -->
+                <div class="md:col-span-5">
+                    <div class="w-full border border-cloudy-140 rounded-lg shadow-one p-6">
+                        <h3 class="text-xl font-medium mb-7">Invoice Value based on Vendor</h3>
+                        <div class="flex justify-start md:justify-between flex-col md:flex-row gap-3">
+                            <div class="w-full md:w-[240px]">
+                                <canvas id="invoice_doughnut_chart"></canvas>
+                            </div>
+                            <div id="invoice_doughnut_legend"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- invoice daily - Line  -->
+                <div class="md:col-span-7">
+                    <div class="w-full border border-cloudy-140 rounded-lg shadow-one p-6">
+                        <h3 class="text-xl font-medium mb-7">Monthly Invoice Paid vs Invoice Unpaid</h3>
+                        <div class="flex justify-between flex-col md:flex-row gap-3">
+                            <div class="relative w-full">
+                                <canvas id="invoice_line_daily_chart"></canvas>
+                                <div id="invoice_line_daily_legend" class="absolute right-5 -top-4">
+                                    <div class="flex text-sm font-medium text-gray_2-500 gap-3">
+                                        <span class="inline-flex items-center gap-2">
+                                            <span class="h-2 w-2 rounded-full bg-green-700"></span>
+                                            invoice Paid
+                                        </span>
+                                        <span class="inline-flex items-center gap-2">
+                                            <span class="h-2 w-2 rounded-full bg-orange-700"></span>
+                                            invoice Unpaid
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- invoice status - Bar  -->
+            <div class="w-full border border-cloudy-140 rounded-lg shadow-one p-6 mb-5">
+                <h3 class="text-xl font-medium mb-2">Total of Invoices based on Status</h3>
+                <h3 class="mb-7">Total Invoice Documents: <span id="chartTotalInvoice">0</span></h3>
+                <div class="flex justify-between flex-col md:flex-row gap-3">
+                    <div class="w-full" style=" height:50vh;">
+                        <canvas id="invoice_bar_status_chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- invoice status thousan number - Bar  -->
+            <div class="w-full border border-cloudy-140 rounded-lg shadow-one p-6 mb-5">
+                <div class="flex flex-col md:flex-row justify-between gap-3">
+                    <div>
+                        <h3 class="text-xl font-medium mb-2">Total of Invoice Amount based on Status</h3>
+                        <h3 class="mb-7">Total Invoice Amount: <span id="chartTotalAmountInvoice">0</span></h3>
+                    </div>
+                    <span class="italic text-cloudy-90">(Number in Thousands)</span>
+                </div>
+                <div class="flex justify-between flex-col md:flex-row gap-3">
+                    <div class="w-full" style=" height:50vh;">
+                        <canvas id="invoice_bar_status_chart2"></canvas>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+@Html.Partial("~/Views/InvoiceWarehouse/Modals/_ModalLoading.cshtml");
+@section ScriptsIW {
+    <!-- chartJs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+    <script src="~/Scripts/InvoiceWarehouse/js/chartjs/chartjs-script.js"></script>
+    <script src="~/Scripts/InvoiceWarehouse/js/report/Dashboard.index.js"></script>
+}

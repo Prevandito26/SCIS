@@ -1,0 +1,550 @@
+﻿@{
+    string StepName = ViewBag.StepName ?? "confirm";
+    ViewBag.Title = "Advance Search";
+    Layout = "~/Views/Post/_Layout.cshtml";
+}
+
+@section styles{
+    @Styles.Render("~/Content/POST/Pages/DeliveryProgressReport.css")
+}
+
+<div id="section-searchParameter" class="page-header row no-gutters py-4" style="margin-top:90px">
+    <div class="col-12 col-sm-4 text-center text-sm-left mb-0">
+        <h3 class="page-title font-weight-bold">
+            DELIVERY PROGRESS
+        </h3>
+    </div>
+</div>
+
+<div class="row backroundContent-white pt-5 pb-5">
+    <div class="col-6 card-body">
+        <div class="form-group row">
+            <label class="col-form-label col-4">PO Number</label>
+            <div class="col-8">
+                <input class="form-control input-sm" placeholder="PO Number" id="select2PO">
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-4">PR Number</label>
+            <div class="col-8">
+                <input class="form-control input-sm" placeholder="PR Number" id="select2PrNumber">
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-4">PR Release Date</label>
+            <div class="col-8">
+                <div class="input-group">
+                    <input type="text" name="PrReleaseDate" class="form-control input-sm prDateRelease daterange" placeholder="PR Release Date" />
+                    <div class="input-group-append">
+                        <button class="btn btn-primary resetPrDateRelease">
+                            <i class="fa fa-calendar"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-4">PO Date</label>
+            <div class="col-8">
+                <div class="input-group">
+                    <input type="text" name="PODate" class="daterange form-control input-sm poDate" placeholder="PO Date" />
+                    <div class="input-group-append">
+                        <button class="btn btn-primary resetPoDate">
+                            <i class="fa fa-calendar"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-4">Delivery Date</label>
+            <div class="col-8">
+                <div class="input-group">
+                    <input type="text" name="PODate" class="daterange form-control input-sm deliveryDate" placeholder="Delivery Date" />
+                    <div class="input-group-append">
+                        <button class="btn btn-primary resetDeliveryDate">
+                            <i class="fa fa-calendar"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-4">PO Type</label>
+            <div class="col-8">
+                <select class="form-control input-sm select2" id="select2PoDocType" multiple="multiple" data-select2-id="select2PoDocType"></select>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-4">Status PO</label>
+            <div class="col-md-8">
+                <select class="form-control input-sm select2" id="select2StatusPO">
+                    <option></option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-4">WBS Element</label>
+            <div class="col-8">
+                <select class="form-control input-sm select2" id="select2WbsElement" data-select2-id="select2WbsElement"></select>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-4">Calculate Data By</label>
+            <div class="col-8">
+                <select class="form-control input-sm select2" id="select2CalculateBy" data-select2-id="select2CalculateBy"></select>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 card-body">
+        <div class="form-group row">
+            <label class="col-form-label col-4">Category</label>
+            <div class="col-8">
+                <select class="form-control input-sm select2" multiple="multiple" id="select2PoDocTypeCategory"></select>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-4">Area</label>
+            <div class="col-8">
+                <select class="form-control input-sm select2" id="select2Area"></select>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-4">Region/Site</label>
+            <div class="col-8">
+                <select class="form-control input-sm select2" multiple="multiple" id="select2BussinessArea"></select>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-4">Plant/Branch</label>
+            <div class="col-8">
+                <select class="form-control input-sm select2" multiple="multiple" id="select2Branch"></select>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-4">User</label>
+            <div class="col-8">
+                <select class="form-control input-sm select2" multiple="multiple" id="select2UserPIC"></select>
+            </div>
+        </div>
+        <div class="form-group row" style="display:none;">
+            <label class="col-form-label col-4">Delivery Status</label>
+            <div class="col-8">
+                <select class="form-control input-sm select2" id="select2DeliveryStatus"></select>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-4">Vendor Name</label>
+            <div class="col-8">
+                <select class="form-control input-sm select2" id="select2Supplier"></select>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <label class="col-form-label col-4">
+                Vendor Delivery Performance
+            </label>
+            <div class="col-8">
+                <select class="form-control input-sm select2" multiple="multiple" id="select2PerformanceVendor">
+                    <option></option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-4">
+                Invoice Nomor By Vendor
+            </label>
+            <div class="col-8">
+                <select class="form-control input-sm select2" id="select2InvoiceNoByVendor">
+                    <option></option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-4">Invoice Status</label>
+            <div class="col-8">
+                <select class="form-control input-sm select2" id="select2InvoiceStatus" multiple="multiple" data-select2-id="select2InvoiceStatus"></select>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-4">
+                Tracking Nomor
+            </label>
+            <div class="col-8">
+                <select class="form-control input-sm select2" multiple="multiple" id="select2TrackingNo">
+                    <option></option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="toolbar card-body" style="text-align: left;">
+        <button type="button" class="pull-right btn btn-warning" onclick="RefreshSearchDeliveryProgress();" style="margin-left:10px;"><i class="fa fa-search"></i>&nbsp;Search Data</button>
+        @*<button type="button" class="pull-right btn btn-success" onclick="DownloadAdvanceSearch();"><i class="fa fa-file"></i>&nbsp;Export to Excel</button>*@
+    </div>
+</div>
+
+<div class="page-header row no-gutters py-5 d-flex justify-content-center" style="margin-top:60px">
+    <div class="col-12 col-sm-4 text-center text-sm-center mb-0">
+        <h3 class="page-title font-weight-bold">
+            PO PROGRESS STATUS
+        </h3>
+    </div>
+</div>
+
+<div class="modal fade" id="loadingModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <span class="loading-wrap">
+                    <span class="loading-text" style="font-size: 32px;">Loading, please wait  </span>
+                    <span class="animation-wrap"><i class="fa fa-spinner fa-pulse"></i></span>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row d-flex justify-content-center" style="margin-bottom:60px">
+    <div class="col-lg col-md col-sm-6 mb-4">
+        <div class="stats-small stats-small--1 card card-small rounded-1">
+            <div class="card-body p-0 d-flex">
+                <div class="d-flex flex-row m-auto">
+                    <div class="iconPaymentStatus m-auto ml-2 icon-style-1">
+                        <i class="fa fa-handshake " aria-hidden="true"></i>
+                    </div>
+                    <div class="stats-small__data text-left">
+                        <span class="stats-small__label text-uppercase">PO Acceptance</span>
+                        <h6 class="countStatus stats-small__value mt-2" id="StatusConfirmation">0</h6>
+                        <div class="loadingPaymentStatus" style="display: none">
+                            <span style="font-size: 2.5rem; color: #fec006!important;" class="fa fa-map-marker-alt text-success fa-spinner fa-pulse"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-2 col-md col-sm-6 mb-4">
+        <div class="stats-small stats-small--1 card card-small rounded-1">
+            <div class="card-body p-0 d-flex">
+                <div class="d-flex flex-row m-auto">
+                    <div class="iconPaymentStatus m-auto ml-2 icon-style-1">
+                        <i class="fa fa-spinner" aria-hidden="true"></i>
+                    </div>
+                    <div class="stats-small__data text-left">
+                        <span class="stats-small__label text-uppercase">PO Processing</span>
+                        <h6 class="countStatus stats-small__value mt-2" id="StatusProcessing">0</h6>
+                        <div class="loadingPaymentStatus" style="display: none">
+                            <span style="font-size: 2.5rem; color: #fec006!important;" class="fa fa-map-marker-alt text-success fa-spinner fa-pulse"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-2 col-md col-sm-6 mb-4">
+        <div class="stats-small stats-small--1 card card-small rounded-1">
+            <div class="card-body p-0 d-flex">
+                <div class="d-flex flex-row m-auto">
+                    <div class="iconPaymentStatus m-auto ml-2 icon-style-1">
+                        <i class="fa fa-file-import " aria-hidden="true"></i>
+                    </div>
+                    <div class="stats-small__data text-left">
+                        <span class="stats-small__label text-uppercase">PO Delivering</span>
+                        <h6 class="countStatus stats-small__value mt-2" id="StatusDelivering">0</h6>
+                        <div class="loadingPaymentStatus" style="display: none">
+                            <span style="font-size: 2.5rem; color: #fec006!important;" class="fa fa-map-marker-alt text-success fa-spinner fa-pulse"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-2  col-md col-sm-6 mb-4">
+        <div class="stats-small stats-small--1 card card-small rounded-1">
+            <div class="card-body p-0 d-flex">
+                <div class="d-flex flex-row m-auto">
+                    <div class="iconPaymentStatus m-auto ml-2 icon-style-1">
+                        <i class="fa fa-file-invoice " aria-hidden="true"></i>
+                    </div>
+                    <div class="stats-small__data text-left">
+                        <span class="stats-small__label text-uppercase">PO BAST</span>
+                        <h6 class="countStatus stats-small__value mt-2" id="StatusBAST">0</h6>
+                        <div class="loadingPaymentStatus" style="display: none">
+                            <span style="font-size: 2.5rem; color: #fec006!important;" class="fa fa-map-marker-alt text-success fa-spinner fa-pulse"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-2  col-md col-sm-6 mb-4">
+        <div class="stats-small stats-small--1 card card-small rounded-1">
+            <div class="card-body p-0 d-flex">
+                <div class="d-flex flex-row m-auto">
+                    <div class="iconPaymentStatus m-auto ml-2 icon-style-1">
+                        <i class="fa fa-file " aria-hidden="true"></i>
+                    </div>
+                    <div class="stats-small__data text-left">
+                        <span class="stats-small__label text-uppercase">GR/SA</span>
+                        <h6 class="countStatus stats-small__value mt-2" id="StatusGRSA">0</h6>
+                        <div class="loadingPaymentStatus" style="display: none">
+                            <span style="font-size: 2.5rem; color: #fec006!important;" class="fa fa-map-marker-alt text-success fa-spinner fa-pulse"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-2  col-md col-sm-6 mb-4 ">
+        <div class="stats-small stats-small--1 card card-small rounded-1">
+            <div class="card-body p-0 d-flex">
+                <div class="d-flex flex-row m-auto">
+                    <div class="iconPaymentStatus m-auto ml-2 icon-style-1">
+                        <i class="fa fa-file-invoice-dollar " aria-hidden="true"></i>
+                    </div>
+                    <div class="stats-small__data text-left">
+                        <span class="stats-small__label text-uppercase">Invoice Submit</span>
+                        <h6 class="countStatus stats-small__value mt-2" id="StatusInvoiceSubmit">0</h6>
+                        <div class="loadingPaymentStatus" style="display: none">
+                            <span style="font-size: 2.5rem; color: #fec006!important;" class="fa fa-map-marker-alt text-success fa-spinner fa-pulse"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-2  col-md col-sm-6 mb-4 ">
+        <div class="stats-small stats-small--1 card card-small rounded-1">
+            <div class="card-body p-0 d-flex">
+                <div class="d-flex flex-row m-auto">
+                    <div class="iconPaymentStatus m-auto ml-2 icon-style-1">
+                        <i class="fa fa-receipt " aria-hidden="true"></i>
+                    </div>
+                    <div class="stats-small__data text-left">
+                        <span class="stats-small__label text-uppercase">Invoice Hardcopy</span>
+                        <h6 class="countStatus stats-small__value mt-2" id="StatusInvoiceHardcopy">0</h6>
+                        <div class="loadingPaymentStatus" style="display: none">
+                            <span style="font-size: 2.5rem; color: #fec006!important;" class="fa fa-map-marker-alt text-success fa-spinner fa-pulse"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-2  col-md col-sm-6 mb-4">
+        <div class="stats-small stats-small--1 card card-small rounded-1">
+            <div class="card-body p-0 d-flex">
+                <div class="d-flex flex-row m-auto">
+                    <div class="iconPaymentStatus m-auto ml-2 icon-style-1">
+                        <i class="fa fa-file-contract " aria-hidden="true"></i>
+                    </div>
+                    <div class="stats-small__data text-left">
+                        <span class="stats-small__label text-uppercase">Invoice Posted</span>
+                        <h6 class="countStatus stats-small__value mt-2" id="StatusInvoicePosted">0</h6>
+                        <div class="loadingPaymentStatus" style="display: none">
+                            <span style="font-size: 2.5rem; color: #fec006!important;" class="fa fa-map-marker-alt text-success fa-spinner fa-pulse"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-2  col-md col-sm-6 mb-4 ">
+        <div class="stats-small stats-small--1 card card-small rounded-1">
+            <div class="card-body p-0 d-flex">
+                <div class="d-flex flex-row m-auto">
+                    <div class="iconPaymentStatus m-auto ml-2 icon-style-1">
+                        <i class="fa fa-money-bill-wave " aria-hidden="true"></i>
+                    </div>
+                    <div class="stats-small__data text-left">
+                        <span class="stats-small__label text-uppercase">Invoice Paid</span>
+                        <h6 class="countStatus stats-small__value mt-2" id="StatusInvoicePaid">0</h6>
+                        <div class="loadingPaymentStatus" style="display: none">
+                            <span style="font-size: 2.5rem; color: #fec006!important;" class="fa fa-map-marker-alt text-success fa-spinner fa-pulse"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="section-transactionsProgress" class="row backroundContent-white d-flex justify-content-center pt-5 pb-5" style="margin: 60px 0; padding: 0 60px; position: relative;">
+    <div id="" class="OverlaySection OverlayLoadingPoProgressStatus" style="display: block">
+        <div class=" loading justify-content-start">
+            <div class="text-left pt-5 pl-5" role="status">
+                <span style="font-size: 4rem; color: #fec006!important; margin-left:10px" class="fa fa-map-marker-alt  fa-spinner fa-pulse"></span>
+            </div>
+        </div>
+    </div>
+    <div class="mt-5 col-12 text-center text-sm-center mb-0" style="">
+        <div class="my-5">
+            <h3 class="page-title font-weight-bold my-3 ">
+                TRANSACTIONS PROGRESS PERFORMANCE
+            </h3>
+        </div>
+    </div>
+    <div class="my-5 col-6 text-center text-sm-center mb-0">
+        <figure class="highcharts-figure">
+            <div id="poProgressChartDonut"></div>
+            <p class="highcharts-description"></p>
+        </figure>
+    </div>
+    <div class="mt-5 col-6 text-center text-sm-center mb-0" style="padding: 0px 3.5rem;">
+        <figure class="highcharts-figure">
+            <div id="avgLeadTimeChartSpeedo" "></div>
+            <p class="highcharts-description"></p>
+        </figure>
+    </div>
+    @*<div class="col-12 text-center text-sm-center mb-0">
+        <button class="btn btn-secondary plus-minus collapsed" type="button" data-toggle="collapse" data-target="#transactionProgress" aria-expanded="false" aria-controls="transactionProgress">
+            Show/Hide Detail
+        </button>
+    </div>*@
+    <div class="my-5 col-12 text-center text-sm-center mb-0" id="transactionProgress">
+        <figure class="highcharts-figure my-3">
+            <div id="poProgressStatusChartBar"></div>
+        </figure>
+    </div>
+
+</div>
+
+
+<div id="section-deliveryStatus" class="row backroundContent-white d-flex justify-content-center pt-5 pb-5" style="margin: 60px 0; position: relative;">
+    <div id="" class="OverlaySection OverlayLoadingDeliveryStatus" style="display: block">
+        <div class=" loading justify-content-start">
+            <div class="text-left pt-5 pl-5" role="status">
+                <span style="font-size: 4rem; color: #fec006!important; margin-left:10px" class="fa fa-map-marker-alt  fa-spinner fa-pulse"></span>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 text-center text-sm-center mb-0" style="padding: 0 60px;">
+        <div class="mt-5">
+            <h3 class="page-title font-weight-bold my-3 ">
+                DELIVERY STATUS
+            </h3>
+        </div>
+    </div>
+    <div class="col-6 text-center text-sm-center mb-0" style="padding: 0 60px;">
+        <div class="" style="margin:60px 0 !important;">
+            @*<text x="10" text-anchor="start" class="highcharts-title" data-z-index="4" style="font-size: 1.3em; color: rgb(51, 51, 51); font-weight: bold; fill: rgb(51, 51, 51);" y="21" aria-hidden="true">
+                OVERALL DELIVERY STATUS
+            </text>*@
+            <figure class="highcharts-figure">
+                <div id="deliveryStatusChartDonut"></div>
+                <p class="highcharts-description">
+
+                </p>
+            </figure>
+        </div>
+    </div>
+    <div class="col-6 text-center text-sm-center mb-0" style="padding: 0px 80px;">
+        <div class="" style="margin: 60px 0 !important;">
+            @*<text x="10" text-anchor="start" class="highcharts-title" data-z-index="4" style="font-size: 1.3em; color: rgb(51, 51, 51); font-weight: bold; fill: rgb(51, 51, 51);" y="21" aria-hidden="true">
+                Avg. Lead Time - PR - PO Issuance (WD)
+            </text>*@
+            <figure class="highcharts-figure">
+                <div id="deliveryStatusChartSpeedo"></div>
+                <p class="highcharts-description">
+
+                </p>
+            </figure>
+        </div>
+    </div>
+    @*<div class="col-12 text-center text-sm-center mb-0">
+        <button type="button" class="btn btn-secondary plus-minus" data-toggle="collapse" data-target="#deliveryStatus">
+            
+                Show/Hide Detail
+            </button>
+    </div>*@
+    <div id="deliveryStatus" class="col-12 text-center text-sm-center mb-0 "  style="padding: 0 60px;">
+        <figure class="highcharts-figure my-3">
+            <div id="deliveryStatusChartBar"></div>
+        </figure>
+        <div class="mt-2 mb-5">
+            <table id="table-deliveryStatus" class="table table-striped" data-show-columns="true" style="background:white;"></table>
+        </div>
+    </div>
+</div>
+
+<div id="section-otifDelivery" class="row backroundContent-white d-flex justify-content-center pt-5 pb-5" style="margin: 60px 0; position: relative;">
+    <div id="" class="OverlaySection OverlayLoadingOtivDelivery" style="display: block">
+        <div class=" loading justify-content-start">
+            <div class="text-left pt-5 pl-5" role="status">
+                <span style="font-size: 4rem; color: #fec006!important; margin-left:10px" class="fa fa-map-marker-alt  fa-spinner fa-pulse"></span>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 text-center text-sm-center mb-0" style="padding: 0 60px;">
+        <div class="my-5">
+            <h3 class="page-title font-weight-bold my-3 ">
+                OTIF DELIVERY
+            </h3>
+        </div>
+        <div class="" style="margin:60px 0 !important;">
+            <text x="10" text-anchor="start" class="highcharts-title" data-z-index="4" style="font-size: 1.3em; color: rgb(51, 51, 51); font-weight: bold; fill: rgb(51, 51, 51);" y="21" aria-hidden="true">
+                OTIF DELIVERY %
+            </text>
+            <figure class="highcharts-figure">
+                <div id="otifChartDonut"></div>
+                <p class="highcharts-description">
+
+                </p>
+            </figure>
+        </div>
+    </div>
+    @*<div class="col-12 text-center text-sm-center mb-0">
+        <button class="btn btn-secondary plus-minus collapsed" type="button" data-toggle="collapse" data-target="#otifDelivery" aria-expanded="false" aria-controls="otifDelivery">
+            Show/Hide Detail
+        </button>
+    </div>*@
+    <div class="col-12 text-center text-sm-center mb-0 " id="otifDelivery">
+        <figure class="highcharts-figure my-3">
+            <div id="otifChartBar"></div>
+        </figure>
+        <div class="mt-2 mb-5">
+            <table id="table-otifDelivery" class="table table-striped" data-show-columns="true" style="background:white;"></table>
+        </div>
+    </div>
+</div>
+
+<div class="floatButtonMoveSection">
+    <div class="floatingButtonInner">
+        <a href="#" class="floatingButton">
+            <i class="fa fa-plus icon-default"></i>
+        </a>
+        <ul class="floatingMenu">
+            <li>
+                <a href="#section-searchParameter">Search Parameter</a>
+            </li>
+            <li>
+                <a href="#section-transactionsProgress">Transactions Progress Performance</a>
+            </li>
+            <li>
+                <a href="#section-deliveryStatus">Delivery Status</a>
+            </li>
+            <li>
+                <a href="#section-otifDelivery">OTIF Delivery</a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+
+    <link href="~/Content/POST/Custom.css" rel="stylesheet" />
+    <link href="~/Content/POST/bootstrap-table.min.css" rel="stylesheet" />
+    <link href="~/Content/POST/Pages/DeliveryProgressReport.css" rel="stylesheet" />
+    <script src="~/Scripts/bootstrap-table.min.js"></script>
+    @section scripts{
+    <script src="https://netapps.trakindo.co.id/CDN/highcharts/highcharts.js"></script>
+    <script src="https://netapps.trakindo.co.id/CDN/highcharts/highcharts-more.js"></script>
+    <script src="https://netapps.trakindo.co.id/CDN/highcharts/exporting.js"></script>
+    <script src="https://netapps.trakindo.co.id/CDN/highcharts/export-data.js"></script>
+    <script src="https://netapps.trakindo.co.id/CDN/highcharts/accessibility.js"></script>
+    <script src="~/Scripts.app/POST/DeliveryProgressReport.js" type="text/javascript"></script>
+    }

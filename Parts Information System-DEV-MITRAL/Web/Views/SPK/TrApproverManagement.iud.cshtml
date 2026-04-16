@@ -1,0 +1,1266 @@
+﻿@model App.Data.Domain.SPK.TrRequest
+@{
+    var mode = (string)ViewBag.crudMode ?? "U";
+    bool isDelete = mode == "D";
+    bool isReview = mode == "R";
+    string title = isReview ? "Review - Request for Installation of Accessories / Attachment / Dismantle"
+                            : (mode == "I" ? "Create - Request for Installation of Accessories / Attachment / Dismantle"
+                                : mode == "U" ? "Edit - Request for Installation of Accessories / Attachment / Dismantle" : "Delete - Request for Installation of Accessories / Attachment / Dismantle");
+
+    var attNames = (Model.Attachment ?? "")
+        .Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)
+        .Select(s => s.Trim())
+        .Where(s => !string.IsNullOrWhiteSpace(s))
+        .Select(System.IO.Path.GetFileName)
+        .Distinct(StringComparer.OrdinalIgnoreCase)
+        .ToList();
+
+    Func<string, string> makeDownloadUrl = name =>
+        Url.Action("ApproverAttachmentDownload", "TrApprover",
+            new { id = Model.ID, name = name });
+
+    var rawStatus = (Model.Status ?? "").Trim();
+    bool stAppr1 = rawStatus.StartsWith("Approval 1", StringComparison.OrdinalIgnoreCase);
+    bool stAppr2 = rawStatus.StartsWith("Approval 2", StringComparison.OrdinalIgnoreCase);
+    bool stCompleted = rawStatus.Equals("Completed", StringComparison.OrdinalIgnoreCase) || rawStatus.StartsWith("Completed", StringComparison.OrdinalIgnoreCase);
+
+    string stAllor = (stAppr1 || stAppr2 || stCompleted) ? "Approved" : "-";
+    string stSourcing = (stAppr2 || stCompleted) ? "Approved" : "-";
+    string stLead = stCompleted ? "Approved" : "-";
+}
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<style>
+    .table td, .table th {
+        vertical-align: middle !important;
+    }
+
+    .row-editing input, .row-editing select {
+        min-width: 120px;
+    }
+
+    .hint {
+        color: #6b7280;
+        font-size: 12px;
+    }
+
+    .req {
+        color: #dc2626;
+    }
+
+    .file-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #f3f4f6;
+        border: 1px solid #e5e7eb;
+        border-radius: 999px;
+        padding: 2px 10px;
+        font-size: 12px;
+    }
+
+        .file-pill i {
+            margin-right: 4px;
+        }
+
+    .att-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 6px;
+    }
+
+    #tblDetails {
+        table-layout: fixed;
+    }
+
+        #tblDetails .form-control {
+            width: 100%;
+        }
+
+        #tblDetails .input-sm {
+            height: 30px;
+            padding: 4px 8px;
+        }
+
+    .select2-container {
+        width: 100% !important;
+    }
+
+    .select2-selection--single {
+        height: 30px;
+    }
+
+    .select2-selection__rendered {
+        line-height: 28px;
+    }
+
+    .select2-selection__arrow {
+        height: 28px;
+    }
+
+    .select2-selection--single .select2-selection__rendered {
+        padding-left: 8px;
+        padding-right: 24px;
+    }
+
+    .table-hscroll {
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+        .table-hscroll > table {
+            min-width: 1400px;
+        }
+
+    #tblDetails th, #tblDetails td {
+        white-space: nowrap;
+    }
+
+    .text-muted-fixed {
+        color: #9ca3af;
+    }
+
+    .mini-files {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 4px;
+    }
+
+    .mini-file {
+        font-size: 11px;
+        background: #eef2ff;
+        border: 1px solid #c7d2fe;
+        border-radius: 999px;
+        padding: 2px 8px;
+    }
+
+    .mini-file-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .mini-del {
+        border: none;
+        background: transparent;
+        font-size: 14px;
+        line-height: 1;
+        cursor: pointer;
+        padding: 0 4px;
+    }
+
+        .mini-del:hover {
+            color: #dc2626;
+        }
+
+    .view-only [data-editable="true"] {
+        pointer-events: none !important;
+        opacity: .8;
+    }
+
+    .appr-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 12px;
+        margin-top: 8px;
+    }
+
+    .appr-card {
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 12px;
+        background: #fafafa;
+    }
+
+    .appr-stage {
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #111827;
+    }
+
+    .appr-row {
+        display: grid;
+        grid-template-columns: 90px 1fr;
+        gap: 8px;
+        font-size: 12px;
+        margin: 4px 0;
+    }
+
+        .appr-row span:first-child {
+            color: #6b7280;
+        }
+
+    #tblDetails td {
+        overflow: hidden;
+    }
+
+        #tblDetails td .text-scroll {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        #tblDetails td input.form-control,
+        #tblDetails td textarea.form-control,
+        #tblDetails td select.form-control {
+            max-width: 100%;
+        }
+
+        #tblDetails td textarea.form-control {
+            resize: vertical;
+            min-height: 30px;
+        }
+
+        #tblDetails td .select2-container {
+            max-width: 100% !important;
+        }
+
+        #tblDetails td .select2-selection__rendered {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+</style>
+
+<div class="form-horizontal" id="trappr-form-wrap" data-review="@isReview.ToString().ToLower()" style="padding:10px 30px 0;">
+    <h4 style="margin-top:0;">@title</h4>
+    <hr />
+
+    @Html.HiddenFor(m => m.ID)
+    @Html.HiddenFor(m => m.SPK_Number)
+    @Html.HiddenFor(m => m.Attachment)
+    @Html.HiddenFor(m => m.Status)
+
+    <div class="form-group">
+        <label class="control-label col-md-3"></label>
+        <div class="col-md-9">
+            <div class="row">
+                <div class="col-sm-6 col-md-3" style="margin-bottom:6px;">
+                    @Html.Label("Work Order Request Number", new { @class = "control-label", style = "font-weight:400;color:#6b7280;" })
+                    <div>
+                        @Html.TextBoxFor(m => m.SPK_Number, new { @class = "form-control", @readonly = "readonly", placeholder = "Will be generated automatically" })
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-3" style="margin-bottom:6px;" hidden>
+                    <label for="Trading" class="control-label" style="font-weight:400;color:#6b7280;">Trading</label>
+                    <select id="Trading" name="Trading" class="form-control select2-hdr" disabled style="max-width:180px;" data-editable="true">
+                        <option value="">Trading</option>
+                        <option value="Yes" @(Model.Trading == "Yes" ? "selected" : "")>Yes</option>
+                        <option value="No" @(Model.Trading == "No" ? "selected" : "")>No</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row" style="margin-top:6px;">
+                <div class="col-sm-6" style="margin-bottom:6px;">
+                    <label for="Project_Name" class="control-label" style="font-weight:400;color:#6b7280;">Project Name</label>
+                    @Html.TextBoxFor(m => m.Project_Name, new { @class = "form-control", id = "Project_Name", @readonly = "readonly" })
+                </div>
+                <div class="col-sm-6" style="margin-bottom:6px;">
+                    <label for="Customer_Name" class="control-label" style="font-weight:400;color:#6b7280;">Customer Name</label>
+                    @Html.TextBoxFor(m => m.Customer_Name, new { @class = "form-control", id = "Customer_Name", @readonly = "readonly" })
+                </div>
+            </div>
+
+            <div class="row" style="margin-top:6px;">
+                <div class="col-sm-3" style="margin-bottom:6px;">
+                    <label for="Type_Product" class="control-label" style="font-weight:400;color:#6b7280;">Type of Product</label>
+                    <select id="Type_Product" name="Type_Product" class="form-control select2-hdr" disabled data-editable="true">
+                        <option value="">Type of Product</option>
+                        <option value="Machine" @(Model.Type_Product == "Machine" ? "selected" : "")>Machine</option>
+                        <option value="Engine" @(Model.Type_Product == "Engine" ? "selected" : "")>Engine</option>
+                    </select>
+                </div>
+                <div class="col-sm-3" style="margin-bottom:6px%;">
+                    <label for="Division" class="control-label" style="font-weight:400;color:#6b7280;">Division <span class="req">*</span></label>
+                    <select id="Division" name="Division" class="form-control select2-hdr" required>
+                        <option value="">Division</option>
+                        <option value="PP" @(Model.Division == "PP" ? "selected" : "")>PP</option>
+                        <option value="PWS" @(Model.Division == "PWS" ? "selected" : "")>PWS</option>
+                        <option value="RUE" @(Model.Division == "RUE" ? "selected" : "")>RUE</option>
+                    </select>
+                </div>
+                <div class="col-sm-3" style="margin-bottom:6px;">
+                    <label for="Start_Date" class="control-label" style="font-weight:400;color:#6b7280;">Project Start</label>
+                    @Html.TextBox(
+                        "Start_Date",
+                        Model.Start_Date.HasValue ? Model.Start_Date.Value.ToString("yyyy-MM-dd") : "",
+                        new { @class = "form-control", type = "date", id = "Start_Date", @readonly = "readonly" }
+                    )
+                </div>
+                <div class="col-sm-3" style="margin-bottom:6px;">
+                    <label for="End_Date" class="control-label" style="font-weight:400;color:#6b7280;">Project End</label>
+                    @Html.TextBox(
+                        "End_Date",
+                        Model.End_Date.HasValue ? Model.End_Date.Value.ToString("yyyy-MM-dd") : "",
+                        new { @class = "form-control", type = "date", id = "End_Date", @readonly = "readonly" }
+                    )
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="col-md-12">
+            <label class="control-label" style="font-weight:400;color:#6b7280;">Completion of Unit</label>
+
+            <div class="btn-toolbar" id="cou-toolbar" style="margin:6px 0 10px;" data-editable="true">
+                <div class="btn-group">
+                    <button type="button" id="btnCoUDownload" class="btn btn-warning">
+                        <i class="fa fa-download"></i> Download
+                    </button>
+                    <label class="btn btn-success" id="btnCoUUploadLbl" style="margin-bottom:0;">
+                        <i class="fa fa-upload"></i> Upload
+                        <input type="file" id="fileUploadExcelReview" accept=".xlsx,.xls" style="display:none" />
+                    </label>
+                </div>
+            </div>
+
+            <div class="table-hscroll">
+                <table id="tblDetails" class="table table-bordered table-striped">
+                    <colgroup id="detailColgroup"></colgroup>
+                    <thead id="detailThead"></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="col-md-12">
+            <label for="Remarks" class="control-label" style="font-weight:400;color:#6b7280;">Remarks</label>
+            @Html.TextAreaFor(m => m.Remarks, new { @class = "form-control", rows = 3, id = "Remarks", @readonly = "readonly", placeholder = "Remarks / additional notes" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="col-md-12">
+            <label class="control-label" style="font-weight:400;color:#6b7280;">Attachments (PDF)</label>
+
+            @if (attNames.Any())
+            {
+                <div id="att-list" class="att-list" style="margin-top:6px;">
+                    @foreach (var n in attNames)
+                    {
+                        var href = makeDownloadUrl(n);
+                        <span class="file-pill" title="@n">
+                            <i class="fa fa-file-pdf-o"></i>
+                            <a href="@href" target="_blank">@n</a>
+                        </span>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="text-muted" style="margin-top:6px;">No attachments</div>
+            }
+
+            <div id="approval-summary" class="appr-grid" style="margin-top:12px;">
+                <div class="appr-card">
+                    <div class="appr-stage">PPSC Allor</div>
+                    <div class="appr-row"><span>Status</span><span>@stAllor</span></div>
+                    <div class="appr-row"><span>By</span><span>@(Model.By_Allor ?? "-")</span></div>
+                    <div class="appr-row"><span>Remarks</span><span>@(Model.Remarks_Allor ?? "-")</span></div>
+                </div>
+                <div class="appr-card">
+                    <div class="appr-stage">SCCP Sourcing</div>
+                    <div class="appr-row"><span>Status</span><span>@stSourcing</span></div>
+                    <div class="appr-row"><span>By</span><span>@(Model.By_Sourcing ?? "-")</span></div>
+                    <div class="appr-row"><span>Remarks</span><span>@(Model.Remarks_Sourcing ?? "-")</span></div>
+                </div>
+                <div class="appr-card">
+                    <div class="appr-stage">Sourcing Lead</div>
+                    <div class="appr-row"><span>Status</span><span>@stLead</span></div>
+                    <div class="appr-row"><span>By</span><span>@(Model.By_Lead ?? "-")</span></div>
+                    <div class="appr-row"><span>Remarks</span><span>@(Model.Remarks_Lead ?? "-")</span></div>
+                </div>
+            </div>
+
+            @if (isReview)
+            {
+                <div id="review-buttons" style="margin-top:16px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                        <button type="button" id="btnReject" class="btn btn-danger" data-editable="true"><i class="fa fa-times"></i> Reject</button>
+                        <button type="button" id="btnRevise" class="btn btn-warning" data-editable="true"><i class="fa fa-undo"></i> Revise</button>
+                        <button type="button" id="btnSave" class="btn btn-primary" data-editable="true"><i class="fa fa-save"></i> Save</button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal" id="btnCloseModal">Close</button>
+                    </div>
+
+                    <div style="margin-left:auto; display:flex; flex-wrap:wrap; gap:8px;">
+                        <button type="button" id="btnVerify" class="btn btn-success" data-editable="true"><i class="fa fa-check"></i> Verify</button>
+                        <a href="#" id="btnSendPR" class="btn" style="background:#f59e0b;border:1px solid #f59e0b;color:#fff;">
+                            <i class="fa fa-paper-plane"></i> Request PR
+                        </a>
+                    </div>
+                </div>
+
+            }
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script>
+    (function () {
+        var requestId = parseInt($("#ID").val() || "0", 10) || 0;
+        var isReview = ($("#trappr-form-wrap").data("review") === true) || ($("#trappr-form-wrap").data("review") === "true");
+        var ROLE = { ok: false, isSuperAdmin: false, role: '', tradingView: 'All' };
+
+        //hide on SPK / TrApproverManagement
+        var hrefLower = String(window.location.href || '').toLowerCase();
+        var FORCE_TR_APPROVER_MGMT = (hrefLower.indexOf('spk/trreviewtradinghistory') >= 0);
+
+        function applyForceApproverManagementUI() {
+            if (!FORCE_TR_APPROVER_MGMT) return;
+
+            $("#cou-toolbar").hide();
+
+            $("#review-buttons #btnReject,#review-buttons #btnRevise,#review-buttons #btnSave,#review-buttons #btnVerify,#review-buttons #btnSendPR").hide();
+            $("#review-buttons #btnCloseModal").show();
+
+            $("#trappr-form-wrap").addClass("view-only");
+
+            $("#trappr-form-wrap").find("input,textarea").prop("readonly", true);
+            $("#trappr-form-wrap").find("select").prop("disabled", true);
+
+            $("#trappr-form-wrap").find("input[type=file],.cell-attach-file,button.act-del,.mini-del").prop("disabled", true);
+
+            $("#trappr-form-wrap").find("button").not("#btnCloseModal").prop("disabled", true);
+            $("#trappr-form-wrap").find("a").not("#btnSendPR").css("pointer-events", "none");
+
+            $("#tblDetails").find("input,select,textarea,button.act-del,.cell-attach-file,input[type=file],.mini-del").prop("disabled", true);
+        }
+
+
+
+
+        if (!document.getElementById('tbl-scroll-style')) {
+            var css = '#tblDetails td .text-scroll{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}';
+            $('<style id="tbl-scroll-style"></style>').text(css).appendTo('head');
+        }
+
+        function guid() { return 'xxxxxxxxxxxx4xxxyxxxxxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8); return v.toString(16); }); }
+        var tempKey = $.trim($("#TempKey").val() || "") || guid();
+        if (!$("#TempKey").length) { $("<input>").attr({ type: "hidden", id: "TempKey", name: "TempKey", value: tempKey }).appendTo("#trappr-form-wrap"); } else { $("#TempKey").val(tempKey); }
+
+        function statusStr() { return ($.trim($("#Status").val() || "")).toLowerCase(); }
+        function tradingStr() { return ($.trim($("#Trading").val() || "")).toLowerCase(); }
+        function isApproval1() { return statusStr().indexOf("approval 1") === 0; }
+        function isSubmitted() { return statusStr() === 'submitted'; }
+        function applyVerifyCaption() {
+            if (!isReview) return;
+            var $btn = $("#btnVerify");
+            if (!$btn.length) return;
+            $btn.html((isSubmitted() ? '<i class="fa fa-check"></i> SPK Request' : '<i class="fa fa-check"></i> Verify'));
+        }
+
+        function isLockedApproval2Plus() { var s = statusStr(); return s.indexOf("approval 2") === 0 || s.indexOf("completed") === 0 || s === 'completed'; }
+
+        function toAsciiSemicolon(s) { return String(s || '').replace(/[；︔﹔]/g, ';'); }
+        function normalizeEmailList(raw) { var parts = toAsciiSemicolon(raw).split(';').map(function (x) { return $.trim(x); }).filter(Boolean); return parts.join(';'); }
+        function isValidEmailList(s) { var parts = toAsciiSemicolon(s).split(';').map(function (x) { return $.trim(x); }).filter(Boolean); if (!parts.length) return true; var re = new RegExp('^[^\\s\\x40]+\\x40[^\\s\\x40]+\\.[^\\s\\x40]+$'); return parts.every(function (e) { return re.test(e); }); }
+
+        function normalizeSNList(raw) { var parts = toAsciiSemicolon(raw).split(';').map(function (x) { return $.trim(x); }).filter(Boolean); return parts.join(';'); }
+        function isValidSNList(s) { var parts = toAsciiSemicolon(s).split(';').map(function (x) { return $.trim(x); }).filter(Boolean); if (!parts.length) return false; return parts.every(function (t) { return /^[A-Za-z0-9]+$/.test(t); }); }
+        function computeSnMerge() {
+            var tokens = [];
+            (rows || []).forEach(function (r) {
+                var sn = String(r.Serial_Number || '').replace(/[；︔﹔]/g, ';')
+                    .split(';').map(function (x) { return $.trim(x); }).filter(Boolean);
+                tokens = tokens.concat(sn);
+            });
+            return tokens.join(';');
+        }
+
+        function computePermissions() {
+            if (!isReview) return { viewOnly: false, canVerify: false, canReject: false, canRevise: false, canSave: false, canSendPR: false };
+
+
+            if (ROLE.isSuperAdmin) {
+                var appr1 = isApproval1();
+                return { viewOnly: false, canVerify: true, canReject: true, canRevise: !appr1, canSave: true, canSendPR: !appr1 };
+            }
+
+            var r = (ROLE.role || '').toLowerCase();
+            var canVerify = false, canReject = false, canRevise = false, viewOnly = false;
+
+            if (r.indexOf('sourcing lead') >= 0) {
+                viewOnly = true;
+                return { viewOnly, canVerify: false, canReject: false, canRevise: false, canSave: false, canSendPR: false };
+            }
+
+            if (r.indexOf('ppsc allor') >= 0) {
+                if (isSubmitted()) { canVerify = true; canReject = true; canRevise = true; }
+                else { viewOnly = true; }
+                return { viewOnly, canVerify, canReject, canRevise, canSave: (canVerify || canReject || canRevise), canSendPR: isSubmitted() };
+            }
+
+
+            if (r.indexOf('sccp sourcing trading') >= 0) {
+                if (isApproval1() && tradingStr() === 'yes') { canVerify = true; canReject = true; } else { viewOnly = true; }
+                return { viewOnly, canVerify, canReject, canRevise: false, canSave: (canVerify || canReject) };
+            }
+
+            if (r.indexOf('sccp sourcing non trading') >= 0) {
+                if (isApproval1() && tradingStr() === 'no') { canVerify = true; canReject = true; } else { viewOnly = true; }
+                return { viewOnly, canVerify, canReject, canRevise: false, canSave: (canVerify || canReject) };
+            }
+
+            return { viewOnly: true, canVerify: false, canReject: false, canRevise: false, canSave: false };
+        }
+
+
+        function applyPermissions() {
+            var p = computePermissions();
+
+            if (isReview) {
+                $("#btnVerify,#btnReject,#btnRevise,#btnSave,#btnSendPR").hide();
+                if (!p.viewOnly && !isLockedApproval2Plus()) {
+                    if (p.canVerify) $("#btnVerify").show();
+                    if (p.canReject) $("#btnReject").show();
+                    if (p.canRevise) $("#btnRevise").show();
+                    if (p.canSave) $("#btnSave").show();
+                    if (p.canSendPR) $("#btnSendPR").show();
+                }
+                if (isLockedApproval2Plus()) {
+                    $("#btnVerify,#btnReject,#btnRevise,#btnSave,#btnSendPR").hide();
+                }
+            }
+
+            var lockCoU = p.viewOnly || isLockedApproval2Plus();
+            $("#cou-toolbar").toggleClass('disabled', lockCoU)
+                .css('pointer-events', lockCoU ? 'none' : 'auto')
+                .css('opacity', lockCoU ? '.6' : '1');
+
+            var $grid = $("#tblDetails");
+            $grid.find("input,select,textarea,button.act-del,.cell-attach-file").prop('disabled', lockCoU);
+
+            if (isReview) {
+                $("#reviewHint").html(
+                    isLockedApproval2Plus()
+                        ? '<b>View only</b>'
+                        : (isApproval1()
+                            ? 'Anda dapat mengubah data tertentu di Completion of Unit.'
+                            : 'Anda dapat mengubah data di Completion of Unit.')
+                );
+            }
+            applyForceApproverManagementUI();
+            applyVerifyCaption();
+        }
+
+        var $ddParent = $('#myModalPlace').length ? $('#myModalPlace') : $('#trappr-form-wrap');
+        function initHeaderSelect2() {
+            $('.select2-hdr').each(function () {
+                var $s = $(this);
+                if ($s.data('select2')) $s.select2('destroy');
+                $s.select2({ placeholder: $s.find('option:first').text() || 'Select...', allowClear: false, width: '100%', dropdownParent: $ddParent }).prop('disabled', true);
+            });
+        }
+
+        var $colgroup = $("#detailColgroup");
+        var $thead = $("#detailThead");
+        var $tbody = $("#tblDetails tbody");
+
+        var rows = [];
+        var LOOKUP = { categories: [], unitTypes: [] };
+        var TYPE_LIST = [];
+
+        function escapeHtml(s) { return (s == null ? "" : String(s)).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;"); }
+
+        function renderTableHead() {
+            var appr1 = isApproval1(), locked = isLockedApproval2Plus();
+
+            if (appr1 || locked) {
+                $colgroup.html([
+                    '<col style="width:44px">', '<col style="width:84px">', '<col style="width:220px">',
+                    '<col style="width:180px">',
+                    '<col style="width:180px">', '<col style="width:200px">', '<col style="width:200px">',
+                    '<col style="width:90px">', '<col style="width:110px">', '<col style="width:160px">',
+                    '<col style="width:220px">', '<col style="width:160px">', '<col style="width:260px">', '<col style="width:220px">'
+                ].join(''));
+                $thead.html(
+                    '<tr>' +
+                    '  <th class="text-center">#</th>' +
+                    '  <th class="text-center">Action</th>' +
+                    '  <th>Vendor</th>' +
+                    '  <th>Request Type <span class="req">*</span></th>' +
+                    '  <th>Category <span class="req">*</span></th>' +
+                    '  <th>Detail Category <span class="req">*</span></th>' +
+                    '  <th>Model</th>' +
+                    '  <th>Qty <span class="req">*</span></th>' +
+                    '  <th>UOM</th>' +
+                    '  <th>SN <span class="req">*</span></th>' +
+                    '  <th>Email Vendor</th>' +
+                    '  <th>Number PR</th>' +
+                    '  <th>Attachment</th>' +
+                    '  <th>Notes</th>' +
+                    '</tr>'
+                );
+                if (isReview) {
+                    $("#reviewHint").html(locked
+                        ? '<b>View only</b>'
+                        : 'Data yang dapat diubah hanya <b>Vendor</b>, <b>Email Vendor</b> (boleh banyak, pisah ;), <b>Attachment</b>, dan <b>Notes</b>. Kolom lain non-editable.'
+                    );
+                }
+            } else {
+                $colgroup.html([
+                    '<col style="width:44px">', '<col style="width:84px">', '<col style="width:220px">',
+                    '<col style="width:180px">',
+                    '<col style="width:200px">', '<col style="width:200px">',
+                    '<col style="width:90px">', '<col style="width:110px">', '<col style="width:160px">'
+                ].join(''));
+                $thead.html(
+                    '<tr>' +
+                    '  <th class="text-center">#</th>' +
+                    '  <th class="text-center">Action</th>' +
+                    '  <th>Vendor</th>' +
+                    '  <th>Request Type <span class="req">*</span></th>' +
+                    '  <th>Category <span class="req">*</span></th>' +
+                    '  <th>Detail Category <span class="req">*</span></th>' +
+                    '  <th>Model</th>' +
+                    '  <th>Qty <span class="req">*</span></th>' +
+                    '  <th>UOM</th>' +
+                    '  <th>SN <span class="req">*</span></th>' +
+                    '</tr>'
+                );
+                if (isReview) {
+                    $("#reviewHint").html('Saat <b>review</b>: yang dapat diubah hanya <b>Type of Unit</b> dan <b>SN</b>. Menambah/menghapus baris tidak diperbolehkan.');
+                }
+            }
+
+        }
+
+        var UNIT_CACHE = Object.create(null), UNIT_PENDING = Object.create(null);
+        function fetchUnitTypes(category) {
+            var key = String(category || '').trim(); if (!key) return Promise.resolve([]);
+            if (UNIT_CACHE[key]) return Promise.resolve([].concat(UNIT_CACHE[key]));
+            if (UNIT_PENDING[key]) return UNIT_PENDING[key];
+            UNIT_PENDING[key] = $.getJSON('/SPK/MtCategoryLookup', { category: key })
+                .then(function (res) { var arr = (res && Array.isArray(res.unitTypes)) ? res.unitTypes : []; UNIT_CACHE[key] = arr; return [].concat(arr); })
+                .always(function () { delete UNIT_PENDING[key]; });
+            return UNIT_PENDING[key];
+        }
+        function preloadUnitTypes(categories) {
+            categories = (categories || []).map(function (s) { return String(s || '').trim(); }).filter(Boolean)
+                .filter(function (v, i, a) { return a.indexOf(v) === i; });
+            if (!categories.length) return Promise.resolve();
+            return Promise.all(categories.map(fetchUnitTypes)).then(function () { });
+        }
+        function populateTypeUnitSelect($row, category, selected) {
+            var $sel = $row.find('select.cell-typeunit'); if ($sel.length === 0) return;
+            function fill(list) {
+                var current = (selected != null ? selected : ($sel.val() || ''));
+                var html = '<option value="">-- choose --</option>';
+                (list || []).forEach(function (v) { var e = $('<div>').text(String(v || '')).html(); html += '<option value="' + e + '">' + e + '</option>'; });
+                var wasInit = !!$sel.data('select2'); if (wasInit) $sel.select2('destroy');
+                $sel.html(html); if (list && list.indexOf(current) >= 0) $sel.val(current); else $sel.val('');
+                if (wasInit) { $sel.select2({ placeholder: $sel.find('option:first').text() || '-- choose --', allowClear: true, width: '100%', dropdownParent: $ddParent, minimumResultsForSearch: 5 }); }
+            }
+            if (UNIT_CACHE[String(category || '').trim()]) { fill([].concat(UNIT_CACHE[String(category || '').trim()])); }
+            else { $sel.html('<option value="">Loading...</option>'); fetchUnitTypes(category).then(fill).catch(function () { fill([]); }); }
+        }
+
+        function rowHtml(r, i) {
+            var appr1 = isApproval1(), locked = isLockedApproval2Plus();
+            function scrollSpan(clsBase, val) {
+                var safe = escapeHtml(val || '');
+                return '<span class="' + clsBase + '-text text-scroll" title="' + safe + '" style="width:100%;">' + safe + '</span>' +
+                    '<input type="hidden" class="' + clsBase + '" value="' + safe + '">';
+            }
+
+            function inpText(cls, val, ph, extra) { return '<input type="text" class="form-control input-sm ' + cls + '" value="' + escapeHtml(val || '') + '" placeholder="' + (ph || '') + '" ' + (extra || '') + '">'; }
+            function inpNum(cls, val) { return '<input type="number" min="1" step="1" class="form-control input-sm ' + cls + '" value="' + (val || 1) + '">'; }
+            function inpTextarea(cls, val, ph) { return '<textarea class="form-control input-sm ' + cls + '" rows="1" placeholder="' + (ph || '') + '">' + escapeHtml(val || '') + '</textarea>'; }
+
+            var actionCell = isReview ? '<span class="text-muted-fixed">—</span>'
+                : '<button type="button" class="btn btn-xs btn-danger act-del"><i class="fa fa-trash"></i></button>';
+
+            var vendorCell = (isReview && appr1 && !locked)
+                ? '<select class="form-control input-sm cell-vendor-select" data-editable="true"></select>'
+                : scrollSpan('cell-vendor', r.Vendor);
+
+            var reqTypeCell = scrollSpan('cell-reqtype', r.Request_Type);
+
+            var catSel = '<select class="form-control input-sm cell-category select2-cell" data-editable="true"><option value="">-- choose --</option>' +
+                (LOOKUP.categories || []).map(function (c) { var e = $('<div>').text(c).html(); return '<option value="' + e + '">' + e + '</option>'; }).join('') +
+                '</select>';
+            var categoryCell = isReview ? scrollSpan('cell-category', r.Category) : catSel;
+
+            var typeUnitCell;
+            if (isReview && !locked) { if (appr1) { typeUnitCell = scrollSpan('cell-typeunit', r.Type_Unit); } else { typeUnitCell = '<select class="form-control input-sm cell-typeunit select2-cell" data-editable="true"></select>'; } }
+            else { typeUnitCell = scrollSpan('cell-typeunit', r.Type_Unit); }
+
+            var modelCell = scrollSpan('cell-model', r.Model);
+            var qtyCell = isReview ? scrollSpan('cell-qty', (r.Qty || 1)) : inpNum('cell-qty', r.Qty || 1);
+            var uomCell = scrollSpan('cell-uom', r.UOM);
+
+            var snCell = (isReview && !appr1 && !locked)
+                ? inpText('cell-sn', r.Serial_Number, 'Serial Number (pisah ; bila banyak)', 'data-editable="true"')
+                : scrollSpan('cell-sn', r.Serial_Number);
+
+            var emailCell = ''; if (appr1 || locked) { emailCell = (isReview && !locked) ? inpText('cell-email', r.Email_Vendor, 'email1@a.com;email2@b.com', 'data-editable="true"') : scrollSpan('cell-email', r.Email_Vendor); }
+            var prCell = ''; if (appr1 || locked) { prCell = scrollSpan('cell-pr', r.Number_PR); }
+
+            var attachCell = '';
+            if (appr1 || locked) {
+                if (isReview && !locked) {
+                    var filesList = renderAttachmentList(r.Attachment_Detail, { requestId: requestId, readonly: false, editable: true, tempKey: tempKey, tempNames: (r._temp || []) });
+                    attachCell = '<div>' +
+                        '  <input type="file" class="cell-attach-file" accept=".pdf,.xlsx,.xls,.jpg,.jpeg,.png" multiple style="margin-bottom:4px;" data-editable="true" />' +
+                        '  <input type="hidden" class="cell-attach" value="' + escapeHtml(r.Attachment_Detail || '') + '">' +
+                        filesList +
+                        '</div>';
+                } else {
+                    attachCell = renderAttachmentList(r.Attachment_Detail, { requestId: requestId, readonly: true });
+                }
+            }
+
+            var notesCell = ''; if (appr1 || locked) { notesCell = (isReview && !locked) ? inpTextarea('cell-notes', r.Notes, 'Notes').replace('<textarea', '<textarea data-editable="true"') : scrollSpan('cell-notes', r.Notes); }
+
+            var html =
+                '<tr data-idx="' + i + '">' +
+                '  <td class="text-center">' + (i + 1) + '</td>' +
+                '  <td class="text-center">' + actionCell + '</td>' +
+                '  <td>' + vendorCell + '</td>' +
+                '  <td>' + reqTypeCell + '</td>' +
+                '  <td>' + categoryCell + '</td>' +
+                '  <td>' + typeUnitCell + '</td>' +
+                '  <td>' + modelCell + '</td>' +
+                '  <td>' + qtyCell + '</td>' +
+                '  <td>' + uomCell + '</td>' +
+                '  <td>' + snCell + '</td>';
+
+            if (isApproval1() || isLockedApproval2Plus()) {
+                html +=
+                    '  <td>' + emailCell + '</td>' +
+                    '  <td>' + prCell + '</td>' +
+                    '  <td>' + attachCell + '</td>' +
+                    '  <td>' + notesCell + '</td>';
+            }
+            html += '</tr>';
+            return html;
+        }
+
+        function initRowSelect2(scope) {
+            var $scope = scope ? $(scope) : $tbody;
+            $scope.find('select.select2-cell').each(function () {
+                var $s = $(this); if ($s.data('select2')) return;
+                $s.select2({ placeholder: $s.find('option:first').text() || '-- choose --', allowClear: true, width: '100%', dropdownParent: $ddParent, minimumResultsForSearch: 5 });
+            });
+        }
+
+        function initVendorSelect(scope) {
+            var $scope = scope ? $(scope) : $tbody;
+            var editable = isReview && isApproval1() && !isLockedApproval2Plus() && !computePermissions().viewOnly;
+
+            $scope.find('select.cell-vendor-select').each(function () {
+                var $s = $(this);
+                var $tr = $s.closest('tr');
+                var idx = parseInt($tr.attr('data-idx') || "-1", 10); if (isNaN(idx) || idx < 0) idx = $tr.index();
+                var currentVendor = (rows[idx] && rows[idx].Vendor) ? String(rows[idx].Vendor).trim() : '';
+
+                if ($s.data('select2')) $s.select2('destroy');
+                $s.select2({
+                    placeholder: 'Select vendor', allowClear: true, width: '100%', dropdownParent: $ddParent,
+                    ajax: {
+                        url: '/SPK/MtVendorLookup', dataType: 'json', delay: 250,
+                        data: function (p) { return { q: p.term || '', page: p.page || 1, pageSize: 20 }; },
+                        processResults: function (data, params) {
+                            params.page = params.page || 1;
+                            var results = (data && data.results) ? data.results : [];
+                            results = results.map(function (it) { if (typeof it === 'string') return { id: it, text: it }; if (it && it.id && it.text) return it; var t = (it.Name || it.Text || it.text || it.id || '').toString(); return { id: t, text: t }; });
+                            return { results: results, pagination: { more: data && data.pagination && data.pagination.more } };
+                        }, cache: true
+                    }
+                });
+                if (currentVendor) { var opt = new Option(currentVendor, currentVendor, true, true); $s.append(opt).trigger('change'); }
+                if (!editable) { $s.prop('disabled', true); }
+            });
+        }
+
+        function render() {
+            renderTableHead();
+            $tbody.empty();
+
+            var showFull = isApproval1() || isLockedApproval2Plus();
+            if (!rows.length) {
+                var colCount = showFull ? 14 : 10;
+                $tbody.append('<tr><td colspan="' + colCount + '" class="text-center text-muted">No data</td></tr>');
+            } else {
+                var html = []; for (var i = 0; i < rows.length; i++) html.push(rowHtml(rows[i], i)); $tbody.append(html.join(''));
+            }
+
+            initRowSelect2($tbody);
+            initVendorSelect($tbody);
+
+            $tbody.find('tr').each(function (i) {
+                var $tr = $(this);
+                if ($tr.find('select.cell-typeunit').length) {
+                    var cat = ($tr.find('.cell-category').val() || $tr.find('.cell-category-text').text() || '').trim();
+                    var selected = rows[i] && rows[i].Type_Unit || '';
+                    populateTypeUnitSelect($tr, cat, selected);
+                }
+            });
+
+            applyPermissions();
+
+            if (isLockedApproval2Plus()) {
+                $tbody.find('input,select,textarea,button.act-del,.cell-attach-file').prop('disabled', true);
+            }
+
+            applyForceApproverManagementUI();
+
+        }
+
+        function fetchLookup(cb) {
+            $.getJSON('/SPK/MtCategoryLookup', function (d) {
+                LOOKUP.categories = Array.isArray(d.categories) ? d.categories : [];
+                LOOKUP.unitTypes = [];
+                if (cb) cb();
+            }).fail(function () { LOOKUP.categories = []; LOOKUP.unitTypes = []; if (cb) cb(); });
+        }
+
+        function renderAttachmentList(names, opts) {
+            opts = opts || {};
+            var readonly = !!opts.readonly, editable = !!opts.editable;
+            var reqId = parseInt(opts.requestId || $("#ID").val() || "0", 10) || 0;
+            var tempKeyOpt = opts.tempKey || "";
+            var tempNames = Array.isArray(opts.tempNames) ? opts.tempNames : [];
+            var arr = (names || '').split(';').map(function (x) { return (x || '').trim(); }).filter(Boolean);
+            if (!arr.length) return '<span class="text-muted">No file</span>';
+
+            var html = '<div class="mini-files">';
+            arr.forEach(function (n) {
+                var safe = escapeHtml(n);
+                var isTemp = (!!tempKeyOpt && tempNames.indexOf(n) >= 0);
+                var href = isTemp
+                    ? ('/SPK/Approver/CoU/Attachment/DownloadTemp/' + reqId + '?tempKey=' + encodeURIComponent(tempKeyOpt) + '&name=' + encodeURIComponent(n))
+                    : ('/SPK/Approver/CoU/Attachment/Download/' + reqId + '?name=' + encodeURIComponent(n));
+
+                html += '<span class="mini-file-item" data-name="' + safe + '">' +
+                    '  <a class="mini-file" href="' + href + '" target="_blank" title="' + safe + '">' + safe + '</a>';
+                if (editable && !isLockedApproval2Plus() && computePermissions && !computePermissions().viewOnly && isApproval1()) {
+                    html += '  <button type="button" class="mini-del" title="Delete file" data-name="' + safe + '" data-istemp="' + (isTemp ? 1 : 0) + '">&times;</button>';
+                }
+                html += '</span>';
+            });
+            html += '</div>';
+            return html;
+        }
+
+        function fetchExistingDetails(cb) {
+            if (requestId <= 0) { if (cb) cb(); return; }
+            var url = isReview ? '/SPK/TrApproverDetailList/' : '/SPK/TrRequestDetailList/';
+            $.getJSON(url + requestId, function (resp) {
+                var list = Array.isArray(resp) ? resp : (resp && resp.rows) || [];
+                rows = list.map(function (x) {
+                    return {
+                        Vendor: (x.Vendor || ''),
+                        Request_Type: (x.Request_Type || x.Type || ''),
+                        Category: (x.Category || ''),
+                        Type_Unit: (x.Type_Unit || ''),
+                        Model: (x.Model || ''),
+                        UOM: (x.UOM || ''),
+                        Qty: x.Qty || 1,
+                        Serial_Number: (x.Serial_Number || ''),
+                        Email_Vendor: (x.Email_Vendor || x.Email || ''),
+                        Number_PR: (x.Number_PR || x.PR_Number || ''),
+                        Attachment_Detail: (x.Attachment || x.Attachment_Detail || ''),
+                        Notes: (x.Notes || x.Remarks || ''),
+                        _temp: []
+                    };
+                });
+                if (cb) cb();
+            }).fail(function () { rows = []; if (cb) cb(); });
+        }
+
+        function syncFromDom() {
+            var tmp = []; var appr1 = isApproval1(); var locked = isLockedApproval2Plus();
+            $tbody.find("tr").each(function () {
+                var $tr = $(this);
+                var idx = parseInt($tr.attr('data-idx') || "-1", 10);
+                var prev = rows[idx] || {};
+
+                var vendorVal;
+                if ($tr.find('select.cell-vendor-select').length) {
+                    vendorVal = ($tr.find('select.cell-vendor-select').val() || '').trim();
+                    if (!vendorVal) { var t = $tr.find('.cell-vendor-select option:selected').text(); vendorVal = $.trim(t || ''); }
+                } else { vendorVal = ($tr.find(".cell-vendor-text").text() || "").trim(); }
+
+                var emailVal = (appr1 && !locked)
+                    ? (($tr.find(".cell-email").val()) || ($tr.find(".cell-email-text").text()) || "").trim()
+                    : (prev.Email_Vendor || "");
+                emailVal = normalizeEmailList(emailVal);
+
+                var snVal = (($tr.find(".cell-sn").val()) || ($tr.find(".cell-sn-text").text()) || "").trim();
+                snVal = normalizeSNList(snVal);
+
+                var r = {
+                    Vendor: vendorVal,
+                    Request_Type: ($tr.find(".cell-reqtype").val() || $tr.find(".cell-reqtype-text").text() || "").trim(),
+                    Category: (($tr.find(".cell-category").val()) || ($tr.find(".cell-category-text").text()) || "").trim(),
+                    Type_Unit: ($tr.find(".cell-typeunit").val() || $tr.find(".cell-typeunit-text").text()) || "",
+                    Model: ($tr.find(".cell-model").val() || $tr.find(".cell-model-text").text() || "").trim(),
+                    UOM: ($tr.find(".cell-uom").val() || $tr.find(".cell-uom-text").text() || "").trim(),
+                    Qty: parseInt(($tr.find(".cell-qty").val() || $tr.find(".cell-qty-text").text() || "0"), 10) || 0,
+                    Serial_Number: snVal,
+                    Email_Vendor: emailVal,
+                    Number_PR: (appr1 && !locked) ? (($tr.find(".cell-pr").val()) || ($tr.find(".cell-pr-text").text()) || "").trim() : (prev.Number_PR || ""),
+                    Attachment_Detail: (appr1 && !locked) ? (($tr.find(".cell-attach").val()) || ($tr.find(".cell-attach-text").text()) || "").trim() : (prev.Attachment_Detail || ""),
+                    Notes: (appr1 && !locked) ? (($tr.find(".cell-notes").val()) || ($tr.find(".cell-notes-text").text()) || "").trim() : (prev.Notes || ""),
+                    _temp: (prev && prev._temp) ? prev._temp.slice() : []
+                };
+                if (r.Request_Type || r.Category || r.Type_Unit || r.Serial_Number || r.Vendor || r.Email_Vendor || r.Number_PR || r.Attachment_Detail || r.Notes || r.Model || r.UOM) tmp.push(r);
+            });
+            rows = tmp;
+        }
+
+        $(document).on('change', '.cell-attach-file', function () {
+            if (computePermissions().viewOnly || isLockedApproval2Plus()) { this.value = ""; return; }
+            var $input = $(this), $tr = $input.closest('tr');
+            var idx = parseInt($tr.attr('data-idx') || "-1", 10); if (isNaN(idx) || idx < 0) { idx = $tr.index(); }
+            rows[idx] = rows[idx] || {}; rows[idx]._temp = rows[idx]._temp || [];
+            var fd = new FormData(); var fs = this.files || []; for (var i = 0; i < fs.length; i++) fd.append("files", fs[i]); this.value = "";
+            $.ajax({ url: '/SPK/Approver/CoU/Attachment/UploadTemp/' + (requestId || 0) + '?tempKey=' + encodeURIComponent(tempKey), type: 'POST', data: fd, processData: false, contentType: false })
+                .done(function (res) {
+                    if (!res || !res.ok) { sAlert && sAlert('Error', (res && res.msg) || 'Upload failed.', 'error'); return; }
+                    var uploaded = res.names || [];
+                    var $hidden = $tr.find('.cell-attach');
+                    var current = ($hidden.val() || '').split(';').map(function (x) { return $.trim(x); }).filter(Boolean);
+                    var merged = current.concat(uploaded).filter(Boolean).filter(function (v, i, a) { return a.indexOf(v) === i; });
+                    $hidden.val(merged.join(';'));
+                    uploaded.forEach(function (n) { if (rows[idx]._temp.indexOf(n) < 0) rows[idx]._temp.push(n); });
+                    $input.parent().find('.mini-files').remove();
+                    var htmlLinks = renderAttachmentList(merged.join(';'), { requestId: requestId, readonly: false, editable: true, tempKey: tempKey, tempNames: rows[idx]._temp });
+                    $input.parent().append(htmlLinks);
+                    sAlert && sAlert('Success', 'Uploaded.', 'success');
+                })
+                .fail(function (x) { sAlert && sAlert('Error', 'Upload error: ' + x.status + ' ' + x.statusText, 'error'); });
+        });
+
+        $(document).on('click', '.mini-del', function (e) {
+            e.preventDefault();
+            if (computePermissions().viewOnly || isLockedApproval2Plus() || !isApproval1()) return;
+
+            var $btn = $(this); var name = ($btn.data('name') || '').toString(); var isTemp = String($btn.data('istemp') || '0') === '1';
+            var $tr = $btn.closest('tr');
+            var idx = parseInt($tr.attr('data-idx') || "-1", 10); if (isNaN(idx) || idx < 0) idx = $tr.index();
+
+            var $hidden = $tr.find('.cell-attach');
+            var list = ($hidden.val() || '').split(';').map(function (x) { return $.trim(x); }).filter(Boolean);
+            var next = list.filter(function (x) { return x !== name; });
+            $hidden.val(next.join(';'));
+
+            rows[idx] = rows[idx] || {};
+            rows[idx]._temp = Array.isArray(rows[idx]._temp) ? rows[idx]._temp : [];
+            if (isTemp) {
+                rows[idx]._temp = rows[idx]._temp.filter(function (x) { return x !== name; });
+                $.ajax({ url: '/SPK/Approver/CoU/Attachment/DeleteTemp/' + (requestId || 0) + '?tempKey=' + encodeURIComponent(tempKey) + '&name=' + encodeURIComponent(name), type: 'POST' })
+                    .done(function (res) { if (!res || !res.ok) { sAlert && sAlert('Warning', 'Gagal hapus file temp di server, namun sudah dihapus dari daftar.', 'warning'); } })
+                    .fail(function () { sAlert && sAlert('Warning', 'Gagal hapus file temp di server, namun sudah dihapus dari daftar.', 'warning'); });
+            }
+            $btn.closest('.mini-file-item').remove();
+            if ($tr.find('.mini-file-item').length === 0) { $tr.find('.mini-files').replaceWith('<span class="text-muted">No file</span>'); }
+            sAlert && sAlert('Success', 'File dihapus dari daftar.', 'success');
+        });
+
+        $(document).on('change', '.cell-category', function () {
+            var $tr = $(this).closest('tr');
+            if ($tr.find('select.cell-typeunit').length === 0) return;
+            var cat = ($(this).val() || '').trim();
+            populateTypeUnitSelect($tr, cat, '');
+        });
+
+        function validateDetails(requireAttachment, opts) {
+            if (isLockedApproval2Plus() || computePermissions().viewOnly) return true;
+            syncFromDom();
+            var appr1 = isApproval1();
+            var skipEmail = !!(opts && opts.skipEmailRequired) && appr1;
+
+            for (var i = 0; i < rows.length; i++) {
+                var r = rows[i];
+
+                if (!r.Request_Type || !r.Category || !r.Type_Unit || !r.Qty || !r.Serial_Number) {
+                    sAlert && sAlert('Warning', 'Baris ' + (i + 1) + ': Request Type, Category, Detail Category, Qty, dan SN wajib.', 'warning');
+                    return false;
+                }
+                if (!isValidSNList(r.Serial_Number)) {
+                    sAlert && sAlert('Warning', 'Baris ' + (i + 1) + ': SN hanya boleh huruf/angka dan dipisah ; (tanpa spasi/simbol lain).', 'warning');
+                    return false;
+                }
+                rows[i].Serial_Number = normalizeSNList(r.Serial_Number);
+
+                if (appr1 && !skipEmail && r.Vendor && !r.Email_Vendor) {
+                    sAlert && sAlert('Warning', 'Baris ' + (i + 1) + ': Email Vendor wajib diisi karena Vendor terisi.', 'warning');
+                    return false;
+                }
+                if (appr1 && r.Email_Vendor) {
+                    if (!isValidEmailList(r.Email_Vendor)) {
+                        sAlert && sAlert('Warning', 'Baris ' + (i + 1) + ': Format Email Vendor tidak valid. Gunakan ; sebagai pemisah.', 'warning');
+                        return false;
+                    }
+                    rows[i].Email_Vendor = normalizeEmailList(r.Email_Vendor);
+                }
+
+                if (appr1 && requireAttachment) {
+                    var att = (r.Attachment_Detail || '').split(';').map(function (x) { return $.trim(x); }).filter(Boolean);
+                    if (att.length === 0) {
+                        sAlert && sAlert('Warning', 'Baris ' + (i + 1) + ': Attachment wajib diisi untuk Approve/Verify.', 'warning');
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+
+        function ensureRemarksModal() {
+            if ($('#approverRemarksModal').length) return $('#approverRemarksModal');
+            var html =
+                '<div class="modal fade" id="approverRemarksModal" tabindex="-1" role="dialog">' +
+                '  <div class="modal-dialog" role="document">' +
+                '    <div class="modal-content">' +
+                '      <div class="modal-header">' +
+                '        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>' +
+                '        <h4 class="modal-title"><span id="remarksModalTitle">Remarks</span></h4>' +
+                '      </div>' +
+                '      <div class="modal-body">' +
+                '        <div class="form-group">' +
+                '          <label>Remarks</label>' +
+                '          <textarea id="remarksText" class="form-control" rows="4" placeholder="Tulis keterangan di sini..."></textarea>' +
+                '          <div class="hint" style="margin-top:6px">Remarks akan tercatat di history.</div>' +
+                '        </div>' +
+                '      </div>' +
+                '      <div class="modal-footer">' +
+                '        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>' +
+                '        <button type="button" class="btn btn-primary" id="btnRemarksOk">OK</button>' +
+                '      </div>' +
+                '    </div>' +
+                '  </div>' +
+                '</div>';
+            var $m = $(html).appendTo('body'); return $m;
+        }
+        function openRemarks(statusLabel, onOk) {
+            var $m = ensureRemarksModal();
+            $('#remarksModalTitle').text(statusLabel + ' - Remarks');
+            $('#remarksText').val('');
+            $m.off('click', '#btnRemarksOk').on('click', '#btnRemarksOk', function () {
+                var txt = ($('#remarksText').val() || '').trim();
+                $m.modal('hide'); if (typeof onOk === 'function') onOk(txt);
+            });
+            if ($ddParent && $ddParent.modal) { $m.appendTo($ddParent); }
+            $m.modal({ backdrop: 'static', keyboard: false });
+        }
+
+        function saveCompletion() {
+            if (isLockedApproval2Plus() || computePermissions().viewOnly) return;
+            syncFromDom();
+            var dto = { requestId: requestId, details: rows, tempKey: tempKey, snMerge: computeSnMerge() };
+            $.ajax({ url: '/SPK/TrApproverSaveCompletion', type: 'POST', data: JSON.stringify(dto), contentType: 'application/json; charset=utf-8' })
+                .done(function (res) {
+                    if (!res || res.ok === false) {
+                        var msg = (res && (res.msg || res.message)) || 'Save gagal.';
+                        var errs = (res && Array.isArray(res.errors) && res.errors.length) ? (' ' + res.errors.join(' ')) : '';
+                        sAlert && sAlert('Error', msg + errs, 'error');
+                        return;
+                    }
+                    sAlert && sAlert('Success', 'Completion of Unit tersimpan.', 'success');
+                    $('#myModalPlace').modal('hide');
+                    $("[name=refresh]").trigger('click');
+                })
+                .fail(function (x) {
+                    sAlert && sAlert('Error', 'Save gagal: ' + x.status + ' ' + x.statusText, 'error');
+                });
+        }
+
+        function submitWithStatus(nextStatus, remarks, requireValidation) {
+            var p = computePermissions();
+            if (nextStatus === 'Verified' && !p.canVerify) return;
+            if (nextStatus === 'Rejected' && !p.canReject) return;
+            if (nextStatus === 'Revised' && !p.canRevise) return;
+
+            var isReject = nextStatus === 'Rejected';
+            if (!validateDetails(!!requireValidation, { skipEmailRequired: isReject })) return;
+
+            syncFromDom();
+            var dto = { requestId: requestId, details: rows, nextStatus: nextStatus, remarks: (remarks || ''), tempKey: tempKey, snMerge: computeSnMerge() };
+            $.ajax({ url: '/SPK/TrApproverSubmit', type: 'POST', data: JSON.stringify(dto), contentType: 'application/json; charset=utf-8' })
+                .done(function (res) {
+                    if (!res || res.ok === false) {
+                        var msg = (res && (res.msg || res.message)) || (nextStatus + ' gagal diproses.');
+                        var errs = (res && Array.isArray(res.errors) && res.errors.length) ? (' ' + res.errors.join(' ')) : '';
+                        sAlert && sAlert('Error', msg + errs, 'error');
+                        return;
+                    }
+                    sAlert && sAlert('Success', (nextStatus + ' berhasil diproses.'), 'success');
+                    if (res && res.status) { $("#Status").val(res.status); }
+                    $('#myModalPlace').modal('hide');
+                    $("[name=refresh]").trigger('click');
+                })
+                .fail(function (x) {
+                    sAlert && sAlert('Error', (nextStatus + ' gagal: ' + x.status + ' ' + x.statusText), 'error');
+                });
+        }
+
+        $("#btnCoUDownload").off("click").on("click", function () {
+            if (isLockedApproval2Plus() || computePermissions().viewOnly) return;
+            syncFromDom();
+            var appr1 = isApproval1();
+            var header = ["Vendor", "Request_Type", "Category", "Type_Unit", "Model", "Qty", "UOM", "Serial_Number"];
+            if (appr1) header = header.concat(["Email_Vendor", "Number_PR", "Attachment", "Notes"]);
+            var aoa = [header];
+            (rows || []).forEach(function (r) {
+                var row = [(r.Vendor || ""), (r.Request_Type || ""), (r.Category || ""), (r.Type_Unit || ""), (r.Model || ""), (r.Qty || 1), (r.UOM || ""), (r.Serial_Number || "")];
+                if (appr1) { row.push((r.Email_Vendor || ""), (r.Number_PR || ""), (r.Attachment_Detail || ""), (r.Notes || "")); }
+                aoa.push(row);
+            });
+            var ws = XLSX.utils.aoa_to_sheet(aoa);
+            var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "CompletionOfUnit");
+            var dt = new Date().toISOString().slice(0, 10);
+            var fname = "CompletionOfUnit_Full_" + ($("#SPK_Number").val() || "Work Order Request") + "_" + dt + ".xlsx";
+            fname = fname.replace(/[^\w\-\.]+/g, "_");
+            XLSX.writeFile(wb, fname);
+        });
+
+        $("#fileUploadExcelReview").off("change").on("change", function () {
+            if (isLockedApproval2Plus() || computePermissions().viewOnly) { this.value = ""; return; }
+            var input = this; var f = input.files && input.files[0]; input.value = ""; if (!f) return;
+
+            var appr1 = isApproval1();
+            var readText = function (obj, keys) { for (var k = 0; k < keys.length; k++) { var v = obj[keys[k]]; if (v != null) return String(v).trim(); } return ""; };
+            var normalizeEmailListLocal = function (raw) { raw = String(raw || "").replace(/[；︔﹔]/g, ";"); return raw.split(";").map(function (x) { return $.trim(x); }).filter(Boolean).join(";"); };
+
+            var reader = new FileReader();
+            reader.onload = function (ev) {
+                var wb = XLSX.read(ev.target.result, { type: 'binary' });
+                var first = wb.SheetNames[0];
+                var data = XLSX.utils.sheet_to_json(wb.Sheets[first], { defval: "" });
+                if (!Array.isArray(data)) data = [];
+                var mapped = data.map(function (r) {
+                    if (appr1) {
+                        return {
+                            Vendor: readText(r, ["Vendor"]),
+                            Email_Vendor: readText(r, ["Email_Vendor", "Email", "Emails"]),
+                            Number_PR: readText(r, ["Number_PR", "PR_Number", "PR"]),
+                            Attachment_Detail: readText(r, ["Attachment", "Attachment_Detail"]),
+                            Notes: readText(r, ["Notes", "Remarks"])
+                        };
+                    } else {
+                        return {
+                            Type_Unit: readText(r, ["Type_Unit", "Type", "type"]),
+                            Serial_Number: normalizeSNList(readText(r, ["Serial_Number", "SN", "sn"]))
+                        };
+                    }
+                });
+
+                if ((mapped.length || 0) !== (rows.length || 0)) {
+                    sAlert && sAlert('Warning', 'Jumlah baris tidak sama (' + mapped.length + ' vs ' + rows.length + '). Data tidak diubah.', 'warning');
+                    return;
+                }
+
+                for (var i = 0; i < rows.length; i++) {
+                    if (appr1) {
+                        if (mapped[i].Vendor) rows[i].Vendor = mapped[i].Vendor;
+                        if (mapped[i].Email_Vendor) rows[i].Email_Vendor = normalizeEmailListLocal(mapped[i].Email_Vendor);
+                        if (mapped[i].Number_PR) rows[i].Number_PR = mapped[i].Number_PR;
+                        if (mapped[i].Attachment_Detail) rows[i].Attachment_Detail = mapped[i].Attachment_Detail;
+                        if (mapped[i].Notes) rows[i].Notes = mapped[i].Notes;
+                    } else {
+                        rows[i].Type_Unit = mapped[i].Type_Unit;
+                        rows[i].Serial_Number = mapped[i].Serial_Number;
+                        if (!isValidSNList(rows[i].Serial_Number)) {
+                            sAlert && sAlert('Warning', 'Baris ' + (i + 1) + ': SN hanya boleh huruf/angka dan dipisah ; (tanpa spasi/simbol lain).', 'warning');
+                            return;
+                        }
+                    }
+                }
+
+                render();
+                sAlert && sAlert('Success', 'Update dari Excel selesai.', 'success');
+            };
+            reader.readAsBinaryString(f);
+        });
+
+        if (isReview) {
+            $("#btnSave").off("click").on("click", function () { saveCompletion(); });
+            $("#btnVerify").off("click").on("click", function () { openRemarks('Verify', function (txt) { submitWithStatus('Verified', txt, true); }); });
+            $("#btnReject").off("click").on("click", function () { openRemarks('Reject', function (txt) { submitWithStatus('Rejected', txt, false); }); });
+            $("#btnRevise").off("click").on("click", function () { openRemarks('Revise', function (txt) { submitWithStatus('Revised', txt, false); }); });
+
+            $("#btnSendPR").off("click").on("click", function (e) {
+                e.preventDefault();
+                var p = computePermissions();
+                if (!p.canSendPR || isLockedApproval2Plus() || p.viewOnly) return;
+
+                if (!validateDetails(false, { skipEmailRequired: true })) return;
+
+                openRemarks('Request PR', function (txt) {
+                    var dto = { requestId: requestId, remarks: (txt || '') };
+                    $.ajax({ url: '/SPK/TrApproverSendToPR', type: 'POST', data: JSON.stringify(dto), contentType: 'application/json; charset=utf-8' })
+                        .done(function (res) {
+                            if (!res || res.ok === false) {
+                                var msg = (res && (res.msg || res.message)) || 'Gagal Request PR';
+                                sAlert && sAlert('Error', msg, 'error');
+                                return;
+                            }
+                            sAlert && sAlert('Success', 'Berhasil Request PR', 'success');
+                            if (res && res.status) { $("#Status").val(res.status); }
+                            applyPermissions();
+                            $('#myModalPlace').modal('hide');
+                            $("[name=refresh]").trigger('click');
+                        })
+                        .fail(function (x) {
+                            sAlert && sAlert('Error', 'Gagal: ' + x.status + ' ' + x.statusText, 'error');
+                        });
+                });
+            });
+
+
+        }
+
+        function loadRequestTypes(cb) {
+            $.getJSON('/SPK/MtCategoryTypes', function (res) {
+                TYPE_LIST = Array.isArray(res && res.types) ? res.types : [];
+                var $rt = $('#Request_Type');
+                var html = '<option value="">Request Type</option>';
+                TYPE_LIST.forEach(function (t) { html += '<option value="' + escapeHtml(t) + '">' + escapeHtml(t) + '</option>'; });
+                $rt.html(html).val($rt.data('selected') || '');
+                $('#hdr-reqtype-group').hide();
+                if (cb) cb();
+            }).fail(function () { $('#hdr-reqtype-group').hide(); if (cb) cb(); });
+        }
+
+        function boot() {
+            renderTableHead();
+            loadRequestTypes(function () {
+                initHeaderSelect2();
+                fetchLookup(function () {
+                    if (requestId > 0) {
+                        fetchExistingDetails(function () {
+                            var cats = rows.map(function (r) { return r && r.Category; });
+                            preloadUnitTypes(cats).finally(function () { render(); });
+                        });
+                    } else {
+                        render();
+                    }
+                });
+            });
+        }
+
+        $.getJSON('/SPK/TrApproverMyRole')
+            .done(function (res) {
+                if (res && res.ok) {
+                    ROLE = { ok: true, isSuperAdmin: !!res.isSuperAdmin, role: String(res.role || ''), tradingView: String(res.tradingView || 'All') };
+                }
+            })
+            .always(function () { boot(); });
+
+    })();
+</script>

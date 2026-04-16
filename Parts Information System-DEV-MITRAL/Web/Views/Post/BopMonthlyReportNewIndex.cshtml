@@ -1,0 +1,83 @@
+﻿@{
+    ViewBag.Title = "BopMonthlyReportNewIndex";
+    Layout = "~/Views/Post/_Layout.cshtml";
+}
+
+
+@section styles{
+    @Styles.Render("~/Content/POST/Pages/BopMonthlyReport.css")
+}
+
+<div id="section-searchParameter" class="page-header row no-gutters py-4" style="margin-top:90px">
+    <div class="col-12 col-sm-4 text-center text-sm-left mb-0">
+        <h3 class="page-title font-weight-bold">
+            BOP Monthly Report Plan Vs Actual
+        </h3>
+    </div>
+</div>
+<div class="form-row">
+    <div class="form-group col">
+        <label>Period From</label>
+        <input type="date" class="form-control border border-warning" placeholder="Period From" id="periodFrom">
+    </div>
+    <div class="form-group col">
+        <label>Period To</label>
+        <input type="date" class="form-control border border-warning" placeholder="Period To" id="periodTo">
+    </div>
+    <div class="form-group col">
+        <label>Account Assignment</label>
+        <select class="form-control select2" name="accAssg" id="select2AccountAssignment" data-select2-id="select2AccountAssignment"></select>
+    </div>
+    <div class="form-group col">
+        <label>Payment Milestone</label>
+        <select class="form-control select2" name="payMil" id="select2PaymentMilestone" data-select2-id="select2PaymentMilestone">
+            <option></option>
+        </select>
+    </div>
+</div>
+<button type="submit" class="btn btn-primary mb-3" onclick="SearchClick();">Search</button>
+<div class="card mb-3">
+    <div class="card-body">
+        <div class="chart-container" style="min-height: 375px">
+            <canvas id="planVsActualChart"></canvas>
+        </div>
+        <div id="myChartLegend"></div>
+    </div>
+</div>
+<div class="card mb-3">
+    <div class="card-body row">
+        <div class="col-4">
+            <h4 class="font-weight-bold">PO List of BOP</h4>
+        </div>
+        <div class="col-1 text-right d-flex">
+            <h4 class="font-weight-bold my-auto">IDR</h4>
+        </div>
+        <div class="col-2">
+            <span style="color: #000; color: rgba(0, 0, 0, 0.5); ">BOP Incoming Plan</span>
+            <h4 class="font-weight-bold" id="totIncomingPlan"></h4>
+        </div>
+        <div class="col-2">
+            <span style="color: #000; color: rgba(0, 0, 0, 0.5); ">BOP Incoming Actual</span>
+            <h4 class="font-weight-bold" id="totIncomingActual"></h4>
+        </div>
+        <div class="col-2 my-auto">
+            <button type="button" class="btn btn-lg btn-success" onclick="DownloadReportBOP();">Export To Excel</button>
+        </div>
+    </div>
+</div>
+<div class="card mb-5">
+    <div class="card-body row">
+        <div class="col-md-12" id="result-multiple">
+            <table id="table-po" class="table table-bordered table-striped" style="background:white;"></table>
+        </div>
+    </div>
+</div>
+
+<link href="~/Content/POST/bootstrap-table.min.css" rel="stylesheet" />
+<script src="~/Scripts/bootstrap-table.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+@section scripts{
+    <script src="~/Scripts.app/POST/BopMonthlyReportV1.js" type="text/javascript"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.2/Chart.bundle.js" integrity="sha512-SRW1NuegWCD4fowVB3sUwr2LnLnVAcKTCtYT9z84rskfoqqtIZfEW1iKB0uF1RzvdSbqcVIs6FkONjj5j88RYw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+}
+

@@ -1,0 +1,29 @@
+@{
+    Layout = "~/Views/SVT/_Layout.cshtml";
+}
+
+<div class="card">
+    @*<div class="box box-warning" style="min-height:555px">*@
+        <div class="card-body p-0">
+            @*<div class="table-responsive table-sticky-header">*@
+                <table class="table table-bordered" id="table-email-logs"></table>
+            @*</div>
+        </div>*@
+    </div>
+</div>
+
+<a data-modal="" href="/SVT/EMailLogsEdit/1" class="viewEMailLogsRecord" style="display:none;"></a>
+
+<!-- modal placeholder-->
+<div id='myModalPlace' class='modal fade in'>
+    <div class="modal-dialog modal-lg" >
+        <div class="modal-content">
+            <div id='myModalContent'></div>
+        </div>
+    </div>
+</div>
+
+@section scripts
+{
+    <script src="~/Scripts.app/svt/EMailLogs.js"></script>
+}

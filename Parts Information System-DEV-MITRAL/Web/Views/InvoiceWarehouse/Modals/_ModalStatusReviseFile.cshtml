@@ -1,0 +1,73 @@
+﻿
+<div id="modal_status_revise-id" tabindex="-1" class="hidden overflow-y-auto overflow-x-hidden fixed z-70 justify-center items-center w-auto inset-0 md:w-full h-[calc(100%-1rem)] max-h-full">
+    <div class="relative p-2 md:p-4 w-full md:max-w-3xl max-h-full">
+        <div class="relative bg-white rounded-lg shadow">
+            <div class="p-4 text-center">
+                <div class="flex items-start justify-between mb-5">
+                    <div class="flex items-center">
+                        <img src="~/Images/InvoiceWarehouse/images/icons/note_draft.svg" class="me-3" alt="note icon">
+                        <h3 class="text-lg font-medium text-gray_2-900">
+                            Revision Notes
+                        </h3>
+                    </div>
+                    <button class="focus:ring-primary-500 focus:border-primary-500" onclick="toggleModalDialog('modal_status_revise-id')">
+                        <img src="~/Images/InvoiceWarehouse/images/icons/CloseFilled.svg" alt="CloseFilled">
+                    </button>
+                </div>
+                <input type="hidden" id="revision-note-file-id"/>
+                <textarea id="revision-note" readonly rows="6" class="block p-2.5 mb-2 w-full text-sm text-black rounded border border-secondary-100 focus:ring-primary-500 focus:border-primary-500" placeholder="..."></textarea>
+                <div class="flex flex-col items-start justify-start gap-3 md:items-center md:justify-between md:flex-row">
+                    <div class="flex items-center">
+                        <button class="flex items-center justify-center w-4 h-4 bg-cloudy-130 rounded-full" onclick="toggle('question_revise-id')">
+                            <img src="~/Images/InvoiceWarehouse/images/icons/question-mark-filled.svg" alt="question mark">
+                        </button>
+                        <div class="hidden items-center text-xs text-gray_2-500 gap-1" id="question_revise-id">
+                            <p class="ms-2 pointer-events-none">Need Help? Contact us through</p>
+                            <a href="mailto:ahmad.d.amalyani@trakindo.co.id,novizari.putriati@trakindo.co.id">
+                                <img src="~/Images/InvoiceWarehouse/images/icons/MailFilled.svg" alt="mail">
+                            </a>
+                        </div>
+                    </div>
+                    <button type="button" class="block w-full text-cloudy-120 bg-primary-500 hover:bg-primary-700 border border-primary-500 whitespace-nowrap rounded text-sm font-bold px-5 py-2.5 md:w-auto ring-default"
+                            onclick="openUploadModalRevisionNote()">
+                        Upload Files
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modal_status_revise-note-id" tabindex="-1" class="hidden overflow-y-auto overflow-x-hidden fixed z-70 justify-center items-center w-auto inset-0 md:w-full h-[calc(100%-1rem)] max-h-full">
+    <div class="relative p-2 md:p-4 w-full md:max-w-3xl max-h-full">
+        <div class="relative bg-white rounded-lg shadow">
+            <div class="p-4 text-center">
+                <div class="flex items-start justify-between mb-5">
+                    <div class="flex items-center">
+                        <img src="~/Images/InvoiceWarehouse/images/icons/note_draft.svg" class="me-3" alt="note icon">
+                        <h3 class="text-lg font-medium text-gray_2-900">
+                            Revision Notes
+                        </h3>
+                    </div>
+                    <button class="focus:ring-primary-500 focus:border-primary-500" onclick="toggleModalDialog('modal_status_revise-note-id')">
+                        <img src="~/Images/InvoiceWarehouse/images/icons/CloseFilled.svg" alt="CloseFilled">
+                    </button>
+                </div>
+                <textarea id="revision-note-ready-only-id" readonly rows="6" class="block p-2.5 mb-2 w-full text-sm text-black rounded border border-secondary-100 focus:ring-primary-500 focus:border-primary-500" placeholder="..."></textarea>
+                <div class="flex flex-col items-start justify-start gap-3 md:items-center md:justify-between md:flex-row">
+                    <div class="flex items-center">
+                        <button class="flex items-center justify-center w-4 h-4 bg-cloudy-130 rounded-full" onclick="toggle('question_revise-note-id')">
+                            <img src="~/Images/InvoiceWarehouse/images/icons/question-mark-filled.svg" alt="question mark">
+                        </button>
+                        <div class="hidden items-center text-xs text-gray_2-500 gap-1" id="question_revise-note-id">
+                            <p class="ms-2 pointer-events-none">Need Help? Contact us through</p>
+                            <a href="mailto:ahmad.d.amalyani@trakindo.co.id,novizari.putriati@trakindo.co.id">
+                                <img src="~/Images/InvoiceWarehouse/images/icons/MailFilled.svg" alt="mail">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

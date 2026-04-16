@@ -1,0 +1,99 @@
+@{
+    Layout = "~/Views/EMCS/_Layout.cshtml";
+    ViewBag.Title = "DetailsTracking";
+}
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+<style>
+    .table-sticky-header .fixed-table-body {
+        max-height: 70vh;
+    }
+
+    .bootstrap-table .fixed-table-container .fixed-table-body .fixed-table-loading {
+        visibility: visible;
+        opacity: 100;
+    }
+</style>
+
+<div class="!px-8 !pt-8 !pb-2">
+    <div class="flex mb-4 text-sm gap-x-3">
+        <span><a class="hover:underline" href="@Url.Content("~/EMCS/Dashboard")">Dashboard</a></span>
+        <span>|</span>
+        <span class="font-bold">@ViewBag.Title</span>
+    </div>
+    <div class="card mb-6">
+        <div class="!p-4">
+            <div class="flex gap-x-4 text-sm">
+                <div class="w-1/4">
+                    <label class="block font-semibold text-sm mb-0.5">Category</label>
+                    <div>
+                        <select class="form-control" id="category"></select>
+                        <div class="categoryunit mt-2" style="display: none;">
+                            <select class="mt-4" id="unitCipl" name="unitCipl" required></select>
+                        </div>
+                        <div class="categoryspareparts mt-2" style="display: none;">
+                            <select class="mt-4" id="sparepartsCipl" name="sparepartsCipl" required></select>
+                        </div>
+                        <div class="categorymisc mt-2" style="display: none;">
+                            <input type="text" class="form-control" id="permanentCipl" name="permanentCipl"
+                                   placeholder="Keterangan" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-1/4">
+                    <label class="block font-semibold text-sm mb-0.5">Key</label>
+                    <div>
+                        <div class="keynum">
+                            <input type="text" class="form-control" id="keynum" name="keynum"
+                                   placeholder="Reference No/CIpl No/RG No/CL No/SS No/SI No/NOPEN" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-1/4">
+                    <label class="block font-semibold text-sm mb-0.5">Start Period</label>
+                    <div>
+                        <div class="input-group">
+                            <input id="inp-start-date" type="text" class="form-control" name="email"
+                                   placeholder="Start Period">
+                            <span class="input-group-addon cal-start-date">
+                                <i class="fa-solid fa-calendar-days"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-1/4">
+                    <label class="block font-semibold text-sm mb-0.5">End Period</label>
+                    <div>
+                        <div class="input-group">
+                            <input id="inp-end-date" type="text" class="form-control" name="email"
+                                   placeholder="End Period">
+                            <div class="input-group-addon cal-end-date"><i class="fa-solid fa-calendar-days"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mt-0 mb-0 separator-border"></div>
+        <div class="!p-4">
+            <div class="flex justify-end gap-x-4">
+                <button type="button" class="btn btn-primary" onclick="searchDataReport()">
+                    <i class="uil uil-search"></i> Show Report
+                </button>
+                <button class="btn" onclick="exportDataReport()">
+                    <i class="fa fa-file-excel-o" aria-hidden="true"></i> Export To Excel
+                </button>
+                <button class="btn" onclick="exportDetailDataReport()">
+                    <i class="fa fa-file-excel-o" aria-hidden="true"></i> Export Detail To Excel
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="table-responsive table-sticky-header">
+            <table class="table table-bordered" data-toolbar=".toolbar" id="tbl-detailstracking"></table>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="@Url.Content("~/Scripts.app/EMCS/report/DetailsTracking.cshtml.js")"></script>
+}

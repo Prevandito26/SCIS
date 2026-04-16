@@ -1,0 +1,72 @@
+﻿@using App.Web
+@{
+    string userName = "", userType = "", userRolesMode = "", controllerName = "", userRole="", userRoles = "";
+    string isAdmin = "false";
+    string isReadOnly = "false";
+    try
+    {
+        userName = User.Identity.GetEmployeeName();
+        userType = User.Identity.GetUserType();
+        userRolesMode = (User.Identity.GetUserRolesMode() + "").ToLower();
+        userRoles = User.Identity.GetUserRoles();
+        //controllerName = HttpContext.Current.Request.RequestContext.RouteData.Values["controller"].ToString().ToLower().Replace("imexdata", "imex");
+
+        //if (userRolesMode.Contains(controllerName + "_read") && !User.IsInRole("Administrator"))
+        //{
+        //    isReadOnly = "true";
+        //}
+
+        //isAdmin = User.IsInRole("Administrator") ? "true" : "false";
+    }
+    catch { }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Start css -->
+    <!-- datepicker  -->
+    <link href="~/Content/InvoiceWarehouse/css/flatpickr/flatpickr.min.css" rel="stylesheet" />
+    <!-- select2 -->
+    <link href="~/Content/InvoiceWarehouse/css/select2/select2.min.css" rel="stylesheet" />
+    <!-- datatables  -->
+    <link href="~/Content/InvoiceWarehouse/css/datatables/jquery.dataTables.min.css" rel="stylesheet">
+    <link href="~/Content/InvoiceWarehouse/css/datatables/datatables.style.css" rel="stylesheet">
+    <link href="~/Content/InvoiceWarehouse/css/styles.css" rel="stylesheet">
+    <link href="~/Content/InvoiceWarehouse/css/main.css" rel="stylesheet">
+    <link href="~/Content/InvoiceWarehouse/css/select2/select2-styles.css" rel="stylesheet">
+
+    <!-- End css -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Open+Sans:wght@400;500;600;700;800&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Open+Sans:wght@400;500;600;700;800&family=Roboto+Condensed:wght@400;500;600;700&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+    <title>Dashboard</title>
+
+</head>
+<body class="font-roboto min-h-screen">
+    @Html.Partial("~/Views/InvoiceWarehouse/Shared/_Nav.cshtml")
+    @if (userRoles.Contains("IW_Admin"))
+    {
+        @Html.Partial("~/Views/InvoiceWarehouse/Shared/_Sidebar.cshtml");
+    }
+    @RenderBody()
+</body>
+
+
+<script src="~/Scripts/InvoiceWarehouse/js/jquery-3.7.1.min.js"></script>
+<!-- datepicker  -->
+<script src="~/Scripts/InvoiceWarehouse/js/flatpickr/flatpickr.js"></script>
+<!-- select2  -->
+<script src="~/Scripts/InvoiceWarehouse/js/select2/select2.min.js"></script>
+<!-- datatables  -->
+<script src="~/Scripts/InvoiceWarehouse/js/datatables/jquery.dataTables.min.js"></script>
+<script src="~/Scripts/InvoiceWarehouse/js/datatables/datatables.script.js"></script>
+<script src="~/Scripts/InvoiceWarehouse/js/popper.min.js"></script>
+<script src="~/Scripts/InvoiceWarehouse/js/main.js"></script>
+<!-- End script -->
+@RenderSection("ScriptsIW", required: false)
+</html>

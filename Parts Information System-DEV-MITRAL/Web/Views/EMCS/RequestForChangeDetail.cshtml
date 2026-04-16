@@ -1,0 +1,167 @@
+@{
+    Layout = "~/Views/EMCS/_Layout.cshtml";
+    ViewBag.Title = "Request For Change " + ViewBag.FormType;
+}
+
+@using System.Web.Mvc
+
+@*@Styles.Render("~/Content/EMCS/Custom.css")*@
+@Styles.Render("~/Content/EMCS/dropzone.css")
+@* @Styles.Render("~/Content/EMCS/SweetAlert/sweetalert2.min.css") *@
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+<style>
+    .table-sticky-header .fixed-table-body {
+        max-height: 80vh;
+    }
+
+    .bootstrap-table .fixed-table-container .fixed-table-body .fixed-table-loading {
+        visibility: visible;
+        opacity: 100;
+    }
+</style>
+
+<div class="!px-8 !pt-8 !pb-2">
+    <div class="flex mb-4 text-sm gap-x-3">
+        <span><a class="hover:underline" href="@Url.Content("~/EMCS/MyTask")">My Task</a></span>
+        <span>|</span>
+        <span class="font-bold">@ViewBag.Title</span>
+    </div>
+    <div class="card">
+        <div class="toolbarChange flex gap-x-2">
+            <h3>Form : @ViewBag.FormType , FormNumber : @ViewBag.FormNumber</h3>
+        </div>
+        @if (ViewBag.FormType != "BlAwb")
+        {
+            <div class="table-responsive table-sticky-header">
+                <table class="table" data-toolbar=".toolbarChange" id="tableRequestForChangeDetail"></table>
+            </div>
+        }
+        <input type="hidden" id="RFCId" value="@ViewBag.RFCId" />
+        <input type="hidden" id="formId" value="@ViewBag.FormId" />
+        <input type="hidden" id="FormType" value="@ViewBag.FormType" />
+
+        @if (@ViewBag.FormType == "CIPL")
+        {
+            <div class="toolbarOriginal flex gap-x-2">Original items</div>
+            <div class="table-responsive table-sticky-header">
+                <table class="table table-bordered" data-toolbar=".toolbarOriginal" id="tablepartCipl"></table>
+            </div>
+
+            <div class="toolbarRequest flex gap-x-2">Requested Changes</div>
+            <div class="table-responsive table-sticky-header">
+                <table class="table table-bordered" data-toolbar=".toolbarRequest" id="tableRequestForChangeList"></table>
+            </div>
+        }
+        @if (@ViewBag.FormType == "Cargo")
+        {
+
+            <div class="toolbarOriginal flex gap-x-2">Original items</div>
+            <div class="table-responsive table-sticky-header">
+                <table class="table table-bordered" id="tableCargoForm" data-toolbar=".toolbarOriginal" data-maintain-selected="true" data-unique-id="Id" data-checkbox="true"></table>
+            </div>
+
+            <div class="toolbarRequest flex gap-x-2">Requested Changes</div>
+            <div class="table-responsive table-sticky-header">
+                <table class="table table-bordered" id="tableCargoItemHistory" data-maintain-selected="true" data-toolbar="toolbarRequest" data-unique-id="Id" data-checkbox="true"></table>
+            </div>
+        }
+        @if (@ViewBag.FormType == "GoodsReceive")
+        {
+
+            <div class="toolbarOriginal flex gap-x-2">Original items</div>
+            <div class="table-responsive table-sticky-header">
+                <table class="table table-bordered" id="tablearmada" data-maintain-selected="true" data-toolbar="toolbarOriginal" data-unique-id="Id" data-checkbox="true"></table>
+            </div>
+
+            <div class="toolbarRequest flex gap-x-2">Requested Changes</div>
+            <div class="table-responsive table-sticky-header">
+                <table class="table table-bordered" id="tablearmadaForRFC" data-maintain-selected="true" data-toolbar="toolbarRequest" data-unique-id="Id" data-checkbox="true"></table>
+            </div>
+
+        }
+        @if (@ViewBag.FormType == "BlAwb")
+        {
+
+            <div class="toolbarOriginal flex gap-x-2">Original items</div>
+            <div class="table-responsive table-sticky-header">
+                <table class="table table-bordered" id="tableBlAwbItems" data-maintain-selected="true" data-toolbar="toolbarOriginal" data-unique-id="Id" data-checkbox="true"></table>
+            </div>
+
+            <div class="toolbarRequest flex gap-x-2">Requested Changes</div>
+            <div class="table-responsive table-sticky-header">
+                <table class="table table-bordered" id="tableBlAwbItemForRFC" data-maintain-selected="true" data-toolbar="toolbarRequest" data-unique-id="Id" data-checkbox="true"></table>
+            </div>
+        }
+
+        <div class="p-6">
+            <div class="flex gap-x-10">
+                <div class="form-group grid grid-cols-1 gap-2 !mb-2">
+                    <label class="w-full pt-2 font-medium">Reason :</label>
+                    <div class="w-full gap-x-3">
+                        <textarea class="form-control" disabled="" id="changehistory" style="height: 89px;"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 mb-0 border-t border-solid border-slate-300"></div>
+        <div class="flex justify-between items-center p-6">
+            <div>
+                <a href="~/EMCS/MyTask"
+                   class="inline-flex items-center gap-x-2 text-gray-500 hover:text-gray-900">
+                    <i class="fa-solid fa-backward-step"></i><span class="font-medium">Back</span>
+                </a>
+            </div>
+            <div class="flex gap-x-5">
+                <button type="button" class="btn btn-danger" value="Reject" id="btnRejectChangeHistory" style="min-width:120px;"><i class="fa-solid fa-times"></i><span>Reject</span></button>
+                <button type="button" class="btn btn-primary" value="Approve" id="btnApproveChangeHistory" style="min-width:120px;"><i class="fa-solid fa-paper-plane"></i><span>Approve change</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Start -->
+    <!--<div id='myModalUploadPreview' class='modal fade in'>
+        <div class="modal-dialog" style="width:800px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 class="modal-title"><i class="fa fa-edit"></i>&nbsp;Preview File Document</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group hidden">
+                        <label class="control-label col-md-3 col-xs-12">IdDocument</label>
+                        <div class="input-group col-md-9 col-xs-12">
+                            <input type="text" class="form-control" id="IdDocument" name="IdDocument">
+                        </div>
+                    </div>
+                    <div class="form-group hidden">
+                        <label class="control-label col-md-3 col-xs-12">Filename</label>
+                        <div class="input-group col-md-9 col-xs-12">
+                            <input type="text" class="form-control" id="Filename" name="Filename">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <iframe title="File Name Cipl File" id="framePreview" name="framePreview" src="" style="width:100%;height:800px;"></iframe>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>-->
+    <!-- Modal End -->
+
+    @section scripts
+    {
+        <script src="@Url.Content("~/Scripts.app/EMCS/function.cshtml.js")"></script>
+        @* <script src="@Url.Content("~/Content/EMCS/SweetAlert/sweetalert2.min.js")"></script> *@
+        <script src="@Url.Content("~/Scripts.app/EMCS/Custom.js")"></script>
+        <script src="@Url.Content("~/Content/EMCS/DropZone/dropzone.js")"></script>
+        <script src="@Url.Content("~/Scripts.app/EMCS/mytask/TaskRequestForChangeDetail.cshtml.js")"></script>
+        @* <script src="@Url.Content("~/Scripts.app/EMCS/Custom.js")"></script> *@
+    }

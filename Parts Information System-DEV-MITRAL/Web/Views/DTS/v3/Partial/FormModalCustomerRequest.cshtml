@@ -1,0 +1,154 @@
+<section class="w-full flex flex-col gap-6 px-[1rem] md:px-[2rem] py-[1rem] overflow-y-auto hidden" id="sectionModalCustomerRequest">
+    <form class="flex flex-col bg-white rounded-lg gap-3 w-full" id="formCustomerRequest" method="get" action="javascript:">
+        <div class="flex flex-col max-w-fit">
+            <span class="font-bold text-base md:text-lg lg:text-xl">Requestor & Customer Info</span>
+            <span class="h-1 w-full bg-primary-500"></span>
+        </div>
+        <div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center">
+            <div class="font-bold">Requestor Name</div>
+            <div class="md:col-span-3 w-full">
+                <input name="Requestor_Name" id="Requestor_Name" disabled value="@(ViewBag.userFullName)" class="w-full bg-primary-500/10 rounded-md border-0 py-2 px-4 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6 disabled:bg-gray-100/80" placeholder="Nama Pemohon Pengirim Unit"/>
+                <input id="RequestID" type="hidden" name="ReqID" value="@(ViewBag.userID)" class="hidden"/>
+            </div>
+        </div>
+        <div id="Sales_1_Name_Id_Select" class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center">
+            <div class="font-bold">Sales Name 1<sup>*</sup></div>
+            <div class="md:col-span-3 w-full">
+                <select placeholder="Nama Pemohon Pengirim Unit" id="Sales_1_Name_Id" class="w-full bg-primary-500/10 rounded-md border-0 py-2 px-4 text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6"></select>
+                <input type="text" name="Sales_1_Name" id="Sales_1_Name" class="hidden"/>
+            </div>
+        </div>
+        <div id="Sales_2_Name_Id_Select" class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center">
+            <div class="font-bold">Sales Name 2<sup>*</sup></div>
+            <div class="md:col-span-3 w-full">
+                <select placeholder="Nama Pemohon Pengirim Unit" id="Sales_2_Name_Id" class="w-full rounded-md border-0 py-2 px-4 text-gray-900 ring-1 ring-inset ring-primary-500/70 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6"></select>
+                <input type="text" name="Sales_2_Name" id="Sales_2_Name" class="hidden"/>
+            </div>
+        </div>
+        <div id="Customer_Name_Id_Select" class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center">
+            <div class="font-bold">Customer Name<sup>*</sup></div>
+            <div class="md:col-span-3 w-full">
+                <select required placeholder="Nama Pemohon Pengirim Unit" name="Customer_Name_Id" id="Customer_Name_Id" class="select2-tw w-full rounded-md border-0 py-2 px-4 text-gray-900 ring-1 ring-inset ring-primary-500/70 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6"></select>
+                <input type="text" name="Customer_Name" id="Customer_Name" class="hidden"/>
+            </div>
+        </div>
+        <div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center">
+            <div class="font-bold">Customer PIC Name 1</div>
+            <div class="md:col-span-3 w-full">
+                <input required name="Customer_Pic_Name_1" id="Customer_Pic_Name_1" class="w-full bg-primary-500/10 rounded-md border-0 py-2 px-4 text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-primary-500/70 focus:outline-none sm:text-sm sm:leading-6" placeholder="Nama PIC ke 1 yang menerima unit di tujuan"/>
+            </div>
+        </div>
+        <div class="w-full grid grid-row-4 md:grid-cols-8 lg:grid-cols-12 gap-1 md:gap-2 text-sm md:text-base items-center">
+            <div class="md:col-span-2 lg:col-span-3 font-bold">Customer PIC Hp 1*</div>
+            <div class="md:col-span-6 lg:col-span-3 w-full">
+                <input required type="number" name="Customer_Pic_Hp_1" id="Customer_Pic_Hp_1" class="w-full bg-primary-500/10 rounded-md border-0 py-2 px-4 text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-primary-500/70 focus:outline-none sm:text-sm sm:leading-6" placeholder="No Hp PIC 1 Customer"/>
+            </div>
+            <div class="md:col-span-2 lg:col-span-2 font-bold">Customer PIC Email 1*</div>
+            <div class="md:col-span-6 lg:col-span-4 w-full">
+                <input required type="email" name="Customer_Pic_Email_1" id="Customer_Pic_Email_1" class="w-full bg-primary-500/10 rounded-md border-0 py-2 px-4 text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-primary-500/70 focus:outline-none sm:text-sm sm:leading-6" placeholder="Email Hp PIC 1 Customer"/>
+            </div>
+        </div>
+        <div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center">
+            <div class="font-bold">Customer PIC Name 2</div>
+            <div class="md:col-span-3 w-full">
+                <input name="Customer_Pic_Name_2" id="Customer_Pic_Name_2" class="w-full bg-primary-500/10 rounded-md border-0 py-2 px-4 text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-primary-500/70 focus:outline-none sm:text-sm sm:leading-6" placeholder="Nama PIC ke 2 yang menerima unit di tujuan"/>
+            </div>
+        </div>
+        <div class="w-full grid grid-row-4 md:grid-cols-8 lg:grid-cols-12 gap-1 md:gap-2 text-sm md:text-base items-center">
+            <div class="md:col-span-2 lg:col-span-3 font-bold">Customer PIC Hp 2</div>
+            <div class="md:col-span-6 lg:col-span-3 w-full">
+                <input type="number" name="Customer_Pic_Hp_2" id="Customer_Pic_Hp_2" class="w-full bg-primary-500/10 rounded-md border-0 py-2 px-4 text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-primary-500/70 focus:outline-none sm:text-sm sm:leading-6" placeholder="No Hp PIC 2 Customer"/>
+            </div>
+            <div class="md:col-span-2 lg:col-span-2 font-bold">Customer PIC Email 2</div>
+            <div class="md:col-span-6 lg:col-span-4 w-full">
+                <input type="email" name="Customer_Pic_Email_2" id="Customer_Pic_Email_2" class="w-full bg-primary-500/10 rounded-md border-0 py-2 px-4 text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-primary-500/70 focus:outline-none sm:text-sm sm:leading-6" placeholder="Email Hp PIC 2 Customer" type="email"/>
+            </div>
+        </div>
+
+        <div class="flex flex-col max-w-fit mt-[1rem] md:mt-[2rem] lg:mt-[3rem]">
+            <span class="font-bold text-base md:text-lg lg:text-xl">Shipment Info</span>
+            <span class="h-1 w-full bg-primary-500"></span>
+        </div>
+        <div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base">
+            <div class="font-bold">Destination</div>
+            <div class="md:col-span-3 w-full flex flex-col">
+                <div class="w-full">
+                    <textarea cols="5" rows="5" name="Destination" id="Destination" class="w-full bg-primary-500/10 rounded-md border-0 py-2 px-4 text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-primary-500/70 focus:outline-none sm:text-sm sm:leading-6" placeholder="Masukkan Alamat lengkap sesuai ketentuan"></textarea>
+                </div>
+                <span class="w-full text-primary-500 font-italic text-sm md:text-base"><sup>*</sup> Alamat Lengkap perusahaan Customer / Site customer / Workshop Customer</span>
+            </div>
+        </div>
+        <div id="Province_Id_Select" class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center">
+            <div class="font-bold">Province<sup>*</sup></div>
+            <div class="md:col-span-3 w-full">
+                <select placeholder="Province" id="Province_Id" class="w-full rounded-md border-0 py-2 px-4 text-gray-900 ring-1 ring-inset ring-primary-500/70 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6"></select>
+                <input type="text" name="Province_Name" id="Province_Name" class="hidden"/>
+            </div>
+        </div>
+        <div class="w-full grid grid-row-4 md:grid-cols-8 lg:grid-cols-12 gap-1 md:gap-2 text-sm md:text-base items-center">
+            <div class="md:col-span-2 lg:col-span-3 font-bold">District</div>
+            <div class="md:col-span-6 lg:col-span-3 w-full">
+                <select disabled placeholder="District" id="District_Id" class="w-full rounded-md border-0 py-2 px-4 text-gray-900 ring-1 ring-inset ring-primary-500/70 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6"></select>
+                <input type="text" name="District_Name" id="District_Name" class="hidden"/>
+            </div>
+            <div class="sm:hidden lg:col-span-1"></div>
+            <div class="md:col-span-2 lg:col-span-2 font-bold">Sub District</div>
+            <div class="md:col-span-6 lg:col-span-4 w-full bg-red-100">
+                <select disabled placeholder="Sub District" id="Sub_District_Id" class="w-full rounded-md border-0 py-2 px-4 text-gray-900 ring-1 ring-inset ring-primary-500/70 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6"></select>
+                <input type="text" name="Sub_District_Name" id="Sub_District_Name" class="hidden"/>
+            </div>
+        </div>
+
+        <div class="flex flex-col max-w-fit mt-2 md:mt-4 lg:mt-6">
+            <span class="font-bold text-base md:text-lg lg:text-xl">Handover Delivery Unit Info</span>
+            <span class="h-1 w-full bg-primary-500"></span>
+        </div>
+        <div id="Area_Coverage_Id_Select" class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center">
+            <div class="font-bold">Area Coverage<sup>*</sup></div>
+            <div class="md:col-span-3 w-full">
+                <select placeholder="Area Coverage" id="Area_Coverage_Id" class="w-full rounded-md border-0 py-2 px-4 text-gray-900 ring-1 ring-inset ring-primary-500/70 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6"></select>
+                <input type="text" name="Area_Coverage" id="Area_Coverage" class="hidden"/>
+            </div>
+        </div>
+        <div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center">
+            <div class="font-bold">Branch Manager</div>
+            <div class="md:col-span-3 w-full">
+                <select id="Branch_Manager_Id" disabled class="w-full rounded-md border-0 py-2 px-4 text-gray-900 ring-1 ring-inset ring-primary-500/70 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6"></select>
+                <input name="Branch_Manager" id="Branch_Manager" class="hidden"/>
+            </div>
+        </div>
+        <div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center">
+            <div class="font-bold">PPSR</div>
+            <div class="md:col-span-3 w-full">
+                <select id="Ppsr_Id" disabled class="w-full rounded-md border-0 py-2 px-4 text-gray-900 ring-1 ring-inset ring-primary-500/70 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6"></select>
+                <input name="Ppsr" id="Ppsr" class="hidden"/>
+            </div>
+        </div>
+        <div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center">
+            <div class="font-bold">PSSR</div>
+            <div class="md:col-span-3 w-full">
+                <select id="Pssr_Id" disabled class="w-full rounded-md border-0 py-2 px-4 text-gray-900 ring-1 ring-inset ring-primary-500/70 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6"></select>
+                <input name="Pssr" id="Pssr" class="hidden"/>
+            </div>
+        </div>
+        <div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center">
+            <div class="font-bold">SCC/Event Planner</div>
+            <div class="md:col-span-3 w-full">
+                <select id="Scc_Id" disabled class="w-full rounded-md border-0 py-2 px-4 text-gray-900 ring-1 ring-inset ring-primary-500/70 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6"></select>
+                <input name="Scc" id="Scc" class="hidden"/>
+            </div>
+        </div>
+        <div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center">
+            <div class="font-bold">Service</div>
+            <div class="md:col-span-3 w-full">
+                <select id="Service_Id" disabled class="w-full rounded-md border-0 py-2 px-4 text-gray-900 ring-1 ring-inset ring-primary-500/70 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6"></select>
+                <input name="Service" id="Service" class="hidden"/>
+            </div>
+        </div>
+
+    </form>
+    <div class="w-full flex justify-center items-center gap-2 mt-2">
+        <button type="button" class="close-modal bg-white border-[1px] border-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-3 py-2 md:px-8 lg:px-16 md:py-3 text-black text-lg md:text-xl">Close</button>
+        <button type="submit" form="formCustomerRequest" class="bg-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-3 py-2 md:px-8 lg:px-16 md:py-3 text-white text-lg md:text-xl">Next >></button>
+    </div>
+</section>

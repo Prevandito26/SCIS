@@ -1,0 +1,31 @@
+<section class="w-full flex flex-col gap-6 mt-4 hidden" id="sectionSupportingDocument">
+    <form class="flex flex-col bg-white rounded-lg gap-3 w-full py-[3rem] px-[2rem] md:px-[3rem] lg:px-[4rem]" id="formSupportingDocument" method="get" action="javascript:">
+        <div class="flex flex-col max-w-fit relative">
+            <span class="font-bold text-base md:text-lg lg:text-xl flex items-center" id="attachment"><i class="fas fa-exclamation-circle md:text-base lg:text-lg text-xs hidden absolute" style="padding-right: 10px; color: #db5c07; left: -20px;"></i>Upload Attachment</span>
+            <span class="h-1 w-full bg-primary-500"></span>
+        </div>
+        <div class="border-dashed border-2 border-gray-400 h-52 flex flex-col justify-center items-center">
+            <input type="file" class="filepond w-full h-full" name="supportingDocument" id="supporting-document" multiple />
+        </div>
+        <div class="flex flex-col max-w-fit" id="cva-title-form">
+            <span class="font-bold text-base md:text-lg lg:text-xl">Customer Value Agreement (CVA)</span>
+            <span class="h-1 w-full bg-primary-500"></span>
+        </div>
+        <div class="flex flex-col rounded-lg overflow-hidden border-[1px] items-center text-[14px]" id="cva-section-form">
+            <div id="cva" class="w-full p-2 focus:outline-none font-medium mt-[2rem]"></div>
+        </div>
+        <div class="flex flex-col max-w-fit">
+            <span class="font-bold text-base md:text-lg lg:text-xl">Notes</span>
+            <span class="h-1 w-full bg-primary-500"></span>
+        </div>
+        <div class="flex flex-col rounded-lg overflow-hidden border-[1px] items-center text-[14px]">
+            <span class="bg-black text-white p-2 w-full font-medium">Remark for DR</span>
+            <textarea class="w-full p-2 focus:outline-none font-medium mt-[2rem]" name="notes" id="notes" rows="8" placeholder="Catatan"></textarea>
+        </div>
+
+    </form>
+    <div class="w-full flex justify-end gap-2 mt-4">
+        <button type="button" class="bg-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-3 py-2 md:px-8 lg:px-16 md:py-3 text-white text-lg md:text-xl" onclick="backToSection('DeliveryTerm', isShowButtonSummary)"><< Back</button>
+        <button type="submit" form="formSupportingDocument" class="bg-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-3 py-2 md:px-8 lg:px-16 md:py-3 text-white text-lg md:text-xl">Next >></button>
+    </div>
+</section>

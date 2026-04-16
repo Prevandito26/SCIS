@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:p1="urn:TRAKINDO:MMM:221:SAP:DTSToSap" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" name="TRAKINDO_MMM_221_SI_DTSToSAP_SYNC_INPUT" targetNamespace="urn:TRAKINDO:MMM:221:SAP:DTSToSap" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:documentation />
+  <wsp:UsingPolicy wsdl:required="true" />
+  <wsp:Policy wsu:Id="OP_TRAKINDO_MMM_221_SI_DTSToSAP_SYNC_INPUT" />
+  <wsdl:types>
+    <xsd:schema xmlns="urn:TRAKINDO:MMM:221:SAP:DTSToSap" targetNamespace="urn:TRAKINDO:MMM:221:SAP:DTSToSap" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:element name="TRAKINDO_MMM_221_SAP_MT_DTSToSAP_INPUT" type="p1:TRAKINDO_MMM_221_DT_DTS_INPUT" />
+      <xsd:element name="TRAKINDO_MMM_221_SAP_MT_DTSToSAP_RES" type="p1:TRAKINDO_MMM_221_DT_DTS_RES" />
+      <xsd:complexType name="TRAKINDO_MMM_221_DT_DTS_INPUT">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="EN">DTS input to SAP</xsd:documentation>
+          <xsd:appinfo source="http://sap.com/xi/VersionID">d29f311c784011ec876000000166e8aa</xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="RECORD">
+            <xsd:annotation>
+              <xsd:appinfo source="http://sap.com/xi/TextID">666a9f356f8b11ecb35c025041000001</xsd:appinfo>
+            </xsd:annotation>
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="ZVBELN" type="xsd:string">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">666a7f6f6f8b11eca5eb025041000001</xsd:appinfo>
+                  </xsd:annotation>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ZREQNAME" type="xsd:string">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">666a7f706f8b11eccb8f025041000001</xsd:appinfo>
+                  </xsd:annotation>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ZREQHP" type="xsd:string">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">666a7f716f8b11ec9183025041000001</xsd:appinfo>
+                  </xsd:annotation>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ZSALESNAME" type="xsd:string">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">666a7f726f8b11eca8bd025041000001</xsd:appinfo>
+                  </xsd:annotation>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ZSALESHP" type="xsd:string">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">666a7f736f8b11ecc5c6025041000001</xsd:appinfo>
+                  </xsd:annotation>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ZPICCUST" type="xsd:string">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">666a7f746f8b11ec80a3025041000001</xsd:appinfo>
+                  </xsd:annotation>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ZPICCUSTHP" type="xsd:string">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">666a7f756f8b11ecc357025041000001</xsd:appinfo>
+                  </xsd:annotation>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ZDEST" type="xsd:string">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">666a7f766f8b11ec8750025041000001</xsd:appinfo>
+                  </xsd:annotation>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ZSUBDIST" type="xsd:string">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">666a7f776f8b11ecaa58025041000001</xsd:appinfo>
+                  </xsd:annotation>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ZDIST" type="xsd:string">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">666a7f786f8b11ecc121025041000001</xsd:appinfo>
+                  </xsd:annotation>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ZPROV" type="xsd:string">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">666a7f796f8b11ecbdfe025041000001</xsd:appinfo>
+                  </xsd:annotation>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ZDRDATE" type="xsd:string">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">666a7f7a6f8b11ecab75025041000001</xsd:appinfo>
+                  </xsd:annotation>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ZFORWARDER" type="xsd:string">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">666a7f7b6f8b11eca8df025041000001</xsd:appinfo>
+                  </xsd:annotation>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ZVESSEL" type="xsd:string">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">666a7f7c6f8b11ec9d99025041000001</xsd:appinfo>
+                  </xsd:annotation>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ZMODTRANS" type="xsd:string">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">666a7f7d6f8b11ec8453025041000001</xsd:appinfo>
+                  </xsd:annotation>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ZPICKUP" type="xsd:string">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">666a7f7e6f8b11ecc559025041000001</xsd:appinfo>
+                  </xsd:annotation>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ZETA" type="xsd:string">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">666a7f7f6f8b11ecc190025041000001</xsd:appinfo>
+                  </xsd:annotation>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ZETD" type="xsd:string">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">666a7f806f8b11ecc2dc025041000001</xsd:appinfo>
+                  </xsd:annotation>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ZCOSTF" type="xsd:string">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">666a7f816f8b11ecb804025041000001</xsd:appinfo>
+                  </xsd:annotation>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ZADDITIONALC" type="xsd:string">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">666a7f826f8b11ecc8af025041000001</xsd:appinfo>
+                  </xsd:annotation>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ZCOA" type="xsd:string">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">666a7f836f8b11ec9bef025041000001</xsd:appinfo>
+                  </xsd:annotation>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ZDRIVERNAME" type="xsd:string">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">666a7f846f8b11ecaa80025041000001</xsd:appinfo>
+                  </xsd:annotation>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ZNOPOL" type="xsd:string">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">666a7f856f8b11ec8603025041000001</xsd:appinfo>
+                  </xsd:annotation>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ZDRIVERHP" type="xsd:string">
+                  <xsd:annotation>
+                    <xsd:appinfo source="http://sap.com/xi/TextID">666a7f866f8b11ecc640025041000001</xsd:appinfo>
+                  </xsd:annotation>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ZORIGIN" type="xsd:string" />
+                <xsd:element minOccurs="0" name="ZTYPE" type="xsd:string" />
+                <xsd:element minOccurs="0" name="ZPENALTY" type="xsd:string" />
+                <xsd:element minOccurs="0" name="ZSUPPDELIV" type="xsd:string" />
+                <xsd:element minOccurs="0" name="ZTRANSSA" type="xsd:string" />
+                <xsd:element minOccurs="0" name="ZMOBDEMOB" type="xsd:string" />
+              </xsd:sequence>
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="TRAKINDO_MMM_221_DT_DTS_RES">
+        <xsd:annotation>
+          <xsd:documentation xml:lang="EN">Sap Response</xsd:documentation>
+          <xsd:appinfo source="http://sap.com/xi/VersionID">3678167e6f8c11ec86e7000000664766</xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="STATUS" type="xsd:string" />
+          <xsd:element minOccurs="0" name="CODE" type="xsd:string" />
+          <xsd:element minOccurs="0" name="MESSAGE" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="TRAKINDO_MMM_221_SAP_MT_DTSToSAP_INPUT">
+    <wsdl:documentation />
+    <wsdl:part name="TRAKINDO_MMM_221_SAP_MT_DTSToSAP_INPUT" element="p1:TRAKINDO_MMM_221_SAP_MT_DTSToSAP_INPUT" />
+  </wsdl:message>
+  <wsdl:message name="TRAKINDO_MMM_221_SAP_MT_DTSToSAP_RES">
+    <wsdl:documentation />
+    <wsdl:part name="TRAKINDO_MMM_221_SAP_MT_DTSToSAP_RES" element="p1:TRAKINDO_MMM_221_SAP_MT_DTSToSAP_RES" />
+  </wsdl:message>
+  <wsdl:portType name="TRAKINDO_MMM_221_SI_DTSToSAP_SYNC_INPUT">
+    <wsdl:documentation />
+    <wsdl:operation name="TRAKINDO_MMM_221_SI_DTSToSAP_SYNC_INPUT">
+      <wsdl:documentation />
+      <wsp:Policy>
+        <wsp:PolicyReference URI="#OP_TRAKINDO_MMM_221_SI_DTSToSAP_SYNC_INPUT" />
+      </wsp:Policy>
+      <wsdl:input message="p1:TRAKINDO_MMM_221_SAP_MT_DTSToSAP_INPUT" />
+      <wsdl:output message="p1:TRAKINDO_MMM_221_SAP_MT_DTSToSAP_RES" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="TRAKINDO_MMM_221_SI_DTSToSAP_SYNC_INPUTBinding" type="p1:TRAKINDO_MMM_221_SI_DTSToSAP_SYNC_INPUT">
+    <binding transport="http://schemas.xmlsoap.org/soap/http" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+    <wsdl:operation name="TRAKINDO_MMM_221_SI_DTSToSAP_SYNC_INPUT">
+      <operation soapAction="http://sap.com/xi/WebService/soap1.1" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      <wsdl:input>
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </wsdl:input>
+      <wsdl:output>
+        <body use="literal" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="TRAKINDO_MMM_221_SI_DTSToSAP_SYNC_INPUTService">
+    <wsdl:port name="TRAKINDO_MMM_221_SI_DTSToSAP_SYNC_INPUTPort" binding="p1:TRAKINDO_MMM_221_SI_DTSToSAP_SYNC_INPUTBinding">
+      <address location="http://TUSAPPRD17.tu.tmt.co.id:50000/sap/xi/engine?type=entry&amp;version=3.0&amp;Sender.Service=BC_LEGACY_SYSTEM&amp;Interface=urn%3ATRAKINDO%3AMMM%3A221%3ASAP%3ADTSToSap%5ETRAKINDO_MMM_221_SI_DTSToSAP_SYNC_INPUT" xmlns="http://schemas.xmlsoap.org/wsdl/soap/" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

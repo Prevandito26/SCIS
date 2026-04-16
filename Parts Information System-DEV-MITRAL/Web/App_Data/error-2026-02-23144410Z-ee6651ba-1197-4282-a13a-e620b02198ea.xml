@@ -1,0 +1,198 @@
+﻿<error errorId="ee6651ba-1197-4282-a13a-e620b02198ea" application="/LM/W3SVC/2/ROOT" host="LAPTOP-CTGSTTVQ" type="System.NullReferenceException" message="Object reference not set to an instance of an object." source="App.Web" detail="System.NullReferenceException: Object reference not set to an instance of an object.&#xD;&#xA;   at App.Web.Controllers.EPR.EPRController.PurchaseRequest() in D:\Macul\MTD\Parts Information System-DEV-MITRAL\Web\Controllers\EPR\PurchaseRequestController.cs:line 10&#xD;&#xA;   at lambda_method(Closure , ControllerBase , Object[] )&#xD;&#xA;   at System.Web.Mvc.ReflectedActionDescriptor.Execute(ControllerContext controllerContext, IDictionary`2 parameters)&#xD;&#xA;   at System.Web.Mvc.ControllerActionInvoker.InvokeActionMethod(ControllerContext controllerContext, ActionDescriptor actionDescriptor, IDictionary`2 parameters)&#xD;&#xA;   at System.Web.Mvc.Async.AsyncControllerActionInvoker.&lt;BeginInvokeSynchronousActionMethod&gt;b__39(IAsyncResult asyncResult, ActionInvocation innerInvokeState)&#xD;&#xA;   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`2.CallEndDelegate(IAsyncResult asyncResult)&#xD;&#xA;   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)&#xD;&#xA;   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.&lt;InvokeActionMethodFilterAsynchronouslyRecursive&gt;b__3d()&#xD;&#xA;   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.&lt;&gt;c__DisplayClass46.&lt;InvokeActionMethodFilterAsynchronouslyRecursive&gt;b__3f()&#xD;&#xA;   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)&#xD;&#xA;   at System.Web.Mvc.Async.AsyncControllerActionInvoker.&lt;&gt;c__DisplayClass21.&lt;&gt;c__DisplayClass2b.&lt;BeginInvokeAction&gt;b__1c()&#xD;&#xA;   at System.Web.Mvc.Async.AsyncControllerActionInvoker.&lt;&gt;c__DisplayClass21.&lt;BeginInvokeAction&gt;b__1e(IAsyncResult asyncResult)&#xD;&#xA;   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeAction(IAsyncResult asyncResult)&#xD;&#xA;   at System.Web.Mvc.Controller.&lt;BeginExecuteCore&gt;b__1d(IAsyncResult asyncResult, ExecuteCoreState innerState)&#xD;&#xA;   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncVoid`1.CallEndDelegate(IAsyncResult asyncResult)&#xD;&#xA;   at System.Web.Mvc.Controller.EndExecuteCore(IAsyncResult asyncResult)&#xD;&#xA;   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncVoid`1.CallEndDelegate(IAsyncResult asyncResult)&#xD;&#xA;   at System.Web.Mvc.Controller.EndExecute(IAsyncResult asyncResult)&#xD;&#xA;   at System.Web.Mvc.MvcHandler.&lt;BeginProcessRequest&gt;b__5(IAsyncResult asyncResult, ProcessRequestState innerState)&#xD;&#xA;   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncVoid`1.CallEndDelegate(IAsyncResult asyncResult)&#xD;&#xA;   at System.Web.Mvc.MvcHandler.EndProcessRequest(IAsyncResult asyncResult)&#xD;&#xA;   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()&#xD;&#xA;   at System.Web.HttpApplication.ExecuteStepImpl(IExecutionStep step)&#xD;&#xA;   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean&amp; completedSynchronously)" user="ayu.ekasari" time="2026-02-23T14:44:10.8270732Z">
+  <serverVariables>
+    <item name="ALL_HTTP">
+      <value string="HTTP_CONNECTION:close&#xD;&#xA;HTTP_ACCEPT:text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7&#xD;&#xA;HTTP_ACCEPT_ENCODING:gzip, deflate, br, zstd&#xD;&#xA;HTTP_ACCEPT_LANGUAGE:en-US,en;q=0.9&#xD;&#xA;HTTP_COOKIE:.ASPXAUTH=B12138EA7499999D5A00047E65DC312B8E465B81F1136572EE6931BA14B55E8B6358F7203279E4DE3E41C3AA22DDF92A479D587B5CF00CD1740AA0ECD68939CEABEB3EA20F53D8BF7A6CEB2D4ECB5E24E1ED6B73FEBB5F637F358130B79427AB28744AE401F5C55A49FD60BA2358396C; trakindo__pis_localhost44304_202602=4DE01E18EFAD84B737DF81D7B67D381B0EE0CD68B12A92D88B38093D6C93C0E69789697E301602BCD5E9BAC87CDF5BB87BABEE9BD9FB9DE4A1ADC721516682A3837D847A390233917E121602EBAC9C2D3CB6904037AF01F8F8C302E628169CAF93F2815CFAD3D4D69063605A03B52315B43081F2934919534B3A58B4E4118294741272F899BBCEA168DE26E92D2264C1B2A803DCDDDBD38E2ED8C22CC99BC85F3ACE219642EA2D6BDD708049B08668FE5BA9B2895A8F89EE08ED429F02D7D318B2485A85BF09463605D036F54520E8B6CE12AE103E8E089BA80E3532582C729449B2515068F507FF50BD16BBB560241845CCF173144F7B970C3939DF5BB5897ECCD3D0770CAACFAB3781D46AA5BE58D3E3B9393F5797CF533F6EAD5E4285FCC5728B3C6A5AE870187470CBB482E410691F551B7BAC2533D893B50B9561F06ED1268967CC0F40E5D67AE7379BFD0E1D708CD6677053F27DBC4B36801AC1A6ABCC7CD8513C86BAC52599C624B3EFC49FE9CF16845990B4E7D2597B4EC33105750F6849DC71A2C3BE4110ADA1EDDFB8AF1BE6F2D863E60D22D9ABFCE5A32A5354FED07319429C448DB695F2DCEDFC25F031750FF4A4B22735EAF22B0EEA165C15A666790C4C841E44F19E9478886CB0CDB68B3AA33B59FB7DEB3C3317848618788E; ASP.NET_SessionId=5xjt5awptyil31epqqz0z2rn; nav-item=3&#xD;&#xA;HTTP_HOST:localhost:44304&#xD;&#xA;HTTP_REFERER:https://localhost:44304/&#xD;&#xA;HTTP_USER_AGENT:Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36&#xD;&#xA;HTTP_SEC_CH_UA:&quot;Not(A:Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;144&quot;, &quot;Google Chrome&quot;;v=&quot;144&quot;&#xD;&#xA;HTTP_SEC_CH_UA_MOBILE:?0&#xD;&#xA;HTTP_SEC_CH_UA_PLATFORM:&quot;Windows&quot;&#xD;&#xA;HTTP_UPGRADE_INSECURE_REQUESTS:1&#xD;&#xA;HTTP_SEC_FETCH_SITE:same-origin&#xD;&#xA;HTTP_SEC_FETCH_MODE:navigate&#xD;&#xA;HTTP_SEC_FETCH_USER:?1&#xD;&#xA;HTTP_SEC_FETCH_DEST:document&#xD;&#xA;HTTP_PRIORITY:u=0, i&#xD;&#xA;" />
+    </item>
+    <item name="ALL_RAW">
+      <value string="Connection: close&#xD;&#xA;Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7&#xD;&#xA;Accept-Encoding: gzip, deflate, br, zstd&#xD;&#xA;Accept-Language: en-US,en;q=0.9&#xD;&#xA;Cookie: .ASPXAUTH=B12138EA7499999D5A00047E65DC312B8E465B81F1136572EE6931BA14B55E8B6358F7203279E4DE3E41C3AA22DDF92A479D587B5CF00CD1740AA0ECD68939CEABEB3EA20F53D8BF7A6CEB2D4ECB5E24E1ED6B73FEBB5F637F358130B79427AB28744AE401F5C55A49FD60BA2358396C; trakindo__pis_localhost44304_202602=4DE01E18EFAD84B737DF81D7B67D381B0EE0CD68B12A92D88B38093D6C93C0E69789697E301602BCD5E9BAC87CDF5BB87BABEE9BD9FB9DE4A1ADC721516682A3837D847A390233917E121602EBAC9C2D3CB6904037AF01F8F8C302E628169CAF93F2815CFAD3D4D69063605A03B52315B43081F2934919534B3A58B4E4118294741272F899BBCEA168DE26E92D2264C1B2A803DCDDDBD38E2ED8C22CC99BC85F3ACE219642EA2D6BDD708049B08668FE5BA9B2895A8F89EE08ED429F02D7D318B2485A85BF09463605D036F54520E8B6CE12AE103E8E089BA80E3532582C729449B2515068F507FF50BD16BBB560241845CCF173144F7B970C3939DF5BB5897ECCD3D0770CAACFAB3781D46AA5BE58D3E3B9393F5797CF533F6EAD5E4285FCC5728B3C6A5AE870187470CBB482E410691F551B7BAC2533D893B50B9561F06ED1268967CC0F40E5D67AE7379BFD0E1D708CD6677053F27DBC4B36801AC1A6ABCC7CD8513C86BAC52599C624B3EFC49FE9CF16845990B4E7D2597B4EC33105750F6849DC71A2C3BE4110ADA1EDDFB8AF1BE6F2D863E60D22D9ABFCE5A32A5354FED07319429C448DB695F2DCEDFC25F031750FF4A4B22735EAF22B0EEA165C15A666790C4C841E44F19E9478886CB0CDB68B3AA33B59FB7DEB3C3317848618788E; ASP.NET_SessionId=5xjt5awptyil31epqqz0z2rn; nav-item=3&#xD;&#xA;Host: localhost:44304&#xD;&#xA;Referer: https://localhost:44304/&#xD;&#xA;User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36&#xD;&#xA;sec-ch-ua: &quot;Not(A:Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;144&quot;, &quot;Google Chrome&quot;;v=&quot;144&quot;&#xD;&#xA;sec-ch-ua-mobile: ?0&#xD;&#xA;sec-ch-ua-platform: &quot;Windows&quot;&#xD;&#xA;upgrade-insecure-requests: 1&#xD;&#xA;sec-fetch-site: same-origin&#xD;&#xA;sec-fetch-mode: navigate&#xD;&#xA;sec-fetch-user: ?1&#xD;&#xA;sec-fetch-dest: document&#xD;&#xA;priority: u=0, i&#xD;&#xA;" />
+    </item>
+    <item name="APPL_MD_PATH">
+      <value string="/LM/W3SVC/2/ROOT" />
+    </item>
+    <item name="APPL_PHYSICAL_PATH">
+      <value string="D:\Macul\MTD\Parts Information System-DEV-MITRAL\Web\" />
+    </item>
+    <item name="AUTH_TYPE">
+      <value string="Forms" />
+    </item>
+    <item name="AUTH_USER">
+      <value string="ayu.ekasari" />
+    </item>
+    <item name="AUTH_PASSWORD">
+      <value string="*****" />
+    </item>
+    <item name="LOGON_USER">
+      <value string="ayu.ekasari" />
+    </item>
+    <item name="REMOTE_USER">
+      <value string="ayu.ekasari" />
+    </item>
+    <item name="CERT_COOKIE">
+      <value string="" />
+    </item>
+    <item name="CERT_FLAGS">
+      <value string="" />
+    </item>
+    <item name="CERT_ISSUER">
+      <value string="" />
+    </item>
+    <item name="CERT_KEYSIZE">
+      <value string="256" />
+    </item>
+    <item name="CERT_SECRETKEYSIZE">
+      <value string="2048" />
+    </item>
+    <item name="CERT_SERIALNUMBER">
+      <value string="" />
+    </item>
+    <item name="CERT_SERVER_ISSUER">
+      <value string="CN=localhost" />
+    </item>
+    <item name="CERT_SERVER_SUBJECT">
+      <value string="CN=localhost" />
+    </item>
+    <item name="CERT_SUBJECT">
+      <value string="" />
+    </item>
+    <item name="CONTENT_LENGTH">
+      <value string="0" />
+    </item>
+    <item name="CONTENT_TYPE">
+      <value string="" />
+    </item>
+    <item name="GATEWAY_INTERFACE">
+      <value string="CGI/1.1" />
+    </item>
+    <item name="HTTPS">
+      <value string="on" />
+    </item>
+    <item name="HTTPS_KEYSIZE">
+      <value string="256" />
+    </item>
+    <item name="HTTPS_SECRETKEYSIZE">
+      <value string="2048" />
+    </item>
+    <item name="HTTPS_SERVER_ISSUER">
+      <value string="CN=localhost" />
+    </item>
+    <item name="HTTPS_SERVER_SUBJECT">
+      <value string="CN=localhost" />
+    </item>
+    <item name="INSTANCE_ID">
+      <value string="2" />
+    </item>
+    <item name="INSTANCE_META_PATH">
+      <value string="/LM/W3SVC/2" />
+    </item>
+    <item name="LOCAL_ADDR">
+      <value string="::1" />
+    </item>
+    <item name="PATH_INFO">
+      <value string="/EPR/PurchaseRequest" />
+    </item>
+    <item name="PATH_TRANSLATED">
+      <value string="D:\Macul\MTD\Parts Information System-DEV-MITRAL\Web\EPR\PurchaseRequest" />
+    </item>
+    <item name="QUERY_STRING">
+      <value string="" />
+    </item>
+    <item name="REMOTE_ADDR">
+      <value string="::1" />
+    </item>
+    <item name="REMOTE_HOST">
+      <value string="::1" />
+    </item>
+    <item name="REMOTE_PORT">
+      <value string="51998" />
+    </item>
+    <item name="REQUEST_METHOD">
+      <value string="GET" />
+    </item>
+    <item name="SCRIPT_NAME">
+      <value string="/EPR/PurchaseRequest" />
+    </item>
+    <item name="SERVER_NAME">
+      <value string="localhost" />
+    </item>
+    <item name="SERVER_PORT">
+      <value string="44304" />
+    </item>
+    <item name="SERVER_PORT_SECURE">
+      <value string="1" />
+    </item>
+    <item name="SERVER_PROTOCOL">
+      <value string="HTTP/1.1" />
+    </item>
+    <item name="SERVER_SOFTWARE">
+      <value string="Microsoft-IIS/10.0" />
+    </item>
+    <item name="URL">
+      <value string="/EPR/PurchaseRequest" />
+    </item>
+    <item name="HTTP_CONNECTION">
+      <value string="close" />
+    </item>
+    <item name="HTTP_ACCEPT">
+      <value string="text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7" />
+    </item>
+    <item name="HTTP_ACCEPT_ENCODING">
+      <value string="gzip, deflate, br, zstd" />
+    </item>
+    <item name="HTTP_ACCEPT_LANGUAGE">
+      <value string="en-US,en;q=0.9" />
+    </item>
+    <item name="HTTP_COOKIE">
+      <value string=".ASPXAUTH=B12138EA7499999D5A00047E65DC312B8E465B81F1136572EE6931BA14B55E8B6358F7203279E4DE3E41C3AA22DDF92A479D587B5CF00CD1740AA0ECD68939CEABEB3EA20F53D8BF7A6CEB2D4ECB5E24E1ED6B73FEBB5F637F358130B79427AB28744AE401F5C55A49FD60BA2358396C; trakindo__pis_localhost44304_202602=4DE01E18EFAD84B737DF81D7B67D381B0EE0CD68B12A92D88B38093D6C93C0E69789697E301602BCD5E9BAC87CDF5BB87BABEE9BD9FB9DE4A1ADC721516682A3837D847A390233917E121602EBAC9C2D3CB6904037AF01F8F8C302E628169CAF93F2815CFAD3D4D69063605A03B52315B43081F2934919534B3A58B4E4118294741272F899BBCEA168DE26E92D2264C1B2A803DCDDDBD38E2ED8C22CC99BC85F3ACE219642EA2D6BDD708049B08668FE5BA9B2895A8F89EE08ED429F02D7D318B2485A85BF09463605D036F54520E8B6CE12AE103E8E089BA80E3532582C729449B2515068F507FF50BD16BBB560241845CCF173144F7B970C3939DF5BB5897ECCD3D0770CAACFAB3781D46AA5BE58D3E3B9393F5797CF533F6EAD5E4285FCC5728B3C6A5AE870187470CBB482E410691F551B7BAC2533D893B50B9561F06ED1268967CC0F40E5D67AE7379BFD0E1D708CD6677053F27DBC4B36801AC1A6ABCC7CD8513C86BAC52599C624B3EFC49FE9CF16845990B4E7D2597B4EC33105750F6849DC71A2C3BE4110ADA1EDDFB8AF1BE6F2D863E60D22D9ABFCE5A32A5354FED07319429C448DB695F2DCEDFC25F031750FF4A4B22735EAF22B0EEA165C15A666790C4C841E44F19E9478886CB0CDB68B3AA33B59FB7DEB3C3317848618788E; ASP.NET_SessionId=5xjt5awptyil31epqqz0z2rn; nav-item=3" />
+    </item>
+    <item name="HTTP_HOST">
+      <value string="localhost:44304" />
+    </item>
+    <item name="HTTP_REFERER">
+      <value string="https://localhost:44304/" />
+    </item>
+    <item name="HTTP_USER_AGENT">
+      <value string="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36" />
+    </item>
+    <item name="HTTP_SEC_CH_UA">
+      <value string="&quot;Not(A:Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;144&quot;, &quot;Google Chrome&quot;;v=&quot;144&quot;" />
+    </item>
+    <item name="HTTP_SEC_CH_UA_MOBILE">
+      <value string="?0" />
+    </item>
+    <item name="HTTP_SEC_CH_UA_PLATFORM">
+      <value string="&quot;Windows&quot;" />
+    </item>
+    <item name="HTTP_UPGRADE_INSECURE_REQUESTS">
+      <value string="1" />
+    </item>
+    <item name="HTTP_SEC_FETCH_SITE">
+      <value string="same-origin" />
+    </item>
+    <item name="HTTP_SEC_FETCH_MODE">
+      <value string="navigate" />
+    </item>
+    <item name="HTTP_SEC_FETCH_USER">
+      <value string="?1" />
+    </item>
+    <item name="HTTP_SEC_FETCH_DEST">
+      <value string="document" />
+    </item>
+    <item name="HTTP_PRIORITY">
+      <value string="u=0, i" />
+    </item>
+  </serverVariables>
+  <cookies>
+    <item name=".ASPXAUTH">
+      <value string="B12138EA7499999D5A00047E65DC312B8E465B81F1136572EE6931BA14B55E8B6358F7203279E4DE3E41C3AA22DDF92A479D587B5CF00CD1740AA0ECD68939CEABEB3EA20F53D8BF7A6CEB2D4ECB5E24E1ED6B73FEBB5F637F358130B79427AB28744AE401F5C55A49FD60BA2358396C" />
+    </item>
+    <item name="trakindo__pis_localhost44304_202602">
+      <value string="4DE01E18EFAD84B737DF81D7B67D381B0EE0CD68B12A92D88B38093D6C93C0E69789697E301602BCD5E9BAC87CDF5BB87BABEE9BD9FB9DE4A1ADC721516682A3837D847A390233917E121602EBAC9C2D3CB6904037AF01F8F8C302E628169CAF93F2815CFAD3D4D69063605A03B52315B43081F2934919534B3A58B4E4118294741272F899BBCEA168DE26E92D2264C1B2A803DCDDDBD38E2ED8C22CC99BC85F3ACE219642EA2D6BDD708049B08668FE5BA9B2895A8F89EE08ED429F02D7D318B2485A85BF09463605D036F54520E8B6CE12AE103E8E089BA80E3532582C729449B2515068F507FF50BD16BBB560241845CCF173144F7B970C3939DF5BB5897ECCD3D0770CAACFAB3781D46AA5BE58D3E3B9393F5797CF533F6EAD5E4285FCC5728B3C6A5AE870187470CBB482E410691F551B7BAC2533D893B50B9561F06ED1268967CC0F40E5D67AE7379BFD0E1D708CD6677053F27DBC4B36801AC1A6ABCC7CD8513C86BAC52599C624B3EFC49FE9CF16845990B4E7D2597B4EC33105750F6849DC71A2C3BE4110ADA1EDDFB8AF1BE6F2D863E60D22D9ABFCE5A32A5354FED07319429C448DB695F2DCEDFC25F031750FF4A4B22735EAF22B0EEA165C15A666790C4C841E44F19E9478886CB0CDB68B3AA33B59FB7DEB3C3317848618788E" />
+    </item>
+    <item name="ASP.NET_SessionId">
+      <value string="5xjt5awptyil31epqqz0z2rn" />
+    </item>
+    <item name="nav-item">
+      <value string="3" />
+    </item>
+  </cookies>
+</error>

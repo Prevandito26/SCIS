@@ -1,0 +1,2630 @@
+﻿<script src="~/Scripts/Highcharts-11.2.0/js/highcharts.js"></script>
+<script src="~/Scripts/Highcharts-11.2.0/js/highcharts-more.js"></script>
+<script src="~/Scripts/Highcharts-11.2.0/js/accessibility.js"></script>
+<script type="text/javascript" src="~/Scripts/jquery.dataTables.min.js"></script>
+<link rel="stylesheet" type="text/css" href="~/Content/jquery.dataTables.min.css">
+<script src="~/Scripts/sweetalert2@11.js"></script>
+<script src="~/Scripts/loadingoverlay.min.js" type="text/javascript"></script>
+<script src="~/Scripts/xlsx.full.min.js"></script>
+<script src="~/Scripts//FileSaver.min.js"></script>
+<script>
+    const userRole = "@(((App.Web.Helper.CustomPrincipal)User).UserRole)";
+    const userRoleMode = "@(((App.Web.Helper.CustomPrincipal)User).UserRoleMode)";
+    const isAdmin = "@(((App.Web.Helper.CustomPrincipal)User).SystemRole)" === "true";
+
+    console.log("UserRole:", userRole);
+    console.log("UserRoleMode:", userRoleMode);
+    console.log("Is Admin:", isAdmin);
+</script>
+
+<script>
+    var Email = '@Session["Email"]';
+    var Emoji = '@Url.Content("~/Images/EGR/Emoji.png")';
+    var Emoji1 = '@Url.Content("~/Images/EGR/Emoji-1.png")';
+    var Emoji2 = '@Url.Content("~/Images/EGR/Emoji-2.png")';
+    var Emoji3 = '@Url.Content("~/Images/EGR/Emoji-3.png")';
+</script>
+<script>
+    var user = '';
+
+    var search = '';
+
+    let chartAvgVendorPerformance, chartGrProcess;
+
+
+
+    $(document).ready(function () {
+
+        const urlParams = new URLSearchParams(window.location.search);
+
+        const startDate = urlParams.get("startDate");
+        const endDate = urlParams.get("endDate");
+        const bsArea = urlParams.get("bsArea");
+        const plant = urlParams.get("plant");
+        const vendors = urlParams.get("vendors");
+        const regions = urlParams.get("regions");
+        const email = urlParams.get("email");
+        const search = urlParams.get("search");
+        const ajaxRequests = [];
+
+        if (startDate) {
+            $("#dpStartDate").val(startDate);
+        }
+
+        if (endDate) {
+            $("#dpEndDate").val(endDate);
+        }
+
+        if (bsArea) {
+            const areas = bsArea.split(",");
+            areas.forEach(area => {
+                const option = new Option(area, area, true, true);
+                $("#dpBusinessArea").append(option);
+            });
+            $("#dpBusinessArea").trigger("change");
+        }
+
+        if (plant) {
+            const plants = plant.split(",");
+            plants.forEach(p => {
+            const req = $.ajax({
+                type: 'GET',
+                url: '/EGR/GetPlantFilter',
+                data: { search: p },
+                success: function (data) {
+                    const plantData = data.Data.ReportFilterPlant
+                        .find(x => x.PlantId === p);
+
+                    if (plantData) {
+                        const normalized = plantData.Plant
+                            ? plantData.Plant.trim().replace(/\s*-\s*/g, ' - ')
+                            : plantData.PlantId;
+
+                        const option = new Option(
+                            normalized,
+                            plantData.PlantId,
+                            true,
+                            true
+                        );
+
+                        $("#dpPlant").append(option).trigger("change");
+                    }
+                }
+            });
+
+            ajaxRequests.push(req);
+
+            });
+        }
+
+        if (vendors) {
+            const vendorList = vendors.split(",");
+            vendorList.forEach(v => {
+            const req = $.ajax({
+                type: "GET",
+                url: "/EGR/GetVendorId",
+                data: { search: v },
+                success: function (data) {
+                    const vendorData = data.Data.ListGRVendor
+                        .find(x => x.VendorName === v);
+
+                    if (vendorData) {
+                        const text = `${vendorData.VendorId} - ${vendorData.VendorName}`;
+
+                        const option = new Option(
+                            text,
+                            vendorData.VendorId,
+                            true,
+                            true
+                        );
+
+                        $("#dpVendor").append(option).trigger("change");
+                    }
+                }
+            });
+
+            ajaxRequests.push(req);
+
+            });
+        }
+
+        if (regions) {
+            const regionList = regions.split(",");
+            regionList.forEach(r => {
+                const option = new Option(r, r, true, true);
+                $("#dpRegion").append(option);
+            });
+            $("#dpRegion").trigger("change");
+        }
+
+        if (email) {
+            const req = $.ajax({
+                type: "GET",
+                url: "/EGR/GetEGRUserList",
+                data: { search: email },
+                success: function (response) {
+                    const user = response.Data.ListEGRUser
+                        .find(x => x.Employee_Name.toLowerCase() === email.toLowerCase());
+                    if (user) {
+                        const text = `${user.SAP_USER_ID} - ${user.Employee_Name}`;
+                        const option = new Option(
+                            text,
+                            user.SAP_USER_ID,
+                            true,
+                            true
+                        );
+                        $("#dpCreatedBySelect")
+                            .append(option)
+                            .trigger("change");
+                    }
+                }
+            });
+            ajaxRequests.push(req);
+        }
+        if (startDate || endDate || bsArea || plant || vendors || regions || email) {
+            $.when.apply($, ajaxRequests).then(function () {
+                $("#btnFilter").trigger("click");
+            });
+        }
+    });
+
+    // Kode Lama Desfara
+  //function LoadEmployee() {
+  //    return $.ajax({
+  //        url: '/EPR/GetDetailEmployePR',
+  //        type: 'GET',
+  //        dataType: 'json',
+  //        success: function (data) {
+  //            console.log('Data Employee');
+  //            console.log(data.Data.Employee);
+  //        },
+  //        error: function (error) {
+  //            console.log(error);
+  //        }
+  //    });
+    //}
+    // Kode Lama Desfara
+
+    // Tambahan Desfara
+@*function LoadEmployee() {
+    return $.ajax({
+        url: '/EGR/GetDetailEmployePR2',
+        type: 'GET',
+        dataType: 'json',
+        data: {
+            email: '@Session["Email"]'
+        },
+        success: function (res) {
+            if (!res.Error) {
+                $('#dpCreatedBy').val(res.Employee_Name);
+            }
+        }
+    });
+}*@
+    // Tambahan Desfara End
+
+// START zenitlaena
+@*function LoadEmployee() {
+    console.log("=== MASUK FUNGSI LoadEmployee ===");
+
+    const userRole = "@(((App.Web.Helper.CustomPrincipal)User).UserRole)";
+    console.log("UserRole:", userRole);
+
+    if (userRole.includes("E_GR_Admin")) {
+        console.log("KONDISI: E_GR_Admin");
+
+        $('#dpCreatedBySelect').show();
+        $('#dpCreatedBy').hide();
+
+        console.log("User adalah E_GR_ADMIN - Tampilkan dropdown");
+
+        $("#dpCreatedBySelect").select2({
+            minimumInputLength: 3,
+            dropdownPosition: 'below',
+            placeholder: "Select a User",
+            ajax: {
+                url: "/EGR/GetEGRUserList",
+                dataType: 'json',
+                delay: 1000,
+                data: function (params) {
+                    return {
+                        search: params.term
+                    };
+                },
+                processResults: function (response) {
+                    console.log("Response GetEGRUserList:", response);
+
+                    if (!response.Error && response.Data && response.Data.ListEGRUser) {
+                        let modifiedData = response.Data.ListEGRUser.map(obj => {
+                            return {
+                                id: obj.SAP_USER_ID,
+                                text: `${obj.SAP_USER_ID} - ${obj.Employee_Name}`
+                            };
+                        });
+                        return {
+                            results: modifiedData
+                        };
+                    } else {
+                        return {
+                            results: []
+                        };
+                    }
+                },
+                cache: true
+            }
+        });
+    } else if (userRole.includes("E_GR")) {
+        console.log("KONDISI: EGR");
+
+        $('#dpCreatedBySelect').hide();
+        $('#dpCreatedBy').show();
+
+        console.log("User adalah EGR - Tampilkan textbox readonly");
+
+        const userEmail = "@(((App.Web.Helper.CustomPrincipal)User).Email)";
+        console.log("Email yang dikirim:", userEmail);
+
+        return $.ajax({
+            url: '/EGR/GetDetailEmployePR2',
+            type: 'GET',
+            dataType: 'json',
+            data: {
+                email: userEmail
+            },
+
+            success: function (res) {
+                console.log("Response dari API:", res);
+
+                if (!res.Error && res.ListEGRUser && res.ListEGRUser.length > 0) {
+
+                    const user = res.ListEGRUser[0];
+
+                    const displayText =
+                        user.SAP_USER_ID + " - " + user.Employee_Name;
+
+                    $('#dpCreatedBy').val(displayText);
+
+                } else {
+                    console.error("Error dari API:", res.Message);
+                }
+            },
+            error: function(err) {
+                console.error("Error AJAX:", err);
+            }
+        });
+    } else {
+        console.log("KONDISI: Role tidak ditemukan (bukan EGR_ADMIN atau EGR)");
+    }
+    }*@
+    // END
+
+    // START zenitlaena - Updated
+    function LoadEmployee() {
+        console.log("=== MASUK FUNGSI LoadEmployee ===");
+        const userRole = "@(((App.Web.Helper.CustomPrincipal)User).UserRole)";
+        console.log("UserRole:", userRole);
+
+        if (userRole.includes("E_GR_Admin") || userRole.includes("POSTVIEWER")) {
+            console.log("KONDISI: E_GR_Admin atau PostViewer");
+            $('#dpCreatedBySelect').show();
+            $('#dpCreatedBy').hide();
+
+            $("#dpCreatedBySelect").select2({
+                minimumInputLength: 3,
+                dropdownPosition: 'below',
+                placeholder: "Select a User",
+                ajax: {
+                    url: "/EGR/GetEGRUserList",
+                    dataType: 'json',
+                    delay: 1000,
+                    data: function (params) {
+                        return {
+                            search: params.term
+                        };
+                    },
+                    processResults: function (response) {
+                        console.log("Response GetEGRUserList:", response);
+                        if (!response.Error && response.Data && response.Data.ListEGRUser) {
+                            let modifiedData = response.Data.ListEGRUser.map(obj => {
+                                return {
+                                    id: obj.SAP_USER_ID,
+                                    text: `${obj.SAP_USER_ID} - ${obj.Employee_Name}`
+                                };
+                            });
+                            return {
+                                results: modifiedData
+                            };
+                        } else {
+                            return {
+                                results: []
+                            };
+                        }
+                    },
+                    cache: true
+                }
+            });
+
+        } else if (userRole.includes("E_GR")) {
+            console.log("KONDISI: EGR");
+            $('#dpCreatedBySelect').hide();
+            $('#dpCreatedBy').show();
+
+            const userEmail = "@(((App.Web.Helper.CustomPrincipal)User).Email)";
+            console.log("Email yang dikirim:", userEmail);
+
+            return $.ajax({
+                url: '/EGR/GetDetailEmployePR2',
+                type: 'GET',
+                dataType: 'json',
+                data: {
+                    email: userEmail
+                },
+                success: function (res) {
+                    console.log("Response dari API:", res);
+                    if (!res.Error && res.ListEGRUser && res.ListEGRUser.length > 0) {
+                        const user = res.ListEGRUser[0];
+                        const displayText = user.SAP_USER_ID + " - " + user.Employee_Name;
+
+                        $('#dpCreatedBy').val(displayText);
+                        $('#dpCreatedBy').attr('data-sap-user-id', user.SAP_USER_ID);
+                    } else {
+                        console.error("Error dari API:", res.Message);
+                    }
+                },
+                error: function(err) {
+                    console.error("Error AJAX:", err);
+                }
+            });
+        }
+    }
+    // END zenitlaena
+    // Tambahan Desfara End
+
+    function convertDateFormat(dateStr) {
+        console.log('dateStr');
+        console.log(dateStr);
+
+        if (dateStr && dateStr.trim() !== "") {
+            const [month, day, year] = dateStr.split('/');
+            return `${year}-${month}-${day}`;
+        } else {
+            return dateStr;
+        }
+
+    }
+
+    function CustomFilterForUser() {
+        return $.ajax({
+            url: '/EGR/GetUserDetailForViewReport',
+            type: 'GET',
+            dataType: 'json',
+            beforeSend: function () {
+                $.LoadingOverlay("show");
+            },
+            success: function (data) {
+                console.log('Data UserDetailForViewReport');
+                console.log(data.Data.UserDetailForViewReport);
+                var dtv = data.Data.UserDetailForViewReport;
+
+                if (dtv !== null) {
+                    if (dtv.Role == "Admin") {
+                        //$("#dpBusinessArea").val('').trigger('change');
+                        //$("#dpPlant").val('').trigger('change');
+                        $("#dpBusinessArea").empty();
+                        $("#dpPlant").empty();
+                    }
+                    else if (dtv.Role == "Branch Manager") {
+                        var $BusinessArea = $("<option selected='selected'></option>").val(dtv.BusinessAreaId).text(dtv.BusinessAreaId + '-' + dtv.BusinessAreaDesc);
+                        $("#dpBusinessArea").append($BusinessArea).trigger('change');
+
+                        //var $Plant = $("<option selected='selected'></option>").val(dtv.PlantId).text(dtv.PlantId + '-' + dtv.PlantDesc);
+                        //$("#dpPlant").append($Plant).trigger('change');
+
+                        $("#dpBusinessArea").prop('disabled', true);
+                        //$("#dpPlant").prop('disabled', true);
+                    }
+                    else {//Requestor Only
+                        var $BusinessArea = $("<option selected='selected'></option>").val(dtv.BusinessAreaId).text(dtv.BusinessAreaId + '-' + dtv.BusinessAreaDesc);
+                        $("#dpBusinessArea").append($BusinessArea).trigger('change');
+                        $("#dpPlant").val('').trigger('change');
+
+                        $("#dpBusinessArea").prop('disabled', true);
+                        //$("#dpPlant").prop('disabled', true);
+                    }
+
+
+                }
+            },
+            error: function (error) {
+                console.log(error);
+            },
+            complete: function () {
+                setTimeout(function () {
+                    $.LoadingOverlay("hide");
+                }, 1000);
+            }
+        });
+    }
+
+    function minutesToDays(min, ep) {
+        let totalMinutes = min * ep,
+            cd = 24 * 60,
+            ch = 60,
+            day = Math.floor(totalMinutes / cd),
+            hour = Math.floor((totalMinutes - day * cd) / ch),
+            minute = Math.round(totalMinutes - day * cd - hour * ch),
+            pad = n => { return n < 10 ? '0' + n : n; };
+        if (minute === 60) {
+            hour++;
+            minute = 0;
+        }
+        if (hour === 24) {
+            day++;
+            hour = 0;
+        }
+        return [(day > 0 ? `${day}` + (day > 1 ? ` days` : ` day`) : ""), (hour > 0 ? `${pad(hour)}` + (hour > 1 ? ` hours` : ` hour`) : ''), `${pad(minute)}` + (minute > 1 ? ` minutes` : ` minute`)].join(" ");
+    }
+
+    function minutesToOnlyDays(min, ep) {
+        let totalMinutes = min * ep,
+            cd = 24 * 60,
+            ch = 60,
+            day = Math.floor(totalMinutes / cd),
+            hour = Math.floor((totalMinutes - day * cd) / ch),
+            minute = Math.round(totalMinutes - day * cd - hour * ch),
+            pad = n => { return n < 10 ? '0' + n : n; };
+        if (minute === 60) {
+            hour++;
+            minute = 0;
+        }
+        if (hour === 24) {
+            day++;
+            hour = 0;
+        }
+        return [(day > 0 ? `${day}` : "")].join(" ");
+    }
+
+    function RoundWorkdays(days) {
+        if (days > 0 && days < 1) {
+            return 1;
+        } else {
+            return days
+        }
+    }
+
+    function openTab(tabName) {
+        var i;
+        var tabs = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabs.length; i++) {
+            tabs[i].style.display = "none";
+        }
+        var activeTabs = document.getElementsByClassName("tab");
+        for (i = 0; i < activeTabs.length; i++) {
+            activeTabs[i].classList.remove("active");
+        }
+
+        document.getElementById(tabName).style.display = "block";
+
+        var elements = document.getElementsByClassName("tab");
+        for (var i = 0; i < elements.length; i++) {
+            elements[i].style.backgroundColor = "black";
+        }
+
+        var elements = document.getElementsByClassName(tabName);
+        for (var i = 0; i < elements.length; i++) {
+            elements[i].style.backgroundColor = "darkorange";
+        }
+
+    }
+
+    //function LoadGetSpeedoAvgVPR(dtstart, dtend, email, bsAreas, plantIds, vendorIds, param) {
+    //    return new Promise((resolve, reject) => {
+    //        $.ajax({
+    //            url: '/EGR/GetAvgVPRInfo',
+    //            type: 'GET',
+    //            dataType: 'json',
+    //            data: {
+    //                dtstart: encodeURI(dtstart),
+    //                dtend: encodeURI(dtend),
+    //                email: encodeURI(email),
+    //                bsAreas: encodeURI(bsAreas),
+    //                plantIds: encodeURI(plantIds),
+    //                vendorIds: encodeURI(vendorIds),
+    //                param: param
+    //            },
+    //            beforeSend: function () {
+    //                $.LoadingOverlay("show");
+    //            },
+    //            success: function (response) {
+    //                if (response.Data.Error === false) {
+    //                    const dtDash = response.Data.DashboarDetailInfo
+
+    //                    if (chartAvgVendorPerformance && !chartAvgVendorPerformance.renderer.forExport) {
+    //                        const point = chartAvgVendorPerformance.series[0].points[0];
+    //                        let newVal = dtDash.AvgVendorPerformance;
+    //                        point.update(Number(newVal.toFixed(2)));
+
+    //                        $("#lblTotalPerformance").html(dtDash.Total);
+    //                        $("#lblVerySatisfied").html(dtDash.TotalVerySatisfied);
+    //                        $("#lblSatisfied").html(dtDash.TotalSatisfied);
+    //                        $("#lblUnsatisfied").html(dtDash.TotalUnsatisfied);
+    //                        $("#lblPoor").html(dtDash.TotalPoor);
+
+    //                    };
+
+    //                } else {
+    //                    alert("Data Average VPR is not found");
+    //                    alert(response.Data.Message);
+
+    //                    if (chartAvgVendorPerformance && !chartAvgVendorPerformance.renderer.forExport) {
+    //                        const point = chartAvgVendorPerformance.series[0].points[0];
+    //                        let newVal = 0;
+    //                        newVal = RoundWorkdays(newVal);
+    //                        point.update(Number(newVal.toFixed(2)));
+
+    //                        $("#lblTotalPerformance").html(0);
+    //                        $("#lblVerySatisfied").html(0);
+    //                        $("#lblSatisfied").html(0);
+    //                        $("#lblUnsatisfied").html(0);
+    //                        $("#lblPoor").html(0);
+    //                    }
+    //                }
+    //                resolve();
+    //            },
+    //            error: function (error) {
+    //                console.log(error);
+    //                reject(error);
+    //            },
+    //            complete: function () {
+    //                setTimeout(function () {
+    //                    $.LoadingOverlay("hide");
+    //                }, 1000);
+    //                resolve();
+    //            }
+    //        });
+    //    });
+    //}
+
+    // START zenitlaena 260213
+    function LoadGetSpeedoAvgVPR(dtstart, dtend, createdBy, bsAreas, regions, plantIds, vendorIds, param) {
+        return new Promise((resolve, reject) => {
+            $.ajax({
+                url: '/EGR/GetAvgVPRInfo',
+                type: 'GET',
+                dataType: 'json',
+                data: {
+                    dtstart: encodeURI(dtstart),
+                    dtend: encodeURI(dtend),
+                    createdBy: encodeURI(createdBy),
+                    bsAreas: encodeURI(bsAreas),
+                    plantIds: encodeURI(plantIds),
+                    vendorIds: encodeURI(vendorIds),
+                    regions: encodeURI(regions),
+                    param: param
+                },
+                beforeSend: function () {
+                    $.LoadingOverlay("show");
+                },
+                success: function (response) {
+                    if (response.Data.Error === false) {
+                        const dtDash = response.Data.DashboarDetailInfo
+
+                        if (chartAvgVendorPerformance && !chartAvgVendorPerformance.renderer.forExport) {
+                            const point = chartAvgVendorPerformance.series[0].points[0];
+                            let newVal = dtDash.AvgVendorPerformance;
+                            point.update(Number(newVal.toFixed(2)));
+
+                            $("#lblTotalPerformance").html(dtDash.Total);
+                            $("#lblVerySatisfied").html(dtDash.TotalVerySatisfied);
+                            $("#lblSatisfied").html(dtDash.TotalSatisfied);
+                            $("#lblUnsatisfied").html(dtDash.TotalUnsatisfied);
+                            $("#lblPoor").html(dtDash.TotalPoor);
+
+                        };
+
+                    } else {
+                        alert("Data Average VPR is not found");
+                        alert(response.Data.Message);
+
+                        if (chartAvgVendorPerformance && !chartAvgVendorPerformance.renderer.forExport) {
+                            const point = chartAvgVendorPerformance.series[0].points[0];
+                            let newVal = 0;
+                            newVal = RoundWorkdays(newVal);
+                            point.update(Number(newVal.toFixed(2)));
+
+                            $("#lblTotalPerformance").html(0);
+                            $("#lblVerySatisfied").html(0);
+                            $("#lblSatisfied").html(0);
+                            $("#lblUnsatisfied").html(0);
+                            $("#lblPoor").html(0);
+                        }
+                    }
+                    resolve();
+                },
+                error: function (error) {
+                    console.log(error);
+                    reject(error);
+                },
+                complete: function () {
+                    setTimeout(function () {
+                        $.LoadingOverlay("hide");
+                    }, 1000);
+                    resolve();
+                }
+            });
+        });
+    }
+    // END
+
+
+    function init() {
+        var bsArea = $("#dpBusinessArea").val();
+        var plant = $("#dpPlant").val();
+        var vendor = $("#dpVendor").val();
+        var startDate = $("#dpStartDate").val();
+        var endDate = $("#dpEndDate").val();
+
+        //Start zenitlaena 2602062038
+        if (bsArea) bsArea = bsArea.map(x => x.split('-')[0]).join(',');
+        //End zenitlaena 2602062038
+
+        //var requestDate = $("#dpRequestDate").val();
+        //requestDate = requestDate.split(' - ');
+        var from = null;
+        var to = null;
+
+        //console.log('requestDate ' + requestDate);
+        if (startDate && endDate) {
+            from = convertDateFormat(startDate);
+            to = convertDateFormat(endDate);
+        }
+
+        LoadEmployee();
+
+        openTab('tabs1');
+        //LoadGetSpeedoAvgVPR(from, to, Email, bsArea, plant, vendor);
+        //LoadGetSpeedoGRProcess(from, to, Email, bsArea, plant, vendor);
+        //LoadGetReportDataTable(from, to, Email, bsArea, plant, vendor, search);
+        //loadDataSequential(from, to, Email, bsArea, plant, vendor)
+    }
+
+    //function LoadGetSpeedoGRProcess(dtstart, dtend, email, bsAreas, plantIds, vendorIds, param) {
+    //    return new Promise((resolve, reject) => {
+    //        $.ajax({
+    //            url: '/EGR/GetGRProcessCycleTimeInfo',
+    //            type: 'GET',
+    //            dataType: 'json',
+    //            data: {
+    //                dtstart: encodeURI(dtstart),
+    //                dtend: encodeURI(dtend),
+    //                email: encodeURI(email),
+    //                bsAreas: encodeURI(bsAreas),
+    //                plantIds: encodeURI(plantIds),
+    //                vendorIds: encodeURI(vendorIds),
+    //                param: param
+    //            },
+    //            beforeSend: function () {
+    //                $.LoadingOverlay("show");
+    //            },
+    //            success: function (response) {
+    //                if (response.Data.Error === false) {
+    //                    const dtDash = response.Data.DashboarDetailInfo
+
+    //                    if (chartGrProcess && !chartGrProcess.renderer.forExport) {
+    //                        const point = chartGrProcess.series[0].points[0];
+    //                        let newVal = dtDash.AvgGRProcessCycleTime / 60 / 24;
+    //                        newVal = RoundWorkdays(newVal);
+    //                        point.update(Number(newVal.toFixed(2)));
+
+    //                        $("#grProcessAVG").html("AVG Process : " + minutesToDays(dtDash.AvgGRProcessCycleTime, 1));
+    //                    }
+
+    //                } else {
+    //                    alert("Data GR Proccess Cycle Time is not found");
+    //                    alert(response.Data.Message);
+
+    //                    if (chartGrProcess && !chartGrProcess.renderer.forExport) {
+    //                        const point = chartGrProcess.series[0].points[0];
+    //                        newVal = 0
+    //                        point.update(Number(newVal.toFixed(2)));
+
+    //                        $("#grProcessAVG").html("AVG Process : " + minutesToDays(0, 1));
+    //                    }
+    //                }
+    //                resolve();
+    //            },
+    //            error: function (error) {
+    //                console.log(error);
+    //                reject(error);
+    //            },
+    //            complete: function () {
+    //                setTimeout(function () {
+    //                    $.LoadingOverlay("hide");
+    //                }, 1000);
+    //                resolve();
+    //            }
+    //        });
+    //    });
+    //}
+
+    // START zenitlaena 260213
+    function LoadGetSpeedoGRProcess(dtstart, dtend, createdBy, bsAreas, regions, plantIds, vendorIds, param) {
+        return new Promise((resolve, reject) => {
+            $.ajax({
+                url: '/EGR/GetGRProcessCycleTimeInfo',
+                type: 'GET',
+                dataType: 'json',
+                data: {
+                    dtstart: encodeURI(dtstart),
+                    dtend: encodeURI(dtend),
+                    createdBy: encodeURI(createdBy),
+                    bsAreas: encodeURI(bsAreas),
+                    plantIds: encodeURI(plantIds),
+                    vendorIds: encodeURI(vendorIds),
+                    regions: encodeURI(regions),
+                    param: param
+                },
+                beforeSend: function () {
+                    $.LoadingOverlay("show");
+                },
+                success: function (response) {
+                    if (response.Data.Error === false) {
+                        const dtDash = response.Data.DashboarDetailInfo
+
+                        if (chartGrProcess && !chartGrProcess.renderer.forExport) {
+                            const point = chartGrProcess.series[0].points[0];
+                            let newVal = dtDash.AvgGRProcessCycleTime / 60 / 24;
+                            newVal = RoundWorkdays(newVal);
+                            point.update(Number(newVal.toFixed(2)));
+
+                            $("#grProcessAVG").html("AVG Process : " + minutesToDays(dtDash.AvgGRProcessCycleTime, 1));
+                        }
+
+                    } else {
+                        alert("Data GR Proccess Cycle Time is not found");
+                        alert(response.Data.Message);
+
+                        if (chartGrProcess && !chartGrProcess.renderer.forExport) {
+                            const point = chartGrProcess.series[0].points[0];
+                            newVal = 0
+                            point.update(Number(newVal.toFixed(2)));
+
+                            $("#grProcessAVG").html("AVG Process : " + minutesToDays(0, 1));
+                        }
+                    }
+                    resolve();
+                },
+                error: function (error) {
+                    console.log(error);
+                    reject(error);
+                },
+                complete: function () {
+                    setTimeout(function () {
+                        $.LoadingOverlay("hide");
+                    }, 1000);
+                    resolve();
+                }
+            });
+        });
+    }
+    // END
+
+
+    ////Start ada update kode zenitlaena 2602062038
+    //function LoadGetReportDataTable(dtstart, dtend, email, bsAreas, plantIds, vendorIds, urlParam) {
+    //    let y = $('#tblReportDetail').DataTable({
+    //        "bDestroy": true,
+    //        "bAutoWidth": true,
+    //        "bFilter": false,
+    //        paging: true,
+    //        "searchDelay": 2000,
+    //        responsive: true,
+    //        scrollX: true,
+    //        bAutoWidth: false,
+    //        searching: true,
+    //        order: [],
+    //        columnDefs: [
+    //            {
+    //                targets: [0, 8, 9, 10, 11, 12, 14, 15, 17, 18, 19, 20, 21, 22, 23],
+    //                searchable: false
+    //            },
+    //            {
+    //                targets: 0,
+    //                orderable: false
+    //            }
+    //        ],
+    //        processing: true,
+    //        serverSide: true,
+    //        ajax: {
+    //            url: '/EGR/GetDashboardDetailTable', // Endpoint URL
+    //            type: 'POST',
+    //            timeout: 300000,
+    //            data: function (d) {
+    //                d.email = email; // Pass email as a parameter
+    //                d.dtstart = encodeURI(dtstart ?? "");
+    //                d.dtend = encodeURI(dtend ?? "");
+    //                d.email = encodeURI(email ?? "");
+    //                d.bsAreas = encodeURI(bsAreas ?? "");
+    //                d.plantIds = encodeURI(plantIds ?? "");
+    //                d.vendorIds = encodeURI(vendorIds ?? "");
+    //                d.param = urlParam;
+    //                d.export = false;
+    //            },
+    //            dataSrc: function (json) {
+    //                return json.data; // Proper data source return
+    //            },
+    //            error: function (xhr, error, thrown) {
+    //                console.error('DataTable error:', thrown);
+    //            }
+    //        },
+    //        //data: data.Data.DashboarDetailTable,
+    //        columns: [
+
+    //            {
+    //                title: 'No.',
+    //                data: null,
+    //                render: function (data, type, row, meta) {
+    //                    var dt = meta.settings._iDisplayStart + (meta.row + 1)
+    //                    return dt;
+    //                }
+
+    //            },
+    //            {
+    //                title: 'PO No.', data: 'PONumber',
+
+    //            },
+    //            {
+    //                title: 'PO Date', data: 'PODate',
+
+    //            },
+    //            {
+    //                title: 'Delivery Date', data: 'DeliveryDate',
+
+    //            },
+    //            {
+    //                title: 'Shipment', data: 'Shipment',
+
+    //            }, {
+    //                title: 'GR/SA Number', data: 'GRSANumber',
+
+    //            },
+    //            {
+    //                title: 'PR Number', data: 'PRNumber',
+
+    //            }, {
+    //                title: 'Item Desc.', data: 'ItemDesc',
+
+    //            }, {
+    //                title: 'PO Line', data: 'POLine',
+
+    //            }, {
+    //                title: 'Qty. PO', data: 'QtyPO',
+
+    //            }, {
+    //                title: 'Total Price', data: 'TotalPrice',
+
+    //            }, {
+    //                title: 'Qty. GR', data: 'QtyGR',
+
+    //            }, {
+    //                title: 'Total Price GR/SA', data: 'TotalPriceGR',
+
+    //            },
+    //            //{
+    //            //    title: 'Evaluator', data: 'Requestor', // Tambahan Take Out Desfara
+
+    //            //},
+    //            {
+    //                title: 'Vendor Name.', data: 'VendorName',
+
+    //            }, {
+    //                title: 'GR/SA Progress', data: 'GRSAProgress', render: function (data, type, ro, meta) {
+    //                    return data != null ? parseFloat(data).toFixed(2) + '%' : '0%';
+    //                }
+
+    //            }, {
+    //                title: 'GR/SA Cancel', data: 'IsCancel', render: function (data, type, ro, meta) {
+    //                    if (data == 'X') {
+    //                        return `<span class="status status-danger" title="GR/SA Canceled"><i class="fa fa-times"></i></span>`;
+    //                    } else {
+    //                        return `<span class="status status-success" title="GR/SA Success"><i class="fa fa-check-circle"></i></span>`;
+    //                    }
+    //                }
+
+    //            }, {
+    //                title: 'Dept.', data: 'Dept',
+
+    //            }, {
+    //                title: 'Performance Result/Avg. Score', data: 'AvgScore',
+
+    //            }, {
+    //                title: 'Quality', data: 'Quality',
+
+    //            }, {
+    //                title: 'Delivery', data: 'Delivery',
+
+    //            }, {
+    //                title: 'Price Competitiveness', data: 'PriceCompetitiveness',
+
+    //            }, {
+    //                title: 'Vendor Response Time', data: 'VendorResponseTime',
+
+    //            }, {
+    //                title: 'Safety Compliance', data: 'SafetyCompliance',
+
+    //            }, {
+    //                title: 'Total Lead Time', data: 'LeadTime',
+    //                render: function (data, type, row, meta) {
+    //                    return minutesToDays(data, 1);
+    //                }
+    //            },
+
+    //        ]
+
+    //    });
+
+
+    //}
+
+    //End zenitlaena 2602062038
+
+    //Start zenitlaena 260219
+    function LoadGetReportDataTable(dtstart, dtend, createdBy, bsAreas, regions, plantIds, vendorIds, urlParam) {
+
+        let typingTimer;
+        let doneTypingInterval = 1000;
+
+        let y = $('#tblReportDetail').DataTable({
+            "bDestroy": true,
+            "bAutoWidth": true,
+            paging: true,
+            "searchDelay": 3000,
+            responsive: true,
+            scrollX: true,
+            bAutoWidth: false,
+            searching: true,
+            ordering: false,
+            columnDefs: [
+                {
+                    targets: [0, 8, 9, 10, 11, 12, 14, 15, 17, 18, 19, 20, 21, 22, 23],
+                    searchable: false
+                }
+            ],
+            processing: true,
+            serverSide: true,
+            ajax: {
+                url: '/EGR/GetDashboardDetailTable', // Endpoint URL
+                type: 'POST',
+                timeout: 300000,
+                data: function (d) {
+
+                    d.createdBy = encodeURI(createdBy ?? "");
+                    d.dtstart = encodeURI(dtstart ?? "");
+                    d.dtend = encodeURI(dtend ?? "");
+                    d.bsAreas = encodeURI(bsAreas ?? "");
+                    d.plantIds = encodeURI(plantIds ?? "");
+                    d.vendorIds = encodeURI(vendorIds ?? "");
+                    d.regions = encodeURI(regions ?? "");
+                    d.param = urlParam;
+                    d.export = false;
+                },
+                dataSrc: function (json) {
+                    return json.data; // Proper data source return
+                },
+                error: function (xhr, error, thrown) {
+                    console.error('DataTable error:', thrown);
+                }
+            },
+            //data: data.Data.DashboarDetailTable,
+            columns: [
+
+                {
+                    title: 'No.',
+                    data: null,
+                    render: function (data, type, row, meta) {
+                        var dt = meta.settings._iDisplayStart + (meta.row + 1)
+                        return dt;
+                    }
+
+                },
+                {
+                    title: 'PO No.', data: 'PONumber',
+
+                },
+                {
+                    title: 'PO Date', data: 'PODate',
+
+                },
+                {
+                    title: 'Delivery Date', data: 'DeliveryDate',
+
+                },
+                {
+                    title: 'Shipment', data: 'Shipment',
+
+                }, {
+                    title: 'GR/SA Number', data: 'GRSANumber',
+
+                },
+                {
+                    title: 'PR Number', data: 'PRNumber',
+
+                }, {
+                    title: 'Item Desc.', data: 'ItemDesc',
+
+                }, {
+                    title: 'PO Line', data: 'POLine',
+
+                }, {
+                    title: 'Qty. PO', data: 'QtyPO',
+
+                }, {
+                    title: 'Total Price', data: 'TotalPrice',
+
+                }, {
+                    title: 'Qty. GR', data: 'QtyGR',
+
+                }, {
+                    title: 'Total Price GR/SA', data: 'TotalPriceGR',
+
+                },
+                //{
+                //    title: 'Evaluator', data: 'Requestor', // Tambahan Take Out Desfara
+
+                //},
+                {
+                    title: 'Vendor Name.', data: 'VendorName',
+
+                }, {
+                    title: 'GR/SA Progress', data: 'GRSAProgress', render: function (data, type, ro, meta) {
+                        return data != null ? parseFloat(data).toFixed(2) + '%' : '0%';
+                    }
+
+                }, {
+                    title: 'GR/SA Cancel', data: 'IsCancel', render: function (data, type, ro, meta) {
+                        if (data == 'X') {
+                            return `<span class="status status-danger" title="GR/SA Canceled"><i class="fa fa-times"></i></span>`;
+                        } else {
+                            return `<span class="status status-success" title="GR/SA Success"><i class="fa fa-check-circle"></i></span>`;
+                        }
+                    }
+
+                }, {
+                    title: 'Dept.', data: 'Dept',
+
+                }, {
+                    title: 'Performance Result/Avg. Score', data: 'AvgScore',
+
+                }, {
+                    title: 'Quality', data: 'Quality',
+
+                }, {
+                    title: 'Delivery', data: 'Delivery',
+
+                }, {
+                    title: 'Price Competitiveness', data: 'PriceCompetitiveness',
+
+                }, {
+                    title: 'Vendor Response Time', data: 'VendorResponseTime',
+
+                }, {
+                    title: 'Safety Compliance', data: 'SafetyCompliance',
+
+                }, {
+                    title: 'Total Lead Time', data: 'LeadTime',
+                    render: function (data, type, row, meta) {
+                        return minutesToDays(data, 1);
+                    }
+                }, {
+                    title: 'NPWP Vendor', data: 'VendorNPWP', // zenitlaena 260225
+                }
+
+            ]
+
+        });
+
+        $('#tblReportDetail_filter input').unbind()
+            .bind('keyup', function () {
+                clearTimeout(typingTimer); typingTimer = setTimeout(() => {
+                    y.search(this.value).draw();
+                }, doneTypingInterval);
+            });
+    }
+
+    //End zenitlaena 260219
+
+    function exportToExcel() {
+        var table = document.getElementById('tblReportDetailForExcel');
+
+        var wb = XLSX.utils.table_to_book(table);
+        $('#tblReportDetailForExcel tbody').empty();
+        var ws = wb.Sheets[wb.SheetNames[0]];
+
+        var wscols = [
+            { wch: 4 },
+            { wch: 11 },
+            { wch: 13 },
+            { wch: 10 },
+            { wch: 14 },
+            { wch: 10 },
+            { wch: 10 },
+            { wch: 42 },
+            { wch: 7 },
+            { wch: 7 },
+            { wch: 20 },
+            { wch: 15 },
+            { wch: 13 },
+            { wch: 19 },
+            { wch: 14 },
+            { wch: 17 },
+            { wch: 10 },
+            { wch: 10 },
+            { wch: 10 },
+            { wch: 10 },
+            { wch: 10 },
+            { wch: 10 },
+            { wch: 20 },
+        ];
+        ws['!cols'] = wscols;
+
+        var wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'binary' });
+
+        function s2ab(s) {
+            var buf = new ArrayBuffer(s.length);
+            var view = new Uint8Array(buf);
+            for (var i = 0; i < s.length; i++) view[i] = s.charCodeAt(i) & 0xFF;
+            return buf;
+        }
+
+        const d = Date.now();
+        saveAs(new Blob([s2ab(wbout)], { type: "application/octet-stream" }), 'GRReportDownload' + d + '.xlsx');
+    }
+
+    function ExportToExcelDataTableGRReport(dtstart, dtend, createdBy, bsAreas, regions, plantIds, vendorIds, urlParam) {
+
+        // start zenitlaena 261902
+        var currentSearch = "";
+        try {
+            currentSearch = $('#tblReportDetail').DataTable().search() ?? "";
+        } catch (e) {
+            currentSearch = "";
+        }
+        // end
+
+        $.ajax({
+            url: '/EGR/GetDashboardDetailTable',
+            type: 'POST',
+            dataType: 'json',
+            data: {
+                dtstart: encodeURI(dtstart ?? ""),
+                dtend: encodeURI(dtend ?? ""),
+                createdBy: encodeURI(createdBy ?? ""),
+                bsAreas: encodeURI(bsAreas ?? ""),
+                plantIds: encodeURI(plantIds ?? ""),
+                vendorIds: encodeURI(vendorIds ?? ""),
+                regions: encodeURI(regions ?? ""),
+                param: urlParam,
+                export: true,
+                searchValue: encodeURI(currentSearch ?? "") // start zenitlaena 260219
+            },
+            beforeSend: function () {
+                $.LoadingOverlay("show");
+            },
+            success: function (data) {
+                if (data.data.length > 0) {
+                    console.log(data.data);
+                    let y = $('#tblReportDetailForExcel').DataTable({
+                        "bDestroy": true,
+                        "bAutoWidth": false,
+                        "bFilter": false,
+                        paging: false,
+                        bAutoWidth: false,
+                        searching: false,
+                        data: data.data,
+                        columns: [
+
+                            {
+                                title: 'No.',
+                                data: null,
+                                render: function (data, type, row, meta) {
+                                    return meta.row + 1;
+                                }
+
+                            },
+                            {
+                                title: 'PO No.', data: 'PONumber',
+
+                            },
+                            {
+                                title: 'PO Date', data: 'PODate',
+
+                            },
+                            {
+                                title: 'Delivery Date', data: 'DeliveryDate',
+
+                            },
+                            {
+                                title: 'Shipment', data: 'Shipment',
+
+                            }, {
+                                title: 'GR/SA Number', data: 'GRSANumber',
+
+                            }, {
+                                title: 'PR Number', data: 'PRNumber',
+
+                            }, {
+                                title: 'Item Desc.', data: 'ItemDesc',
+
+                            }, {
+                                title: 'PO Line', data: 'POLine',
+
+                            }, {
+                                title: 'Qty. PO', data: 'QtyPO', render: function (data, type, row) {
+                                    if (data == null) return 0;
+
+                                    let numeric = parseFloat(data.toString().replace(/\./g, ''));
+                                    return numeric;
+                                }
+
+                            }, {
+                                title: 'Total Price', data: 'TotalPrice',
+
+                            }, {
+                                title: 'Qty. GR', data: 'QtyGR',
+
+                            }, {
+                                title: 'Total Price GR/SA', data: 'TotalPriceGR',
+
+                            },
+                            //{
+                            //    title: 'Evaluator', data: 'Requestor', // Tambahan Take Out Desfara
+
+                            //},
+                            {
+                                title: 'Vendor Name.', data: 'VendorName',
+
+                            }, {
+                                title: 'GR/SA Progress', data: 'GRSAProgress',
+                            }, {
+                                title: 'Dept.', data: 'Dept',
+
+                            }, {
+                                title: 'Performance Result/Avg. Score', data: 'AvgScore',
+
+                            }, {
+                                title: 'Quality', data: 'Quality',
+
+                            }, {
+                                title: 'Delivery', data: 'Delivery',
+
+                            }, {
+                                title: 'Price Competitiveness', data: 'PriceCompetitiveness',
+
+                            }, {
+                                title: 'Vendor Response Time', data: 'VendorResponseTime',
+
+                            }, {
+                                title: 'Safety Compliance', data: 'SafetyCompliance',
+
+                            }, {
+                                title: 'Total Lead Time', data: 'LeadTime',
+                                render: function (data, type, row, meta) {
+                                    return minutesToDays(data, 1);
+                                }
+                            }, {
+                                title: 'NPWP Vendor', data: 'VendorNPWP', // zenitlaena 260225
+                            }
+                        ]
+
+                    });
+
+                    exportToExcel();
+
+                }
+                else {
+                    alert("Service Error " + data.Data.Message);
+                }
+            },
+            error: function (error) {
+                console.log(error);
+            },
+            complete: function () {
+                setTimeout(function () {
+                    $.LoadingOverlay("hide");
+                }, 1000);
+            }
+        });
+    }
+
+    function getUrlParameter(name) {
+        name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+        var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+        var results = regex.exec(location.search);
+        return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+    };
+
+    function initSearch() {
+        var paramValue = getUrlParameter('search');
+        if (paramValue != "") {
+            search = paramValue
+        } else {
+            window.location.href = '/EGR/GoodReceiptReportDetail?search=ytd'
+        }
+    }
+
+    function minutesToDays(min, ep) {
+        let totalMinutes = min * ep,
+            cd = 24 * 60,
+            ch = 60,
+            day = Math.floor(totalMinutes / cd),
+            hour = Math.floor((totalMinutes - day * cd) / ch),
+            minute = Math.round(totalMinutes - day * cd - hour * ch),
+            pad = n => { return n < 10 ? '0' + n : n; };
+        if (minute === 60) {
+            hour++;
+            minute = 0;
+        }
+        if (hour === 24) {
+            day++;
+            hour = 0;
+        }
+        return [(day > 0 ? `${day}` + (day > 1 ? ` days` : ` day`) : ""), (hour > 0 ? `${pad(hour)}` + (hour > 1 ? ` hours` : ` hour`) : ''), `${pad(minute)}` + (minute > 1 ? ` minutes` : ` minute`)].join(" ");
+    }
+
+    //function loadDataSequential(from, to, Email, bsArea, plant, vendor, search) {
+    //    LoadGetSpeedoAvgVPR(from, to, Email, bsArea, plant, vendor, search)
+    //        .then(() => {
+    //            return LoadGetSpeedoGRProcess(from, to, Email, bsArea, plant, vendor, search);
+    //        })
+    //        .then(() => {
+    //            return LoadGetReportDataTable(from, to, Email, bsArea, plant, vendor, search);
+    //        })
+    //        .then(() => {
+    //            console.log("All reports loaded successfully");
+    //        })
+    //        .catch((error) => {
+    //            console.error("Error loading reports:", error);
+    //        });
+    //}
+
+    function loadDataSequential(from, to, createdBy, bsArea, region, plant, vendor, search) {
+        LoadGetSpeedoAvgVPR(from, to, createdBy, bsArea, region, plant, vendor, search)
+            .then(() => {
+                return LoadGetSpeedoGRProcess(from, to, createdBy, bsArea, region, plant, vendor, search);
+            })
+            .then(() => {
+                return LoadGetReportDataTable(from, to, createdBy, bsArea, region, plant, vendor, search);
+            })
+            .then(() => {
+                console.log("All reports loaded successfully");
+            })
+            .catch((error) => {
+                console.error("Error loading reports:", error);
+            });
+    }
+
+
+    $(document).ready(function () {
+        $(document).ajaxStart(function () {
+            $.LoadingOverlay("show", {
+                image: "",
+                fontawesome: "fa fa-circle-o-notch fa-spin",
+                fontawesomeAutoResize: true,
+                fontawesomeResizeFactor: 0.5,
+            });
+        });
+
+        $(document).ajaxStop(function () {
+            $.LoadingOverlay("hide");
+        });
+
+        init();
+
+
+        $('input[name="dpRequestDate"]').daterangepicker();
+
+        //$("#dpBusinessArea").select2({
+        //    minimumInputLength: 3,
+        //    placeholder: "Select Business Area",
+        //    ajax: {
+        //        url: "/EPR/GetBusinessArea",
+        //        dataType: 'json',
+        //        delay: 1000,
+        //        data: function (params) {
+        //            return {
+        //                search: params.term, // search term
+        //            };
+        //        },
+        //        processResults: function (data) {
+        //            // Transforms the top-level key of the response object from 'items' to 'results'
+        //            return {
+        //                results: data.Data.ListSelectOption
+        //            };
+        //        },
+        //        cache: true
+        //    },
+        //});
+
+        $("#dpBusinessArea").select2({
+            minimumInputLength: 3,
+            placeholder: "Select Business Area",
+            ajax: {
+                url: "/EGR/GetBusinessAreaFilter",
+                dataType: 'json',
+                delay: 1000,
+                data: function (params) {
+                    return {
+                    //  start_date: $("#dpStartDate").val(),
+                    //  end_date: $("#dpEndDate").val(),
+                        search: params.term
+                    }
+                },
+                processResults: function (data) {
+                    // Transforms the top-level key of the response object from 'items' to 'results'
+                    var data = data.Data.ReportFilterBusinessArea;
+                    let modifiedData = data.map(obj => {
+                        return {
+                            ...obj,
+                            id: `${obj.Area}`,
+                            text: `${obj.Area}`
+                        }
+                    })
+                    return {
+                        results: modifiedData
+                    }
+                },
+                cache: true
+            },
+        });
+
+        $("#dpRegion").select2({
+            minimumInputLength: 3,
+            placeholder: "Select Region",
+            ajax: {
+                url: '/EGR/GetRegion',
+                dataType: 'json',
+                delay: 1000,
+                data: function (params) {
+                    return {
+                        search: params.term
+                    };
+                },
+                processResults: function (data) {
+
+                    if (!data || !data.Data) {
+                        return { results: [] };
+                    }
+
+                    var listRegion = data.Data.ReportFilterRegion || [];
+
+                    if (!Array.isArray(listRegion)) {
+                        return { results: [] };
+                    }
+
+                    let modifiedData = listRegion.map(obj => {
+                        return {
+                            id: obj.RegionOrSite,
+                            text: obj.RegionOrSite
+                        };
+                    });
+
+                    return {
+                        results: modifiedData
+                    };
+                }
+            },
+        });
+
+        // Start zenitlaena 260302
+        $("#dpPlant").select2({
+            minimumInputLength: 3,
+            placeholder: "Select a Plant",
+            ajax: {
+                url: "/EGR/GetPlantFilter",
+                dataType: 'json',
+                delay: 1000,
+                data: function (params) {
+                    return {
+                        search: params.term, // search term
+                    };
+                },
+                processResults: function (data) {
+                    var data = data.Data.ReportFilterPlant;
+                    let modifiedData = data.map(obj => {
+                        const normalized = obj.Plant
+                            ? obj.Plant.trim().replace(/\s*-\s*/g, ' - ')
+                            : obj.PlantId;
+                        return {
+                            ...obj,
+                            id: `${obj.PlantId}`,
+                            text: normalized
+                        };
+                    });
+                    return {
+                        results: modifiedData
+                    };
+                },
+                cache: true
+            },
+        });
+        // END
+
+        //$("#dpPlant").select2({
+        //    minimumInputLength: 3,
+        //    placeholder: "Select Plant",
+        //    ajax: {
+        //        url: "/EPR/GetPlantID",
+        //        dataType: 'json',
+        //        delay: 1000,
+        //        data: function (params) {
+        //            return {
+        //                search: params.term, // search term
+        //            };
+        //        },
+        //        processResults: function (data) {
+        //            var data = data.Data.ListPlantID;
+        //            let modifiedData = data.map(obj => {
+        //                return {
+        //                    ...obj,
+        //                    id: `${obj.WERKS}`,
+        //                    text: `${obj.WERKS} - ${obj.NAME1}` // Concatenating id and text
+        //                };
+        //            });
+        //            return {
+        //                results: modifiedData
+        //            };
+        //        },
+        //        cache: true
+        //    },
+        //});
+
+        $("#dpVendor").select2({
+            //minimumInputLength: 3,
+            placeholder: "Select Vendor",
+            ajax: {
+                url: "/EGR/GetVendorId",
+                dataType: 'json',
+                delay: 1000,
+                data: function (params) {
+                    return {
+                        search: params.term, // search term
+                    };
+                },
+                processResults: function (data) {
+                    var data = data.Data.ListGRVendor;
+                    let modifiedData = data.map(obj => {
+                        return {
+                            ...obj,
+                            id: `${obj.VendorId}`,
+                            text: `${obj.VendorId} - ${obj.VendorName}` // Concatenating id and text
+                        };
+                    });
+                    return {
+                        results: modifiedData
+                    };
+                },
+                cache: true
+            },
+        });
+
+        // START zenitlaena 2602051222
+        //$("#dpPlant").select2({
+        //    placeholder: "Select a Plant",
+        //});
+        // END zenitlaena 2602051222
+
+        //$("#dpVendor").select2({
+        //    //minimumInputLength: 3,
+        //    placeholder: "Select Vendor",
+        //    ajax: {
+        //        url: "/EGR/GetVendorId",
+        //        dataType: 'json',
+        //        delay: 1000,
+        //        data: function (params) {
+        //            return {
+        //                search: params.term, // search term
+        //            };
+        //        },
+        //        processResults: function (data) {
+        //            var data = data.Data.ListGRVendor;
+        //            let modifiedData = data.map(obj => {
+        //                return {
+        //                    ...obj,
+        //                    id: `${obj.VendorId}`,
+        //                    text: `${obj.VendorId} - ${obj.VendorName}` // Concatenating id and text
+        //                };
+        //            });
+        //            return {
+        //                results: modifiedData
+        //            };
+        //        },
+        //        cache: true
+        //    },
+        //});
+
+        //$('#dpVendor').select2({
+        //    minimumInputLength: 3,
+        //    placeholder: '-- Please Select Vendor --',
+        //    ajax: {
+        //        url: '/EGR/GetVendorV2',
+        //        dataType: 'json',
+        //        delay: 1000,
+        //        data: function (params) {
+        //            // Ambil business area yang dipilih
+        //            const businessArea = $('#dpBusinessArea').val();
+        //            const ba = businessArea && businessArea.length > 0 ? businessArea.join(",") : null;
+        //            return {
+        //                search: params.term,           // kata kunci pencarian
+        //                bsAreas: ba     // business area filter
+        //            };
+        //        },
+        //        processResults: function (data) {
+        //            if (data && data.Data && data.Data.ListGRVendor) {
+        //                var listVendor = data.Data.ListGRVendor;
+        //                console.log(listVendor);
+        //                let modifiedData = listVendor.map(obj => {
+        //                    return {
+        //                        id: `${obj.VendorId}`,
+        //                        text: `${obj.VendorId} - ${obj.VendorName}`
+        //                    };
+        //                });
+        //                return {
+        //                    results: modifiedData
+        //                };
+        //            } else {
+        //                return {
+        //                    results: []
+        //                };
+        //            }
+        //        }
+        //    }
+        //});
+
+        // START zenitlaena 2602051222
+        //$("#dpPlant").prop("disabled", true);
+        //$("#dpRegion").prop("disabled", true);
+
+        // Tambahan Desfara
+        //$("#dpBusinessArea").prop("disabled", true);
+        //$("#dpVendor").prop("disabled", true);
+
+        // Tambahan Desfara
+        $(document).on("change", "#dpStartDate", function () {
+            var startDate = $(this).val();
+
+            if (startDate && /^\d{4}-\d{2}-\d{2}$/.test(startDate)) {
+                $("#dpBusinessArea")
+                    .val(null)
+                    .empty()
+                    .trigger("change.select2")
+                    .prop("disabled", false);
+            }
+        });
+        // Tambahan Desfara
+
+        // Start zenitlaena 260302
+        $('#dpBusinessArea').on('change', function () {
+            const selectedRegion = $(this).val() || [];
+            if (selectedRegion.length > 0) {
+                $("#dpRegion").prop("disabled", false);
+            } else {
+                $("#dpRegion").val(null).trigger("change");
+                $("#dpRegion").prop("disabled", true);
+            }
+        });
+        // END
+
+        //$("#dpBusinessArea").on("change", function () {
+        //    const selectedBA = $(this).val() || [];
+
+        //    const currentSelectedPlants = $("#dpPlant").val() || [];
+
+        //    if (!selectedBA.length) {
+        //        $("#dpPlant").val(null).empty().trigger("change");
+        //        $("#dpPlant").prop("disabled", true);
+        //        return;
+        //    }
+
+        //    $("#dpPlant").prop("disabled", false);
+
+        //    const businessAreaIds = selectedBA.map(x => x.split('-')[0].trim());
+
+        //    $.ajax({
+        //        url: "/EGR/GetPlantFilterDetail",
+        //        type: "GET",
+        //        dataType: "json",
+        //        traditional: true,
+        //        data: { businessAreaIds: businessAreaIds },
+        //        success: function (resp) {
+        //            if (resp.Error) {
+        //                console.error("Error:", resp.Message);
+        //                $("#dpPlant").prop("disabled", true);
+        //                return;
+        //            }
+
+        //            const list = resp.Data.ReportFilterPlant || [];
+
+        //            $("#dpPlant").empty();
+
+        //            const newPlantCodes = [];
+        //            list.forEach(obj => {
+        //                newPlantCodes.push(obj.PlantCode);
+        //                $("#dpPlant").append(
+        //                    $("<option></option>")
+        //                        .val(obj.PlantCode)
+        //                        .text(`${obj.PlantCode} - ${obj.Name1}`)
+        //                );
+        //            });
+
+        //            const stillValidPlants = currentSelectedPlants.filter(plantCode =>
+        //                newPlantCodes.includes(plantCode)
+        //            );
+
+        //            $("#dpPlant").val(stillValidPlants).trigger("change");
+        //        },
+        //        error: function (xhr, status, error) {
+        //            console.error("AJAX Error:", error);
+        //            console.error("Response:", xhr.responseText);
+        //            $("#dpPlant").prop("disabled", true);
+        //        }
+        //    });
+        //});
+
+        // END zenitlaena 2602051224
+
+        // Tamabahan Desfara
+        $("#dpPlant").on("change", function () {
+
+            const selectedPlant = $(this).val() || [];
+
+            if (selectedPlant.length > 0) {
+                $("#dpVendor").prop("disabled", false);
+            } else {
+                $("#dpVendor").val(null).trigger("change");
+                $("#dpVendor").prop("disabled", true);
+            }
+        });
+        // Tambahan Desfara End
+
+        // Start zenitlaena 260302
+        $('#dpRegion').on('change', function () {
+            const selectedRegion = $(this).val() || [];
+            if (selectedRegion.length > 0) {
+                $("#dpPlant").prop("disabled", false);
+            } else {
+                $("#dpPlant").val(null).trigger("change");
+                $("#dpPlant").prop("disabled", true);
+            }
+        });
+        // END
+
+        chartAvgVendorPerformance = Highcharts.chart('grVPR', {
+
+            chart: {
+                type: 'gauge',
+                plotBackgroundColor: null,
+                plotBackgroundImage: null,
+                plotBorderWidth: 0,
+                plotShadow: false,
+                height: '300px'
+            },
+
+            title: {
+                text: ''
+            },
+
+            pane: {
+                startAngle: -90,
+                endAngle: 89.9,
+                background: null,
+                center: ['50%', '75%'],
+                size: '110%'
+            },
+
+            // the value axis
+            yAxis: {
+                min: 1.00,
+                max: 4.00,
+                tickPixelInterval: 72,
+                tickPosition: 'inside',
+                tickColor: Highcharts.defaultOptions.chart.backgroundColor || '#FFFFFF',
+                tickLength: 20,
+                tickWidth: 2,
+                minorTickInterval: null,
+                labels: {
+                    distance: 20,
+                    style: {
+                        fontSize: '14px'
+                    }
+                },
+                lineWidth: 0,
+                plotBands: [{
+                    from: 3.26,
+                    to: 4.00,
+                    color: '#55BF3B', // green
+                    thickness: 20
+                }, {
+                    from: 2.51,
+                    to: 3.25,
+                    color: '#90EE90', // light green
+                    thickness: 20
+                }, {
+                    from: 1.76,
+                    to: 2.50,
+                    color: '#DDDF0D', // yellow
+                    thickness: 20
+                }, {
+                    from: 1.00,
+                    to: 1.75,
+                    color: '#DF5353', // red
+                    thickness: 20
+                }]
+            },
+
+            series: [{
+                name: 'Vendor Performance',
+                data: [0],
+                tooltip: {
+                    valueSuffix: ' Points'
+                },
+                dataLabels: {
+                    format: '{y} Points',
+                    borderWidth: 0,
+                    color: (
+                        Highcharts.defaultOptions.title &&
+                        Highcharts.defaultOptions.title.style &&
+                        Highcharts.defaultOptions.title.style.color
+                    ) || '#333333',
+                    style: {
+                        fontSize: '16px'
+                    }
+                },
+                dial: {
+                    radius: '80%',
+                    backgroundColor: 'gray',
+                    baseWidth: 12,
+                    baseLength: '0%',
+                    rearLength: '0%'
+                },
+                pivot: {
+                    backgroundColor: 'gray',
+                    radius: 6
+                }
+
+            }]
+
+        });
+
+        chartGrProcess = Highcharts.chart('grProcess', {
+
+            chart: {
+                type: 'gauge',
+                plotBackgroundColor: null,
+                plotBackgroundImage: null,
+                plotBorderWidth: 0,
+                plotShadow: false,
+                height: '300px'
+            },
+
+            title: {
+                text: ''
+            },
+
+            pane: {
+                startAngle: -90,
+                endAngle: 89.9,
+                background: null,
+                center: ['50%', '75%'],
+                size: '110%'
+            },
+
+            // the value axis
+            yAxis: {
+                min: 0,
+                max: 60,
+                tickPixelInterval: 72,
+                tickPosition: 'inside',
+                tickColor: Highcharts.defaultOptions.chart.backgroundColor || '#FFFFFF',
+                tickLength: 20,
+                tickWidth: 2,
+                minorTickInterval: null,
+                labels: {
+                    distance: 20,
+                    style: {
+                        fontSize: '14px'
+                    }
+                },
+                lineWidth: 0,
+                plotBands: [{
+                    from: 0,
+                    to: 20,
+                    color: '#55BF3B', // green
+                    thickness: 20
+                }, {
+                    from: 20,
+                    to: 40,
+                    color: '#DDDF0D', // yellow
+                    thickness: 20
+                }, {
+                    from: 40,
+                    to: 60,
+                    color: '#DF5353', // red
+                    thickness: 20
+                }]
+            },
+
+            series: [{
+                name: 'Lead Time',
+                data: [0],
+                tooltip: {
+                    valueSuffix: ' Days'
+                },
+                dataLabels: {
+                    format: '{y} Days',
+                    borderWidth: 0,
+                    color: (
+                        Highcharts.defaultOptions.title &&
+                        Highcharts.defaultOptions.title.style &&
+                        Highcharts.defaultOptions.title.style.color
+                    ) || '#333333',
+                    style: {
+                        fontSize: '16px'
+                    }
+                },
+                dial: {
+                    radius: '80%',
+                    backgroundColor: 'gray',
+                    baseWidth: 12,
+                    baseLength: '0%',
+                    rearLength: '0%'
+                },
+                pivot: {
+                    backgroundColor: 'gray',
+                    radius: 6
+                }
+
+            }]
+
+        });
+
+        //CustomFilterForUser();
+
+        initSearch();
+        //LoadGetSpeedoAvgVPR(null, null, Email, null, null, null);
+        openTab('tabs1');
+        //LoadGetSpeedoGRProcess(null, null, Email, null, null, null);
+
+        function showError(message) {
+            Swal.fire({
+                title: 'Error',
+                text: message,
+                icon: 'error',
+                confirmButtonText: 'OK'
+            });
+        }
+
+        //$("#btnFilter").on('click', function () {
+
+        //    var bsArea = $("#dpBusinessArea").val();
+        //    var plant = $("#dpPlant").val();
+        //    var vendor = $("#dpVendor").val();
+
+
+        //    // START zenitlaena 2602051222
+        //    if (bsArea) bsArea = bsArea.map(x => x.split('-')[0]).join(',');
+        //    // END zenitlaena 2602051222
+
+        //    var from = $("#dpStartDate").val(); // Tambahan Desfara
+        //    var to = $("#dpEndDate").val();     // Tambahan Desfara
+
+        //    // Tambahan Desfara
+        //    if (!from || !to) {
+        //        alert("Start Date dan End Date wajib diisi");
+        //        return false;
+        //    }
+        //    if (new Date(from) > new Date(to)) {
+        //        alert("Start Date tidak boleh lebih besar dari End Date");
+        //        return false;
+        //    }
+
+        //    openTab('tabs1');
+        //    //LoadGetSpeedoAvgVPR(from, to, Email, bsArea, plant, vendor);
+        //    //LoadGetSpeedoGRProcess(from, to, Email, bsArea, plant, vendor);
+        //    //LoadGetReportDataTable(from, to, Email, bsArea, plant, vendor);
+        //    loadDataSequential(from, to, Email, bsArea, plant, vendor, search)
+
+        //});
+
+
+        $("#btnFilter").on('click', function () {
+            var bsArea = $("#dpBusinessArea").val();
+            var plant = $("#dpPlant").val();
+            var region = $("#dpRegion").val();
+            var vendor = $("#dpVendor").val();
+
+            // START zenitlaena 2602051222
+            if (bsArea) bsArea = bsArea.map(x => x.split('-')[0]).join(',');
+            // END zenitlaena 2602051222
+
+            var from = $("#dpStartDate").val();
+            var to = $("#dpEndDate").val();
+
+            if (!from || !to) {
+                alert("Start Date dan End Date wajib diisi");
+                return false;
+            }
+            if (new Date(from) > new Date(to)) {
+                alert("Start Date tidak boleh lebih besar dari End Date");
+                return false;
+            }
+
+            const userRole = "@(((App.Web.Helper.CustomPrincipal)User).UserRole)";
+            let createdBy = "";
+
+            //if (userRole.includes("E_GR_Admin")) {
+            //    createdBy = $('#dpCreatedBySelect').val() || "";
+            //    console.log("User adalah Admin, createdBy dari dropdown:", createdBy);
+            //} else {
+            //    createdBy = $('#dpCreatedBy').attr('data-sap-user-id') || "";
+            //    console.log("User adalah E_GR, createdBy dari data attribute:", createdBy);
+            //}
+
+            if (userRole.includes("E_GR_Admin")) {
+                createdBy = $('#dpCreatedBySelect').val() || "";
+            } else if (userRole.includes("POSTVIEWER")) { 
+                createdBy = $('#dpCreatedBySelect').val() || "";
+            } else {
+                createdBy = $('#dpCreatedBy').attr('data-sap-user-id') || "";
+            }
+
+            openTab('tabs1');
+
+            //LoadGetSpeedoAvgVPR(from, to, Email, bsArea, plant, vendor);
+            //LoadGetSpeedoGRProcess(from, to, Email, bsArea, plant, vendor);
+            //LoadGetReportDataTable(from, to, Email, bsArea, plant, vendor);
+
+            loadDataSequential(from, to, createdBy, bsArea, region, plant, vendor, search);
+        });
+
+        init();
+        $.LoadingOverlay("hide");
+
+        $("#btnReset").on('click', function () {
+            $("#dpBusinessArea").val('').trigger('change');
+            $("#dpRegion").val('').trigger('change');
+            $("#dpPlant").val('').trigger('change');
+            $("#dpStartDate").val('').trigger('change'); // zenitlaena
+            $("#dpEndDate").val('').trigger('change');     // zenitlaena
+            $("#dpCreatedBySelect").val('').trigger('change');
+
+            $("#dpBusinessArea").empty();
+            $("#dpBusinessArea").prop('disabled', true);
+            $("#dpRegion").empty();
+            $("#dpPlant").empty();
+            $("#dpStartDate").empty(); // zenitlaena
+            $("#dpEndDate").empty();     // zenitlaena
+            $("#dpCreatedBySelect").empty();
+
+        });
+
+        $("#btnPrint").click(function () {
+            var bsArea = $("#dpBusinessArea").val();
+            var plant = $("#dpPlant").val();
+            var vendor = $("#dpVendor").val();
+            var region = $("dpRegion").val();
+
+            if (bsArea) bsArea = bsArea.map(x => x.split('-')[0]).join(',');
+
+            var from = $("#dpStartDate").val(); // Tambahan Desfara
+            var to = $("#dpEndDate").val();     // Tambahan Desfara
+
+           const userRole = "@(((App.Web.Helper.CustomPrincipal)User).UserRole)";
+           let createdBy = "";
+
+           //if (userRole.includes("E_GR_Admin")) {
+           //    createdBy = $('#dpCreatedBySelect').val() || "";
+           //    console.log("User adalah Admin, createdBy dari dropdown:", createdBy);
+           //} else {
+           //    createdBy = $('#dpCreatedBy').attr('data-sap-user-id') || "";
+           //    console.log("User adalah E_GR, createdBy dari data attribute:", createdBy);
+           //}
+
+            if (userRole.includes("E_GR_Admin")) {
+                createdBy = $('#dpCreatedBySelect').val() || "";
+            } else if (userRole.includes("POSTVIEWER")) { 
+                createdBy = $('#dpCreatedBySelect').val() || "";
+            } else {
+                createdBy = $('#dpCreatedBy').attr('data-sap-user-id') || "";
+            }
+
+            ExportToExcelDataTableGRReport(from, to, createdBy, bsArea, region, plant, vendor, search);
+        });
+
+    });
+
+</script>
+<style>
+    .bootstrap-table .table thead > tr > th {
+        padding: 10px;
+        margin: 10px;
+    }
+
+    .clickable-reject {
+        color: #3c8dbc;
+        cursor: pointer;
+    }
+
+    .action-cell {
+        display: flex;
+        /*        flex-direction: column;*/
+        align-items: center;
+        /*        align: center;*/
+        justify-content: start;
+    }
+
+    .btn-row {
+        display: flex;
+        justify-content: center;
+        margin-top: 3px;
+    }
+
+    .btn-detail {
+        width: 36.6px;
+        margin: 0 2px;
+    }
+
+    .card {
+        position: relative;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        min-width: 0;
+        word-wrap: break-word;
+        background-color: #fff;
+        background-clip: border-box;
+        border: 1px solid rgba(0,0,0,.125);
+        border-radius: .25rem;
+        border-bottom: 2px solid #c1c1c1;
+        margin-bottom: 20px;
+    }
+
+    .card-title {
+        margin-bottom: .75rem;
+    }
+
+    .card-body {
+        -webkit-box-flex: 1;
+        -ms-flex: 1 1 auto;
+        flex: 1 1 auto;
+        padding: 1.25rem;
+    }
+
+    .card-header {
+        margin-left: 20px;
+        margin-right: 20px;
+        margin-bottom: 15px;
+        margin-top: 15px;
+    }
+
+    .card-footer {
+        margin-left: 20px;
+        margin-right: 20px;
+        margin-bottom: 15px;
+        margin-top: 0px;
+    }
+
+    .bg-card {
+        background-color: #f39c12 !important;
+    }
+
+    .bg-card-vs {
+        background-color: #ECF5ED !important;
+        border-bottom-color: #3E9C46;
+    }
+
+    .bg-card-s {
+        background-color: #F3F6E9 !important;
+        border-bottom-color: #86A722;
+    }
+
+    .bg-card-us {
+        background-color: #FAF7E6 !important;
+        border-bottom-color: #CDB400;
+    }
+
+    .bg-card-p {
+        background-color: #F7E9E7 !important;
+        border-bottom-color: #B1270B;
+    }
+
+    hr {
+        width: 96%;
+        border: none;
+        border-bottom: 1px solid #88888855;
+        margin-top: 0;
+        margin-left: 2%;
+    }
+
+    .text-bold {
+        font-weight: bold;
+    }
+
+    .d-flex {
+        display: flex;
+    }
+
+    .justify-content-between {
+        justify-content: space-between;
+    }
+
+    .text-white {
+        color: #fff;
+    }
+
+    .bg-white {
+        background-color: #fff;
+    }
+
+    .mt-25 {
+        margin-top: 25px;
+    }
+
+    .br-50 {
+        border-radius: 50%;
+    }
+
+    .ps-12 {
+        padding-left: 12px;
+    }
+
+    .ps-14 {
+        padding-left: 14px;
+    }
+
+    .primary-color {
+        color: #f39c12;
+    }
+
+    .btn-light-warning {
+        background-color: #FFFF;
+        border-color: #e08e0b;
+        color: #e08e0b;
+    }
+
+        .btn-light-warning:hover {
+            background-color: #e08e0b;
+            color: #FFFF;
+        }
+
+    .select2-container--default .select2-selection--multiple {
+        border: 1px solid #908F8F !important;
+        border-radius: 0px !important;
+    }
+
+    .tab-container {
+        width: 100%;
+        margin: 50px auto;
+        margin-top: 20px;
+        padding: 20px;
+    }
+
+    .Panel-Tab {
+        display: flex;
+        flex-direction: row;
+        width: 50%;
+    }
+
+    .tab {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: black;
+        color: #fff;
+        cursor: pointer;
+        border-top-left-radius: 5px;
+        border-top-right-radius: 5px;
+    }
+
+    .tab-content {
+        display: none;
+        padding: 20px;
+        border: 1px solid black;
+        border-radius: 5px;
+        margin-top: -1px;
+    }
+
+    .tab:hover {
+        background-color: darkorange;
+    }
+
+    .tab.active {
+        display: block;
+        background-color: darkorange;
+    }
+
+    .status {
+        font-size: 12pt;
+    }
+
+    .status-primary {
+        color: blue !important;
+    }
+
+    .status-info {
+        color: gray !important;
+    }
+
+    .status-warning {
+        color: #FE9D01 !important;
+    }
+
+    .status-success {
+        color: forestgreen !important;
+    }
+
+    .status-danger {
+        color: red !important;
+    }
+</style>
+
+<div class="row">
+    <div class="col-md-12">
+        <div id="purchaseRequestData" data-purchase-request-url="@Url.Action("PurchaseRequest", "EPR")" style="display: none;"></div>
+        <div class="box box-warning">
+            <form role="form">
+                <div class="box-body collapse in" aria-expanded="true">
+                    <div class="row">
+                        <strong style="margin-left: 15px; font-size: 15px;">@ViewData["Title"]</strong>
+                        <div class="col-lg-12" style="margin-top:30px; margin-bottom:15px;">
+                            <div class="row">
+
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label>Start Date <span class="text-danger">*</span></label>
+                                        <input type="date" class="form-control" id="dpStartDate" required />
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label>End Date <span class="text-danger">*</span></label>
+                                        <input type="date" class="form-control" id="dpEndDate" required />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Area</label>
+                                        <select class="form-control" multiple id="dpBusinessArea"></select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Region</label>
+                                        <select class="form-control" multiple id="dpRegion"></select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-top: 15px;">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Plant</label>
+                                        <select class="form-control" multiple id="dpPlant"></select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Vendor</label>
+                                        <select class="form-control" multiple id="dpVendor"></select>
+                                    </div>
+                                </div>
+                                <!-- Tambahan Desfara -->
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Created By</label>
+                                        <!-- Untuk EGR_ADMIN - Dropdown (awalnya disembunyikan) -->
+                                        <select class="form-control" multiple
+                                                id="dpCreatedBySelect" style="display:none;">
+                                            <option value="">-- Pilih User --</option>
+                                        </select>
+                                        <!-- Untuk EGR - Text Input Readonly (awalnya disembunyikan) -->
+                                        <input type="text" class="form-control" id="dpCreatedBy" readonly style="display:none;" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12 text-right" style="margin-top:20px;">
+                                    <button type="button" id="btnFilter" class="btn btn-warning">
+                                        <i class="fa fa-search"></i> Search
+                                    </button>
+                                    <button type="button" id="btnReset" class="btn btn-default">
+                                        Reset
+                                    </button>
+                                    <button type="button" id="btnPrint" class="btn btn-primary">
+                                        <i class="fa fa-print"></i> Export
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="col-lg-12">
+                            <div class="tab-container">
+                                <div class="Panel-Tab">
+                                    <div class="tab tabs1" onclick="openTab('tabs1')">Average VPR Scoring</div>
+                                    <div class="tab tabs2" onclick="openTab('tabs2')">Average GR/SA Process Cycle Time</div>
+                                </div>
+
+                                <div id="tabs1" class="tab-content active">
+                                    <div class="fixed-table-container" style="padding-bottom: 0px;">
+                                        <div class="fixed-table-header" style="display: block;">
+                                            <div class="col-lg-6">
+                                                <div class="card-body">
+                                                    <div id="grVPR"></div>
+                                                </div>
+                                                <div class="card-footer">
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="card-body">
+                                                    <table id="TableLegend" class="bootstrap-table table table-bordered table-hover table-striped" style="width:100%!important;">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Summary</th>
+                                                                <th>Total : <label id="lblTotalPerformance">0</label></th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td>Sangat Memuaskan (3.26 - 4)</td>
+                                                                <td><label id="lblVerySatisfied">0</label></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Memuaskan (2.51 - 3.25)</td>
+                                                                <td><label id="lblSatisfied">0</label></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Kurang Memuaskan (1.76 - 2.50)</td>
+                                                                <td><label id="lblUnsatisfied">0</label></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Tidak Dapat Diterima (1.00 - 1.75)</td>
+                                                                <td> <label id="lblPoor">0</label></td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div id="tabs2" class="tab-content">
+                                    <div class="fixed-table-container" style="padding-bottom: 0px;">
+                                        <div class="fixed-table-header" style="display: block;">
+                                            <div class="col-lg-6">
+                                                <div class="card-body">
+                                                    <div id="grProcess"></div>
+                                                </div>
+                                                <hr />
+                                                <div class="card-footer">
+                                                    <div class="d-flex justify-content-between">
+                                                        <p>&nbsp; </p>
+                                                        <p id="grProcessAVG">AVG Process : 0 </p>
+                                                        <p>&nbsp; </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="col-lg-12">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="card">
+                                        <div class="card-header text-center">
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="fixed-table-container" style="padding-bottom: 0px;">
+                                                <div class="fixed-table-header" style="display: block;">
+
+                                                    <table id="tblReportDetail" class="bootstrap-table table table-bordered table-hover table-striped" style="width:100%!important;">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>No.</th>
+                                                                <th>PO No.</th>
+                                                                <th>PO Date</th>
+                                                                <th>Delivery Date</th>
+                                                                <th>Shipment</th>
+                                                                <th>GR/SA Number</th>
+                                                                <th>PR Number</th>
+                                                                <th>Item Desc.</th>
+                                                                <th>PO Line</th>
+                                                                <th>Qty. PO</th>
+                                                                <th>Total Price</th>
+                                                                <th>Qty. GR</th>
+                                                                <th>Total Price GR/SA</th>
+                                                                <!-- <th>Requestor</th> -->
+                                                                <th>Vendor Name</th>
+                                                                <th>GR/SA Progress</th>
+                                                                <th>GR Cancel</th>
+                                                                <th>Dept.</th>
+                                                                <th>Performance Result/Avg. Score</th>
+                                                                <th>Quality</th>
+                                                                <th>Delivery</th>
+                                                                <th>Price Competitiveness</th>
+                                                                <th>Vendor Response Time</th>
+                                                                <th>Safety Compliance</th>
+                                                                <th>Total Lead time</th>
+                                                                <th>Vendor NPWP</th> <!--zenitlaena 260225 -->
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="card-footer">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="display:none">
+                            <table id="tblReportDetailForExcel" class="bootstrap-table table table-bordered table-hover table-striped" style="width:100%!important;">
+                                <thead>
+                                    <tr>
+                                        <th>No.</th>
+                                        <th>PO No.</th>
+                                        <th>PO Date</th>
+                                        <th>Delivery Date</th>
+                                        <th>Shipment</th>
+                                        <th>GR/SA Number</th>
+                                        <th>PR Number</th>
+                                        <th>Item Desc.</th>
+                                        <th>PO Line</th>
+                                        <th>Qty. PO</th>
+                                        <th>Total Price</th>
+                                        <th>Qty. GR</th>
+                                        <th>Total Price GR/SA</th>
+                                        <!-- <th>Requestor</th> -->
+                                        <th>Vendor Name</th>
+                                        <th>GR/SA Progress</th>
+                                        <th>Dept.</th>
+                                        <th>Performance Result/Avg. Score</th>
+                                        <th>Quality</th>
+                                        <th>Delivery</th>
+                                        <th>Price Competitiveness</th>
+                                        <th>Vendor Response Time</th>
+                                        <th>Safety Compliance</th>
+                                        <th>Total Lead time</th>
+                                        <th>Vendor NPWP</th> <!--zenitlaena 260225 -->
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+

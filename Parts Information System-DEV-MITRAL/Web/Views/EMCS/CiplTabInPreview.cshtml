@@ -1,0 +1,447 @@
+﻿<style>
+    table tr td,
+    th {
+        background: white;
+        vertical-align: top;
+    }
+
+    .border_title_left {
+        border-left: 1px solid #c6c2c2;
+    }
+
+    .border_title {
+        padding-left: 10px;
+        border-bottom: 1px solid #c6c2c2;
+        border-right: 1px solid #c6c2c2;
+        width: 250px;
+    }
+
+    label.custom {
+        margin-bottom: 0px !important;
+        vertical-align: top;
+        display: inline-block;
+        font-weight: 400;
+    }
+
+    label.st {
+        width: 100px;
+    }
+
+    label.nd {
+        width: 5px;
+    }
+
+    label.th {
+        width: 250px;
+    }
+
+    label.custom.total.st.inv {
+        font-weight: 900;
+        width: 165px;
+    }
+
+    label.custom.total.nd.inv {
+        font-weight: 900;
+    }
+
+    label.custom.total.th.inv {
+        width: 170px;
+        text-align: right;
+    }
+
+    label.custom.total-1.th.inv {
+        width: 140px;
+        text-align: left;
+    }
+
+    label.custom.total-2.th.inv {
+        width: 130px;
+        text-align: right;
+    }
+</style>
+
+<div class="card !p8">
+
+    <div class="my-5 mx-auto w-[950px]">
+        <div class="mb-6 text-right"><a class="btn btn-primary" href="/download/downloadInvoice/@Model.Data.Id"><i
+                    class="fa fa-file-pdf-o"></i><span>Export
+                    Invoice</span></a></div>
+        <div class="border border-slate-300 shadow-md p-8 bg-white">
+            <table class="table-document">
+                <tr>
+                    <td colspan="6">
+                        <img alt="Trakindo Logo" src="~/Images/trakindo_logo.jpg" />
+                    </td>
+                    <td>&nbsp;&nbsp;</td>
+                    <td colspan="5" style="width:40%;"
+                        class="border_left border_top border_right border_bottom text_bold header_title align-middle">INVOICE
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="width:126px;">&nbsp;</td>
+                    <td colspan="4" class="text_bold">PT. TRAKINDO UTAMA</td>
+                    <td>&nbsp;&nbsp;</td>
+                    <td colspan="2" class="border_left">Number</td>
+                    <td>:</td>
+                    <td colspan="2" class="border_right text_bold text_docno_big">@Model.TemplateHeader.CiplNo</td>
+                </tr>
+                <tr>
+                    <td colspan="2">&nbsp;</td>
+                    <td colspan="4">Gedung TMT 1, LT. 11 – 17 Suite 1101-1701, Jl. Cilandak KKO No. 1</td>
+                    <td>&nbsp;&nbsp;</td>
+                    <td colspan="2" class="border_left">Date</td>
+                    <td>:</td>
+                    <td colspan="2" class="border_right">@Model.TemplateHeader.CreateDate</td>
+                </tr>
+                <tr>
+                    <td colspan="2">&nbsp;</td>
+                    <td colspan="4">Kel. Cilandak Timur, Kec. Pasar Minggu Jakarta Selatan</td>
+                    <td>&nbsp;&nbsp;</td>
+                    <td colspan="2" class="border_left">Reference No</td>
+                    <td>:</td>
+                    <td colspan="2" class="border_right">@(ViewBag.refs)</td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                    <td colspan="4">INDONESIA - 12560</td>
+                    <td>&nbsp;&nbsp;</td>
+                    <td colspan="2" class="border_left">For</td>
+                    <td>:</td>
+                    <td colspan="2" class="border_right">@Model.TemplateHeader.Area</td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                    <td>Tel.</td>
+                    <td>:</td>
+                    <td colspan="2">(62-21) 29976620</td>
+                    <td>&nbsp;&nbsp;</td>
+                    <td colspan="2" class="border_left">Contact / Attn</td>
+                    <td>:</td>
+                    <td colspan="2" class="border_right">@Model.TemplateHeader.RequestorName</td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                    <td>Fax.</td>
+                    <td>:</td>
+                    <td colspan="2">(62-21) 29976612</td>
+                    <td>&nbsp;&nbsp;</td>
+                    <td colspan="2" class="border_left">Email Address</td>
+                    <td class="">:</td>
+                    <td colspan="2" class=" border_right">@Model.TemplateHeader.RequestorEmail</td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                    <td></td>
+                    <td></td>
+                    <td colspan="2"></td>
+                    <td>&nbsp;&nbsp;</td>
+                    <td colspan="2" class="border_left border_bottom">Category</td>
+                    <td class="border_bottom">:</td>
+                    <td colspan="2" class="border_bottom border_right">@Model.Data.Category - @Model.Data.CategoriItem
+                    </td>
+                </tr>
+            </table>
+
+            <div>&nbsp;</div>
+            <table class="table-data">
+                <tr>
+                    <td class="text_bold border_left border_top border_right border_bottom" colspan="4"
+                        style="width:30%;">
+                        <span class="uppercase">@Model.Data.SoldConsignee</span>
+                    </td>
+                    <td class="border_top" style="width:18%;">&nbsp;</td>
+                    <td class="border_top" style="width:2%;">&nbsp;</td>
+                    <td class="text_bold border_left border_top border_right border_bottom" colspan="4"
+                        style="width:30%;">
+                        @if (Model.TemplateHeader.ShipDelivery == "Bill To")
+                        {
+                            <div class="uppercase">BILL TO</div>
+                        }
+                        else
+                        {
+                            <div class="uppercase">@((Model.TemplateHeader.ShipDelivery == "Notify") ? "NOTIFY PARTY" :
+                            (Model.TemplateHeader.ShipDelivery == "Ship To / Delivery To") ? "SHIP TO / DELIVERY TO" :
+                            "SOLD TO")</div>
+                        }
+                    </td>
+                    <td class="border_top" style="width:18%;">&nbsp;</td>
+                    <td class="border_top border_right" style="width:2%;">&nbsp;</td>
+                </tr>
+                <tr>
+                    <td colspan="12" style="height: 5px"></td>
+                </tr>
+                <tr>
+                    <td colspan="5" style="border-top:1px solid white;" class="border_left text_bold">
+                        @Model.TemplateHeader.ConsigneeName</td>
+                    <td></td>
+                    <td colspan="6" style="border-top:1px solid white;" class="border_right text_bold">
+                        @((Model.TemplateHeader.NotifyName == "-") ? Model.TemplateHeader.SoldToName :
+                            Model.TemplateHeader.NotifyName)</td>
+                </tr>
+                <tr>
+                    <td colspan="5" class="border_left v_top">@Model.TemplateHeader.ConsigneeAddress
+                        @((Model.Data.ConsigneeCountry == "") ? ", " + Model.Data.ConsigneeCountry : "")</td>
+                    <td></td>
+                    <td colspan="6" class="border_right v_top">@((Model.TemplateHeader.NotifyName == "-") ?
+                        Model.TemplateHeader.SoldToAddress : Model.TemplateHeader.NotifyAddress)
+                        @((Model.Data.NotifyName == "-") ? ", " + Model.Data.SoldToCountry : ", " +
+                            Model.Data.NotifyCountry)</td>
+                </tr>
+                <tr>
+                    <td class="border_left v_top" colspan="5">
+                        <label class="custom st">Telephone</label>
+                        <label class="custom nd">:</label>
+                        <label class="custom th">@Model.TemplateHeader.ConsigneeTelephone</label>
+                    </td>
+                    <td></td>
+                    <td class="v_top border_right" colspan="6">
+                        <div>
+                            <label class="custom st">Telephone</label>
+                            <label class="custom nd">:</label>
+                            <label class="custom th">@((Model.TemplateHeader.NotifyName == "-") ?
+                                Model.TemplateHeader.SoldToTelephone : Model.TemplateHeader.NotifyTelephone)</label>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="border_left v_top" colspan="5">
+                        <label class="custom st">Fax</label>
+                        <label class="custom nd">:</label>
+                        <label class="custom th">@Model.TemplateHeader.ConsigneeFax</label>
+                    </td>
+                    <td></td>
+                    <td class="v_top border_right" colspan="6">
+                        <label class="custom st">Fax</label>
+                        <label class="custom nd">:</label>
+                        <label class="custom th">@((Model.TemplateHeader.NotifyName == "-") ?
+                            Model.TemplateHeader.SoldToFax : Model.TemplateHeader.NotifyFax)</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="border_left v_top" colspan="5">
+                        <label class="custom st">Contact / Attn</label>
+                        <label class="custom nd">:</label>
+                        <label class="custom th">@Model.TemplateHeader.ConsigneePic</label>
+                    </td>
+                    <td></td>
+                    <td class="v_top border_right" colspan="6">
+                        <div>
+                            <label class="custom st">Contact / Attn</label>
+                            <label class="custom nd">:</label>
+                            <label class="custom th">@((Model.TemplateHeader.NotifyName == "-") ?
+                                Model.TemplateHeader.SoldToPic : Model.TemplateHeader.NotifyPic)</label>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="v_top border_left" colspan="5" style="word-wrap: break-word">
+                        <label class="custom st">Email Address</label>
+                        <label class="custom nd">:</label>
+                        <label class="custom th">@Model.TemplateHeader.ConsigneeEmail</label>
+                    </td>
+                    <td></td>
+                    <td class="v_top border_right" colspan="6" style="word-wrap: break-word">
+                        <label class="custom st">Email Address</label>
+                        <label class="custom nd">:</label>
+                        <label class="custom th">@((Model.TemplateHeader.NotifyName == "-") ?
+                            Model.TemplateHeader.SoldToEmail : Model.TemplateHeader.NotifyEmail)</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="12" style="height: 10px;"></td>
+                </tr>
+            </table>
+
+            <table class="table-document" style="background:white;">
+                <tr>
+                    <td class="border_left text_bold v_top">Currency:</td>
+                    <td class="text_bold v_top">Incoterms:</td>
+                    <td class="text_bold v_top">Shipment method:</td>
+                    <td class="text_bold v_top">CoO:</td>
+                    <td class="text_bold v_top">Vessel/Carrier:</td>
+                    <td class="text_bold v_top">Sailing on or about:</td>
+                    <td class="text_bold v_top" style="width:120px;">Load Port:</td>
+                    <td class="border_right text_bold v_top" style="width:120px;">Destination Port:</td>
+                </tr>
+                <tr>
+                    <td class="border_left v_top">@Model.Data.Currency</td>
+                    <td class="v_top">@Model.TemplateHeader.ShipmentTerm</td>
+                    <td class="v_top">@Model.TemplateHeader.ShippingMethod</td>
+                    <td class="v_top">@Model.TemplateHeader.CoDesc</td>
+                    <td class="v_top">@Model.TemplateHeader.VesselCarier</td>
+                    <td class="v_top">@Model.TemplateHeader.SailingOn</td>
+                    <td class="v_top">@Model.TemplateHeader.LoadingPort</td>
+                    <td class="border_right v_top">@Model.TemplateHeader.DestinationPort</td>
+                </tr>
+                <tr>
+                    <td class="border_left text_bold" colspan="3">Payment Terms:</td>
+                    <td colspan="3" class="text_bold">Final Destination:</td>
+                    <td colspan="2" class="text_left border_right text_bold">LC No & date:</td>
+                </tr>
+                <tr>
+                    <td class="border_left" colspan="3">@Model.TemplateHeader.PaymentTerms</td>
+                    <td colspan="3">@Model.TemplateHeader.FinalDestination</td>
+                    <td colspan="2" class="text_left border_right">@Model.TemplateHeader.LcNoDate</td>
+                </tr>
+                <tr>
+                    <td colspan="8" style="height:10px" class="border_left border_bottom border_right"></td>
+                </tr>
+                <tr>
+                    <td colspan="8" style="height:20px"></td>
+                </tr>
+                <tr>
+                    <td colspan="8"></td>
+                </tr>
+            </table>
+
+            <table class="table-document">
+                <tr>
+                    <td style="height:20px;width:200px;" class="border_left border_top border_right text_bold">
+                        Description of Goods :</td>
+                    <td style="height:20px;"></td>
+                </tr>
+            </table>
+
+            @if (Model.Data.Category == "CATERPILLAR NEW EQUIPMENT")
+            {
+                @Html.Partial("~/Views/EMCS/CiplPreviewInvoice/InvoicePp.cshtml")
+            }
+            else if (Model.Data.Category == "CATERPILLAR USED EQUIPMENT")
+            {
+                @Html.Partial("~/Views/EMCS/CiplPreviewInvoice/InvoiceUe.cshtml")
+            }
+            else if (Model.Data.Category == "MISCELLANEOUS")
+            {
+                @Html.Partial("~/Views/EMCS/CiplPreviewInvoice/InvoiceMisc.cshtml")
+            }
+            else if (Model.Data.Category == "CATERPILLAR SPAREPARTS")
+            {
+                if (Model.Data.CategoriItem == "Old Core")
+                {
+                    @Html.Partial("~/Views/EMCS/CiplPreviewInvoice/InvoiceOldCore.cshtml")
+                }
+                else if (Model.Data.CategoriItem == "PRA")
+                {
+                    @Html.Partial("~/Views/EMCS/CiplPreviewInvoice/InvoicePra.cshtml")
+                }
+                else if (Model.Data.CategoriItem == "SIB")
+                {
+                    @Html.Partial("~/Views/EMCS/CiplPreviewInvoice/InvoiceSib.cshtml")
+                }
+            }
+
+            <div>&nbsp;</div>
+            <table class="table-document">
+                <tr>
+                    <td style="width:45%;" class="border_top border_left text_bold">
+                        <label class="custom st total inv">TOTAL QUANTITY</label>
+                        <label class="custom nd total inv">:</label>
+                        <label class="custom th total inv">@Model.TemplateHeader.TotalQuantity</label>
+                    </td>
+                    <td style="width:10%;" class="border_top">&nbsp;</td>
+                    <td style="width:45%;" class="border_top text_bold border_right" colspan="2">
+                        <label class="custom st total inv"></label>
+                        <label class="custom nd total inv"></label>
+                        <label class="custom th total inv"></label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="border_left text_bold">
+                        <label class="custom st total inv">TOTAL COLLY / PACKAGES</label>
+                        <label class="custom nd total inv">:</label>
+                        <label class="custom th total inv">@Model.TemplateHeader.TotalCaseNumber</label>
+                    </td>
+                    <td>&nbsp;</td>
+                    <td class="text_bold border_right">
+                        <label class="custom st total inv" style="width:100px;">TOTAL VALUE</label>
+                        <label class="custom nd total inv">:</label>
+                        <label class="custom th total-1 inv">@Model.TemplateHeader.TotalValue</label>
+                    </td>
+                    <td class="border_right border_top">
+                        <label class="custom th total-2 inv">@Model.TemplateHeader.TotalExtendedValue</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="4" class="border_top">&nbsp;</td>
+                </tr>
+            </table>
+
+            <table class="table-document">
+                <tr>
+                    <td style="width:50%;" colspan="2">&nbsp;</td>
+                    <td style="width:50%;" colspan="2">&nbsp;</td>
+                </tr>
+                <tr>
+                    <td class="border_left border_top border_bottom border_right text_bold"
+                        style="width:33%;height:10px;">Shipping Marks & Nos :</td>
+                    <td class="border_top" style="height:10px">&nbsp;</td>
+                    <td class="border_top" style="border-bottom:none;">&nbsp;</td>
+                    <td class="border_left border_top border_bottom border_right text_bold" style="width:30%;">Remarks :
+                    </td>
+                    <td class="border_top border_right"></td>
+                </tr>
+                <tr>
+                    <td class="border_left border_bottom v_top" colspan="2"
+                        style="border-top:1px solid white;width:45%;">@Model.TemplateHeader.ShippingMarksDesc</td>
+                    <td class="border_bottom" style="width:10%;">&nbsp;</td>
+                    <td class="border_bottom border_right v_top" colspan="2"
+                        style="border-top:1px solid white;width:45%;">@Model.TemplateHeader.RemarksDesc</td>
+                </tr>
+                <tr>
+                    <td class="border_top" colspan="5">&nbsp;</td>
+                </tr>
+            </table>
+
+            <table class="table-document">
+                <tr>
+                    <td style="width:20%;" class="border_left border_top">&nbsp;</td>
+                    <td style="width:5%;" class="border_top">&nbsp;</td>
+                    <td style="width:45%;" class="border_top">&nbsp;</td>
+                    <td style="width:30%;" class="border_top border_right">&nbsp;</td>
+                </tr>
+                <tr>
+                    <td class="border_left text_bold" style="vertical-align: top">
+                        REFERENCE NO
+                    </td>
+                    <td style="vertical-align: top">:</td>
+                    <td>@Html.Raw(ViewBag.referencesNo)</td>
+                    <td class="text_bold border_right">
+                    </td>
+                </tr>
+                <tr><td colspan="4" class="border_bottom border_left border_right" style="height:10px"></td></tr>
+            </table>
+
+            <div>&nbsp;</div>
+            <table class="table-document">
+                <tr>
+                    <td colspan="16" style="height:10px"></td>
+                </tr>
+                <tr>
+                    <td colspan="16">Approved by,</td>
+                </tr>
+                <tr>
+                    <td colspan="16">@Model.TemplateHeader.SignedName</td>
+                </tr>
+                <tr>
+                    <td colspan="16">@Model.TemplateHeader.SignedPosition</td>
+                </tr>
+                <tr>
+                    <td colspan="16" style="height:20px"></td>
+                </tr>
+                <tr>
+                    <td colspan="16" class="text_footer">Signature is not necessary due to this document is an
+                        electronic document which printed and generated by computer integrated system. I/We hereby
+                        certify that the information on this invoice is true and correct, and that the contents of this
+                        shipment as stated above.</td>
+                </tr>
+            </table>
+            <table class="table-document">
+                <tr>
+                    <td><img src="@ViewBag.QrCodeUrlInvoice" height="150px" width="150px" /></td>
+                </tr>
+            </table>
+            
+        </div>
+    </div>
+
+</div>

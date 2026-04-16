@@ -1,0 +1,221 @@
+﻿<div id="detail_invoice-id" class="fixed top-0 right-0 z-50 w-full h-full overflow-y-auto transition-transform bg-white md:max-h-screen transform-none md:relative md:col-span-8 md:transform-none md:z-auto">
+    <div class="px-4 pt-0 md:pt-6 md:px-8">
+        <!-- <div class="p-0 py-6 pl-0 pr-0 md:py-6 md:pl-6 md:pr-3"> -->
+        <!-- close -->
+        <div class="flex justify-start gap-2 py-4 md:hidden">
+            <button onclick="toggleDetailInvoice(this, 'detail_invoice-id')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none">
+                    <path d="M15 18L9 12L15 6" stroke="#7D8085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button>
+            <span class="block text-lg font-medium text-semi_black-100" id="invoiceNumber-mobile">-</span>
+        </div>
+        <!-- close -->
+        <form id="form-detail" hidden>
+            <div class="">
+                <!-- table -->
+                <div class="relative overflow-x-auto mb-7">
+                    <table class="table-responsive">
+                        <tr>
+                            <th scope="row" class="w-4/12 px-3 py-3 text-sm font-medium border rounded-tl-lg md:px-6 md:py-4 text-gray_2-900 border-cloudy-140 bg-cloudy-30">
+                                Invoice No.
+                            </th>
+                            <td class="w-8/12 px-3 py-3 text-sm font-medium border md:px-6 md:py-4 text-cloudy-90 border-cloudy-140 bg-cloudy-20">
+                                <div class="flex items-center justify-between">
+                                    <span id="invoiceNumber"></span>
+                                    <span class="block cursor-pointer" onclick="copyToClipboard('invoiceNumber')">
+                                        <img src="/Images/InvoiceWarehouse/images/icons/copy-paste.svg" alt="copy paste">
+                                    </span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="w-4/12 px-3 py-3 text-sm font-medium border  md:px-6 md:py-4 text-secondary-900 border-cloudy-140 bg-cloudy-30">
+                                Document No.
+                            </th>
+                            <td class="w-8/12 px-3 py-3 text-sm font-medium border md:px-6 md:py-4 text-cloudy-90 border-cloudy-140 bg-cloudy-20">
+                                <span id="documentNumber"></span>
+                                <span id="documentId" hidden></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="w-4/12 px-3 py-3 text-sm font-medium border md:px-6 md:py-4 text-gray_2-900 border-cloudy-140 bg-cloudy-30">
+                                Company Name
+                            </th>
+                            <td class="w-8/12 px-3 py-3 text-sm font-medium border md:px-6 md:py-4 text-cloudy-90 border-cloudy-140 bg-cloudy-20">
+                                <span id="companyName"></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="w-4/12 px-3 py-3 text-sm font-medium border md:px-6 md:py-4 text-gray_2-900 border-cloudy-140 bg-cloudy-30">
+                                Transaction Type
+                            </th>
+                            <td class="w-8/12 px-3 py-3 text-sm font-medium border md:px-6 md:py-4 text-cloudy-90 border-cloudy-140 bg-cloudy-20">
+                                <span id="transactionType"></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="w-4/12 px-3 py-3 text-sm font-medium border md:px-6 md:py-4 text-gray_2-900 border-cloudy-140 bg-cloudy-30">
+                                Submitted Date
+                            </th>
+                            <td class="w-8/12 px-3 py-3 text-sm font-medium border md:px-6 md:py-4 text-cloudy-90 border-cloudy-140 bg-cloudy-20">
+                                <p id="submittedDate"></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="w-4/12 px-3 py-3 text-sm font-medium border md:px-6 md:py-4 text-gray_2-900 border-cloudy-140 bg-cloudy-30">
+                                Invoice Date
+                            </th>
+                            <td class="w-8/12 px-3 py-3 text-sm font-medium border md:px-6 md:py-4 text-cloudy-90 border-cloudy-140 bg-cloudy-20">
+                                <p id="invoiceDate"></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="w-4/12 px-3 py-3 text-sm font-medium border md:px-6 md:py-4 text-gray_2-900 border-cloudy-140 bg-cloudy-30">
+                                Contract No.
+                            </th>
+                            <td class="w-8/12 px-3 py-3 text-sm font-medium border md:px-6 md:py-4 text-cloudy-90 border-cloudy-140 bg-cloudy-20">
+                                <p id="contractNo"></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="w-4/12 px-3 py-2 text-sm font-medium border md:px-6 md:py-2 text-gray_2-900 border-cloudy-140 bg-cloudy-30">
+                                Status
+                            </th>
+                            <td class="w-8/12 px-3 py-2 text-sm font-medium border md:px-6 md:py-2 text-cloudy-90 border-cloudy-140 bg-cloudy-20 whitespace-nowrap">
+                                <div class="flex items-center justify-between" id="status_detail-id">
+                                    <div class="flex items-center" id="status_detail_icon-id">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="w-4/12 px-3 py-3 text-sm font-medium  rounded-bl-lg md:px-6 md:py-4 text-gray_2-900 border-cloudy-140 bg-cloudy-30">
+                                Description
+                            </th>
+                            <td id="description-column-id" class="w-8/12 px-3 py-3 text-sm font-medium bg-white border md:px-6 md:py-4 text-secondary-900 border-cloudy-140 whitespace-nowrap">
+                                <input type="text" class="w-full text-sm font-medium outline-none text-secondary-900" id="documentDescription">
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+
+                <div class="flex items-center justify-between gap-4 mb-4">
+                    <h3 class="text-lg font-medium md:text-xl text-secondary-900">Goods or Services</h3>
+                </div>
+
+                <div class="relative overflow-x-auto rounded-lg mb-7">
+                    <table class="table-responsive">
+                        <thead>
+                            <tr>
+                                <th scope="row" class="w-4/12 px-6 py-4 text-sm font-medium border rounded-tl-lg text-secondary-900 border-cloudy-140 bg-cloudy-30">
+                                    Description
+                                </th>
+                                <th scope="row" class="w-8/12 px-6 py-4 text-sm font-medium border text-secondary-900 border-cloudy-140 bg-cloudy-30 whitespace-nowrap">
+                                    IO Number
+                                </th>
+                                <th scope="row" class="w-8/12 px-6 py-4 text-sm font-medium border text-secondary-900 border-cloudy-140 bg-cloudy-30 whitespace-nowrap">
+                                    Gl Account<span class="text-red-500">*</span>
+                                </th>
+                                <th scope="row" class="w-8/12 px-6 py-4 text-sm font-medium border text-secondary-900 border-cloudy-140 bg-cloudy-30 whitespace-nowrap">
+                                    Cost Center<span class="text-red-500">*</span>
+                                </th>
+                                <th scope="row" class="w-1/12 px-6 py-4 text-sm font-medium border text-secondary-900 border-cloudy-140 bg-cloudy-30">
+                                    QTY
+                                </th>
+                                <th scope="row" class="w-4/12 px-6 py-4 text-sm font-medium border text-secondary-900 border-cloudy-140 bg-cloudy-30">
+                                    Rate
+                                </th>
+                                <th scope="row" class="w-4/12 px-6 py-4 text-sm font-medium border text-secondary-900 border-cloudy-140 bg-cloudy-30 rounded-tr-lg ">
+                                    Amount
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-detail-price">
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th scope="row" class="w-4/12 px-6 py-4 text-sm font-medium text-right border  text-secondary-900 border-cloudy-140 bg-cloudy-30" colspan="6">
+                                    Total
+                                </th>
+                                <td class="w-8/12 px-6 py-2 text-sm font-medium border text-secondary-900 border-cloudy-140 bg-cloudy-10 whitespace-nowrap">
+                                    <span id="totalamount"></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="w-4/12 px-6 py-4 text-sm font-medium text-right border  text-secondary-900 border-cloudy-140 bg-cloudy-30" colspan="6">
+                                    WHT(<span id="whtTaxView"></span>%)
+                                </th>
+                                <td class="w-8/12 px-6 py-2 text-sm font-medium border text-secondary-900 border-cloudy-140 bg-cloudy-10 whitespace-nowrap">
+                                    <span id="whtTaxLabelView"></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="w-4/12 px-6 py-4 text-sm font-medium text-right border  text-secondary-900 border-cloudy-140 bg-cloudy-30" colspan="6">
+                                    Total inc. Tax(<span id="taxvalue"></span>%)
+                                </th>
+                                <td class="w-8/12 px-6 py-2 text-sm font-medium border text-secondary-900 border-cloudy-140 bg-cloudy-10 whitespace-nowrap">
+                                    <span id="totalamountwithtaxprogress"></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="w-4/12 px-6 py-4 text-sm font-medium text-right border rounded-bl-lg text-secondary-900 border-cloudy-140 bg-cloudy-30" colspan="6">
+                                    Subtotal
+                                </th>
+                                <td class="w-8/12 px-6 py-2 text-sm font-medium border text-secondary-900 border-cloudy-140 bg-cloudy-10 whitespace-nowrap">
+                                    <span id="totalamountwithtax"></span>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <!-- supporting files -->
+                <div class="relative mb-4">
+
+                    <!-- heading -->
+                    <div class="flex items-center justify-between px-3 py-3 md:px-6 md:py-3">
+                        <h3 class="text-lg font-medium md:text-xl text-secondary-900">Supporting Files</h3>
+                        <button class="flex items-center justify-center w-10 h-10 bg-white border border-gray-300 rounded-lg shadow-xs md:hidden">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 20 20" fill="none">
+                                <path d="M15.8332 7.5H12.4998V2.5H7.49984V7.5H4.1665L9.99984 13.3333L15.8332 7.5ZM4.1665 15V16.6667H15.8332V15H4.1665Z" fill="#10181F" />
+                            </svg>
+                        </button>
+                        <button class="items-center justify-center hidden text-sm cursor-pointer md:inline-flex md:text-base text-secondary-900 hover:underline"  onclick="onDownloadMultipleFile(event)">
+                            <img src="/Images/InvoiceWarehouse/images/icons/FileDownloadFilled.svg" class="me-2" alt="FileDownloadFilled">
+                            Download All Files
+                        </button>
+                    </div>
+                    <!-- heading -->
+                    <!-- list supporting files  -->
+                    <div class="space-y-3" id="table-detail-supporting-files">
+                    </div>
+                    <!-- list supporting files  -->
+
+                    <div class="flex items-start justify-between mt-8">
+                        <span class="block text-sm italic text-left text-secondary-900 md:text-right" id="checking_status-id"></span>
+                        <button type="button" class="flex items-center justify-center btn-lg btn-primary" id="btnSaveNext" onclick="saveNextInvoice()">
+                            Save and Next
+                        </button>
+                    </div>
+                    <!-- </div> -->
+                </div>
+            </div>
+        </form>
+
+    </div>
+    <div class="sticky bottom-0 px-4 py-4 mt-auto md:px-8 md:py-6 bg-secondary-900" id="stickyfoot" hidden>
+        <div class="flex flex-row justify-between gap-3">
+            <button type="button" class="flex items-center text-sm font-medium text-white underline md:text-base" onclick="openModalFileHistory()">
+                <img src="/Images/InvoiceWarehouse/images/icons/HistoryFilled.svg" alt="history filled" class="me-2">
+                Log History
+            </button>
+            @*<button type="button" class="flex items-center text-sm font-medium text-white underline md:text-base" onclick="downloadInvoice()">
+                <img src="/Images/InvoiceWarehouse/images/icons/xls.png" alt="xls" class="me-2">
+                Download Invoice .xls
+            </button>*@
+        </div>
+    </div>
+
+</div>

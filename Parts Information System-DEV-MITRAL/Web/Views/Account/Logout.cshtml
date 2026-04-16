@@ -1,0 +1,156 @@
+﻿
+@{
+    Layout = null;
+    try
+    {
+        var request = HttpContext.Current.Request;
+        var appUrl = HttpRuntime.AppDomainAppVirtualPath;
+
+        if (appUrl == "/")
+        {
+            appUrl = "";
+        }
+
+        var baseUrl = string.Format("{0}://{1}{2}", request.Url.Scheme, request.Url.Authority, appUrl);
+        ViewBag.baseUrl = baseUrl + "/";
+    }
+    catch { }
+}
+
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <link href="~/LoginAsset/bootstrap.min.css" rel="stylesheet">
+    <script src="~/LoginAsset/bootstrap.bundle.min.js"></script>
+    <script src="~/LoginAsset/jquery-3.3.1.min.js"></script>
+    <script>
+        var appPath = '@Request.ApplicationPath';
+        if (appPath.slice(-1) == '/')
+            appPath = appPath.replace('/', '');
+        var baseUrl = '@ViewBag.baseUrl';
+    </script>
+
+    <title>No Access!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+            background: #fbfbfb;
+        }
+
+        .card {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            max-width: 500px;
+            width: 90%;
+            min-height: 400px;
+            background: #fff;
+            box-shadow: 0 20px 50px rgba(0,0,0,.1);
+            border-radius: 10px;
+            transition: 0.5s;
+        }
+
+            .card:hover {
+                box-shadow: 0 30px 70px rgba(0,0,0,.2);
+            }
+
+            .card .box {
+                position: absolute;
+                top: 50%;
+                left: 0;
+                transform: translateY(-50%);
+                text-align: center;
+                padding: 20px;
+                box-sizing: border-box;
+                width: 100%;
+            }
+
+                .card .box .img {
+                    width: 120px;
+                    height: 120px;
+                    margin: 0 auto;
+                    border-radius: 50%;
+                    overflow: hidden;
+                }
+
+                    .card .box .img img {
+                        width: 100%;
+                        height: 100%;
+                    }
+
+                .card .box h2 {
+                    font-size: 20px;
+                    color: #262626;
+                    margin: 20px auto;
+                }
+
+                    .card .box h2 span {
+                        font-size: 14px;
+                        background: #e91e63;
+                        color: #fff;
+                        display: inline-block;
+                        padding: 4px 10px;
+                        border-radius: 15px;
+                    }
+
+                .card .box p {
+                    color: #262626;
+                }
+
+                .card .box span {
+                    display: inline-flex;
+                }
+
+                .card .box ul {
+                    margin: 0;
+                    padding: 0;
+                }
+
+                    .card .box ul li {
+                        list-style: none;
+                        float: left;
+                    }
+
+                        .card .box ul li a {
+                            display: block;
+                            color: #aaa;
+                            margin: 0 10px;
+                            font-size: 20px;
+                            transition: 0.5s;
+                            text-align: center;
+                        }
+
+                        .card .box ul li:hover a {
+                            color: #e91e63;
+                            transform: rotateY(360deg);
+                        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="box">
+            <svg width="80" height="80" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-question-circle" viewBox="0 0 16 16">
+                <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z" />
+                <path d="M5.255 5.786a.237.237 0 0 0 .241.247h.825c.138 0 .248-.113.266-.25.09-.656.54-1.134 1.342-1.134.686 0 1.314.343 1.314 1.168 0 .635-.374.927-.965 1.371-.673.489-1.206 1.06-1.168 1.987l.003.217a.25.25 0 0 0 .25.246h.811a.25.25 0 0 0 .25-.25v-.105c0-.718.273-.927 1.01-1.486.609-.463 1.244-.977 1.244-2.056 0-1.511-1.276-2.241-2.673-2.241-1.267 0-2.655.59-2.75 2.286zm1.557 5.763c0 .533.425.927 1.01.927.609 0 1.028-.394 1.028-.927 0-.552-.42-.94-1.029-.94-.584 0-1.009.388-1.009.94z" />
+            </svg>
+
+            <h2><b>Supply Chain Information System</b><br /><span>LOGOUT SUCCESSFULLY</span></h2>
+            <p>
+                You already logout, click this link if you want to login back
+            </p>
+            <span>
+                <ul>
+                    <li><a href="@System.Configuration.ConfigurationManager.AppSettings["portalURL365"]"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to Portal</a></li>
+                    <li><a href="@ViewBag.baseUrl"><i class="fa fa-arrow-left" aria-hidden="true"></i> Login Page</a></li>
+                </ul>
+            </span>
+        </div>
+    </div>
+</body>
+</html>

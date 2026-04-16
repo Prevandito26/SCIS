@@ -1,0 +1,245 @@
+﻿
+@{
+    ViewBag.Title = "DhlView";
+}
+
+<h2>DhlView</h2>
+<div class="container">
+    <br /><br />
+    <button id="btnCheckRate" onclick="btnCheckRate_Click()" class="btn btn-primary">Check Rate</button>
+    <button id="btnShipmentReq" onclick="btnShipmentReq_Click()" class="btn btn-danger">Submit DHL</button>
+    <button id="btnFilter" onclick="btnTrackingReq_Click()" class="btn btn-info">Tracking Package</button>
+    @*<button id="btnTest" onclick="btnTest_Click()" class="btn btn-warning">Tracking Package</button>*@
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+
+    });
+
+    function btnCheckRate_Click() {
+        RateRequest();
+    }
+
+    function btnShipmentReq_Click() {
+        ShipmentRequest();
+    }
+
+    function btnTrackingReq_Click() {
+        TrackingRequest();
+    }
+
+    function btnTest_Click() {
+        TestAPIOther();
+    }
+
+    function TestAPIOther() {
+        $.ajax({
+            type: 'POST',
+            url: '/EMCS/CheckAPIOthers',
+            success: function (e) {
+                console.log(e);
+                alert('Success = check console');
+            }
+        });
+    }
+
+    function RateRequest() {
+        var Packages = [                       
+            {
+                Number: 0,
+                Weight: 44,
+                Length: 55,
+                Width: 46,
+                Height: 61
+            },
+            {
+                Number: 0,
+                Weight: 32,
+                Length: 76,
+                Width: 54,
+                Height: 52
+            },
+            {
+                Number: 0,
+                Weight: 18,
+                Length: 76,
+                Width: 54,
+                Height: 52
+            }
+        ]
+
+        var data = {
+            "ClientDetails": "",
+            "DropOffType": "REGULAR_PICKUP",
+            "ShipTimestamp": "2021-10-19T14:09:12GMT+02:00",
+            "UnitOfMeasurement": "SI",
+            "Content": "NON_DOCUMENTS",
+            "PaymentInfo": "CFR",
+            "NextBusinessDay": "Y",
+            "Account": "540022724",
+            "ShipperCity": "Jakarta",
+            "ShipperPostalCode": "12780",
+            "ShipperCountryCode": "ID",
+            "RecipientCity": "canberra",
+            "RecipientPostalCode": "2601",
+            "RecipientCountryCode": "AU",
+            "RequestedPackages": Packages
+        };
+
+        $.ajax({
+            type: 'POST',
+            url: '/EMCS/RateRequest',
+            data: data,
+            success: function (e) {
+                console.log(e);
+                alert('Success : check console');
+            }
+        });
+    }
+
+    function ShipmentRequest() {
+        var Packages = [
+            {
+                Number: 21,
+                Weight: 12,
+                Length: 11,
+                Width: 8,
+                Height: 14,
+                InsuredValue: 10,
+                CustomerReferences: "test reff 1",
+                CiplNumber: "100199",
+                CaseNumber: "2088"
+
+            },
+            {
+                Number: 33,
+                Weight: 44,
+                Length: 46,
+                Width: 48,
+                Height: 41,
+                InsuredValue: 9,
+                CustomerReferences: "test reff 2",
+                CiplNumber: "100199",
+                CaseNumber: "2089"
+            },
+            {
+                Number: 54,
+                Weight: 31,
+                Length: 34,
+                Width: 38,
+                Height: 39,
+                InsuredValue: 7,
+                CustomerReferences: "test reff 3",
+                CiplNumber: "100199",
+                CaseNumber: "2090"
+            }
+        ]
+
+        var SeviceCharges = [
+            {
+                "ChargeType": "MEDICAL EXPRESS",
+                "ChargeAmount": 2428040
+            },
+            {
+                "ChargeCode": "FF",
+                "ChargeType": "FUEL SURCHARGE",
+                "ChargeAmount": 443117
+            }
+        ]
+
+        var data = {
+            "ClientDetails": "",
+            "DropOffType": "REGULAR_PICKUP",
+            "ShipTimestamp": "2021-10-23T11:00:00GMT+02:00",
+            "UnitOfMeasurement": "SI",
+            "Content": "NON_DOCUMENTS",
+            "PaymentInfo": "DAP",
+            "NextBusinessDay": "Y",
+            "Account": "540022724",
+            "ShipperPersonName": "Andi Hara",
+            "ShipperCompanyName": "Trakindo",
+            "ShipperPhoneNumber": "021723324234",
+            "ShipperEmailAddress": "Andi.hara@trakindo.co.id",
+            "ShipperStreetLines": "Jl. Cilandak Raya No.45",
+            "ShipperCity": "Jakarta",
+            "ShipperPostalCode": "12780",
+            "ShipperCountryCode": "ID",
+            "RegistrationNumberCode": "VAT",
+            "RegistrationNumber": "020258737091000",
+            "RegistrationNumberCountryCode": "ID",
+
+            "RecipientPersonName": "Nicholas Aru",
+            "RecipientCompanyName": "PT. Positions Partners",
+            "RecipientPhoneNumber": "07793493029",
+            "RecipientEmailAddress": "Nicholas@pst.com",
+            "RecipientStreetLines": "Alinga St, Terra Canberra",
+            "RecipientCity": "canberra",
+            "RecipientPostalCode": "2601",
+            "RecipientCountryCode": "AU",
+            "PICPersonName": "Zumari",
+            "PICPhoneNumber": "082188881111",
+            "PICEmailAddress": "zumari@trakindo.co.id",
+            "PICStreetLines": "Jl. Ragunan Raya No.55",
+            "Referrence": "1661, 1554, 3290, 8898",
+
+            "PackagesQty": "10",
+            "PackagesPrice": "200000",            
+            
+            "PackagesCount": "3",
+            "LabelType": "PDF",
+            "LabelTemplate": "ECOM26_84_001",
+            "PickupLocationCloseTime": "16:00",
+            "SpecialPickupInstruction": "fragile items",
+            "PickupLocation": "Trakindo Cilandak",
+            "CommoditiesDescription": "ppps sd",
+            "CommoditiesCountryOfManufacture": "-",
+            "CommoditiesQuantity": "3",
+            "CommoditiesUnitPrice": "200000000",
+            "CommoditiesCustomsValue": "200000000",
+            "CommoditiesContent": "NON_DOCUMENTS",
+            "DHLShipmentID": null,
+            "RequestedPackages": Packages,
+
+            "ServiceType": "P",
+            "Currency": "IDR",
+            "TotalNet": 2871157,
+            "DeliveryTime": "2021-10-29T09:00:00",
+            "CutoffTime": "2021-10-23T10:15:00",
+            "NextBusinessDayInd": "N",
+            "ServiceCharges": SeviceCharges
+        };
+
+        $.ajax({
+            type: 'POST',
+            url: myApp.root + 'EMCS/ShipmentRequest',
+            data: data,
+            success: function (e) {
+                console.log(e);
+                alert('Success : check console');
+            }
+        });
+    }
+
+    function TrackingRequest() {
+        var data = {
+            "LevelOfDetails": "ALL_CHECKPOINTS",
+            "PiecesEnabled": "B",
+            "MessageTime": "2022-01-20T00:17:20Z",
+            "MessageReference": "TEST Trakindo check tracking prod",
+            "AWBNumber": "1259847816",
+            "DHLShipmentID": "40018"
+        };
+
+        $.ajax({
+            type: 'POST',
+            url: '/EMCS/TrackingRequest',
+            data: data,
+            success: function (e) {
+                console.log(e);
+                alert('Success : check console');
+            }
+        });
+    }
+
+</script>

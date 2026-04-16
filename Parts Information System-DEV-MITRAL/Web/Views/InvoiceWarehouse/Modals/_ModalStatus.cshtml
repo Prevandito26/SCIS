@@ -1,0 +1,26 @@
+﻿<div id="modal_status-id" tabindex="-1" class="hidden overflow-y-auto overflow-x-hidden fixed z-70 justify-center items-center w-auto inset-0 md:w-full h-[calc(100%-1rem)] max-h-full">
+    <div class="relative p-2 md:p-4 w-full md:max-w-3xl max-h-full">
+        <div class="relative bg-white rounded-lg shadow">
+            <div class="p-4 text-center">
+                <div class="flex items-start justify-between mb-5">
+                    <div class="flex items-center">
+                        <img src="~/Images/InvoiceWarehouse/images/icons/note_blue.svg" class="me-3" alt="note icon" id="note_icon-id">
+                        <h3 class="text-base font-semibold text-gray_2-900" id="note_title-id"></h3>
+                    </div>
+                    <button class="focus:ring-primary-500 focus:border-primary-500" onclick="toggleModalDialog('modal_status-id')">
+                        <img src="~/Images/InvoiceWarehouse/images/icons/CloseFilled.svg" alt="CloseFilled">
+                    </button>
+                </div>
+                <form id="form_note-id">
+                    <textarea name="note" id="note_text-id" rows="6" class="block form-control mb-4" placeholder="Insert revision explanation here..." oninput="checkInput(event, 'note_btn-id')"></textarea>
+                    <input type="hidden" id="status_value-id" placeholder="...">
+                    <div class="flex justify-end w-full">
+                        <button type="button" class="block btn btn-primary" id="note_btn-id" onclick="submitNote('modal_status-id', 'form_note-id')" disabled>
+                            Save Notes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

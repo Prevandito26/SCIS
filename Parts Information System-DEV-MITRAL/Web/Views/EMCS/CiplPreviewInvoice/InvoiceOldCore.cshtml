@@ -1,0 +1,47 @@
+﻿<table class="table-data">
+    <tr>
+        <th class="text_center text_bold border_bottom border_right" style="height:2.5em;width:13%">Case Number</th>
+        <th class="text_center text_bold border_bottom border_right" style="width:9%">Item No.</th>
+        <th class="text_center text_bold border_bottom border_right" style="width:15%">Name</th>
+        <th class="text_center text_bold border_bottom border_right" style="width:10%">Quantity</th>
+        <th class="text_center text_bold border_bottom border_right" style="width:12%">Part Number</th>
+        <th class="text_center text_bold border_bottom border_right" style="width:12%">J-Code</th>
+        @* <th class="text_center text_bold border_bottom border_right" style="width:10%">CCR</th>
+        <th class="text_center text_bold border_bottom border_right" style="width:10%">Type</th> *@
+        <th class="text_center text_bold border_bottom border_right" style="width:15%">Unit Price</th>
+        <th class="text_center text_bold border_bottom border_right" style="width:19%">Extended Value</th>
+    </tr>
+    @foreach (var item in Model.TemplateDetail)
+    {
+        <tr>
+            <td class="tabledata_spacing text_right">@item.CaseNumber</td>
+            <td class="tabledata_spacing text_center">@item.ItemNo</td>
+            <td class="tabledata_spacing">@item.Name</td>
+            <td class="tabledata_spacing text_right">@item.Quantity</td>
+            <td class="tabledata_spacing">@item.PartNumber</td>
+            <td class="tabledata_spacing">@item.JCode</td>
+            @* <td class="tabledata_spacing">@item.Ccr</td>
+            <td class="tabledata_spacing">@item.Type</td> *@
+            <td class="tabledata_spacing text_right">@item.UnitPrice</td>
+            <td class="tabledata_spacing text_right">@item.ExtendedValue</td>
+        </tr>
+    }
+    @{
+        if (Model.TemplateDetail.Count <= 2)
+        {
+            int dummy = 5;
+            for (int no = 1; no <= dummy; no++)
+            {
+                <tr>
+                    <td colspan="10" class="border_left border_right">&nbsp;</td>
+                </tr>
+                if (no == 5)
+                {
+                    <tr>
+                        <td colspan="10" class="">&nbsp;</td>
+                    </tr>
+                }
+            }
+        }
+    }
+</table>

@@ -1,0 +1,32 @@
+@{
+    Layout = "~/Views/SVT/_Layout.cshtml";
+}
+
+@*<script type="text/javascript" src="~/Scripts/dataTables.min.js"></script>
+<link rel="stylesheet" type="text/css" href="~/Content/SVT/dataTables.min.css" />*@
+
+<div class="card">
+    @*<div class="box box-warning" style="min-height:555px">*@
+        <div class="card-body p-0">
+            @*<div class="table-responsive table-sticky-header">*@
+                <table class="table table-bordered" id="table-sites"></table>
+            @*</div>
+        </div>*@
+    </div>
+</div>
+
+<a data-modal="" href="/SVT/SitesEdit/1" class="editSitesRecord" style="display:none;"></a>
+
+<!-- modal placeholder-->
+<div id='myModalPlace' class='modal fade in'>
+    <div class="modal-dialog" style="width:400px">
+        <div class="modal-content">
+            <div id='myModalContent'></div>
+        </div>
+    </div>
+</div>
+
+@section scripts
+{
+    <script src="~/Scripts.app/svt/Sites.js"></script>
+}

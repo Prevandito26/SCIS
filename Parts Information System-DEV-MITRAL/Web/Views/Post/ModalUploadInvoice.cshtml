@@ -1,0 +1,287 @@
+﻿@using App.Web
+@{
+    string StepName = ViewBag.StepName ?? "confirm";
+    ViewBag.Title = "Detail Po No : 14500124422";
+    Layout = "~/Views/Post/_Layout.cshtml";
+    string Role = "";
+    Role = User.Identity.GetUserRoles();
+    int activeTab = (StepName == "confirm" ? 0 : (StepName == "Submit" ? 2 : 1));
+
+    string isHO = Role.Substring(Role.Length - 4, 4);
+
+}
+<style type="text/css">
+
+    .fontbold {
+        font-family: SF UI Text;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 17px;
+        letter-spacing: 0em;
+        text-align: left;
+    }
+
+    .fontnormal {
+        font-family: SF UI Text;
+        font-size: 14px !important;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 17px;
+        letter-spacing: 0em;
+        text-align: left;
+    }
+
+    .addScroll {
+        overflow-y: auto;
+        /*max-height: 250px;*/
+    }
+
+    .addScroll-xl {
+        overflow-y: auto;
+        max-height: 450px;
+        padding: 0px 10px;
+    }
+
+    .rounded-insert-file {
+        border-radius: 1.25rem !important;
+        border: 2px dashed #B3B3B3;
+        background-color: #F3F3F3;
+    }
+
+    .rounded-cus1 {
+        border-radius: 1.25rem !important;
+        border: 1px solid #B3B3B3;
+        background-color: #000;
+    }
+
+    .btn-custom-l {
+        background-color: #FFC556;
+        font-size: 16px;
+        color: #000;
+        padding: 10px 60px;
+        border-radius: 8px;
+        border: none !important;
+    }
+
+    .btn-custom-m {
+        background-color: #3EB258;
+        font-size: 16px;
+        color: #000;
+        padding: 10px 40px;
+        border-radius: 8px;
+        border: none !important;
+    }
+
+    .default-font {
+        font-family: 'Roboto', sans-serif;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 16px;
+        color: #585858;
+    }
+</style>
+
+
+@section Scripts
+{
+    <script>
+        function collapseDetail(detail) {
+            var btnCollapse = document.getElementById(`btn-collapse-${detail}`);
+            var target = document.getElementById(`colapse-detail-${detail}`);
+            if (target.style.display == 'block') {
+                target.style.display = 'none';
+                btnCollapse.innerHTML = 'Lihat info penting selengkapnya <i class="fa fa-chevron-circle-down"></i>';
+            }
+            else {
+                target.style.display = 'block';
+                btnCollapse.innerHTML = 'Tutup informasi <i class="fa fa-chevron-circle-up"></i>';
+            }
+        }
+    </script>
+}
+
+
+<div class="modal fade" id="modalPopUpInvoice" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog" role="document" style="max-width: 800px !important;">
+        <div class="modal-content">
+            <div class="modal-header text-left">
+                <h4 class="modal-title w-100 font-weight-bold">Catatan Penting: </h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body mx-3">
+                <div class="row fontnormal" style="margin-top:10px;">
+                    <table id="tblPopUpInvoice" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th scope="col" colspan="2" class="text-left">Supplier harus melakukan penagihan dengan dokumen yang benar dan lengkap dan diajukan paling lambat 90 hari kalendar sejak tanggal BAST/Surat Jalan ditandatangani Para Pihak. Jika lewat dari 90 hari kalendar, maka Trakindo hanya wajib membayar nilai Barang dan/atau Jasa yang sudah diterima sesuai ketentuan PO atau SPK tanpa membayar PPN atas tagihan tersebut </th>
+                            </tr>
+                            <tr>
+                                <th scope="col" colspan="2" class="text-left">Persyaratan dokumen penagihan tersebut di bawah ini harus disusun sesuai no urut dokumen. Untuk dokumen asli / hardcopy tidak boleh menggunakan staples: </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="col" colspan="2" class="text-left">a. Invoice bermeterai cukup  </th>
+                            </tr>
+                            <tr>
+                                <th scope="col" colspan="2" class="text-left">b. E-Faktur yang berlaku </th>
+                            </tr>
+                            <tr>
+                                <th scope="col" colspan="2" class="text-left">c. Surat Jalan/BAST yang sudah ditandatangani Para Pihak dan stempel basah </th>
+                            </tr>
+                            <tr>
+                                <th scope="col" colspan="2" class="text-left">d. Form Good Receipt (untuk pengadaan Barang) atau Form Service Acceptance (untuk pengadaan Jasa) yang di isi numeric menggunakan computer dan tidak menggunakan tulisan tangan, serta menggunakan kertas A4/Folio</th>
+                            </tr>
+                            <tr>
+                                <th scope="col" colspan="2" class="text-left">e. Salinan Certificate of Payment (COP) yang telah ditandatangani (khusus untuk PO facility yang di badan PO tertera COP) </th>
+                            </tr>
+                            <tr>
+                                <th scope="col" colspan="2" class="text-left">f. Salinan PO/SPK yang ditandatangan dan di stempel basah </th>
+                            </tr>
+                            <tr>
+                                <th scope="col" colspan="2" class="text-left">g. Bukti bayar BPJS bulan sebelumnya (khusus untuk perjanjian jasa tenaga kerja/outsource)</th>
+                            </tr>
+                            <tr>
+                                <th scope="col" colspan="2" class="text-left">h. Copy Jaminan Pelaksanaan (Jika ada);</th>
+                            </tr>
+                            <tr>
+                                <th scope="col" colspan="2" class="text-left">i. Copy Surat Keterangan Bebas (SKB) bila Supplier/Vendor Bebas pemotongan PPH 23.</th>
+                            </tr>
+                            <tr>
+                                <th scope="col" colspan="2" class="text-left">j. Copy Surat Usaha Jasa Konstruksi (SUJK) yang berlaku bila supplier/vendor bergerak di Perusahaan Konstruksi</th>
+                            </tr>
+                            <tr>
+                                <th scope="col" colspan="2" class="text-left">k. Copy Surat Keterangan UMKM yang berlaku bila supplier/vendor bergerak di Perusahaan UMKM</th>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="row">
+                    <input type="checkbox" id="chkagree"><label class="control-label col-xs-3" style="padding-left:10px"><strong>Perusahaan kami sudah mengerti dan menyetujui konsekuensi aturan main yang disebutkan di atas.</strong>  </label><br>
+                </div>
+            </div>
+            <div class="modal-footer d-flex text-right">
+                <button class="btn btn-succes" data-dismiss="modal" onclick="SavePopup()"><i class="fa fa-arrow-right"></i> Agree</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="modalUploadInvoicing" role="dialog" aria-labelledby="myModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog" role="document" style="max-width: 1300px !important;">
+        <div class="modal-content">
+            <div class="modal-header text-left">
+                <h4 class="pt-2 pb-2 pl-3 modal-title w-600 font-weight-bold default-font" style="color:#000; font-size:16px;">Form Upload Invoice</h4>
+
+                <button type="button" class="close" aria-label="Close" onclick="SendEmailAttachment('Invoice')">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body mx-3 border-top">
+                <div class="addScroll-xl">
+                    <div class="mr-2 ml-2 p-4 mb-5 bg-white rounded-cus1 rounded" style="font-size:14px">
+                        <label class="default-font">
+                            <label class="default-font mb-4" style="font-size:16px; font-weight:600; color:#000;">Sebelum invoice di upload harap perhatikan hal berikut:</label>
+                            <br />
+                            <label class="mb-3">
+                                1. Pastikan Anda menggunakan Browser <b>Google Chrome</b> dan Clear Cache Browser terlebih dahulu, dengan menekan <b>Ctrl + Shift + Delete</b> secara bersamaan
+                            </label>
+                            <br />
+                            <label class="mb-3">
+                                2. Untuk penamaan file softcopy invoice di POST, mohon menggunakan nomor invoice dan hindari penggunaan special karakter berikut: ( _ < > , .  ; ’)
+                            </label>
+                            <div id="colapse-detail-invoice" style="display:none">
+                                <label class="mb-3">
+                                    3. File invoice yang di upload berupa (Form Qpay,Form GR,  Faktur Pajak, Form Kwitansi, Surat jalan/Bast, Copy PO) di compile menjadi 1 lampiran file pdf.
+                                </label>
+                                <br />
+                                <label class="mb-3">
+                                    4. File Invoice dan dokumen pedukung lainnya yang di upload maksimal berukuran <b>2 MB (Megabyte).</b>
+                                </label>
+                                <br />
+                                <br />
+                                <label style="line-height: 2rem;">
+                                    Setelah softcopy invoice diupload silakan bapak/ibu Rekanan mengisi data/proses pengiriman hardcopy invoice di menu/features <b>"Submit Hardcopy Invoice"</b>
+                                    <br />
+                                    Pembayaran akan dilakukan akhir bulan berikutnya, terhitung dari tanggal upload invoice dan hardcopy invoice dikirim ke kami paling lambat tanggal 25 jam 11.30, (local time) dengan kondisi invoice sudah benar dan lengkap dan approve di POST. (jika tanggal 25 jatuh di hari libur, maka invoice paling lambat diupload dihari kerja sebelum tanggal 25).
+                                </label>
+                                <br />
+                                <br />
+                                <label>
+                                    Apabila pengiriman hardcopy invoice tidak kami terima dalam jangka waktu <b> 1 Minggu </b> kedepan, maka pembayaran akan ditunda oleh tim finance kami.
+                                </label>
+                            </div>
+                            <br />
+                            <a id="btn-collapse-invoice" class="text-primary mt-3 show-detail" onclick="collapseDetail('invoice')">
+                                Lihat info penting selengkapnya
+                                <i class="fa fa-chevron-circle-down"></i>
+                            </a>
+                        </label>
+                    </div>
+                    <div class="modalUpload divUploadFile dropzone rounded-insert-file" id="FormUploadInvoice" style="padding: 0px; ">
+
+                    </div>
+                    @*<div class="row " style="margin-top:20px;">
+                            <label><b>Sebelum invoice di upload harap perhatikan hal berikut:</b></label>
+                        </div>*@
+
+
+                    @*<div class="row " style="margin-top:20px;">
+                            <label>Setelah softcopy invoice diupload silakan bapak/ibu Rekanan mengisi data/proses pengiriman hardcopy invoice di menu/features <b>" Submit Hardcopy Invoice "</b> </label>
+                        </div>
+                        <div class="row " style="margin-top:20px;">
+                            <label>
+                                Pembayaran akan dilakukan akhir bulan berikutnya, terhitung dari tanggal upload invoice dan hardcopy invoice dikirim ke kami paling lambat tanggal 25 jam 11.30, (local time) dengan kondisi invoice sudah benar dan lengkap dan approve di POST. (jika tanggal 25 jatuh di hari libur, maka invoice paling lambat diupload dihari kerja sebelum tanggal 25).
+                            </label>
+                        </div>*@
+
+                    <div class="row" style="margin-top:20px;">
+                        <div class="addScroll">
+                            <table id="table-uploadInvoice" class="table table-bordered table-striped default-font" style="background:white;"></table>
+                        </div>
+                    </div>
+                </div>
+                <div class="row border-top mt-1">
+                    <div class="col default-font">
+                        <div class="row" style="margin-top:10px;">
+                            <p>Untuk Jasa, apakah ada surat keterangan tidak potong pajak PPH? </p>
+                        </div>
+                        <div class="row" style="">
+                            <input type="radio" id="yespajak" name="pajak" value="YES" class="mr-2"> Ya, (Silakan di upload dokumen bebas potong Pajak)
+
+                        </div>
+                        <div class="row" style="margin-top:10px;">
+                            <input type="radio" id="nopajak" name="pajak" value="NO" checked class="mr-2"> Tidak
+                        </div>
+                    </div>
+                    <div class="col-md-7 default-font">
+                        <div class="justify-content-end d-flex text-right" style="margin-top: 20px; align-items: center;">
+                            <label style="color:blue; padding-right :10px; margin:0px">Pastikan klik button “ Pengajuan Invoice " untuk submit dan menyimpan file invoice </label>
+                            <button class="font-weight-bold btn text-uppercase btn-custom-m" data-dismiss="modal">Kembali</button>
+                            <button class="font-weight-bold btn text-uppercase btn-custom-l ml-3" id="BtnSaveInvoice" onclick="SendEmailAttachment('Invoice')">PENGAJUAN INVOICE</button>
+                        </div>
+                        @*<div class="d-flex text-right justify-content-end mt-4">
+                                <label style="color:blue; padding-right :10px">Pastikan klik button "SIMPAN DATA" untuk menyimpan file Invoice </label>
+                            </div>*@
+                    </div>
+                </div>
+
+
+            </div>
+            <div class="modal-footer d-flex text-right">
+
+                @*<button class="btn btn-succes" id="BtnUpdateInvoice" data-dismiss="modal" onclick="UpdateInvoice()"><i class="fa fa-save"></i>Save</button>*@
+                @if (Role.Contains("POSTFINANCE") || Role.Contains("POSTFINANCEBRANCH"))
+                {
+                    <button class="btn btn-succes" id="BtnRejectInvoice" data-dismiss="modal" onclick="SendEmailAttachment('Invoice')"><i class="fa fa-save"></i> Save And Close</button>
+                }
+                @*<button class="btn btn-danger" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>*@
+            </div>
+        </div>
+    </div>
+</div>

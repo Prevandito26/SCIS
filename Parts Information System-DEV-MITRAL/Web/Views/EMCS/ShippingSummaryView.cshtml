@@ -1,0 +1,440 @@
+﻿@model App.Web.Models.EMCS.CargoSsModel
+@{
+    ViewBag.Title = "View Shipping Summary";
+    ViewBag.Page = "ss";
+    ViewBag.Id = @ViewBag.CargoID.ToString();
+    Layout = "~/Views/EMCS/_Layout.cshtml";
+}
+
+@Styles.Render("~/Content/EMCS/Wizard/WizardPoint.css")
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+
+<div class="!px-8 !pt-8 !pb-2">
+    <div>
+        @Html.Partial("~/Views/EMCS/Wizard.cshtml")
+    </div>
+    <div class="tab" role="tabpanel" style="box-shadow:none !important;background:none;">
+        <nav class="tabs tabsNav mb-8 text-base bg-white" style="width: 250px;">
+            <div class="selector"></div>
+            <button type="button" data-target="#invoice" class="tabsNav--item active" style="z-index:3;" aria-controls="home" role="tab"
+                    data-toggle="tab">
+                <span class="tabsNav--item-label">Shipping Summary</span>
+            </button>
+        </nav>
+        <div class="tab-content tabs-custom">
+            <div role="tabpanel" class="tab-pane active" id="invoice">
+                <div class="card !p8">
+                    <div class="my-5 mx-auto w-[950px]">
+                        <div class="mb-6 text-right">
+                            <a class="btn btn-primary"
+                               href="~/download/DownloadSs/@ViewBag.CargoID">
+                                <i class="fa fa-file-pdf-o"></i><span>
+                                    Export
+                                    SS
+                                </span>
+                            </a>
+                        </div>
+                        <div class="border border-gray-700 p-8 bg-white">
+                            <table class="table-document">
+                                <tr>
+                                    <td style="width:3%"></td>
+                                    <td style="width:14%"></td>
+                                    <td style="width:9%"></td>
+                                    <td style="width:2%"></td>
+                                    <td style="width:18%"></td>
+                                    <td style="width:14%"></td>
+                                    <td style="width:8%"></td>
+                                    <td style="width:9%"></td>
+                                    <td style="width:10%"></td>
+                                    <td style="width:1%"></td>
+                                    <td style="width:11%"></td>
+                                </tr>
+                                <tr style="height:20px">
+                                    <td colspan="11">
+                                        <img alt="Trakindo Logo" src="~/Images/trakindo_logo.jpg" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="11" style="height:10px"></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2"></td>
+                                    <td colspan="4">PT. TRAKINDO UTAMA</td>
+                                    <td colspan="5" rowspan="2"
+                                        class="border_left border_top border_right border_bottom">
+                                        <span class="text_bold header_title">SHIPPING SUMMARY</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2"></td>
+                                    <td colspan="4">
+                                        Gedung TMT 1, LT. 11 – 17 Suite 1101-1701, Jl. Cilandak KKO No. 1
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2"></td>
+                                    <td colspan="4">Kel. Cilandak Timur, Kec. Pasar Minggu Jakarta Selatan</td>
+                                    <td class="border_left">Number</td>
+                                    <td colspan="4" class="border_right text_bold text_docno_big">
+                                        : @Model.Header.SsNo
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2"></td>
+                                    <td colspan="4">INDONESIA - 12560</td>
+                                    <td class="border_left">Date</td>
+                                    <td colspan="4" class="border_right text_bold">: @Model.Header.ClApprovedDate</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2"></td>
+                                    <td>Tel.</td>
+                                    <td colspan="3">: (62-21) 29976620</td>
+                                    <td class="border_bottom border_left">Reference</td>
+                                    <td colspan="4" class="border_bottom border_right text_bold">
+                                        :
+                                        @Model.Header.ReferenceNo
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2"></td>
+                                    <td>Fax.</td>
+                                    <td colspan="3">: (62-21) 29976612</td>
+                                    <td></td>
+                                    <td colspan="4"></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="11" style="height:20px"></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="height:15px"
+                                        class="border_left border_top border_right border_bottom text_bold">
+                                        SHIPPER'S
+                                        NAME & ADDRESS
+                                    </td>
+                                    <td colspan="7" class="border_bottom"></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" class="border_left text_bold">PT. TRAKINDO UTAMA</td>
+                                    <td colspan="3"></td>
+                                    <td colspan="4" class="border_right text_right text_bold">PREPARED BY :</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="5" class="border_left">
+                                        Gedung TMT 1, LT. 11 – 17 Suite 1101-1701, Jl.
+                                        Cilandak KKO No. 1
+                                    </td>
+                                    <td colspan="2"></td>
+                                    <td colspan="4" style="text-align:right" class="border_right text_bold">
+                                        PT. Trakindo
+                                        Utama - IMEX
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="5" class="border_left">
+                                        Kel. Cilandak Timur, Kec. Pasar Minggu Jakarta
+                                        Selatan
+                                    </td>
+                                    <td colspan="2"></td>
+                                    <td colspan="4" class="border_right text_right">@Model.Header.RequestorName</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="5" class="border_left">INDONESIA - 12560</td>
+                                    <td colspan="2"></td>
+                                    <td colspan="4" class="border_right text_right">
+                                        <u>@Model.Header.RequestorEmail</u>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="5" class="border_left border_bottom">
+                                        Tel. (+62-21) 29976620 | Fax.
+                                        (+62-21) 29976612 | www.trakindo.co.id
+                                    </td>
+                                    <td colspan="6" class="border_bottom border_right"></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="11" style="height:20px"></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="height:15px"
+                                        class="border_left border_top border_right border_bottom text_bold">
+                                        CONSIGNEE'S
+                                        NAME & ADDRESS
+                                    </td>
+                                    <td colspan="2" class="border_bottom"></td>
+                                    <td colspan="4" class="border_left border_top border_right border_bottom text_bold">
+                                        @((Model.Header.ShipDelivery == "Notify") ? "NOTIFY PARTY'S NAME & ADDRESS" :
+                                            "SOLD TO'S NAME & ADDRESS")
+                                    </td>
+                                    <td class=""></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" class="border_left border_top"></td>
+                                    <td colspan="2" class="border_top"></td>
+                                    <td colspan="4" class="border_top"></td>
+                                    <td colspan="2" class="border_right border_top"></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="6" class="border_left text_bold">@Model.Header.ConsigneeName</td>
+                                    <td colspan="5" class="border_right text_bold">
+                                        @((Model.Header.NotifyName == "-") ?
+                                        Model.Header.SoldToName : Model.Header.NotifyName)
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="6" class="border_left">@Model.Header.ConsigneeAddress</td>
+                                    <td colspan="5" class="border_right">
+                                        @((Model.Header.NotifyName == "-") ?
+                                        Model.Header.SoldToAddress : Model.Header.NotifyAddress)
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="6" class="border_left">@Model.Header.ConsigneePic</td>
+                                    <td colspan="5" class="border_right">
+                                        @((Model.Header.NotifyName == "-") ?
+                                        Model.Header.SoldToPic : Model.Header.NotifyPic)
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="6" class="border_left border_bottom">@Model.Header.ConsigneeEmail</td>
+                                    <td colspan="5" class="border_right border_bottom">
+                                        @((Model.Header.NotifyName ==
+                                        "-") ? Model.Header.SoldToEmail : Model.Header.NotifyEmail)
+                                    </td>
+                                </tr>
+                                <tr style="height:10px">
+                                    <td colspan="3"></td>
+                                    <td colspan="8"></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4"></td>
+                                    <td colspan="7"></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="height:15px"
+                                        class="border_left border_top border_right text_bold">
+                                        CONTAINER CONTENTS LIST
+                                    </td>
+                                    <td colspan="7"></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="11" class="">
+                                        <table border="0" class="table-data" style="border: none;">
+                                            <thead>
+                                                <tr>
+                                                    <th class="text_center text_bold border_bottom"
+                                                        style="height:2.5em;width:25%">DESCRIPTIONS</th>
+                                                    <th class="text_center text_bold border_bottom" style="width:15%">
+                                                        PACKAGES
+                                                    </th>
+                                                    <th class="text_center text_bold border_bottom" style="width:15%">
+                                                        VOLUME
+                                                    </th>
+                                                    <th class="text_center text_bold border_bottom" style="width:15%">
+                                                        NET WEIGHT
+                                                    </th>
+                                                    <th class="text_center text_bold border_bottom" style="width:15%">
+                                                        GROSS WEIGHT
+                                                    </th>
+                                                    <th class="text_center text_bold border_bottom" style="width:15%">
+                                                        TOTAL AMMOUNT
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="tabledata_spacing border_bottom">
+                                                        @Model.Header.Category
+                                                </td>
+                                                <td class="border_bottom"></td>
+                                                <td class="border_bottom"></td>
+                                                <td class="border_bottom"></td>
+                                                <td class="border_bottom"></td>
+                                                <td class="border_bottom"></td>
+                                            </tr>
+                                            @foreach (var item in Model.Detail)
+                                            {
+                                                <tr>
+                                                    <td class="tabledata_spacing">
+                                                        @item.CargoDescription<br />REFERENCE # : @item.CiplNo
+                                                    </td>
+                                                    <td class="tabledata_spacing text_right">@item.TotalCaseNumber</td>
+                                                    <td class="tabledata_spacing text_right">@item.TotalVolume</td>
+                                                    <td class="tabledata_spacing text_right">@item.TotalNetWeight</td>
+                                                    <td class="tabledata_spacing text_right">@item.TotalGrossWeight</td>
+                                                    <td class="tabledata_spacing text_right">@item.TotalAmount</td>
+                                                </tr>
+                                            }
+                                            <tr class="spacing">
+                                                <td colspan="6" class="tabledata_spacing"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="11" style="height:10px"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="7"></td>
+                                <td colspan="2">TOTAL PACKAGES</td>
+                                <td>:</td>
+                                <td class="text_bold text_right">@Model.Header.TotalCaseNumber</td>
+                            </tr>
+                            <tr>
+                                <td colspan="7"></td>
+                                <td colspan="2">TOTAL NET WEIGHT (KGS)</td>
+                                <td>:</td>
+                                <td class="text_bold text_right">@Model.Header.TotalNetWeight</td>
+                            </tr>
+                            <tr>
+                                <td colspan="7"></td>
+                                <td colspan="2">TOTAL GROSS WEIGHT (KGS)</td>
+                                <td>:</td>
+                                <td class="text_bold text_right">@Model.Header.TotalGrossWeight</td>
+                            </tr>
+                            <tr>
+                                <td colspan="7"></td>
+                                <td colspan="2">TOTAL VOLUME (M3)</td>
+                                <td>:</td>
+                                <td class="text_bold text_right">@Model.Header.TotalVolume</td>
+                            </tr>
+                            <tr>
+                                <td colspan="7"></td>
+                                <td colspan="2">TOTAL AMOUNT</td>
+                                <td>:</td>
+                                <td class="text_bold text_right">@Model.Header.TotalAmount</td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" style="height:10px"></td>
+                                <td colspan="7"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" style="height:15px"
+                                    class="border_left border_top border_right text_bold">
+                                    CARGO COLLECTED FROM
+                                </td>
+                                <td colspan="7"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="3" style="height:15px" class="border_left border_top border_bottom">
+                                    TRAKINDO
+                                </td>
+                                <td colspan="8" class="border_top border_right border_bottom text_bold">
+                                    :
+                                    @Model.Header.Branch
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="11" style="height:10px"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="11">Approved by,</td>
+                            </tr>
+                            <tr>
+                                <td colspan="11">@ViewBag.TemplateHeader.SignedName</td>
+                            </tr>
+                            <tr>
+                                <td colspan="11">@ViewBag.TemplateHeader.SignedPosition</td>
+                            </tr>
+                            <tr>
+                                <td colspan="11" style="height:20px"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="11" class="text_footer">
+                                    This is an electronic document, which printed
+                                    and generated by computer integrated system. Required as reference for internal
+                                    export document to get simple traceability. Weight & measurement are reference
+                                    actual information as shown above.
+                                </td>
+                            </tr>
+                        </table>
+                        <table class="table-document">
+                            <tr>
+                                <td colspan="3" style="height:15px" class="border_left border_top border_bottom">
+                                    TRAKINDO
+                                </td>
+                                <td colspan="8" class="border_top border_right border_bottom text_bold">
+                                    :
+                                    @Model.Header.Branch
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="11" style="height:10px"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="11">Approved by,</td>
+                            </tr>
+                            <tr>
+                                <td colspan="11">@ViewBag.TemplateHeader.SignedName</td>
+                            </tr>
+                            <tr>
+                                <td colspan="11">@ViewBag.TemplateHeader.SignedPosition</td>
+                            </tr>
+                            <tr>
+                                <td colspan="11" style="height:20px"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="11" class="text_footer">
+                                    This is an electronic document, which printed
+                                    and generated by computer integrated system. Required as reference for internal
+                                    export document to get simple traceability. Weight & measurement are reference
+                                    actual information as shown above.
+                                </td>
+                            </tr>
+                        </table>
+                        <table class="table-document">
+                            <tr>
+                                <td><img src="@ViewBag.QrCodeUrlSS" height="150px" width="150px" /></td>
+                            </tr>
+                        </table>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+
+@section Scripts{
+    <script>
+        var wizardState = @ViewBag.WizardData.Progress;
+        var spacing = 0;
+        if ('@Model.Detail.Count' < 25)
+            spacing = ((250 / 20) - '@Model.Detail.Count') * 20;
+        $('.spacing').css("height", spacing + 'px');
+    </script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/Wizard/ProgressWizard.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/Custom.js")"></script>
+    <script>
+        $(function () {
+            setTimeout(function () {
+                var tabs = $('.tabsNav');
+                var activeItem = tabs.find('.active');
+                var activeWidth = activeItem[0].offsetWidth;
+                $(".selector").css({
+                    "left": activeItem.position.left + "px",
+                    "width": activeWidth + "px"
+                });
+            }, 2000);
+            $(".tabsNav").on("click", "button", function (e) {
+                e.preventDefault();
+                $('.tabsNav button').removeClass("active");
+                $(this).addClass('active');
+                var href = $(this).attr('data-target').slice(1);
+                $('.tab-content .tab-pane').removeClass("active");
+                $('.tab-content #' + href).addClass("active");
+                var __this = this;
+                setTimeout( () => {
+                    var activeWidth = __this.offsetWidth;
+                    var itemPos = $(__this).position();
+                    $(".selector").css({
+                        "left": itemPos.left + "px",
+                        "width": activeWidth + "px"
+                    });
+                }, 100);
+            });
+        });
+    </script>
+}

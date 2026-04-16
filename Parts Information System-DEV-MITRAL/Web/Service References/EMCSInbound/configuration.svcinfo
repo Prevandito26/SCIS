@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<configurationSnapshot xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="urn:schemas-microsoft-com:xml-wcfconfigurationsnapshot">
+  <behaviors />
+  <bindings>
+    <binding digest="System.ServiceModel.Configuration.BasicHttpBindingElement, System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089:&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-16&quot;?&gt;&lt;Data name=&quot;TRAKINDO_FIN_110_SI_EMCSInbound_SYNC_RESBinding1&quot; /&gt;" bindingType="basicHttpBinding" name="TRAKINDO_FIN_110_SI_EMCSInbound_SYNC_RESBinding1" />
+  </bindings>
+  <endpoints>
+    <endpoint normalizedDigest="&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-16&quot;?&gt;&lt;Data address=&quot;http://TUSAPPRD17.tu.tmt.co.id:50000/sap/xi/engine?type=entry&amp;amp;version=3.0&amp;amp;Sender.Service=BC_LEGACY_TU_PORTAL&amp;amp;Interface=urn%3ATRAKINDO%3AFIN%3A110%3ASAP%3AEMCSInbound%5ETRAKINDO_FIN_110_SI_EMCSInbound_SYNC_RES&quot; binding=&quot;basicHttpBinding&quot; bindingConfiguration=&quot;TRAKINDO_FIN_110_SI_EMCSInbound_SYNC_RESBinding1&quot; contract=&quot;EMCSInbound.TRAKINDO_FIN_110_SI_EMCSInbound_SYNC_RES&quot; name=&quot;TRAKINDO_FIN_110_SI_EMCSInbound_SYNC_RESPort1&quot; /&gt;" digest="&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-16&quot;?&gt;&lt;Data address=&quot;http://TUSAPPRD17.tu.tmt.co.id:50000/sap/xi/engine?type=entry&amp;amp;version=3.0&amp;amp;Sender.Service=BC_LEGACY_TU_PORTAL&amp;amp;Interface=urn%3ATRAKINDO%3AFIN%3A110%3ASAP%3AEMCSInbound%5ETRAKINDO_FIN_110_SI_EMCSInbound_SYNC_RES&quot; binding=&quot;basicHttpBinding&quot; bindingConfiguration=&quot;TRAKINDO_FIN_110_SI_EMCSInbound_SYNC_RESBinding1&quot; contract=&quot;EMCSInbound.TRAKINDO_FIN_110_SI_EMCSInbound_SYNC_RES&quot; name=&quot;TRAKINDO_FIN_110_SI_EMCSInbound_SYNC_RESPort1&quot; /&gt;" contractName="EMCSInbound.TRAKINDO_FIN_110_SI_EMCSInbound_SYNC_RES" name="TRAKINDO_FIN_110_SI_EMCSInbound_SYNC_RESPort1" />
+  </endpoints>
+</configurationSnapshot>

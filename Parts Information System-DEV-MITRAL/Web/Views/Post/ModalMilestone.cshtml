@@ -1,0 +1,155 @@
+
+
+
+<div id="myModal" class="modal">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header ">
+                <h5 class="modal-title text-lg font-semibold ">Projection Delivery/ Incoming BOP</h5>
+                <button type="button" class="close text-gray-600" data-dismiss="modal">&times;</button>
+            </div>
+            <div id="modal-content-form">
+                <form id="modalForm">
+                <div class="modal-body">
+                    <p>Terms of Payment</p>
+                    <div class="mb-4">
+                        <label class="mr-4">
+                            <input type="radio" name="option" value="1" class="mr-2 mb-2" checked> Full Payment
+                        </label>
+                        <label>
+                            <input type="radio" name="option" value="2" class="mr-2 mb-2"> Partial Payment
+                        </label>
+                    </div>
+
+                    <div id="SOW"
+                         style="display: none; padding: 2px; border-radius: 10px 0px 0px 0px;  background-color: #FFEECC;">
+                        <div class="d-flex flex-row" style="padding: 3px;">
+                            <p style="margin-left: 15px; margin-top: 10px;">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M15.8333 0H4.16667C1.86667 0 0 1.86667 0 4.16667V15.8333C0 18.1333 1.86667 20 4.16667 20H15.8333C18.1333 20 20 18.1333 20 15.8333V4.16667C20 1.86667 18.1333 0 15.8333 0ZM10 4.16667C10.6917 4.16667 11.25 4.725 11.25 5.41667C11.25 6.10833 10.6917 6.66667 10 6.66667C9.30833 6.66667 8.75 6.10833 8.75 5.41667C8.75 4.725 9.30833 4.16667 10 4.16667ZM11.6667 15.8333C11.6667 16.2917 11.2917 16.6667 10.8333 16.6667C10.375 16.6667 10 16.2917 10 15.8333V10.8333C10 10.375 9.625 10 9.16667 10C8.70833 10 8.33333 9.625 8.33333 9.16667C8.33333 8.70833 8.70833 8.33333 9.16667 8.33333C10.5417 8.33333 11.6667 9.45833 11.6667 10.8333V15.8333Z"
+                                          fill="#FFAF10" />
+                                </svg>
+                            </p>&nbsp;
+                            <p style="margin-top: 10px;">Scope of work sesuai penawaran 033/SPH-PHS/III/2023</p>
+                        </div>
+                        <ul>
+                            <li>Termin I 30% setelah PO / drawing approved</li>
+                            <li>Termin II 40% saat MOS</li>
+                            <li>Termin III 30% saat pekerjaan selesai</li>
+                        </ul>
+                    </div>
+                    <br>
+                    <div id="contentMilestone">
+                        <div id="inputHeader"
+                             class="input-header d-flex flex-row justify-content-between text-center font-weight-bold mb-2"
+                             style="background: #EDEFF1; padding: 1.5rem; gap: 1px; margin-right: 70px; display: none;">
+                            <div class="flex-grow-1">No.</div>
+                            <div class="flex-grow-2">Milestone Payment</div>
+                            <div class="flex-grow-1">Currency</div>
+                            <div class="flex-grow-2">Amount</div>
+                            <div class="flex-grow-2">Percentage</div>
+                            <div class="flex-grow-2">Due Date</div>
+                        </div>
+
+                        <div id="isErrMsg" style="color: red;"></div>
+                        <!-- Container for dynamic input fields -->
+                        <div id="dynamicInputContainer" class="" style="margin-left: 25px;">
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="flex-grow-1 text-center" style="margin-right: 25px !important;">
+                                                1
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <select disabled name="selectInput" class="form-control custom-border"
+                                                    style="height: 35px; width: 160px;" defaultValue="IDR"
+                                                    id="selectInput">
+                                                <option value="1">Full Payment</option>
+                                            </select>
+                                        <td>
+                                            <select id="isCurrency" disabled class="form-control custom-border"
+                                                    style="height: 35px; width: 130px;" defaultValue="IDR">
+                                                <option ></option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <input disabled
+                                                   style="margin: 3px; width: 100px; border: 1px solid #FFAF10 !important;"
+                                                   type="text" name="isTotalInput" class="form-control" id="isTotalInput"
+                                                   placeholder="">
+                                        </td>
+
+                                        <td>
+                                            <input disabled value="100"
+                                                   style="margin: 3px; width: 100px; border: 1px solid #FFAF10 !important;"
+                                                   type="text" name="percentInput" class="form-control" placeholder=""
+                                                   step="1">
+                                        </td>
+
+
+                                        <td>
+                                            <input style="margin: 3px; width: 130px; border: 1px solid #FFAF10;" type="date"
+                                                   format="YYYY-MM-DD" name="dateInput" class="form-control">
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                @*<tbody id="loadingOverlay" style="display: none;">
+                                        <tr class="spinner-border text-primary" role="status">
+                                            <th class="sr-only">Loading...</th>
+                                        </tr>
+                                    </tbody>*@
+                            </table>
+
+                        </div>
+                        <br>
+                        <div class="d-flex flex-row gap-2 justify-content-between font-weight-bold"
+                             style="font-size: 16px;">
+                            <span style="width: 100%;">
+                                <span>Total</span>
+                            </span>
+                            <span id="totalPercentDiv" style="width: 25px;">
+                                <span>&nbsp;</span>
+                            </span>
+                            <span style="width: 100%;">
+                                <span style="display: none;" id="isTotal"></span>
+                            </span>
+                            <span style="width: 100%;">
+                                <span style="" class="id" id="totalPartialX">0</span>
+                            </span>
+                            <span style="display: none;">
+                                <span id="isTotalPercent">100%</span>
+                            </span>
+                            <span style="width: 100%;">
+                                <span style=" margin-right: 15px;" id="isTotalPercentPartial">0</span>
+                            </span>
+                            <span style="width: 100%;">
+                                <span>&nbsp;</span>
+                            </span>
+                        </div>
+
+
+                        <br>
+                        <button style="width: 100%; display: none;" type="button" id="IDM"
+                                class="btn btn-warning text-white px-2 py-1 rounded" onclick="addInput()">
+                            + Add Row Milestone
+                        </button>
+                    </div>
+                </div>
+                <br>
+                <div class="modal-footer justify-content-center">
+                    <button id="back" type="button" onclick="hideModal()" class="btn btn-outline-warning text-warning px-4 py-2 rounded"
+                            data-dismiss="modal">
+                        Back
+                    </button>
+                    <button id="confirmBtn" onclick="submitData()" type="button" class="confirmBtn btn btn-success text-white px-4 py-2 rounded">
+                        PO Confirmed
+                    </button>
+                </div>
+            </form>
+            </div>
+        </div>
+    </div>
+</div>

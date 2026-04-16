@@ -1,0 +1,65 @@
+﻿<div class="!p-4">
+    <div class="mb-3">
+        <h5><b>Import SIB Data</b></h5>
+    </div>
+
+    <div>
+        <div>
+            <div class="text-center divUploadFile dropzone border-2 border-dashed border-slate-300 rounded-xl italic text-slate-600 h-52 p-4 flex items-center justify-center"
+                title="Drop the Import File Here or Click this Section for Browse the Import File." id="FormUploadSIB">
+            </div>
+            <div class="flex mt-2">
+                <div class="w-1/2">
+                    <p class="text-sm">
+                        * <i>Silahkan Download template excel terlebih dahulu</i><br />
+                        ** <i>Jika Import data berhasil, data bisa dilihat di dalam datagrid.</i>
+                    </p>
+                </div>
+                <div class="w-1/2 text-right">
+                    <a href="/EMCS/DownloadTempSIB" class="btn" title="Get Template for Upload"><i
+                            class="fa fa-download"></i> Get Template</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="template-dropzone" class="hidden">
+            <div id="template" class="file-row text-left" style="padding:20px;">
+                <div class="flex gap-x-4 max-w-xl mx-auto">
+                    <div class="flex-none">
+                        <span class="preview">
+                            <img alt="Excel Icon" class="w-12 h-auto" src="~/Images/EMCS/excel.png">
+                        </span>
+                    </div>
+                    <div class="grow flex flex-col gap-y-1">
+                        <p class="size" data-dz-size></p>
+                        <div class="pt-0">
+                            <div class="flex gap-x-2 items-center">
+                                <div class="grow">
+                                    <div class="progress progress-striped active" role="progressbar" aria-valuemin="0"
+                                        aria-valuemax="100" aria-valuenow="0">
+                                        <div class="progress-bar progress-bar-success" style="width:0%;"
+                                            data-dz-uploadprogress></div>
+                                    </div>
+                                </div>
+                                <div class="flex-none w-12">
+                                    <span data-dz-uploadprogress id="progressPercent"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="name" data-dz-name></p>
+                            <strong class="error text-danger" data-dz-errormessage></strong>
+                        </div>
+                        <div id="actions">
+                            <button data-dz-remove class="btn btn-sm delete !py-2">
+                                <span>Delete</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts.app/EMCS/dropzone.js"></script>

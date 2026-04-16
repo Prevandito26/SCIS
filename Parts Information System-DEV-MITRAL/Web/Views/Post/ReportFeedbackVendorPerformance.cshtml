@@ -1,0 +1,189 @@
+﻿@{
+    string StepName = ViewBag.StepName ?? "confirm";
+    ViewBag.Title = "Advance Search";
+    Layout = "~/Views/Post/_Layout.cshtml";
+}
+
+@section styles{
+    @Styles.Render("~/Content/POST/Pages/VendorPerformanceReport.css")
+}
+
+<div id="section-searchParameter" class="page-header row no-gutters py-4" style="margin-top:90px">
+    <div class="col-12 col-sm-6 text-center text-sm-left mb-0">
+        <h3 class="page-title font-weight-bold">
+            TRACKING REPORT LETTER VENDOR PERFORMANCE
+        </h3>
+    </div>
+</div>
+
+@*filter section*@
+<div class="row backroundContent-white pt-5 pb-5">
+    <div class="col-6 card-body">
+        <div class="form-group row">
+            <label class="col-form-label col-4">Periode</label>
+            <div class="col-8">
+                <div class="form-row">
+                    <div class="col">
+                        <input type="text" class="form-control input-sm select2" placeholder="Year" id="select2PeriodYear">
+                    </div>
+                    <div class="col">
+                        <input type="text" class="form-control input-sm select2" placeholder="Month" id="select2PeriodMonth">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-4">Vendor Name</label>
+            <div class="col-8">
+                <select class="form-control input-sm select2" id="select2VendorName"></select>
+            </div>
+        </div>
+        
+        <div class="form-group row">
+            <label class="col-form-label col-4">PO Type</label>
+            <div class="col-8">
+                <select class="form-control input-sm select2" id="select2PoDocType"></select>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-4">Letter Type</label>
+            <div class="col-8">
+                <select class="form-control input-sm select2" placeholder="Performance Type" id="select2LetterType"></select>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 card-body">
+        <div class="row">
+            <div class="col">
+                <div class="card bg-c-white order-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        @*<center>
+                        </center>*@
+                        <div class="d-inline-block">  
+                            <span class="card-title stats-small__label">Delivered Letter</span>
+                            <center class="m-2"><span style="font-size: 2.5rem; color: #fec006!important;" class="fa fa-paper-plane"></span></center>
+                            <center><p id="deliveredLetter" style="font-size: 2rem; color: #000!important;">0</p></center>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card bg-c-white order-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        @*<center>
+                        </center>*@
+                        <div class="d-inline-block">
+                            <span  class="card-title stats-small__label">Good</span>
+                            <center class="m-2"><span style="font-size: 2.5rem; color: #fec006!important;" class="fa fa-thumbs-up" ></span></center>
+                            <center><p id="letterGood" style="font-size: 2rem; color: #000!important;">0</p></center>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card bg-c-white order-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        @*<center>
+                        </center>*@
+                        <div class="d-inline-block">
+                            <span class="card-title stats-small__label">Poor</span>
+                            <center class="m-2"><span style="font-size: 2.5rem; color: #fec006!important;" class="fa fa-thumbs-down"></span></center>
+                            <center><p id="letterPoor" style="font-size: 2rem; color: #000!important;">0</p></center>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card bg-c-white order-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        @*<center>
+                        </center>*@
+                        <div class="d-inline-block">
+                            <span class="card-title stats-small__label">Feedback</span>
+                            <center class="m-2"><span style="font-size: 2.5rem; color: #fec006!important;" class="fa fa-inbox"></span></center>
+                            <center><p id="feedback" style="font-size: 2rem; color: #000!important;">0</p></center>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card bg-c-white order-card h-100">
+                    <div class="card-body text-center d-flex align-items-center justify-content-center">
+                        @*<center>
+                        </center>*@
+                        <div class="d-inline-block">
+                            <span class="card-title stats-small__label">Outstanding Feedback</span>
+                            <center class="m-2"><span style="font-size: 2.5rem; color: #fec006!important;" class="fa fa-spinner"></span></center>
+                            <center><p id="outstandingFeedback" style="font-size: 2rem; color: #000!important;">0</p></center>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@*end filter section*@
+
+<div class="col-md-12 card-body pt-5">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <button type="button" class="pull-right btn btn-success" onclick="DownloadVendorPerformance();"><i class="fa fa-file mr-2"></i>&nbsp;Export to Excel</button>
+            <button type="button" class="pull-right btn btn-warning" onclick="RefreshSearchFeedbackPerformance();" style="margin-left:10px;"><i class="fa fa-search mr-2"></i>&nbsp;Search Data</button>
+        </div>
+        <div class="">
+            <div>
+                <p>
+
+                    <button class="btn btn-secondary" type="button" data-toggle="collapse" data-target="#collapseDetailDelivery" aria-expanded="false" aria-controls="collapseDetailDelivery">
+                        Delivery Detail
+                    </button>
+                </p>
+            </div>
+
+
+            @*<fieldset class="the-fieldset d-flex">
+                    <legend class="the-legend">Kriteria Delivery:</legend>
+                    <p class="mr-1"><b>GOOD</b>  pengiriman lebih awal dari tanggal delivery date PO.</p>
+                    <p class="mr-1"><b>MEET</b> Target pengiriman sesuai dari tanggal delivery date PO.</p>
+                    <p class="mr-1"><b>POOR</b> Pengiriman Lewat dari tanggal delivery date PO.</p>
+                </fieldset>*@
+        </div>
+    </div>
+    <div class="collapse" id="collapseDetailDelivery">
+        <div class="alert alert-secondary" style="font-size:12px" role="alert">
+            <b>Kriteria Delivery :</b> 
+            <ul>
+                <li><b>GOOD :</b> Pengiriman lebih awal dari tanggal delivery date PO.</li>
+                <li><b>MEET TARGET :</b> Target pengiriman sesuai dari tanggal delivery date PO.</li>
+                <li><b>POOR :</b> Pengiriman Lewat dari tanggal delivery date PO.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+
+<div class="col-md-12 pb-5">
+    <table id="table-feedbackVendorPerformance" class="table table-bordered table-striped table-hover" style="background:orange;">
+    </table>
+</div>
+
+<div class="modal fade" id="loadingModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <span class="loading-wrap">
+                    <span class="loading-text" style="font-size: 32px;">Loading, please wait  </span>
+                    <span class="animation-wrap"><i class="fa fa-spinner fa-pulse"></i></span>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link href="~/Content/POST/Custom.css" rel="stylesheet" />
+<link href="~/Content/POST/bootstrap-table.min.css" rel="stylesheet" />
+<link href="~/Content/POST/Pages/DeliveryProgressReport.css" rel="stylesheet" />
+<script src="~/Scripts/bootstrap-table.min.js"></script>
+@section scripts{
+    <script src="~/Scripts.app/POST/VendorPerformanceReportFeedback.js" type="text/javascript"></script>
+}

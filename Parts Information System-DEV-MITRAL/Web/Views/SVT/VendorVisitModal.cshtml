@@ -1,0 +1,102 @@
+@model List<App.Data.DTO.SVT.VendorVisitDTO>
+
+@{
+    var title = "Vendor Visit";
+    var data = Model;
+}
+<link href="~/Content/bootstrap-datepicker.css" rel="stylesheet" />
+
+<div class="modal-header">
+    <h4 class="modal-title" id="myModalLabel">@title</h4>
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+<div class="modal-body row g-3" id="myModalBody">
+    <button id="btnTrigger" type="button" class="btn btn-success me-3 waves-effect waves-light gap-2">New Visit</button>
+
+
+    <table id="tblHistory" class="table table-striped">
+        <tr>
+            <th>Vendor ID</th>
+            <th>Vendor Name</th>
+            <th>Visit Date</th>
+            <th>Visit Score</th>
+            <th>Visit Score Result</th>
+            <th>Visit Note</th>
+        </tr>
+        @foreach (var row in Model)
+        {
+
+            <tr>
+                <td>@row.VendorId</td>
+                <td>@row.VendorName</td>
+                <td>
+                    @if (row.VisitDate.HasValue)
+                    {
+                        @row.VisitDate.Value.ToString("dd MMMM yyyy")
+                    }
+                </td>
+                <td>@row.VisitScore</td>
+                <td>@row.Remarks</td>
+                <td>@row.Result</td>
+            </tr>
+
+        }
+    </table>
+    <div id="formVisit" class="hidden">
+        @Html.LabelFor(model => model[0].VisitDate, new { @class = "mb-2" })
+        @Html.TextBoxFor(model => model[0].VisitDate, new { type = "date", @class = "form-control mb-3", @max = DateTime.Now.ToString("yyyy-MM-dd") })
+
+        @Html.LabelFor(model => model[0].VisitScore, new { @class = "mb-2" })
+        @Html.TextBoxFor(model => model[0].VisitScore, new { type = "numeric", @class = "form-control mb-3", value = 0 })
+
+        @Html.LabelFor(model => model[0].Remarks, new { @class = "mb-2" })
+        @Html.TextBoxFor(model => model[0].Remarks, new { @class = "form-control mb-3" })
+
+        @*@Html.LabelFor(model => model[0].Result, new { @class = "mb-2" })
+        @Html.TextBoxFor(model => model[0].Result, new { @class = "form-control mb-3" })*@
+        <span>Untuk pengisian data vendor visit, silakan mengakses link berikut: <a href="https://vendorvisit.trakindo.co.id/">https://vendorvisit.trakindo.co.id/</a></span>
+    </div>
+</div>
+
+    <div class="modal-footer d-flex justify-content-between">
+        @*<span id="progress" class="text-center" style="display: none;">
+                <img src="@Url.Content("~/Content/images/wait.gif")" alt="wait" />
+                Wait..
+            </span>*@
+        <button type="button" class="btn btn-label-secondary btn-reset waves-effect" data-bs-dismiss="modal" aria-label="Close">Close</button>
+        <button type="submit" id="btnSubmit" class="btn btn-success btn-reset waves-effect hidden" data-bs-dismiss="modal" aria-label="Close">Submit</button>
+    </div>
+}
+
+<script src="~/Scripts/bootstrap-datepicker.js"></script>
+<script>
+    $(function () {
+        $("#VisitDate").datepicker({ dateFormat: 'mm/dd/yyyy', format: 'mm/dd/yyyy', });
+
+        $("#btnTrigger").on("click", () => {
+            $("#btnTrigger").remove();
+            $("#tblHistory").remove();
+            $("#formVisit").removeClass("hidden");
+            $("#btnSubmit").removeClass("hidden");
+        })
+
+        $('#formVisit').find('input').each(function () {
+            // For date inputs, set to empty
+            if ($(this).attr('type') === 'date') {
+                $(this).val('');
+            }
+            // For numeric inputs, set to 0 or empty
+            else if ($(this).attr('type') === 'number' || $(this).attr('type') === 'numeric') {
+                $(this).val(0); // or val('') for empty
+            }
+            // For all other inputs (text, etc.)
+            else {
+                $(this).val('');
+            }
+        });
+    });
+</script>

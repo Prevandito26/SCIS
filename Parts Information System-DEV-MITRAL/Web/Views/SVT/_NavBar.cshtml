@@ -1,0 +1,272 @@
+@using App.Web
+@using App.Web.Helper
+@{
+    string userName = "";
+    string role = "";
+    try
+    {
+        userName = User.Identity.GetEmployeeName();
+        role = User.Identity.GetUserRoles();
+    }
+    catch { }
+}
+
+@*<nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme" id="layout-navbar">*@
+<nav class="layout-navbar navbar navbar-expand-xl align-items-center bg-navbar-theme" id="layout-navbar">
+    <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
+        <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)">
+            <i class="ti ti-menu-2 ti-sm"></i>
+        </a>
+    </div>
+
+    <div class="navbar-nav-right d-flex align-items-center px-3" id="navbar-collapse">
+        <div class="navbar-nav flex-row">
+            <h3 style="margin-top:10px; margin-left:10px">@ViewBag.Title</h3>
+        </div>
+
+        <ul class="navbar-nav flex-row align-items-center ms-auto gap-1">
+            <li class="nav-item me-6 me-xl-4 d-none d-sm-block" id="datetime">
+                
+            </li>
+
+            <li class="nav-item dropdown-notifications navbar-dropdown dropdown me-3 me-xl-2">
+                <a class="nav-link btn-text-secondary btn-icon rounded-pill dropdown-toggle hide-arrow waves-effect waves-light" href="javascript:void(0);" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                    <span class="position-relative">
+                        <i class="ti ti-bell ti-md"></i>
+                        @* <span class="badge rounded-pill bg-danger badge-dot badge-notifications border">3</span> *@
+                    </span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end p-0" data-bs-popper="static">
+                    <li class="dropdown-menu-header border-bottom">
+                        <div class="dropdown-header d-flex align-items-center py-3">
+                            <h6 class="mb-0 me-auto">Notification</h6>
+                            <div class="d-flex align-items-center h6 mb-0">
+                                <span class="badge bg-label-primary me-2">8 New</span>
+                                <a href="javascript:void(0)" class="btn btn-text-secondary rounded-pill btn-icon dropdown-notifications-all waves-effect waves-light" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Mark all as read" data-bs-original-title="Mark all as read"><i class="ti ti-mail-opened text-heading"></i></a>
+                            </div>
+                        </div>
+                    </li>
+                    <!--<li class="dropdown-notifications-list scrollable-container ps">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item list-group-item-action dropdown-notifications-item waves-effect">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0 me-3">
+                                    <Avatar src="images/1.png" />
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h6 class="small mb-1">Congratulation Lettie ??</h6>
+                                    <small class="mb-1 d-block text-body">Won the monthly best seller gold badge</small>
+                                    <small class="text-muted">1h ago</small>
+                                </div>
+                                <div class="flex-shrink-0 dropdown-notifications-actions">
+                                    <a href="javascript:void(0)" class="dropdown-notifications-read"><span class="badge badge-dot"></span></a>
+                                    <a href="javascript:void(0)" class="dropdown-notifications-archive"><span class="ti ti-x"></span></a>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="list-group-item list-group-item-action dropdown-notifications-item waves-effect">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0 me-3">
+                                    <Avatar src="images/1.png" />
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1 small">Charles Franklin</h6>
+                                    <small class="mb-1 d-block text-body">Accepted your connection</small>
+                                    <small class="text-muted">12hr ago</small>
+                                </div>
+                                <div class="flex-shrink-0 dropdown-notifications-actions">
+                                    <a href="javascript:void(0)" class="dropdown-notifications-read"><span class="badge badge-dot"></span></a>
+                                    <a href="javascript:void(0)" class="dropdown-notifications-archive"><span class="ti ti-x"></span></a>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="list-group-item list-group-item-action dropdown-notifications-item marked-as-read waves-effect">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0 me-3">-->
+                    @*<Avatar src="images/1.png" />*@
+                    <!--</div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1 small">New Message ??</h6>
+                                <small class="mb-1 d-block text-body">You have new message from Natalie</small>
+                                <small class="text-muted">1h ago</small>
+                            </div>
+                            <div class="flex-shrink-0 dropdown-notifications-actions">
+                                <a href="javascript:void(0)" class="dropdown-notifications-read"><span class="badge badge-dot"></span></a>
+                                <a href="javascript:void(0)" class="dropdown-notifications-archive"><span class="ti ti-x"></span></a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="list-group-item list-group-item-action dropdown-notifications-item waves-effect">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0 me-3">-->
+                    @*<Avatar src="images/1.png" />*@
+                    <!--</div>
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-1 small">Whoo! You have new order ?? </h6>
+                                        <small class="mb-1 d-block text-body">ACME Inc. made new order $1,154</small>
+                                        <small class="text-muted">1 day ago</small>
+                                    </div>
+                                    <div class="flex-shrink-0 dropdown-notifications-actions">
+                                        <a href="javascript:void(0)" class="dropdown-notifications-read"><span class="badge badge-dot"></span></a>
+                                        <a href="javascript:void(0)" class="dropdown-notifications-archive"><span class="ti ti-x"></span></a>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="ps__rail-x" style="left: 0px; bottom: 0px;"><div class="ps__thumb-x" tabindex="0" style="left: 0px; width: 0px;"></div></div><div class="ps__rail-y" style="top: 0px; right: 0px;"><div class="ps__thumb-y" tabindex="0" style="top: 0px; height: 0px;"></div></div>
+                    </li>-->
+                    <li class="border-top">
+                        <div class="d-grid p-4">
+                            <a class="btn btn-primary btn-sm d-flex waves-effect waves-light" href="javascript:void(0);">
+                                <small class="align-middle">View all notifications</small>
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="nav-item me-6 me-xl-4 d-none d-sm-block">
+                <div class="d-flex flex-row align-items-center gap-2">
+                    <span class="position-relative bg-warning text-white p-1 rounded-circle">
+                        <i class="ti ti-user ti-md"></i>
+                    </span>
+
+                    <div class="d-flex flex-column gap-0">
+                        @userName
+                        <strong class="fs-6 font-bold" id="roles">
+                            @role
+                        </strong>
+                    </div>
+                </div>
+            </li>
+
+
+
+
+
+            <!--<li class="nav-item navbar-dropdown dropdown-user dropdown">
+            <a class="nav-link btn btn-text-secondary btn-icon rounded-pill dropdown-toggle hide-arrow waves-effect waves-light" href="javascript:void(0);" data-bs-toggle="dropdown" aria-expanded="false">-->
+            @*<Avatar src="images/1.png" />*@
+            @*<i class="ti ti-user-check me-2"></i>*@
+            <!--<span class="position-relative">
+            <i class="ti ti-user ti-md"></i>-->
+            @* <span class="badge rounded-pill bg-danger badge-dot badge-notifications border">3</span> *@
+            <!--</span>
+            </a>
+
+            <ul class="dropdown-menu dropdown-menu-end" data-bs-popper="static">
+                <li>
+                    <a class="dropdown-item" href="#">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0 me-3">
+                                <Avatar src="images/1.png" />
+                            </div>
+                            <div class="flex-grow-1">
+                                <span class="fw-semibold d-block">@userName</span>
+                                <small class="text-muted">@userName</small>
+                            </div>
+                        </div>
+                    </a>
+                </li>-->
+            @*<li>
+                    <div class="dropdown-divider"></div>
+                </li>
+                <li>
+                    <a class="dropdown-item" href="#">
+                        <i class="ti ti-user-check me-2 ti-sm"></i>
+                        <span class="align-middle">My Profile</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item" href="#">
+                        <i class="ti ti-settings me-2 ti-sm"></i>
+                        <span class="align-middle">Settings</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item" href="#">
+                        <span class="d-flex align-items-center align-middle">
+                            <i class="flex-shrink-0 ti ti-credit-card me-2 ti-sm"></i>
+                            <span class="flex-grow-1 align-middle">Billing</span>
+                            <span class="flex-shrink-0 badge badge-center rounded-pill bg-label-danger w-px-20 h-px-20">2</span>
+                        </span>
+                    </a>
+                </li>*@
+            <!--<li>
+                        <div class="dropdown-divider"></div>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="javascript:void(0);" onclick="return loadingPage('/sign-out')">
+                            <i class="ti ti-logout me-2 ti-sm"></i>
+                            <span class="align-middle">Log Out</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>-->
+        </ul>
+    </div>
+</nav>
+
+
+@*<script>
+        function () {
+            function showTime() {
+                var date = new Date();
+                var h = date.getHours(); // 0 - 23
+                var m = date.getMinutes(); // 0 - 59
+                var s = date.getSeconds(); // 0 - 59
+                var session = "AM";
+
+                if (h == 0) {
+                    h = 12;
+                }
+
+                if (h > 12) {
+                    h = h - 12;
+                    session = "PM";
+                }
+
+                h = (h < 10) ? "0" + h : h;
+                m = (m < 10) ? "0" + m : m;
+                s = (s < 10) ? "0" + s : s;
+
+                var time = h + ":" + m + ":" + s + " " + session;
+                document.getElementById("MyClockDisplay").innerText = time;
+                document.getElementById("MyClockDisplay").textContent = time;
+
+                setTimeout(showTime, 1000);
+
+            }
+
+            showTime();
+        };
+    </script>*@
+
+    <script>
+        $(document).ready(() => {
+            $.ajax({
+                url: `/SVT/GetDatetime`,
+                type: "GET",
+                dataType: "json",
+                success: function (result) {
+                    let res = result.result;
+
+                    setInterval(() => {
+                        if (res != null) {
+                            let now = new Date(res)
+                            now.setSeconds(new Date(now).getSeconds() + 1);
+                            $("#datetime").text(new Date().toLocaleDateString("en-US", {
+                                weekday: 'long',
+                                year: 'numeric',
+                                month: 'short',
+                                day: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit',
+                                hour12: false
+                            }) + " WIB");
+                        }
+                    }, 1000)
+                },
+            });
+        })
+    </script>

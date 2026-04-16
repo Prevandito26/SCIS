@@ -1,0 +1,14 @@
+{
+  "name": "v3",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://MSTApplications1@dev.azure.com/MSTApplications1/TU%20POST/_git/TU%20POST"
+  },
+  "private": true
+}

@@ -1,0 +1,242 @@
+﻿@{
+    string StepName = ViewBag.StepName ?? "confirm";
+    ViewBag.Title = "Vendor Performance";
+    Layout = "~/Views/Post/_Layout.cshtml";
+}
+
+@section styles{
+    @Styles.Render("~/Content/POST/Pages/VendorPerformanceReport.css")
+}
+
+<div id="section-searchParameter" class="page-header row no-gutters py-4" style="margin-top:90px">
+    <div class="col-12 col-sm-4 text-center text-sm-left mb-0">
+        <h3 class="page-title font-weight-bold">
+            VENDOR PERFORMANCE
+        </h3>
+    </div>
+</div>
+
+@*filter section*@
+<div class="row backroundContent-white pt-5 pb-5">
+    <div class="col-6 card-body">
+        <div class="form-group row">
+            <label class="col-form-label col-4">PO Date</label>
+            <div class="col-8">
+                <div class="input-group">
+                    <input type="text" name="PODate" class="daterange form-control input-sm poDate" placeholder="PO Date" />
+                    <div class="input-group-append">
+                        <button class="btn btn-primary resetPoDate">
+                            <i class="fa fa-calendar"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-4">Delivery Date</label>
+            <div class="col-8">
+                <div class="input-group">
+                    <input type="text" name="PODate" class="daterange form-control input-sm deliveryDate" placeholder="Delivery Date" />
+                    <div class="input-group-append">
+                        <button class="btn btn-primary resetDeliveryDate">
+                            <i class="fa fa-calendar"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+       
+        <div class="form-group row">
+            <label class="col-form-label col-4">Category</label>
+            <div class="col-8">
+                <select class="form-control input-sm select2" id="select2PoDocTypeCategory"></select>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-4">PO Type</label>
+            <div class="col-8">
+                <select class="form-control input-sm select2" id="select2PoDocType"></select>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 card-body">
+        <div class="form-group row">
+            <label class="col-form-label col-4">Vendor Name</label>
+            <div class="col-8">
+                <select class="form-control input-sm select2" id="select2VendorName"></select>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <label class="col-form-label col-4">Area</label>
+            <div class="col-8">
+                <select class="form-control input-sm select2" id="select2Area"></select>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-4">Region/Site</label>
+            <div class="col-8">
+                <select class="form-control input-sm select2" multiple="multiple" id="select2BussinessArea"></select>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-4">Plant/Branch</label>
+            <div class="col-8">
+                <select class="form-control input-sm select2" multiple="multiple" id="select2Branch"></select>
+            </div>
+        </div>
+        <div class="form-group row" style="display:none">
+            <label class="col-form-label col-4">
+                Order Performance By
+            </label>
+            <div class="col-6">
+                <select class="form-control input-sm select2" id="select2OrderPerformanceVendorBy">
+                    <option></option>
+                </select>
+            </div>
+            <div class="col-2">
+                <select class="form-control input-sm select2" id="orderBy">
+                    <option value="DESC">DESC</option>
+                    <option value="ASC">ASC</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-form-label col-4"></label>
+            <div class="col-8">
+                <p class="alert alert-warning">Note: Vendor Performance Submissions are only available at the start of each month from the 1st to the 10th!</p>
+            </div>
+        </div>
+    </div>
+    
+</div>
+@*end filter section*@
+
+<div class="col-md-12 card-body pt-5">
+    <div class="d-flex justify-content-between">
+        <div>
+            <button type="button" class="pull-right btn btn-success" onclick="DownloadVendorPerformance();"><i class="fa fa-file mr-2"></i>&nbsp;Export to Excel</button>
+            <button type="button" class="pull-right btn btn-warning" onclick="RefreshSearchVendorPerformance();" style="margin-left:10px;"><i class="fa fa-search mr-2"></i>&nbsp;Search Data</button>
+            <button type="button" class="pull-right btn btn-secondary" id="btn-sentSelectedPerformance" style="margin:0 10px;"><i class="fa fa-arrow-circle-right mr-2" aria-hidden="true"></i>&nbsp;Sent Selected Vendor</button>
+        </div>
+        <div class="d-flex">
+            
+            <button type="button" class="pull-right btn btn-secondary" onclick="ScrollToTop();">&nbsp;<i class="fa fa-arrow-up"></i>&nbsp;</button>
+            <button type="button" class="pull-right btn btn-secondary ml-3" onclick="ScrollToDown();">&nbsp;<i class="fa fa-arrow-down"></i>&nbsp;</button>
+            <button type="button" class="pull-right btn btn-secondary" onclick="ScrollTo();" style="margin-left:10px;">&nbsp;<i class="fa fa-search"></i>&nbsp;</button>
+            <input type="number" class="form-control row-index ml-3" value="0" min="0">
+        </div>
+    </div>
+</div>
+
+<div class="col-md-12 pb-5">
+    <table id="table-vendorPerformance" class="table table-bordered table-striped" style="background:white;"></table>
+    @*<table id="table-vendorPerformance" class="table table-bordered table-striped table-hover">
+        </table>*@
+</div>
+
+<div class="modal fade" id="loadingModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <span class="loading-wrap">
+                    <span class="loading-text" style="font-size: 32px;">Loading, please wait  </span>
+                    <span class="animation-wrap"><i class="fa fa-spinner fa-pulse"></i></span>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@*Start Modalsection*@
+<div class="modal fade" id="modalSentToVendor" tabindex="-1" role="dialog" aria-labelledby="Sent To Vendor" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle">Sent Vendor Performance</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <table class="table table-striped">
+                    <tbody>
+                        <tr>
+                            <td>Period</td>
+                            <td id="PrevPeriod"></td>
+                        </tr>
+                        <tr>
+                            <td>Vendor Name</td>
+                            <td id="PrevVendorName"></td>
+                        </tr>
+                        <tr>
+                            <td>Performance</td>
+                            <td id="PrevPerformance"></td>
+                        </tr>
+                        <tr>
+                            <td>Total Item PO</td>
+                            <td id="PrevTotalItem"></td>
+                        </tr>
+                        <tr>
+                            <td>Total GOOD</td>
+                            <td id="PrevTotalGood"></td>
+                        </tr>
+                        <tr>
+                            <td>Total MEET</td>
+                            <td id="PrevTotalMeet"></td>
+                        </tr>
+                        <tr>
+                            <td>Total POOR</td>
+                            <td id="PrevTotalPoor"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="btn-sentPerformance" class="btn btn-warning">Sent</button>
+                <button type="button" id="btn-exportToPDF" class="btn btn-success">Download Preview Document</button>
+                @*<button type="button" id="btn-ViewDocReport" class="btn btn-success">Preview Document</button>*@
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="modalFeedbackFromVendor" tabindex="-1" role="dialog" aria-labelledby="Sent To Vendor" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width:80%" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle">Feedback From Vendor</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <table id="table-FeedbackFromVendor" class="table table-bordered table-striped table-hover" style="background:orange;">
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*End Modalsection*@
+
+<link href="~/Content/POST/Custom.css" rel="stylesheet" />
+<link href="~/Content/POST/bootstrap-table.min.css" rel="stylesheet" />
+<link href="~/Content/POST/Pages/DeliveryProgressReport.css" rel="stylesheet" />
+<script src="~/Scripts/bootstrap-table.min.js"></script>
+@section scripts{
+    @*<script src="https://code.highcharts.com/highcharts.js"></script>
+        <script src="https://code.highcharts.com/highcharts-more.js"></script>
+        <script src="https://code.highcharts.com/modules/exporting.js"></script>
+        <script src="https://code.highcharts.com/modules/export-data.js"></script>
+        <script src="https://code.highcharts.com/modules/accessibility.js"></script>*@
+    <script src="~/Scripts.app/POST/VendorPerformanceReport.js" type="text/javascript"></script>
+}

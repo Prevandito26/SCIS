@@ -1,0 +1,35 @@
+1. D
+2. C
+3. C
+4. D
+5. D
+6. B
+7. C
+8. D
+9. B
+10. D
+
+
+PROGRAMMING IN C#
+1.A
+2. B D
+3.D 
+4. D
+5. C
+6. B
+7. B
+8. D
+9.B
+10. B
+
+Microsoft Certified Solutions
+1. A
+2.C
+3. C 
+4. D
+5. A.
+6. C 
+7. B
+8. A
+9. A,B,C 
+10. B

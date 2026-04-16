@@ -1,0 +1,69 @@
+@model App.Data.Domain.Outbox
+
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+    </button>
+    <h4 class="modal-title" id="myModalLabel">View E-Mail Logs</h4>
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+<div class="modal-body">
+    <div class="form-group">
+        <label class="control-label col-md-3 col-xs-12">To</label>
+        <div class="input-group col-md-9 col-xs-12">
+            @Html.TextBoxFor(m => m.SendTo, new { @class = "form-control required", placeholder = "To" })
+            <div>@Html.ValidationMessageFor(m => m.SendTo)</div>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-md-3 col-xs-12">CC</label>
+        <div class="input-group col-md-9 col-xs-12">
+            @Html.TextBoxFor(m => m.CC, new { @class = "form-control required", placeholder = "CC" })
+            <div>@Html.ValidationMessageFor(m => m.CC)</div>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-md-3 col-xs-12">BCC</label>
+        <div class="input-group col-md-9 col-xs-12">
+            @Html.TextBoxFor(m => m.BCC, new { @class = "form-control required", placeholder = "BCC" })
+            <div>@Html.ValidationMessageFor(m => m.BCC)</div>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-md-3 col-xs-12">Subject</label>
+        <div class="input-group col-md-9 col-xs-12">
+            @Html.TextBoxFor(m => m.Subject, new { @class = "form-control required", placeholder = "Subject" })
+            <div>@Html.ValidationMessageFor(m => m.Subject)</div>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-md-3 col-xs-12">Message</label>
+        <div class="input-group col-md-9 col-xs-12">
+            @Html.TextBoxFor(m => m.Message, new { @class = "form-control required", placeholder = "Message" })
+            <div>@Html.ValidationMessageFor(m => m.Subject)</div>
+            @*@Html.DropDownList("Category", null, new { @class = "form-control required", placeholder = "Category" })*@
+        </div>
+    </div>
+    <div class="nav-tabs-custom nav-justified tabs-style-underline">
+        <ul class="nav nav-justified nav-tabs "></ul>
+        <!-- /.tab-content -->
+    </div>
+
+</div>
+
+
+    <div class="modal-footer">
+        @*<span id="progress" class="text-center" style="display: none;">
+                <img src="@Url.Content("~/Content/images/wait.gif")" alt="wait" />
+                Wait..
+            </span>*@
+        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+
+    </div>
+
+    @Html.HiddenFor(a => a.Id)
+}

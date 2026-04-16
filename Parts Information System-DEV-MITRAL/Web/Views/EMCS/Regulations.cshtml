@@ -1,0 +1,84 @@
+﻿@{
+    Layout = "~/Views/EMCS/_Layout.cshtml"; ViewBag.Title = "Regulation List";
+} @using System.Web.Mvc
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+<script type="text/javascript">
+    var allowCreate = "@(ViewBag.allowCreate)";
+    var allowUpdate = "@(ViewBag.allowUpdate)";
+    var allowDelete = "@(ViewBag.allowDelete)";
+</script>
+<div class="!px-8 !pt-8 !pb-2">
+    <div class="card">
+        <div class="table-responsive table-sticky-header">
+            <table class="table table-bordered" id="regulations" data-toggle="table"></table>
+        </div>
+    </div>
+</div>
+
+@Html.Partial("~/Views/EMCS/Modal.PreviewDocument.cshtml")
+
+@Scripts.Render("~/bundles/extention", "~/bundles/bootstrapEMCS", "~/bundles/jqueryval")
+@section scripts {
+    <script src="/Scripts/loadingoverlay.min.js"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/Custom.js")"></script>
+    <script>
+        const columnRegulation = [
+            { field: 'Instansi', title: 'Instansi', nowrap: false, width: 300, halign: 'center', align: 'left' },
+            { field: 'Nomor', title: 'Nomor', width: 150, halign: 'center', align: 'center' },
+            { field: 'RegulationType', title: 'Type', nowrap: false, width: 300, halign: 'center', align: 'left' },
+            { field: 'Category', title: 'Category', width: 150, halign: 'center', align: 'center' },
+            { field: 'TanggalPenetapan', title: 'Tgl Penetapan', width: 100, align: 'center' },
+            { field: 'Description', title: 'Tentang', nowrap: false, width: 300, halign: 'center', align: 'left' },
+            { field: 'RegulationNo', title: 'No. Regulasi', width: 150, halign: 'center', align: 'center' },
+            { field: 'TanggalPenetapan', title: 'Tgl Penetapan', width: 100, align: 'center' },
+            { field: 'TanggalDiUndangkan', title: 'Tgl Diundangkan', width: 100, align: 'center' },
+            { field: 'TanggalBerlaku', title: 'Tgl Berlaku', width: 100, align: 'center' },
+            { field: 'TanggalBerakhir', title: 'Tgl Berakhir', width: 100, align: 'center' },
+            { field: 'Keterangan', title: 'Keterangan', width: 100, align: 'center' },
+            {
+                field: 'Files', title: 'Files', width: 100, align: 'center', formatter: function (data, row, index) {
+                    //console.log(row);
+                    if (data === "") {
+                        return "<button class='btn btn-xs preview'><i class='fa fa-search'></i></button>";
+                    } else {
+                        return "-";
+                    }
+                }
+            }
+        ];
+
+        $("#regulations").bootstrapTable({
+            cache: false,
+            url: '/EMCS/GetRegulationList',
+            columns: columnRegulation,
+            pagination: false,
+            search: false,
+            striped: false,
+            clickToSelect: false,
+            sidePagination: "server",
+            showColumns: false,
+            searchOnEnterKey: false,
+            showRefresh: false,
+            smartDisplay: false,
+            pageSize: "10",
+            loadingFontSize: "16px",
+            classes: "",
+            icons: {
+                paginationSwitchDown: "fa-solid fa-circle-arrow-down",
+                paginationSwitchUp: "fa-solid fa-circle-arrow-up",
+                refresh: "fa-solid fa-arrows-rotate",
+                toggleOff: "fa-solid fa-toggle-off",
+                toggleOn: "fa-solid fa-toggle-on",
+                columns: "fa-solid fa-table-columns",
+                fullscreen: "fa-solid fa-maximize",
+                detailOpen: "fa-solid fa-plus",
+                detailClose: "fa-solid fa-minus",
+            },
+            paginationPreText: "<i class=\"fa fa-play fa-rotate-180\"></i>",
+            paginationNextText: "<i class=\"fa fa-play\"></i>",
+            formatNoMatches: function () {
+                return '<span class="noMatches">Data Not Found</span>';
+            },
+        });
+    </script>
+}

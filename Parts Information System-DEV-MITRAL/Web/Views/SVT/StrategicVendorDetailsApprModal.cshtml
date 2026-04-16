@@ -1,0 +1,75 @@
+@model App.Data.Domain.Assessments
+
+@{
+    var mode = ViewBag.crudMode;
+    var title = ViewBag.Title;
+}
+
+<div class="modal-header">
+    <h4 class="modal-title" id="myModalLabel">@title</h4>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.Id)
+    @Html.HiddenFor(model => model.BusinessArea)
+    @Html.HiddenFor(model => model.Category)
+    @Html.HiddenFor(model => model.Type)
+    @Html.HiddenFor(model => model.StartPeriodDate)
+    @Html.HiddenFor(model => model.EndPeriodDate)
+    @Html.HiddenFor(model => model.InitiatedBy)
+
+    <div class="modal-body row g-3">
+        <div>
+
+            @if (title == "Approve")
+            {
+                @Html.LabelFor(model => model.ApproveNotes, new { @class = "control-label" })
+                @Html.TextAreaFor(m => m.ApproveNotes, new { @class = "form-control", placeholder = "Write notes", @rows = 5, id = "notes" })
+                <div class="form-text" style="color:red;">@Html.ValidationMessageFor(m => m.ApproveNotes)</div>
+            }
+            else if (title == "Revise")
+            {
+                @Html.LabelFor(model => model.ReviseNotes, new { @class = "control-label" })
+                @Html.TextAreaFor(m => m.ReviseNotes, new { @class = "form-control", placeholder = "Write notes", @rows = 5, id = "notes" })
+                <div class="form-text" style="color:red;">@Html.ValidationMessageFor(m => m.ReviseNotes)</div>
+            }
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        @*<span id="progress" class="text-center" style="display: none;">
+                <img src="@Url.Content("~/Content/images/wait.gif")" alt="wait" />
+                Wait..
+            </span>*@
+        <button type="button" class="btn btn-label-secondary btn-reset waves-effect" data-bs-dismiss="modal" aria-label="Close">Cancel</button>
+        <button type="submit" class="btn btn-warning me-3 waves-effect waves-light gap-2" id="btn-submit">@title</button>
+    </div>
+}
+
+<script type="text/javascript">
+
+    var checkTextarea = (e) => {
+        const content = $("#notes").val().trim();
+        $('#btn-submit').prop('disabled', content === '');
+    };
+
+
+    $(document).on('keyup', '#notes', checkTextarea);
+    //$(document).ready(function() {
+    //    $('input[type="submit"]').attr('disabled', true);
+    //    $('input[type="text"],textarea').on('keyup',function() {
+    //    var textarea_value = $("#texta").val();
+    //    var text_value = $('input[id="notes"]').val();
+
+    //    if(textarea_value != '' && text_value != '') {
+    //        $('input[type="submit"]').attr('disabled' , false);
+    //    }else{
+    //        $('input[type="submit"]').attr('disabled' , true);
+    //    }
+    //    });
+
+    //});
+</script>

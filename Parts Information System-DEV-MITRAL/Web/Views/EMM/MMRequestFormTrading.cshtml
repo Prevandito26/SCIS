@@ -1,0 +1,1049 @@
+@*<link type="text/css" rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css" />*@
+@*<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />*@
+<link type="text/css" rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css" />
+<script type="text/javascript" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+<script src="~/Scripts/loadingoverlay.min.js" type="text/javascript"></script>
+
+<script src="~/Content/EMM/Script/ViewRequest.js"></script>
+
+<style>
+    .select2-selection__rendered {
+        line-height: 34px !important;
+    }
+
+    input[type=text]:read-only {
+        /* border-bottom: 2px solid black;*/
+        box-sizing: border-box;
+        border: 1px solid;
+        background: white;
+        width: 100%;
+        padding: 12px 20px;
+        margin: 8px 0;
+    }
+
+    #dpMMType, #dpMaterialCategory {
+        border: none;
+    }
+
+
+
+    .custom-row-button {
+        padding: 5px;
+        margin: 5px;
+        margin-left: 20em;
+        float: right;
+    }
+
+    .select2-selection__rendered {
+        line-height: 34px !important;
+    }
+
+    .select2-container .select2-selection--single {
+        height: 34px !important;
+    }
+
+    .select2-selection__arrow {
+        height: 34px !important;
+    }
+    /*
+        .Table-Content {
+            padding: 10px;
+            margin: 10px auto;
+            width: 100%;
+        }*/
+
+    .custom-row-button {
+        padding: 5px;
+        margin: 5px;
+        margin-left: 20em;
+        float: right;
+    }
+
+    .Table-Content {
+        padding: 10px;
+        margin: 10px auto;
+        width: 100%;
+        height: 50%;
+    }
+
+    .customcol {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+    }
+
+    .custom-left {
+        width: 40%;
+    }
+
+    .custom-up-left {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .custom-form-separate {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+    }
+
+    .custom-form-separate-x {
+        width: 50%;
+    }
+
+    .custom-form-separate-bottom {
+        width: 80%;
+    }
+
+    .custom-up-right {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .custom-right {
+        width: 50%;
+    }
+
+    .Custom-Container {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    ul li {
+        list-style: none;
+    }
+
+    li {
+        padding: 2px;
+    }
+
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: scroll;
+        /*        margin: 100px auto;
+    */
+        background-color: rgba(0,0,0,0.5); /* Dim the background */
+    }
+
+    /* Style for the modal content */
+    .modal-content {
+        background-color: #fff;
+        padding: 5px;
+        width: 80%;
+        margin: 100px auto;
+    }
+
+
+    /* Close button style */
+    .close {
+        float: right;
+        cursor: pointer;
+    }
+</style>
+
+<div id="MTPOSmodal" class="modal">
+    <div class="modal-content">
+        <button type="button" name="closeModalBtns" class="btn btn-danger closeModal">X</button>
+        <h2>List Item Category Group</h2>
+        <hr />
+        @*<div class="Searching-box">
+                <input type="text" id="txtSearchGL" placeholder="Cari Informasi Untuk Data G/L Account" class="form-control" />
+                <button type="button" id="btnSearchGL" class="btn btn-primary">Search</button>
+            </div>*@
+        <div class="Table-Content">
+            <table id="tbTPTMT" class="table table-striped-columns">
+                <th>Action</th>
+                <th>MTPOS</th>
+                <th>BEZEI</th>
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+
+<div id="ProdHierarkimodal" class="modal">
+    <div class="modal-content">
+        <button type="button" name="closeModalBtns" class="btn btn-danger closeModal">X</button>
+        <h2>List Prod Hierarki</h2>
+        <hr />
+        @*<div class="Searching-box">
+                <input type="text" id="txtSearchGL" placeholder="Cari Informasi Untuk Data G/L Account" class="form-control" />
+                <button type="button" id="btnSearchGL" class="btn btn-primary">Search</button>
+            </div>*@
+        <div class="Table-Content">
+            <table id="tbT179" class="table table-striped-columns">
+                <th>Action</th>
+                <th>PRODH</th>
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+
+<div id="ProfitCentremodal" class="modal">
+    <div class="modal-content">
+        <button type="button" name="closeModalBtns" class="btn btn-danger closeModal">X</button>
+        <h2>List Profit Centre</h2>
+        <hr />
+        @*<div class="Searching-box">
+                <input type="text" id="txtSearchGL" placeholder="Cari Informasi Untuk Data G/L Account" class="form-control" />
+                <button type="button" id="btnSearchGL" class="btn btn-primary">Search</button>
+            </div>*@
+        <div class="Table-Content">
+            <table id="tbCEPC" class="table table-striped-columns">
+                <th>Action</th>
+                <th>PRCTR</th>
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+<div id="Valuationmodal" class="modal">
+    <div class="modal-content">
+        <button type="button" name="closeModalBtns" class="btn btn-danger closeModal">X</button>
+        <h2>List Valuation</h2>
+        <hr />
+        @*<div class="Searching-box">
+                <input type="text" id="txtSearchGL" placeholder="Cari Informasi Untuk Data G/L Account" class="form-control" />
+                <button type="button" id="btnSearchGL" class="btn btn-primary">Search</button>
+            </div>*@
+        <div class="Table-Content">
+            <table id="tbT025T" class="table table-striped-columns">
+                <th>Action</th>
+                <th>BKLAS</th>
+                <th>BKBEZ</th>
+
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+<div id="ExtendModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeModalBtn">&times;</span>
+        <h2>List Extend</h2>
+        <hr />
+        <div class="Table-Content">
+            <table id="tbExtend" class="table table-striped-columns">
+                <th></th>
+                <th>Plant Code</th>
+                <th>Name 1</th>
+                <th>Name 2</th>
+                <th>House Number And Street</th>
+                <th> PostCode</th>
+                <th>City</th>
+                <th>CTR</th>
+                <th>CTR Name</th>
+                <th>RG</th>
+                <th>Descriptions</th>
+                <th>Addresss</th>
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+<div id="IndustryModal" class="modal">
+    <div class="modal-content">
+        <button type="button" name="closeModalBtns" class="btn btn-danger closeModal">X</button>
+        <h2>List Industry Sector</h2>
+        <hr />
+        <div class="Table-Content">
+            <table id="tbIndustry" class="table table-striped-columns">
+                <th></th>
+                <th>Id</th>
+                <th>MBRSH</th>
+
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+<div id="PlantModal" class="modal">
+    <div class="modal-content">
+        <button type="button" name="closeModalBtns" class="btn btn-danger closeModal">X</button>
+        <h2>List Plant Modal</h2>
+        <hr />
+        @*<div class="Searching-box">
+                <input type="text" id="txtSearchPlant" placeholder="Cari Informasi Untuk Data Plant" class="form-control" />
+                <button type="button" id="btnSearchPlant" class="btn btn-primary">Search</button>
+            </div>*@
+        <div class="Table-Content">
+            <table id="tbPlantCode" class="table table-striped-columns">
+                <th></th>
+                @*<th>Id</th>*@
+                <th>WERKS</th>
+                <th>NAME1</th>
+                <th>STRAS</th>
+                <th>ORT01</th>
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+
+<div id="PurchasingModal" class="modal">
+    <div class="modal-content">
+        <button type="button" name="closeModalBtns" class="btn btn-danger closeModal">X</button>
+        <h2>List Purchasing Modal</h2>
+        <hr />
+        @*<div class="Searching-box">
+                <input type="text" id="txtSearchPurchasing" placeholder="Cari Informasi Untuk Data Purchasing" class="form-control" />
+                <button type="button" id="btnSearchPurchasing" class="btn btn-primary">Search</button>
+            </div>*@
+        <div class="Table-Content">
+            <table id="tbPurchasing" class="table table-striped-columns">
+                <th></th>
+                @*<th>Id</th>*@
+                <th>EKGRP</th>
+                <th>EKNAM</th>
+
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+
+
+<div id="UOMModal" class="modal">
+    <div class="modal-content">
+        <button type="button" name="closeModalBtns" class="btn btn-danger closeModal">X</button>
+        <h2>List UOM Modal</h2>
+        <hr />
+
+        <div class="Table-Content">
+            <table id="tbUOM" class="table table-striped-columns">
+                <th></th>
+                @*<th>Id</th>*@
+                <th>MSEHI</th>
+                <th>DIMID</th>
+
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+
+
+<div id="MMNoModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeModalBtn">&times;</span>
+        <h2>List MMNo Modal</h2>
+        <hr />
+        <div class="Table-Content">
+            <table id="tbMMNo" class="table table-striped-columns">
+                <th></th>
+                <th>Id</th>
+                <th>MATNR</th>
+                <th>MFRPN</th>
+                <th>XCHPF</th>
+                <th>MEINS</th>
+
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+
+
+<div id="ManufModal" class="modal">
+    <div class="modal-content">
+        <button type="button" name="closeModalBtns" class="btn btn-danger closeModal">X</button>
+        <h2>List Manuf Modal</h2>
+        <hr />
+        <div class="Searching-box">
+            <input type="text" id="txtSearchManuf" placeholder="Cari Informasi Untuk Data Manufacturer Part Number" class="form-control" />
+            <button type="button" id="btnSearchManuf" class="btn btn-primary">Search</button>
+        </div>
+        <div class="Table-Content">
+            <table id="tbManuf" class="table table-striped-columns">
+                <th></th>
+                <th>Id</th>
+                <th>MATNR</th>
+                <th>MFRPN</th>
+                <th>XCHPF</th>
+                <th>MEINS</th>
+
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+<div id="BatchModal" class="modal">
+    <div class="modal-content">
+        <button type="button" name="closeModalBtns" class="btn btn-danger closeModal">X</button>
+        <h2>List Batch Modal</h2>
+        <hr />
+        <div class="Table-Content">
+            <table id="tbBatch" class="table table-striped-columns">
+                <th></th>
+                <th>Code</th>
+                <th>Description</th>
+                <th>CEG</th>
+                <th>Sourcing Lead</th>
+                <th>Buyer SCCP</th>
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+
+<div id="CEPCModal" class="modal">
+    <div class="modal-content">
+        <button type="button" name="closeModalBtns" class="btn btn-danger closeModal">X</button>
+        <h2>List CEPC Modal</h2>
+        <hr />
+        <div class="Table-Content">
+            <table id="tbCEPC" class="table table-striped-columns">
+                <th></th>
+                <th>Id</th>
+                <th>PRCTR</th>
+                <th>MCTXT</th>
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+<div id="ESKNModal" class="modal">
+    <div class="modal-content">
+        <button type="button" name="closeModalBtns" class="btn btn-danger closeModal">X</button>
+        <h2>List GL &Aacute; GL Description Modal</h2>
+        <hr />
+        <div class="Table-Content">
+            <table id="tbESKN" class="table table-striped-columns">
+                <th></th>
+                <th>Id</th>
+                <th>SAKTO</th>
+
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+<div class="col-md-12">
+    <div class="box box-warning">
+        <form role="form">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div style="background-color: black; padding: 15px; margin-bottom:20px;">
+                        <strong style="margin-left: 15px; font-size: 12px; color: white;">@ViewData["Title"]</strong>
+                    </div>
+                    <div class="Custom-Container">
+                        <div class="col-lg-4 customcol">
+                            <div class="custom-left">
+                                <ul>
+                                    <li>
+                                        <label> Date of Request</label>
+                                    </li>
+                                    <li><input type="text" id="txtReqDate" style="background:rgb(130, 127, 127, 0.63); color:white;" disabled placeholder="Select Date of Request" class="form-control" /></li>
+                                    <li>
+                                        <label> Request Number</label>
+                                    </li>
+                                    <li><input type="text" id="txtReqNumber" style="background:rgb(130, 127, 127, 0.63); color:white;" disabled placeholder="Request Number" class="form-control" /></li>
+                                    <li>
+                                        <label> SN Employee</label>
+                                    </li>
+                                    <li><input type="text" id="txtSNEmployee" style="background:rgb(130, 127, 127, 0.63); color:white;" disabled placeholder="SN Employee" class="form-control" /></li>
+
+                                    <li>
+                                        <label> Requestor Name</label>
+                                    </li>
+                                    <li><input type="text" id="txtReqName" style="background:rgb(130, 127, 127, 0.63); color:white;" disabled placeholder="Request Name" class="form-control" /></li>
+                                    <li>
+                                        <label> Requestor Email</label>
+                                    </li>
+                                    <li><input type="text" id="txtEmail" style="background:rgb(130, 127, 127, 0.63); color:white;" disabled placeholder="Email" class="form-control" /></li>
+                                    <li>
+                                        <label> Business Area</label>
+                                    </li>
+                                    <li><input type="text" id="txtBusinessArea" style="background:rgb(130, 127, 127, 0.63); color:white;" disabled placeholder="Business Area" class="form-control" /></li>
+                                    <li>
+                                        <label> Departemen / Branch</label>
+                                    </li>
+                                    <li><input type="text" readonly id="txtDepartemen" style="background:rgb(130, 127, 127, 0.63); color:white;" disabled placeholder="Departement / Branch" class="form-control" /></li>
+                                    <li>
+                                        <label> Workflow Role</label>
+                                    </li>
+                                    <li><input type="text" disabled id="txtWorkflowRole" style="background:rgb(130, 127, 127, 0.63); color:white;" placeholder="Workflow Role" class="form-control" /></li>
+
+                                </ul>
+
+                            </div>
+                            <div class="custom-right">
+                                <ul>
+                                    <li><label>Purpose</label></li>
+                                    <li>
+                                        <input type="text" id="txtPurpose" class="form-control" placeholder="Loading Group" />
+
+                                    </li>
+                                    <li>
+                                        <label>Material Description</label>
+                                    </li>
+                                    <li>
+                                        <input type="text" id="txtMaterialDescription" placeholder="Material Description" class="form-control" />
+                                    </li>
+                                    <li>
+                                        <label> Plant Code</label>
+                                        <button type="button" id="btnShowPlantCode" class="btn btn-link">Show List</button>
+                                    </li>
+                                    <li>
+                                        <input type="text" readonly id="txtPlantCode" class="form-control" />
+                                    </li>
+                                    @*<li>
+                                        <label> Purchasing Group</label>
+                                        <button type="button" id="btnShowPurchasingGroup" class="btn btn-link">Show List</button>
+
+                                    </li>
+                                    <li>
+                                        <input type="text" readonly id="txtPurchasingGroup" placeholder="Purchasing Group" class="form-control" />
+                                    </li>
+                                    <li>*@
+                                        <label> Industry Sector</label>
+
+                                    </li>
+                                    <li>
+                                        <input type="text" class="form-control" readonly id="txtIndustrySector" placeholder="Industry Sector" />
+                                    </li>
+                                    <li>
+                                        <label> Material / Service Type</label>
+                                    </li>
+                                    <li>
+                                        <select id="dpMMType" class="form-control">
+                                            <option value="0">==Select Material Type==</option>
+                                            <option value="PP-Accessories">PP-Accessories</option>
+                                            @*<option value="PP-New Attachement Non Cat">PP-New Attachement Non Cat</option>
+                                            <option value="PP-New Attachment Cat">PP-New Attachment Cat</option>*@
+                                        </select>
+                                    </li>
+                                    <li>
+                                        <label>Valuation Class</label>
+                                        <button type="button" id="btnShowValuation" class="btn btn-link">Show List</button>
+                                    </li>
+                                    <li>
+                                        <input type="text" readonly id="txtValuation" placeholder="Valuation Class" class="form-control" />
+                                    </li>
+                                    <li>
+                                        <label>Material Group</label>
+                                        <button type="button" id="btnShowBatch" class="btn btn-link">Show Link</button>
+                                    </li>
+                                    <li>
+                                        <input type="text" id="txtMaterialGroup" readonly placeholder="Material Group" class="form-control" />
+
+                                    </li>
+                                </ul>
+                            </div>
+
+
+
+                        </div>
+                        <hr />
+                        <br />
+                        <div class="col-lg-4 customcol">
+                            <div class="custom-up-left">
+                                <div class="custom-form-separate">
+                                    <div class="custom-form-separate-x">
+
+                                        <ul>
+                                            <li>
+                                                <label>Item Category Group</label>
+                                                <button type="button" id="btnItemCategoryGroup" class="btn btn-link">Show List</button>
+
+                                            </li>
+                                            <li>
+                                                <input type="text" id="txtItemCategoryGroup" class="form-control" readonly />
+                                            </li>
+                                            @*<li>
+                                                <select id="dpItemCategoryGroup" class="form-control">
+                                                    <option value="1"> ==Select Item Category Grup== </option>
+                                                    <option value="SD-Standard">Standard</option>
+                                                    <option value="K-Consignment">Consignment</option>
+                                                    <option value="L-Subcontracting">Subcontracting</option>
+                                                    <option value="S-ThirdParty">ThirdParty</option>
+                                                    <option value="U-StockTransfer">Stock Transfer</option>
+                                                    <option value="D-Service">Service</option>
+                                                    <option value="C-StockProvByCustomer">Stock Prov By Customer</option>
+                                                    <option value="P-ReturnTransPack">Return Trans Pack</option>
+                                                </select>
+                                            </li>*@
+                                            <li>
+                                                <label>Acct Assmt Grp Mat</label>
+                                            </li>
+                                            <li>
+                                                <select id="dpAcct" class="form-control">
+                                                    <option value="1">== Select Option ==</option>
+                                                    <option value="Engine">Engine</option>
+                                                    <option value="Machine">Machine</option>
+
+                                                </select>
+                                            </li>
+                                            <li>
+                                                <label>Material Category</label>
+                                            </li>
+                                            <li>
+
+                                                <select placeholder="Material Category" id="dpMaterialCategory" class="form-control">
+                                                    <option> ==Select Item Category Grup== </option>
+
+                                                </select>
+                                            </li>
+                                            <li>
+                                                <label>Prod Hierarchy</label>
+                                                <button id="btnShowProd" type="button" class="btn btn-link">Show List</button>
+                                            </li>
+                                            <li>
+                                                <input type="text" id="txtProd" readonly class="form-control" placeholder="Prod Hierarchy" />
+                                            </li>
+
+                                            <li>
+                                                <label>Serial No Profile</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" id="txtSerialNoProfile" readonly class="form-control" placeholder="Serial No Profile" />
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="custom-form-separate-x">
+                                        <ul>
+                                            <li>
+                                                <label>UOM</label>
+                                                <button id="btnShowUOM" type="button" class="btn btn-link">Show List</button>
+                                            </li>
+                                            <li>
+                                                <input type="text" readonly id="txtUOM" placeholder="UOM" class="form-control" />
+
+                                            </li>
+
+                                            <li>
+                                                <label>Profit Centre</label>
+                                                <button type="button" id="btnShowCEPC" class="btn btn-link">Show List</button>
+                                            </li>
+                                            <li>
+                                                <input type="text" id="txtProfit" readonly class="form-control" placeholder="Profit Centre" />
+                                            </li>
+
+
+
+                                            <li>
+                                                <label>Manufacture Part Number</label>
+
+                                                @*<button type="button" id="btnShowManuf" class="btn btn-link">Show List</button>*@
+                                            </li>
+                                            <li>
+                                                <input type="text" id="txtManuf" placeholder="Manufacture Part Number" class="form-control" />
+                                            </li>
+                                            <li>
+                                                <label>External Manufacture</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" id="txtExternalManufacturer" readonly placeholder="Manufacture Part Number" class="form-control" />
+                                            </li>
+
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="custom-form-separate-bottom">
+                                    <ul>
+
+
+                                        @*<li>
+                                                <label>Valuation Class</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" id="txtValuationClass" placeholder="Manufacture Part Number" class="form-control" />
+                                            </li>
+                                            <li>
+                                                <label>GL</label>
+                                                <button type="button" id="btnShowESKN" class="btn btn-link">Show List</button>
+                                            </li>
+                                            <li>
+                                                <input type="text" readonly id="txtGL" placeholder="GL" class="form-control" />
+                                            </li>
+                                            <li>
+                                                <label>GL Description</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" readonly id="txtGLDesc" placeholder="GL Description" class="form-control" />
+                                            </li>*@
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="custom-up-right">
+                                <div class="custom-form-separate">
+                                    <div class="custom-form-separate-x">
+                                        <ul>
+
+                                            <li>
+                                                <label>Sales Org</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" id="txtSalesOrg" readonly class="form-control" placeholder="Authorization Group" />
+                                            </li>
+                                            <li>
+                                                <label>Tax Data-ID</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" readonly id="txtTaxData" class="form-control" placeholder="Prod Hierarchy" />
+                                            </li>
+                                            <li>
+                                                <label>Trans.Grp</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" id="txtTransGrp" readonly class="form-control" placeholder="Item Category Group" />
+                                            </li>
+                                            <li>
+                                                <label>Loading Group</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" id="txtLoadingGrp" readonly class="form-control" placeholder="Loading Group" />
+                                            </li>
+
+
+                                        </ul>
+                                    </div>
+                                    <div class="custom-form-separate-x">
+                                        <ul>
+
+                                            <li>
+                                                <label>Distr. Chanel</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" readonly id="txtDistrChanel" class="form-control" placeholder="Authorization Group" />
+                                            </li>
+                                            <li>
+                                                <label>Availability Check</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" readonly id="txtAvailability" class="form-control" placeholder="Prod Hierarchy" />
+                                            </li>
+                                            <li>
+                                                <label>MRP Type</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" id="txtMRP" readonly placeholder="MRP Type" class="form-control" />
+                                            </li>
+                                            <li><label>Warehouse Number</label></li>
+                                            <li>
+                                                <input type="text" readonly id="txtWarehouseNumber" class="form-control" placeholder="Loading Group" />
+
+                                            </li>
+                                            @*<li>
+                                                    <label>Batch Management</label>
+                                                </li>
+                                                <li>
+                                                    <select id="dpBatch" class="form-control">
+                                                        <option value="01">Assign To All Company Code</option>
+                                                        <option value="02"> Not Assign</option>
+
+                                                    </select>
+
+
+                                                </li>*@
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="custom-form-separate-bottom">
+                                    <ul>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr />
+                        <div class="custom-upload">
+                            <ul>
+                                <li>
+                                    <label>Attachment</label>
+                                </li>
+                                <li>
+                                    <input title="Upload Size Max 2MB" type="file" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.xslx,.xls" id="MMDoc" name="Files" class="form-control" placeholder="Attachment" />
+                                </li>
+                            </ul>
+                            <br />
+                            <br />
+                        </div>
+                        <div class="custom-row-button">
+                            <button type="button" id="btnCancel" style="width:100px" class="btn btn-warning">Back</button>
+                            <button type="button" id="btnDraft" class="btn btn-primary">Save as Draft</button>
+                            <button type="button" id="btnSubmit" class="btn btn-success">Submit</button>
+
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        //LoadMaterialTypeTrading();
+        LoadMaterialCategory();
+        LoadEmployee();
+        LoadMMNo();
+        ////LoadIndustry();
+        //LoadItemCategoryGroup();
+        ////LoadShowExtend();
+        LoadPlantCode();
+        GetManuf();
+        //LoadPurchasing();
+        //LoadUOM();
+        //  LoadRequestNumber();
+        // ////LoadManuf();
+        //LoadBatchTrading();
+        LoadT025T();
+        //LoadAcct();
+        //LoadCEPC();
+        // LoadESKN();
+        // LoadT025T();
+        LoadPurchasing();
+        LoadRequestNumber();
+
+        LoadUOM();
+        $("#txtIndustrySector").val("M");
+
+        var d = new Date();
+
+        var month = d.getMonth() + 1;
+        var day = d.getDate();
+
+        var output = d.getFullYear() + '/' +
+            (month < 10 ? '0' : '') + month + '/' +
+            (day < 10 ? '0' : '') + day;
+        $("#txtReqDate").val(output);
+        $("#txtAuthorization").val("TU");
+        $("#txtDistrChanel").val("00");
+        $("#txtTaxData").val("5");
+        $("#txtAvailability").val("02");
+        $("#txtTransGrp").val("Z001");
+        $("#txtLoadingGrp").val("Z001");
+        $("#txtSerialNoProfile").val("Z001");
+        $("#txtMRP").val("ND");
+        $("#txtPlantCode").val("1SJ1");
+        $("#txtSalesOrg").val("Oz02");
+        //$("#txtExternalManufacturer").val("ZZ");
+        $("#txtWarehouseNumber").val("CYC");
+
+
+
+        var modal = document.getElementById('ExtendModal');
+        var Plantmodal = document.getElementById('PlantModal');
+        var Purchasingmodal = document.getElementById('PurchasingModal');
+        var UOMmodal = document.getElementById('UOMModal');
+        var MMNomodal = document.getElementById('MMNoModal');
+        var Manufmodal = document.getElementById('ManufModal');
+        var Batchmodal = document.getElementById('BatchModal');
+        var CEPCmodal = document.getElementById('CEPCModal');
+        var ESKNmodal = document.getElementById('ESKNModal');
+        var Industrymodal = document.getElementById('IndustryModal');
+        var Valuationmodal = document.getElementById('Valuationmodal');
+
+        var MTPOSModal = document.getElementById('MTPOSmodal');
+        var PRODHModal = document.getElementById('ProdHierarkimodal');
+        var PROFITModal = document.getElementById('ProfitCentremodal');
+
+        $("#btnSearchPlant").click(function () {
+
+            SearchPlantCode();
+
+        });
+
+        $("#btnSearchPurchasing").click(function () {
+
+            SearchPurchasing();
+
+        });
+        //$("#btnShowBatch").style.display = 'none';
+        $("#btnShowBatch").css("display", "none");
+        Manufmodal.style.display = 'none';
+        Batchmodal.style.display = 'none';
+        Industrymodal.style.display = 'none';
+        Valuationmodal.style.display = 'none';
+
+        MTPOSModal.style.display = 'none';
+        PRODHModal.style.display = 'none';
+        PROFITModal.style.display = 'none';
+
+        modal.style.display = 'none';
+        MMNomodal.style.display = 'none';
+        Plantmodal.style.display = 'none';
+        Purchasingmodal.style.display = 'none';
+        UOMmodal.style.display = 'none';
+        CEPCmodal.style.display = 'none';
+        ESKNmodal.style.display = 'none';
+
+        $("#btnDraft").click(function () {
+
+            CreateDraftMMTrading();
+
+        });
+        $("#btnCancel").click(function () {
+
+            open("/EMM/MMRequestTrading", "_Self");
+
+        });
+        $("#btnSubmit").click(function () {
+
+            CreateMMTrading();
+
+        });
+        $("#btnShowESKN").click(function () {
+
+            ESKNmodal.style.display = 'block';
+
+        });
+        $("#btnShowIndustry").click(function () {
+
+            Industrymodal.style.display = 'block';
+
+        });
+        $("#btnShowExtend").click(function () {
+
+            modal.style.display = 'block';
+
+        });
+        $("#btnShowBatch").click(function () {
+
+            Batchmodal.style.display = 'block';
+            LoadBatchNonTradingByValuationClass($("#txtValuation").val());
+        });
+        $(".closeModal").click(function () {
+            Plantmodal.style.display = 'none';
+            Purchasingmodal.style.display = 'none';
+            UOMmodal.style.display = 'none';
+            Batchmodal.style.display = 'none';
+            Industrymodal.style.display = 'none';
+            CEPCmodal.style.display = 'none';
+            Valuationmodal.style.display = 'none';
+            MTPOSModal.style.display = 'none';
+            PRODHModal.style.display = 'none';
+            PROFITModal.style.display = 'none';
+
+        });
+        $("#btnShowValuation").click(function () {
+
+            Valuationmodal.style.display = 'block';
+            $("#btnShowBatch").css("display", "block");
+
+
+        });
+        $("#btnShowPlantCode").click(function () {
+            Plantmodal.style.display = 'block';
+        });
+        $("#btnShowManuf").click(function () {
+            Manufmodal.style.display = 'block';
+        });
+        $("#btnShowMMNo").click(function () {
+            MMNomodal.style.display = 'block';
+        });
+        $("#btnShowPurchasingGroup").click(function () {
+            Purchasingmodal.style.display = 'block';
+        });
+        $("#btnShowUOM").click(function () {
+            UOMmodal.style.display = 'block';
+        });
+        $("#btnShowCEPC").click(function () {
+            PROFITModal.style.display = 'block';
+            LoadProfitCentre();
+        });
+        $("#btnItemCategoryGroup").click(function () {
+            MTPOSModal.style.display = 'block';
+            LoadItemCategoryGroups();
+        });
+        $("#btnShowProd").click(function () {
+            PRODHModal.style.display = 'block';
+            LoadProdHierarki();
+        });
+        window.onclick = function (event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+            if (event.target == modal) {
+                MTPOSModal.style.display = 'none';
+            }
+            if (event.target == modal) {
+                PRODHModal.style.display = 'none';
+            }
+            if (event.target == modal) {
+                PROFITModal.style.display = 'none';
+            }
+            if (event.target == ESKNmodal) {
+                ESKNmodal.style.display = 'none';
+            }
+            if (event.target == Industrymodal) {
+                Industrymodal.style.display = 'none';
+            }
+            if (event.target == Valuationmodal) {
+                Valuationmodal.style.display = 'none';
+            }
+            if (event.target == MMNomodal) {
+                MMNomodal.style.display = 'none';
+            }
+            if (event.target == Manufmodal) {
+                Manufmodal.style.display = 'none';
+            }
+            if (event.target == Plantmodal) {
+                Plantmodal.style.display = 'none';
+            }
+            if (event.target == Purchasingmodal) {
+                Purchasingmodal.style.display = 'none';
+            }
+            if (event.target == UOMmodal) {
+                UOMmodal.style.display = 'none';
+            }
+            if (event.target == Batchmodal) {
+                Batchmodal.style.display = 'none';
+            }
+          
+        }
+    });
+</script>

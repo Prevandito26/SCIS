@@ -1,0 +1,543 @@
+﻿<style type="text/css">
+    .table-sticky-header .fixed-table-body {
+        max-height: 70vh;
+    }
+
+    .bootstrap-table .fixed-table-container .fixed-table-body .fixed-table-loading {
+        visibility: hidden;
+        opacity: 0;
+    }
+</style>
+<div class="card">
+    <div class="p-0 text-sm">
+        <div class="flex gap-x-10 p-6">
+            <div class="w-1/2">
+                <div class="form-group hide">
+                    <label class="control-label w-full xl:w-1/3">ID</label>
+                    <div class="w-full xl:w-2/3">
+                        <input type="text" class="form-control" id="idCipl" name="idCipl" placeholder="ID CIPL" value="@Model.Data.Id">
+                    </div>
+                </div>
+                <div class="form-group hide">
+                    <label class="control-label w-full xl:w-1/3">Status</label>
+                    <div class="w-full xl:w-2/3">
+                        <input type="text" class="form-control" id="statuscipl" value="@Model.DataRequest.Status" name="statuscipl" placeholder="Cipl No" disabled>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">CIPL No</label>
+                    <div class="w-full xl:w-2/3">
+                        <input type="text" class="form-control" id="noCipl" value="@Model.Data.CiplNo" name="noCipl" placeholder="Cipl No" disabled>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Category</label>
+                    <div class="w-full xl:w-2/3">
+                        <input type="text" class="form-control" disabled id="jenisBarangCipl" value="@Model.Data.Category" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">&nbsp;</label>
+                    <div class="categoryspareparts w-full xl:w-2/3">
+                        @if (Model.Data.Category == "CATERPILLAR SPAREPARTS")
+
+                        {
+                                <input type="text" class="form-control" disabled id="sparepartsCipl" value="@Model.Data.CategoriItem" />
+                        }
+                        @if (Model.Data.Category == "CATERPILLAR NEW EQUIPMENT" || Model.Data.Category == "CATERPILLAR USED EQUIPMENT")
+
+                        {
+                                <input type="text" class="form-control" disabled id="sparepartsCipl" value="@Model.Data.CategoriItem" />
+                        }
+                        @if (Model.Data.Category == "MISCELLANEOUS")
+
+                        {
+                                <input type="text" class="form-control" disabled id="sparepartsCipl" value="@Model.Data.CategoriItem" />
+                        }
+                        @*<input type="text" class="form-control" disabled id="jenisBarangCiplItem" value="@Model.Data.CategoriItem" />*@
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Export Type</label>
+                    <div class="w-full xl:w-2/3">
+                        <input type="text" class="form-control" disabled name="exportremarkscipl" value="@Model.Data.ExportType" />
+                    </div>
+                </div>
+                @if (Model.Data.ExportType == "Non Sales - Return (Permanent)")
+
+                {
+                        <div class="form-group">
+                            <label class="control-label w-full xl:w-1/3 hidden-xs">&nbsp;</label>
+                            <div class="w-full xl:w-2/3">
+                                <div class="exportRemarks">
+                                    <input type="text" class="form-control" readonly name="exportremarksCipl" value="@Model.Data.ExportTypeItem" />
+                                </div>
+
+                            </div>
+                        </div>
+                }         
+            </div>
+            <div class="w-1/2"> 
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Date</label>
+                    <div class="input-group w-full xl:w-2/3">
+                        @if (Model.Data.UpdateDate != Convert.ToDateTime("1/1/1900 00:00:00") && Model.DataRequest.Status == "Submit")
+
+                        {
+                                <input type="text" class="form-control" id="noCipl" name="noCipl" placeholder="Date" disabled value="@Model.Data.UpdateDate.ToString("dd MMM yyyy")">
+                        }
+                        @if (Model.Data.UpdateDate != Convert.ToDateTime("1/1/1900 00:00:00") && Model.DataRequest.Status != "Submit")
+
+                        {
+                                <input type="text" class="form-control" id="noCipl" name="noCipl" placeholder="Date" disabled value="@Model.Data.CreateDate.ToString("dd MMM yyyy")">
+                        }
+                        @if (Model.Data.UpdateDate == Convert.ToDateTime("1/1/1900 00:00:00") && Model.DataRequest.Status != "Submit")
+
+                        {
+                                <input type="text" class="form-control" id="noCipl" name="noCipl" placeholder="Date" disabled value="@Model.Data.CreateDate.ToString("dd MMM yyyy")">
+                        }
+                    </div>
+                </div>
+                <div class="form-group hide">
+                    <label class="control-label w-full xl:w-1/3">Submit Date</label>
+                    <div class="input-group w-full xl:w-2/3">
+                        <input type="text" class="form-control" id="SubmitDate" name="SubmitDate" placeholder="Date" disabled>
+                        <div class="input-group-addon cal">
+                            <i class="fa fa-calendar"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Reference No</label>
+                    <div class="w-full xl:w-2/3">
+                        <input type="text" rows="3" cols="3" class="form-control" name="refCipl" value="@(ViewBag.refs)" readonly>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Customer ID</label>
+                    <div class="w-full xl:w-2/3">
+                        <input type="text" class="form-control" name="idCustomerCipl" readonly value="@(!string.IsNullOrEmpty(ViewBag.IdCust) ? ViewBag.IdCust : "-")" />
+                        <select id="idCustomerCipl" class="hidden" style="display:none;"> </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">PickUp Area</label>
+                    <div class="w-full xl:w-2/3">
+                        <input type="text" class="form-control" name="pickUpArea" readonly value="@Model.Data.PickUpArea" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">PickUp PIC</label>
+                    <div class="w-full xl:w-2/3">
+                        <input type="text" class="form-control" name="pickUpPic" readonly value="@Model.Data.PickUpPic" />
+                    </div>
+                </div>         
+            </div>
+        </div>
+        <div class="mt-0 !mb-4 separator-border"></div>
+        <div class="flex gap-x-10 p-6">
+            <div class="w-1/2">
+                <label class="control-label w-full xl:w-1/3 uppercase font-black">@Model.Data.SoldConsignee &nbsp;</label>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Name</label>
+                    <div class="w-full xl:w-2/3">
+                        <input type="text" class="form-control inpPartsSales" id="salesNameCipl" name="salesNameCipl" value="@(!string.IsNullOrEmpty(Model.Data.SoldToName) ? Model.Data.SoldToName : "-")" placeholder="Consignee Name" disabled>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Address</label>
+                    <div class="w-full xl:w-2/3">
+                        <textarea type="text" rows="5" cols="5" class="form-control inpPartsSales" id="salesAddressCipl" name="salesAddressCipl" placeholder="Address" disabled>@(!string.IsNullOrEmpty(Model.Data.SoldToAddress) ? Model.Data.SoldToAddress : "-")</textarea>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Country</label>
+                    <div class="w-full xl:w-2/3">
+                        <input type="text" class="form-control inpPartsSales" id="salesCountryCipl" name="salesCountryCipl" value="@(!string.IsNullOrEmpty(Model.Data.SoldToCountry) ? Model.Data.SoldToCountry : "-")" placeholder="Country" disabled>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Telephone</label>
+                    <div class="w-full xl:w-2/3">
+                        <input type="text" class="form-control inpPartsSales" id="salesTelpCipl" name="salesTelpCipl" value="@(!string.IsNullOrEmpty(Model.Data.SoldToTelephone) ? Model.Data.SoldToTelephone : "-")" placeholder="Telephone" disabled>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Fax</label>
+                    <div class="w-full xl:w-2/3">
+                        <input type="text" class="form-control inpPartsSales" id="salesFaxCipl" name="salesFaxCipl" value="@(!string.IsNullOrEmpty(Model.Data.SoldToFax) ? Model.Data.SoldToFax : "-")" placeholder="Fax" disabled>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">PIC</label>
+                    <div class="w-full xl:w-2/3">
+                        <input type="text" class="form-control inpPartsSales" id="salesPicCipl" name="salesPicCipl" value="@(!string.IsNullOrEmpty(Model.Data.SoldToPic) ? Model.Data.SoldToPic : "-")" placeholder="PIC" disabled>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Email</label>
+                    <div class="w-full xl:w-2/3">
+                        <input type="text" class="form-control inpPartsSales" id="salesEmailCipl" name="salesEmailCipl" value="@(!string.IsNullOrEmpty(Model.Data.SoldToEmail) ? Model.Data.SoldToEmail : "-")" placeholder="Email" disabled>
+                    </div>
+                </div>
+            </div>
+            <div class="w-1/2"> 
+                @if (Model.Data.ShipDelivery == "Bill To")
+
+                {
+                        <label class="control-label w-full xl:w-1/3 uppercase font-black">BILL TO</label>
+                }
+
+                else
+
+                {
+                        <label class="control-label w-full xl:w-1/3 uppercase font-black">@((Model.Data.ShipDelivery == "Notify") ? "NOTIFY PARTY" : (Model.Data.ShipDelivery == "Ship To / Delivery To") ? "SHIP TO / DELIVERY TO" : "SOLD TO")</label>
+                }
+                <div class="form-group hidden">
+                    <div class="input-group">
+                        <div id="div-radio-consignee" class="btn-toggle">
+                            <span class="btn btn-active btn-sm notactive-consignee consigneeSameCipl"
+                              data-toggle="consigneechange" data-value="L" data-active="btn-active"
+                              data-notactive-notify="btn-default">Same As Sold To</span>
+                            <span class="btn btn-default btn-sm notactive-consignee consigneeDifferentCipl"
+                              data-toggle="consigneechange" data-value="D" data-active="btn-active"
+                              data-notactive-notify="btn-default">Different</span>
+                          </div>
+                        @* <div id="div-radio-consignee" class="btn-group btn-group-justified">
+                        <span class="btn btn-default btn-sm notactive-consignee consigneeSameCipl" data-toggle="consigneechange" data-value="L" data-active="btn-success" data-notactive-consignee="btn-default">Same As Sold To</span>
+                        <span class="btn btn-default btn-sm notactive-consignee consigneeDifferentCipl" data-toggle="consigneechange" data-value="D" data-active="btn-info" data-notactive-consignee="btn-default">Different</span>
+                    </div> *@
+                    <input type="hidden" name="ConsigneeSameSoldTo" id="ConsigneeSameSoldTo">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Name</label>
+                    <div class="w-full xl:w-2/3">
+                        <input type="text" disabled class="form-control inpPartsSales" id="consigneeNameCipl" value="@((Model.Data.NotifyName == "-") ? Model.Data.SoldToName : Model.Data.NotifyName)" name="consigneeNameCipl" placeholder="Consignee Name">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Address</label>
+                    <div class="w-full xl:w-2/3">
+                        <textarea type="text" rows="5" cols="5" disabled class="form-control inpPartsSales" id="consigneeAddressCipl" name="consigneeAddressCipl">@((Model.Data.NotifyName == "-") ? Model.Data.SoldToAddress : Model.Data.NotifyAddress)</textarea>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Country</label>
+                    <div class="w-full xl:w-2/3">
+                        <input type="text" disabled class="form-control inpPartsSales" id="consigneeCountryCipl" value="@((Model.Data.NotifyName == "-") ? Model.Data.SoldToCountry : Model.Data.NotifyCountry)" name="consigneeCountryCipl" placeholder="Country">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Telephone</label>
+                    <div class="w-full xl:w-2/3">
+                        <input type="text" disabled class="form-control inpPartsSales" id="consigneeTelpCipl" value="@((Model.Data.NotifyName == "-") ? Model.Data.SoldToTelephone : Model.Data.NotifyTelephone)" name="consigneeTelpCipl" placeholder="Telephone">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Fax</label>
+                    <div class="w-full xl:w-2/3">
+                        <input type="text" disabled class="form-control inpPartsSales" id="consigneeFaxCipl" value="@((Model.Data.NotifyName == "-") ? Model.Data.SoldToFax : Model.Data.NotifyFax)" name="consigneeFaxCipl" placeholder="Fax">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">PIC</label>
+                    <div class="w-full xl:w-2/3">
+                        <input type="text" disabled class="form-control inpPartsSales" id="consigneePicCipl" value="@((Model.Data.NotifyName == "-") ? Model.Data.SoldToPic : Model.Data.NotifyPic)" name="consigneePicCipl" placeholder="PIC">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Email</label>
+                    <div class="w-full xl:w-2/3">
+                        <input type="text" disabled class="form-control inpPartsSales" id="consigneeEmailCipl" value="@((Model.Data.NotifyName == "-") ? Model.Data.SoldToEmail : Model.Data.NotifyEmail)" name="consigneeEmailCipl" placeholder="Email">
+                    </div>
+                </div>
+            </div>         
+        </div>
+        <div class="mt-0 !mb-4 separator-border"></div>
+        <div class="flex gap-x-10 p-6">
+            <div class="w-1/2">
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">For (Business Area)</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" id="areaCipl" class="form-control" disabled placeholder="For Business Area" value="@Model.Data.Area" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Branch</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" class="form-control" disabled id="cabangCipl" value="@(string.IsNullOrEmpty(Model.Data.Branch) ? "-" : Model.Data.Branch)" name="cabangCipl" placeholder="Destination Port">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Consolidate</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" class="form-control" disabled id="consolidateCipl" value="@((Model.Data.Consolidate) ? "Yes" : "No")" name="cabangCipl" placeholder="Destination Port">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Currency</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" id="currency" class="form-control" disabled placeholder="Currency" value="@ViewBag.Currency" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Payment Terms</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" id="paymentTerm" class="form-control" disabled placeholder="Payment Term" value="@Model.Data.PaymentTerms" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Shipping Method</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" id="shippingCipl" class="form-control" disabled placeholder="Shipping Method" value="@Model.Data.ShippingMethod" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Country Of Origin</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" id="countryCipl" class="form-control" disabled placeholder="Shipping Method" value="@(string.IsNullOrEmpty(Model.Data.CountryOfOrigin) ? "-" : Model.Data.CountryOfOrigin)" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Loading Port</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" id="LoadingPortCipl" class="form-control" disabled placeholder="Loading Port" value="@Model.Data.LoadingPort" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Destination Port</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" id="DestinationPortCipl" class="form-control" disabled placeholder="Destination Port" value="@Model.Data.DestinationPort" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">LC No & Date</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" class="form-control" disabled id="lcno" value="@(string.IsNullOrEmpty(Model.Data.LcNoDate) ? "-" : Model.Data.LcNoDate)" name="LcNoDate" placeholder="LC No. Date">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Incoterms</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" class="form-control" disabled id="incoterms" value="@(string.IsNullOrEmpty(Model.Data.IncoTerm) ? "-" : Model.Data.IncoTerm)" name="Incoterms" placeholder="Incoterm">
+                    </div>
+                </div>
+            </div>
+            <div class="w-1/2">
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Freight Payment</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" class="form-control" disabled id="FreightPayment" value="@(string.IsNullOrEmpty(Model.Data.FreightPayment) ? "-" : Model.Data.FreightPayment)" name="FreightPayment" placeholder="Freight Payment">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Customs Facility Area</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" class="form-control" disabled id="Type" value="@(string.IsNullOrEmpty(Model.Forwarder.Type) ? "-" : Model.Forwarder.Type)" name="Type" placeholder="Type">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3" required>Export Shipment Type</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" class="form-control" disabled id="ExportShipmentType" value="@(string.IsNullOrEmpty(Model.Forwarder.ExportShipmentType) ? "-" : Model.Forwarder.ExportShipmentType)" name="Type" placeholder="Type">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Forwader</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" class="form-control" disabled id="Forwarder" value="@(string.IsNullOrEmpty(Model.Forwarder.Forwader) ? "-" : Model.Forwarder.Forwader)" name="Forwarder" placeholder="Forwarder">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Branch CKB</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" class="form-control" disabled id="Forwarder" value="@(string.IsNullOrEmpty(Model.Forwarder.Branch) ? "-" : Model.Forwarder.Branch)" name="Forwarder" placeholder="Forwarder">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Company Name</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" class="form-control" disabled id="Forwarder" value="@(string.IsNullOrEmpty(Model.Forwarder.Company) ? "-" : Model.Forwarder.Company)" name="Forwarder" placeholder="Forwarder">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Subcon Company</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" class="form-control" disabled id="Forwarder" value="@(string.IsNullOrEmpty(Model.Forwarder.SubconCompany) ? "-" : Model.Forwarder.SubconCompany)" name="Forwarder" placeholder="Forwarder">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Vendor</label>
+                    <div class=" w-full xl:w-2/3">
+                        @*<input type="text" id="forwaderVendor" class="form-control" disabled value="@(string.IsNullOrEmpty(Model.Forwarder.Vendor) ? "-" : Model.Forwarder.Vendor)" name="Forwarder" placeholder="Forwarder">*@
+                        <input type="text" id="forwaderVendor" class="form-control" disabled  name="Forwarder" placeholder="Forwarder">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Address</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" class="form-control" disabled id="Forwarder" value="@(string.IsNullOrEmpty(Model.Forwarder.Address) ? "-" : Model.Forwarder.Address)" name="Forwarder" placeholder="Forwarder">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">City</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" class="form-control" disabled id="Forwarder" value="@(string.IsNullOrEmpty(Model.Forwarder.City) ? "-" : Model.Forwarder.City)" name="Forwarder" placeholder="Forwarder">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Postal Code</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" class="form-control" disabled id="Forwarder" value="@(string.IsNullOrEmpty(Model.Forwarder.PostalCode) ? "-" : Model.Forwarder.PostalCode)" name="Forwarder" placeholder="Forwarder">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Contact</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" class="form-control" disabled id="Forwarder" value="@(string.IsNullOrEmpty(Model.Forwarder.Contact) ? "-" : Model.Forwarder.Contact)" name="Forwarder" placeholder="Forwarder">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Fax Number</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" class="form-control" disabled id="Forwarder" value="@(string.IsNullOrEmpty(Model.Forwarder.FaxNumber) ? "-" : Model.Forwarder.FaxNumber)" name="Forwarder" placeholder="Forwarder">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Attention</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" class="form-control" disabled id="Forwarder" value="@(string.IsNullOrEmpty(Model.Forwarder.Attention) ? "-" : Model.Forwarder.Attention)" name="Forwarder" placeholder="Forwarder">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Email</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" class="form-control" disabled id="Forwarder" value="@(string.IsNullOrEmpty(Model.Forwarder.Email) ? "-" : Model.Forwarder.Email)" name="Forwarder" placeholder="Forwarder">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mt-0 mb-0 separator-border"></div>
+        <div class="border-b border-solid border-slate-300 !mb-4">
+            @if (Model.Data.Category == "CATERPILLAR NEW EQUIPMENT")
+            {
+                    <div class="tableItemUnit table-sticky-header">
+                        <table class="table table-bordered" data-toolbar=".toolbarCipl" id="tableunitCipl"></table>
+                    </div>
+            }
+            else if (Model.Data.Category == "CATERPILLAR USED EQUIPMENT")
+            {
+                    <div class="tableItemUnit table-sticky-header">
+                        <table class="table table-bordered" data-toolbar=".toolbarCipl" id="tableunitCipl"></table>
+                    </div>
+            }
+            else if (Model.Data.Category == "MISCELLANEOUS")
+            {
+                    <div class="tableItemMisc table-sticky-header">
+                        <table class="table table-bordered" data-toolbar=".toolbarCipl" id="tablemiscCipl"></table>
+                    </div>
+            }
+            else if (Model.Data.Category == "CATERPILLAR SPAREPARTS")
+            {
+                if (Model.Data.CategoriItem == "Old Core")
+                {
+                            <div class="tableItemSpareparts table-sticky-header">
+                                <table class="table table-bordered" data-toolbar=".toolbarCipl" id="tablepartCipl"></table>
+                            </div>
+                }
+                else if (Model.Data.CategoriItem == "PRA")
+                {
+                            <div class="tableItemSpareparts table-sticky-header">
+                                <table class="table table-bordered" data-toolbar=".toolbarCipl" id="tablepartCipl"></table>
+                            </div>
+                }
+                else if (Model.Data.CategoriItem == "SIB")
+                {
+                            <div class="tableItemSpareparts table-sticky-header">
+                                <table class="table table-bordered" data-toolbar=".toolbarCipl" id="tablepartCipl"></table>
+                            </div>
+                }
+            }
+        </div>
+        <div class="flex gap-x-10 p-6">
+            <div class="w-1/2 tableItem">
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Shipping Mark & Nos</label>
+                    <div class=" w-full xl:w-2/3">
+                        <textarea type="text" rows="7" class="form-control" id="shippingMarkCipl" readonly name="shippingMarkCipl" placeholder="Marks & Nos">@Model.Data.ShippingMarks</textarea>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Special Instruction</label>
+                    <div class="input-group  w-full xl:w-2/3">
+                        <textarea type="text" rows="7" class="form-control" id="txtSpecialInscCipl" readonly name="txtSpecialInscCipl" placeholder="Marks & Nos">@Model.Data.SpecialInstruction</textarea>
+                    </div>
+                </div>
+                <div class="form-group div-inspectionReportDoc hidden">
+                    <label class="control-label col-lg-4 col-xs-4">Inspection Report</label>
+                    <div class="input-group col-xs-8 col-lg-8">
+                        <input type="file" class="form-control" id="inspectionReportDoc" readonly value="" placeholder="Inspection Report" />
+                    </div>
+                </div>
+            </div>
+            <div class="w-1/2 tableItem">
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Total Quantity</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" class="form-control text-right" id="quantityCipl" name="quantityCipl" placeholder="Quantity" disabled>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Total Collies/Packages</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" class="form-control text-right" id="colliesCipl" name="colliesCipl" placeholder="Collies" disabled>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Total Volume</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" class="form-control text-right decimal" id="volumeCipl" name="volumeCipl" placeholder="Volume" disabled>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Total Net Weight</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" class="form-control text-right decimal" id="weightCipl" name="weightCipl" placeholder="Weight" disabled>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Total Gross Weight</label>
+                    <div class=" w-full xl:w-2/3">
+                        <input type="text" class="form-control text-right decimal" id="grossCipl" name="grossCipl" placeholder="Gross" disabled>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label w-full xl:w-1/3">Remarks</label>
+                    <div class=" w-full xl:w-2/3">
+                        <textarea type="text" rows="5" class="form-control" id="remarksCipl" name="remarksCipl" placeholder="Remarks" disabled>@Model.Data.Remarks</textarea>
+                    </div>
+                </div>
+                <br /><br />
+            </div>
+        </div>        
+        @if (Model.Data.CreateBy.ToLower() == User.Identity.Name.ToLower())
+        {
+            <div class="mt-0 mb-0 separator-border"></div>
+            <div class="flex justify-between items-center p-6">
+                <div>
+                    <a href="~/EMCS/CiplList"
+                        class="inline-flex items-center gap-x-2 text-gray-500 hover:text-gray-900"><i
+                            class="fa-solid fa-backward-step"></i><span class="font-medium">Back</span></a>
+                </div>             
+                <div class="flex gap-x-3">
+                    <button type="button" class="btn" id="btnRevise"><i class="fa-solid fa-pen-to-square"></i><span>Request Revise</span></button>
+                    @if (Model.DataRequest.IdStep == 10016 || Model.DataRequest.IdStep == 10023 || Model.DataRequest.IdStep == 10026)
+                    {
+                        <button type="button" class="btn btn-primary" id="btnDelegation"><i class="fa-solid fa-paper-plane"></i><span>Delegation</span></button>
+                    }
+                </div>                        
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,87 @@
+<section class="w-full flex flex-col gap-6 mt-4 hidden" id="sectionMaterialInfo">
+    <form class="flex flex-col bg-white rounded-lg gap-3 w-full py-[3rem] px-[2rem] md:px-[3rem] lg:px-[4rem]" id="formMaterialInfo" method="get" action="javascript:">
+        <div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center relative">
+            <div class="font-bold flex items-center" id="origin"><i class="fas fa-exclamation-circle md:text-base lg:text-lg text-xs hidden absolute" style="padding-right: 10px; color: #db5c07; left: -20px"></i>Origin*</div>
+            <div class="md:col-span-3 w-full">
+                <input required id="Origin" name="Origin" class="w-full rounded-md border-0 py-2 px-4 text-gray-900 ring-1 ring-inset ring-primary-500/70 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6" placeholder="Origin"/>
+            </div>
+        </div>
+        <div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center">
+            <div class="font-bold">Type*</div>
+            <div class="md:col-span-3 w-full">
+                <select name="unit" id="materialType" required class="h-10 w-full rounded-md border-0 py-2 px-4 text-gray-900 ring-1 ring-inset ring-primary-500/70 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6">
+                    <option value="MACHINE">MACHINE</option>
+                    <option value="ENGINE">ENGINE</option>
+                    <option value="FORKLIFT">FORKLIFT</option>
+                    <option value="RENTAL">RENTAL</option>
+                    <option value="NON CAT">NON CAT</option>
+                    <option value="ATTACHMENT CAT">ATTACHMENT CAT</option>
+                    <option value="ATTACHMENT NON CAT">ATTACHMENT NON CAT</option>
+                    <option value="UE-ASSET">UE-ASSET</option>
+                    <option value="UE-STOCK">UE-STOCK</option>
+                </select>
+            </div>
+        </div>
+        <div class="w-full grid grid-row-2 md:grid-cols-4 gap-1 md:gap-2 text-sm md:text-base items-center" id="section-dimension">
+            <div class="font-medium"></div>
+            <div class="flex flex-col gap-2 md:col-span-3 w-full items-center">
+                <div class="w-full grid md:grid-cols-3 grid-cols-1 gap-2">
+                    <div class="w-full flex flex-col gap-1 text-sm md:text-base">
+                        <div class="font-medium">WEIGHT</div>
+                        <div class="inline-flex w-full relative">
+                            <input id="u-weight" type="text" class="w-full rounded-md border-0 py-2 px-4 text-gray-900 ring-1 ring-inset ring-primary-500/70 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6" placeholder="WEIGHT"/>
+                            <span class="absolute right-0 p-2">KG</span>
+                        </div>
+                    </div>
+                    <div class="w-full flex flex-col gap-1 text-sm md:text-base">
+                        <div class="font-medium">LENGHT</div>
+                        <div class="md:col-span-3 w-full relative">
+                            <input id="u-length" type="text" class="u-dimension w-full rounded-md border-0 py-2 px-4 text-gray-900 ring-1 ring-inset ring-primary-500/70 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6" placeholder="LENGHT"/>
+                            <span class="absolute right-0 p-2">CM</span>
+                        </div>
+                    </div>
+                    <div class="w-full flex flex-col gap-1 text-sm md:text-base">
+                        <div class="font-medium">WIDTH</div>
+                        <div class="md:col-span-3 w-full relative">
+                            <input id="u-width" type="text" class="u-dimension w-full rounded-md border-0 py-2 px-4 text-gray-900 ring-1 ring-inset ring-primary-500/70 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6" placeholder="WIDTH"/>
+                            <span class="absolute right-0 p-2">CM</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full grid md:grid-cols-3 grid-cols-1 gap-2">
+                    <div class="w-full flex flex-col gap-1 text-sm md:text-base">
+                        <div class="font-medium">HEIGHT</div>
+                        <div class="md:col-span-3 w-full relative">
+                            <input id="u-height" type="text" class="u-dimension w-full rounded-md border-0 py-2 px-4 text-gray-900 ring-1 ring-inset ring-primary-500/70 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6" placeholder="HEIGHT"/>
+                            <span class="absolute right-0 p-2">CM</span>
+                        </div>
+                    </div>
+                    <div class="w-full flex flex-col gap-1 text-sm md:text-base">
+                        <div class="font-medium">VOL.</div>
+                        <div class="md:col-span-3 w-full relative">
+                            <input id="u-vol" type="text" class="w-full rounded-md border-0 py-2 px-4 text-gray-900 ring-1 ring-inset ring-primary-500/70 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-500 focus:outline-none sm:text-sm sm:leading-6" placeholder="HEIGHT" readonly/>
+                            <span class="absolute right-0 p-2">CM<sup>3</sup></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <table class="w-full text-lg mt-4 tableDeliveryRequisitionUnit" style="width: 100%">
+            <thead class="bg-white border-b-2 border-primary-500 drop-shadow-xl">
+            <tr>
+                <th class="p-2 w-[3%]">#</th>
+                <th class="p-2 w-[23%]">Model</th>
+                <th class="p-2 w-[23%]">SN</th>
+                <th class="p-2 w-[23%]" id="ddp"><i class="fas fa-exclamation-circle md:text-base lg:text-lg text-xs hidden" style="padding-right: 10px; color: #db5c07;"></i>DDP</th>
+                <th class="p-2 w-[23%]" id="shiproute"><i class="fas fa-exclamation-circle md:text-base lg:text-lg text-xs hidden" style="padding-right: 10px; color: #db5c07;"></i>Shipment Route</th>
+            </tr>
+            </thead>
+        </table>
+        <span id="checkUnitSelected" class="text-red-500 font-bold hidden">*Unit items should not be empty</span>
+    </form>
+    <div class="w-full flex justify-end gap-2 mt-2">
+        <button type="button" class="bg-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-3 py-2 md:px-8 lg:px-16 md:py-3 text-white text-lg md:text-xl" onclick="backToSection('CustomerRequest', isShowButtonSummary)"><< Back</button>
+        <button type="submit" form="formMaterialInfo" name="next" class="bg-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-3 py-2 md:px-8 lg:px-16 md:py-3 text-white text-lg md:text-xl">Next >></button>
+        <button type="submit" form="formMaterialInfo" name="summary" id="toSummaryMaterialInfo" class="bg-primary-500 hidden hover:bg-primary-500/70 font-bold rounded-md px-3 py-2 md:px-8 lg:px-16 md:py-3 text-white text-lg md:text-xl">Summary >></button>
+    </div>
+</section>

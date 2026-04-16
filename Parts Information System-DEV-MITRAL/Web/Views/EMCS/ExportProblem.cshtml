@@ -1,0 +1,99 @@
+﻿@{
+    Layout = "~/Views/EMCS/_Layout.cshtml";
+    ViewBag.Title = "Export Problem Category";
+}
+
+@Styles.Render("~/Content/EMCS/JeasyUI/themes/default/easyui.css")
+@Styles.Render("~/Content/EMCS/JeasyUI/themes/default/tree.css")
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+<style type="text/css">
+    .datagrid-header .datagrid-cell span {
+        font-size: 12px;
+    }
+
+    .tree-title {
+        font-size: 12px;
+    }
+
+    .panel-title {
+        font-size: 12px;
+    }
+
+    .datagrid-cell,
+    .datagrid-cell-group,
+    .datagrid-header-rownumber,
+    .datagrid-cell-rownumber {
+        font-size: 12px;
+    }
+
+    .panel-header,
+    .panel-body {
+        border-color: rgb(203, 213, 225);
+    }
+</style>
+
+<div class="!px-8 !pt-8 !pb-2">
+    <div class="flex mb-4 text-sm gap-x-3">
+        <span><a class="hover:underline" href="@Url.Content("~/EMCS/Dashboard")">Dashboard</a></span>
+        <span>|</span>
+        <span class="font-bold">@ViewBag.Title</span>
+    </div>
+    <div class="card mb-6">
+        <div class="!p-4">
+            <div class="flex gap-x-4 text-sm">
+                <div class="w-1/2">
+                    <label class="block font-semibold text-sm mb-0.5">Start Period</label>
+                    <div>
+                        <div class="input-group">
+                            <input id="inp-start-date" type="text" class="form-control date" placeholder="Start Period"
+                                   value="1 Jan @DateTime.Now.Year" readonly>
+                            <div class="input-group-addon cal-start-date">
+                                <i class="fa-solid fa-calendar-days"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-1/2">
+                    <label class="block font-semibold text-sm mb-0.5">End Period</label>
+                    <div>
+                        <div class="input-group">
+                            <input id="inp-end-date" type="text" class="form-control date" placeholder="End Period"
+                                   value="30 Dec @DateTime.Now.Year" readonly>
+                            <div class="input-group-addon cal-end-date"><i class="fa-solid fa-calendar-days"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mt-0 mb-0 separator-border"></div>
+        <div class="!p-4">
+            <div class="flex justify-end gap-x-4">
+                <button type="button" class="btn btn-primary" onclick="searchDataReport(true)">
+                    <i class="uil uil-search"></i><span>Show Report</span>
+                </button>
+                <button class="btn" onclick="exportDataReport()">
+                    <i class="fa fa-file-excel-o" aria-hidden="true"></i><span class="font-medium">
+                        Export To
+                        Excel
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-6 !p-4">
+        <div class="table-responsive mb-6">
+            <table class="easyui-treegrid" id="ExportProblemList"></table>
+        </div>
+        <div id="chart_container"></div>
+    </div>
+
+</div>
+
+@section Scripts{
+    @Scripts.Render("~/Content/EMCS/JeasyUI/jquery.easyui.min.js")
+    @Scripts.Render("~/Scripts.app/EMCS/report/ExportProblemCategory.cshtml.js")
+    <script src="@Url.Content("~/Scripts.app/EMCS/highcharts/highchart.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/highcharts/highcharts-3d.js")"></script>
+    @* <script src="@Url.Content("~/Scripts.app/EMCS/Custom.js")"></script> *@
+}

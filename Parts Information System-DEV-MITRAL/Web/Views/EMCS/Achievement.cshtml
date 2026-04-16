@@ -1,0 +1,135 @@
+﻿@{
+    Layout = "~/Views/EMCS/_Layout.cshtml";
+    ViewBag.Title = "Achievement";
+}
+
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+<style type="text/css">
+    .highcharts-container {
+        height: 340px !important;
+        margin: auto;
+    }
+
+    .highcharts-data-labels {
+        top: -50px !important;
+        font: "Roboto Condensed";
+    }
+
+    .hasniToolbar {
+        display: inline !important;
+        /*margin: 5px;*/
+    }
+
+    .card-chart .dropdown {
+        position: absolute;
+        right: 60px;
+        top: 15px;
+    }
+
+    .dropdown-menu.dropdown-menu-right {
+        left: 0 !important;
+    }
+
+    .btn.dropdown-toggle:after,
+    .navbar .navbar-nav > a.btn.dropdown-toggle:after {
+        margin-left: 0 !important;
+    }
+
+    .table-sticky-header .fixed-table-body {
+        max-height: 70vh;
+    }
+
+    .bootstrap-table .fixed-table-container .fixed-table-body .fixed-table-loading {
+        visibility: visible;
+        opacity: 100;
+    }
+</style>
+
+<div class="!px-8 !pt-8 !pb-2">
+    <div class="flex mb-4 text-sm gap-x-3">
+        <span><a class="hover:underline" href="@Url.Content("~/EMCS/Dashboard")">Dashboard</a></span>
+        <span>|</span>
+        <span class="font-bold">@ViewBag.Title</span>
+    </div>
+    <div class="card mb-6">
+        <div class="!p-4">
+            <div class="flex items-end gap-x-4 text-sm">
+                <div class="w-1/2">
+                    <label class="block font-semibold text-sm mb-0.5">Start Date</label>
+                    <div>
+                        <div class="input-group">
+                            <input type="text" class="form-control date" id="inp-start-date" name="inp-start-date"
+                                   placeholder="Start Date" autocomplete="off"
+                                   value="@DateTime.Now.ToString("01 Jan yyyy")">
+                            <div class="input-group-addon cal-start-date">
+                                <i class="fa-solid fa-calendar-days"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-1/2">
+                    <label class="block font-semibold text-sm mb-0.5">End Date</label>
+                    <div>
+                        <div class="input-group">
+                            <input type="text" class="form-control date" id="inp-end-date" name="inp-end-date"
+                                   placeholder="End Date" autocomplete="off" value="@DateTime.Now.ToString("dd MMM yyyy")">
+                            <div class="input-group-addon cal-end-date"><i class="fa-solid fa-calendar-days"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-end items-end gap-x-4">
+                    <button type="button" class="btn btn-primary" onclick="AchievementSearch()">
+                        <i class="uil uil-search"></i><span>Filter</span>
+                    </button>
+                    <button class="btn" onclick="exportDataReport()">
+                        <i class="fa fa-file-excel-o" aria-hidden="true"></i><span class="font-medium">
+                            Export To
+                            Excel
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="mt-0 mb-0 separator-border"></div>
+
+    </div>
+    <div class="flex gap-6">
+        <div class="w-2/3 card mb-6 !p-4">
+            <div class="table-responsive table-sticky-header" style="margin: auto;">
+                <table class="table table-bordered" data-toolbar=".toolbarCipl" id="tbl-achievement"></table>
+            </div>
+        </div>
+        <div class="w-1/3 card mb-6 !p-4">
+            <div id="container-speed" class="chart-container"></div>
+        </div>
+    </div>
+</div>
+
+@*modal*@
+
+<div id="myModal" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-md">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="containerModal"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+@* @Scripts.Render("~/bundles/extention", "~/bundles/bootstrap", "~/bundles/jqueryval") *@
+
+@section Scripts{
+    @Scripts.Render("~/Scripts.app/EMCS/highcharts/highchart.js")
+    @Scripts.Render("~/Scripts.app/EMCS/Report/Achievement.cshtml.js")
+    @Scripts.Render("~/Scripts.app/EMCS/highcharts/highcharts-more.js")
+    @Scripts.Render("~/Scripts.app/EMCS/highcharts/solid-gauge.js")
+    <script src="@Url.Content("~/Scripts.app/EMCS/report/Achievement.cshtml.js")"></script>
+    @* <script src="@Url.Content("~/Scripts.app/EMCS/Custom.js")"></script> *@
+}

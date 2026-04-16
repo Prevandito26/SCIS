@@ -1,0 +1,83 @@
+﻿@model App.Web.Models.InvoiceWarehouse.DashboardDocumentViewModel
+@using App.Web
+@{
+    ViewBag.Title = "DashboardFinance";
+    Layout = "~/Views/InvoiceWarehouse/Shared/_Layout.cshtml";
+    string userName = "", userType = "", userRolesMode = "", controllerName = "", userRoles = "", userRole = "";
+    string isAdmin = "false";
+    string isReadOnly = "false";
+    try
+    {
+        userName = User.Identity.GetEmployeeName();
+        userType = User.Identity.GetUserType();
+        userRolesMode = (User.Identity.GetUserRolesMode() + "").ToLower();
+        userRoles = User.Identity.GetUserRoles();
+        if (userRoles.Contains("IW_Finance"))
+        {
+            userRole = "IW_Finance";
+        }
+        ViewData["CurrentUserRole"] = userRole;
+
+    }
+    catch { }
+}
+
+<main class="pt-[8rem] md:pt-[5.25rem]">
+    @Html.Partial("~/Views/InvoiceWarehouse/Finance/_DashboardFinance.cshtml")
+    <!-- Table section -->
+    <section class="py-4">
+        <div class="max-w-screen-2xl mx-auto px-4 py-0 md:px-7">
+            @*<div class="inline-flex items-center gap-2 mt-2 mb-5 md:mb-1" id="toggleTitle">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 20 20" fill="none" class="rotate-90 text-secondary-500 btnBackHome">
+                        <path d="M15 7.5L10 12.5L5 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <h3 class="text-xl font-medium text-cloudy-120 btnBackHome" >
+                        <span id="titleBatch"></span>
+                    </h3>
+                </div>*@
+            <!-- Filter table -->
+            <!-- Filter data -->
+            <div class="flex flex-col items-start justify-between pb-1 md:items-center md:flex-row">
+                @Html.Partial("~/Views/InvoiceWarehouse/Finance/_FilterTabStatus.cshtml")
+            </div>
+            <!-- Filter data -->
+            <!-- Filter table -->
+            <div class="relative overflow-x-auto">
+                <!-- Table -->
+                <table id="financeTable" class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Action</th>
+
+                            <th>Title</th>
+                            <th>Total Invoices</th>
+                            <th>Submitted Date</th>
+                            <th>Status</th>
+                            <th>Last Update</th>
+                        </tr>
+                    </thead>
+                </table>
+                @Html.Partial("~/Views/InvoiceWarehouse/Finance/_DetailFinance.cshtml")
+                <!-- Table -->
+            </div>
+        </div>
+    </section>
+    <!-- Filter table -->
+
+</main>
+@Html.Partial("~/Views/InvoiceWarehouse/Modals/_ModalPreviewPdf.cshtml")
+@Html.Partial("~/Views/InvoiceWarehouse/Modals/_CountDownSnackbar.cshtml")
+
+@Html.Partial("~/Views/InvoiceWarehouse/Modals/_ModalLoading.cshtml")
+@Html.Partial("~/Views/InvoiceWarehouse/Finance/_InvoiceDetail.cshtml")
+<!-- modal log history -->
+@Html.Partial("~/Views/InvoiceWarehouse/Modals/_ModalHistory.cshtml")
+<script src="~/Scripts/InvoiceWarehouse/js/jquery-3.7.1.min.js"></script>
+@section ScriptsIW{
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+    <script type="text/javascript">
+    const currentRole = '@userRole';
+    </script>
+    <script src="~/Scripts/InvoiceWarehouse/js/Finance/InvoiceWarehouse.Finance.Index.js"></script>
+}

@@ -1,0 +1,172 @@
+@model dynamic
+@{
+    Layout = "~/Views/EMCS/_Layout.cshtml";
+    ViewBag.Title = "My Task";
+}
+@Styles.Render("~/Content/EMCS/dropzone.css")
+@* @Styles.Render("~/Content/EMCS/SweetAlert/sweetalert2.min.css") *@
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+<div class="loading-container" style="display: none;">
+    <div class="container">
+        <div class="sq1"></div>
+        <div class="sq1"></div>
+        <div class="sq1"></div>
+        <div class="sq1"></div>
+        <div class="sq1"></div>
+    </div>
+</div>
+<script type="text/javascript">
+    let ajaxRequests = 0;
+    let totalAjaxRequests = 7;
+    function showLoading() {
+        document.querySelector('.loading-container').style.display = 'flex';
+    }
+
+    function hideLoading() {
+        document.querySelector('.loading-container').style.display = 'none';
+    }
+    showLoading();
+</script>
+<input type="hidden" id="IsEditAllowed" value="@ViewBag.IsEditAllowed" />
+
+<div class="!px-8 !pt-8 !pb-2">
+    <div id="myTaskTab" class="tab" role="tabpanel">
+        <nav class="tabsNav">
+            <div class="selector"></div>
+            <a href="#tab-task-cipl" aria-controls="home" role="tab" data-toggle="tab" class="tabsNav--item active">
+                @if (Model.Cipl != 0)
+                {
+                    <span class='tabsNav--item-count'>@Model.Cipl</span>
+                }
+                <span class="tabsNav--item-label">CIPL</span>
+            </a>
+            <a href="#tab-task-gr" aria-controls="gr" role="tab" data-toggle="tab" class="tabsNav--item">
+                @if (Model.Gr != 0)
+                {
+                    <span class='tabsNav--item-count'>@Model.Gr</span>
+                }
+                <span class="tabsNav--item-label">RG</span>
+            </a>
+            <a href="#tab-task-cargo" aria-controls="profile" role="tab" data-toggle="tab" class="tabsNav--item">
+                @if (Model.Cl != 0)
+                {
+                    <span class='tabsNav--item-count'>@Model.Cl</span>
+                }
+                <span class="tabsNav--item-label">CL</span>
+            </a>
+            <a href="#tab-task-si" aria-controls="messages" role="tab" data-toggle="tab" class="tabsNav--item">
+                @if (Model.Si != 0)
+                {
+                    <span class='tabsNav--item-count'>@Model.Si</span>
+                }
+                <span class="tabsNav--item-label">SI</span>
+            </a>
+            <a href="#tab-task-npe_peb" aria-controls="messages" role="tab" data-toggle="tab" class="tabsNav--item">
+                @if (Model.Npe != 0)
+                {
+                    <span class='tabsNav--item-count'>@Model.Npe</span>
+                }
+                <span class="tabsNav--item-label">PEB</span>
+            </a>
+            <a href="#tab-task-bl_awb" aria-controls="messages" role="tab" data-toggle="tab" class="tabsNav--item">
+                @if (Model.Bl != 0)
+                {
+                    <span class='tabsNav--item-count'>@Model.Bl</span>
+                }
+                <span class="tabsNav--item-label">BL / AWB</span>
+            </a>
+            <!--
+            <a href="#tab-task-delegation" aria-controls="messages" role="tab" data-toggle="tab" class="tabsNav--item">
+              <span class="tabsNav--item-label">DLG</span>
+            </a>
+            -->
+            @if (ViewBag.IsImexUser)
+            {
+                <a href="#tab-task-requestForChange" aria-controls="test" role="tab" data-toggle="tab" class="tabsNav--item">
+                    @if (Model.RFC != 0)
+                    {
+                        <span class='tabsNav--item-count'>@Model.RFC</span>
+                    }
+                    <span class="tabsNav--item-label">RFC</span>
+                </a>
+            }
+        </nav>
+        <div class="tab-content tabs-custom tab-space tab-subcategories pt-4">
+            <div role="tabpanel" class="tab-pane active" id="tab-task-cipl">
+                @Html.Partial("~/Views/EMCS/TaskCipl.cshtml")
+            </div>
+            <div role="tabpanel" class="tab-pane" id="tab-task-gr">
+                @Html.Partial("~/Views/EMCS/TaskGr.cshtml")
+            </div>
+            <div role="tabpanel" class="tab-pane" id="tab-task-cargo">
+                @Html.Partial("~/Views/EMCS/TaskCl.cshtml")
+            </div>
+            <div role="tabpanel" class="tab-pane" id="tab-task-si">
+                @Html.Partial("~/Views/EMCS/TaskSi.cshtml")
+            </div>
+            <div role="tabpanel" class="tab-pane" id="tab-task-npe_peb">
+                @Html.Partial("~/Views/EMCS/TaskNpePeb.cshtml")
+            </div>
+            <div role="tabpanel" class="tab-pane" id="tab-task-bl_awb">
+                @Html.Partial("~/Views/EMCS/TaskBlAwb.cshtml")
+            </div>
+            <!--
+            <div role="tabpanel" class="tab-pane" id="tab-task-delegation">
+              @Html.Partial("~/Views/EMCS/TaskDelegation.cshtml")
+            </div>
+            -->
+            @if (ViewBag.IsImexUser)
+            {
+                <div role="tabpanel" class="tab-pane" id="tab-task-requestForChange">
+                    @Html.Partial("~/Views/EMCS/TaskRequestForChange.cshtml")
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@Html.Partial("MytaskModal")
+
+@section scripts
+  {
+    <script>
+        $(function () {
+            setTimeout(function () {
+                var tabs = $('.tabsNav');
+                var activeItem = tabs.find('.active');
+                var activeWidth = activeItem[0].offsetWidth;
+                $(".selector").css({
+                    "left": activeItem.position.left + "px",
+                    "width": activeWidth + "px"
+                });
+            }, 1000);
+            $(".tabsNav").on("click", "a", function (e) {
+                e.preventDefault();
+                $('.tabsNav a').removeClass("active");
+                $(this).addClass('active');
+                var href = $(this).attr('href').slice(1);
+                $('.tab-content .tab-pane').removeClass("active");
+                $('.tab-content #' + href).addClass("active");
+                var __this = this;
+                setTimeout( () => {           
+                    var activeWidth = __this.offsetWidth;
+                    var itemPos = $(__this).position();
+                    $(".selector").css({
+                        "left": itemPos.left + "px",
+                        "width": activeWidth + "px"
+                    });
+                }, 100);
+            });
+        });
+    </script>
+    <script src="@Url.Content("~/Content/EMCS/DropZone/dropzone.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/Mytask.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/mytask/TaskCipl.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/mytask/TaskGr.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/mytask/TaskCl.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/mytask/TaskSi.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/mytask/TaskNpePeb.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/mytask/TaskBlAwb.cshtml.js")"></script>
+    <!-- <script src="@Url.Content("~/Scripts.app/EMCS/mytask/TaskDelegation.cshtml.js")"></script> -->
+    <script src="@Url.Content("~/Scripts.app/EMCS/mytask/TaskRequestForChangeHistory.js")"></script>
+}

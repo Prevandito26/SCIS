@@ -1,0 +1,162 @@
+<section class="w-full flex flex-col gap-6 mt-4 hidden" id="sectionDeliveryTeam">
+    <form class="flex flex-col bg-white rounded-lg gap-3 w-full py-[3rem] px-[2rem] md:px-[3rem] lg:px-[4rem]" id="formDeliveryTeam" method="get" action="javascript:" enctype="multipart/form-data" novalidate>
+        <div class="flex flex-col max-w-fit">
+            <span class="font-bold text-base md:text-lg lg:text-xl">Delivery Term</span>
+            <span class="h-1 w-full bg-primary-500"></span>
+        </div>
+        <ul class="list-disc list-inside">
+            <li id="checkTransportationObligation" class="text-red-500 text-sm font-bold hidden">Select Transportation Obligation</li>
+            <li id="checkSupportingDelivery" class="text-red-500 text-sm font-bold hidden">Select Supporting of Delivery</li>
+            <li id="checkFileSuratKuasa" class="text-red-500 text-sm font-bold hidden">Add File Letter of Delegated Authority</li>
+            <li id="checkFileDataArmada" class="text-red-500 text-sm font-bold hidden">Add File Fleet Document</li>
+            <li id="checkTransportationService" class="text-red-500 text-sm font-bold hidden">Select Transportation Service Arrangement</li>
+        </ul>
+        <div class="relative my-2">
+            <span class="font-bold text-black" id="transportObli">
+                <span class="relative">
+                    <i class="fas fa-exclamation-circle text-orange-600 text-lg absolute left-[-22px] top-1/2 transform -translate-y-1/2 hidden"></i>
+                    Transportation Obligation
+                </span>
+            </span>
+        </div>
+        <div class="flex gap-2 md:gap-4 lg:gap-8" id="parentTransportationObligation">
+            <div class="flex flex-col gap-2">
+                <div class="flex justify-center items-center bg-zinc-100 w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 rounded-md" for="transportation_obligation_customer">
+                    <input type="radio" class="hidden" value="Customer" name="transportation_obligation" id="transportation_obligation_customer" />
+                    <img src="@Url.Content("~/Images/Logo/transportation_obligation_customer.png")" alt="transportation_obligation_customer" class="w-24 h-16 md:w-28 md:h-20 lg:w-32 lg:h-24" />
+                </div>
+                <span>By Customer</span>
+            </div>
+            <div class="flex flex-col gap-2">
+                <div class="flex justify-center items-center bg-zinc-100 w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 rounded-md" for="transportation_obligation_pttu">
+                    <input type="radio" class="hidden" value="PTTU" name="transportation_obligation" id="transportation_obligation_pttu" />
+                    <img src="@Url.Content("~/Images/Logo/transportation_obligation_pttu.png")" alt="transportation_obligation_pttu" class="w-24 h-16 md:w-28 md:h-20 lg:w-32 lg:h-24" />
+                </div>
+                <span>By PTTU</span>
+            </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 mt-4 lg:gap-5 hidden" id="fileForByCustomer">
+            <div class="col-span-6 flex flex-col">
+                <span class="leading-loose">Letter of Delegated Authority<sup class="text-red-600">*</sup></span>
+                <input required type="file" class="filepond" name="fileSuratKuasa" id="fileSuratKuasa" multiple />
+            </div>
+            <div class="col-span-6 flex flex-col">
+                <span class="leading-loose">Fleet Document<sup class="text-red-600">*</sup></span>
+                <input required type="file" class="filepond" name="fileDataArmada" id="fileDataArmada" multiple />
+
+            </div>
+            <div class="col-span-6 flex flex-col">
+                <span class="leading-loose">Insurance Certificate</span>
+                <input required type="file" class="filepond" name="fileInsurance" id="fileInsurance" />
+
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-3 hidden" id="demobSection">
+            <span class="font-bold text-black my-2">Demobilization</span>
+            <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                    <input id="demobilization-yes" type="radio" value="yes" name="demobilization" class="w-4 h-4 accent-primary-500 text-primary-500 bg-primary-500 border-primary-500 focus:ring-primary-500 focus:ring-2">
+                    <label for="demobilization-yes" class="text-sm font-medium text-black">Yes</label>
+                </div>
+                <div class="flex items-center gap-2">
+                    <input id="demobilization-no" type="radio" value="no" name="demobilization" class="w-4 h-4 accent-primary-500 text-primary-500 bg-primary-500 border-primary-500 focus:ring-primary-500 focus:ring-2">
+                    <label for="demobilization-no" class="text-sm font-medium text-black">No</label>
+                </div>
+            </div>
+
+        </div>
+
+        <span class="font-bold text-black my-2">Supporting of Delivery</span>
+        <div class="flex gap-2 md:gap-8 lg:gap-12" id="parentSupportingDelivery">
+            <div class="flex flex-col gap-2 w-16 md:w-20 lg:w-24">
+                <div class="flex justify-center items-center bg-zinc-100 w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 rounded-md" for="supporting_delivery_customer">
+                    <input type="radio" class="hidden" value="UNLOADING BY CUSTOMER" name="supporting_delivery" id="supporting_delivery_customer" />
+                    <img src="@Url.Content("~/Images/Logo/transportation_obligation_customer.png")" alt="supporting_delivery_customer" class="w-24 h-16 md:w-28 md:h-20 lg:w-32 lg:h-24" />
+                </div>
+                <span class="font-bold text-gray-400">Unloading by Customer</span>
+            </div>
+            <div class="flex flex-col gap-2 w-16 md:w-20 lg:w-24">
+                <div class="flex justify-center items-center bg-zinc-100 w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 rounded-md" for="supporting_delivery_pttu">
+                    <input type="radio" class="hidden" value="UNLOADING BY PTTU" name="supporting_delivery" id="supporting_delivery_pttu" />
+                    <img src="@Url.Content("~/Images/Logo/transportation_obligation_pttu.png")" alt="supporting_delivery_pttu" class="w-24 h-16 md:w-28 md:h-20 lg:w-32 lg:h-24" />
+                </div>
+                <span class="font-bold text-gray-400">Unloading by PTTU</span>
+            </div>
+            <div class="flex flex-col gap-2 w-16 md:w-20 lg:w-24">
+                <div class="flex justify-center items-center bg-zinc-100 w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 rounded-md" for="supporting_delivery_vendor">
+                    <input type="radio" class="hidden" value="UNLOADING BY FORWARDER" name="supporting_delivery" id="supporting_delivery_vendor" />
+                    <img src="@Url.Content("~/Images/Logo/unloading_vendor.png")" alt="supporting_delivery_vendor" class="w-24 h-16 md:w-28 md:h-20 lg:w-32 lg:h-24" />
+                </div>
+                <span class="font-bold text-gray-400">Unloading by Forwarder</span>
+            </div>
+        </div>
+
+
+        <span class="font-bold text-black my-2">Transportation Service Arrangement</span>
+        <div class="flex flex-wrap gap-2 md:gap-8 lg:gap-12" id="parentTransportationService">
+            <div class="flex flex-col gap-2 w-16 md:w-20 lg:w-24" id="optionOnTruck">
+                <div class="flex justify-center items-end bg-zinc-100 rounded-md w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24" for="transportation_service_on_truck">
+                    <input type="checkbox" class="hidden" value="FOT ( ON TRUCK EXCLUDE UNLOADING )" name="transportation_service_on_truck" id="transportation_service_on_truck" />
+                    <img src="@Url.Content("~/Images/Logo/transportation_service_on_truck.png")" alt="transportation_service_on_truck" class="size-16 md:size-20 lg:size-24" />
+                </div>
+                <span class="font-bold text-black">On Truck</span>
+                <span class="text-black">(Exclude unloading unit at destination)</span>
+            </div>
+            <div class="flex flex-col gap-2 w-16 md:w-20 lg:w-24" id="optionOnBoard">
+                <div class="flex justify-center items-end bg-zinc-100 rounded-md w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24" for="transportation_service_on_board">
+                    <input type="checkbox" class="hidden" value="FOB ( ON BOARD INCLUDE LOADING & UNLOADING )" name="transportation_service_on_board" id="transportation_service_on_board" />
+                    <img src="@Url.Content("~/Images/Logo/transportation_service_on_board.png")" alt="transportation_service_on_board" class="size-16 md:size-20 lg:size-24" />
+                </div>
+                <span class="font-bold text-black">On Board</span>
+                <span class="text-black">(Include operator unloading unit from truck & loading to vessel / carrier)</span>
+            </div>
+            <div class="flex flex-col gap-2 w-16 md:w-20 lg:w-24" id="optionOnGround">
+                <div class="flex justify-center items-end bg-zinc-100 rounded-md w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24" for="transportation_service_on_ground">
+                    <input type="checkbox" class="hidden" value="ON GROUND ( INCLUDE UNLOADING )" name="transportation_service_on_ground" id="transportation_service_on_ground" />
+
+                    <img src="@Url.Content("~/Images/Logo/transportation_service_on_ground.png")" alt="transportation_service_on_ground" class="size-16 md:size-20 lg:size-24" />
+                </div>
+                <span class="font-bold text-black">On Ground</span>
+                <span class="text-black">(Include operator unloading unit from truck to ground at destination)</span>
+            </div>
+            <div class="flex flex-col gap-2 w-16 md:w-20 lg:w-24" id="optionOnPondation">
+                <div class="flex justify-center items-end bg-zinc-100 rounded-md w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24" for="transportation_service_onto_pondation">
+                    <input type="checkbox" class="hidden" value="ON PONDATION ( INCLUDE LOADING & UNLOADING )" name="transportation_service_onto_pondation" id="transportation_service_onto_pondation" />
+                    <img src="@Url.Content("~/Images/Logo/transportation_service_onto_pondation.png")" alt="transportation_service_onto_pondation" class="size-16 md:size-20 lg:size-24" />
+                </div>
+                <span class="font-bold text-black">Onto Pondation</span>
+                <span class="text-black">(Include lifting tools & operator unloading unit from truck and loading on pondation)</span>
+            </div>
+            <div class="flex flex-col gap-2 w-16 md:w-20 lg:w-24" id="optionOnContainer">
+                <div class="flex justify-center items-end bg-zinc-100 rounded-md w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24" for="transportation_service_onto_container">
+                    <input type="checkbox" class="hidden" value="ONTO CONTAINER ( INCLUDE LOADING & UNLOADING )" name="transportation_service_onto_container" id="transportation_service_onto_container" />
+                    <img src="@Url.Content("~/Images/Logo/transportation_service_onto_container.png")" alt="transportation_service_onto_container" class="size-16 md:size-20 lg:size-24" />
+                </div>
+                <span class="font-bold text-black">Onto Container</span>
+                <span class="text-black">(Include operator unloading unit from truck and loading on container)</span>
+            </div>
+        </div>
+
+
+    </form>
+    <div class="w-full flex justify-end gap-2 mt-4">
+        <button type="button" class="bg-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-3 py-2 md:px-8 lg:px-16 md:py-3 text-white text-lg md:text-xl" onclick="backToSection('MaterialInfo', isShowButtonSummary)"><< Back</button>
+        <button type="submit" form="formDeliveryTeam" name="next" class="bg-primary-500 hover:bg-primary-500/70 font-bold rounded-md px-3 py-2 md:px-8 lg:px-16 md:py-3 text-white text-lg md:text-xl">Next >></button>
+        <button type="submit" form="formDeliveryTeam" name="summary" id="toSummaryDeliveryTeam" class="bg-primary-500 hidden hover:bg-primary-500/70 font-bold rounded-md px-3 py-2 md:px-8 lg:px-16 md:py-3 text-white text-lg md:text-xl">Summary >></button>
+    </div>
+</section>
+
+<script type="text/javascript" src="@Url.Content("~/Scripts.app/DTS/v3/filepond-plugin-file-validate-type.js")"></script>
+<script type="text/javascript" src="@Url.Content("~/Scripts.app/DTS/v3/filepond.min.js")"></script>
+<script type="text/javascript" src="@Url.Content("~/Scripts.app/DTS/v3/filepond.jquery.js")"></script>
+<script src="https://unpkg.com/filepond-plugin-image-preview/dist/filepond-plugin-image-preview.js"></script>
+<script type="text/javascript" src="@Url.Content("~/Scripts.app/DTS/v3/filepond-plugin-pdf-preview.js")"></script>
+@*<script type="text/javascript" src="@Url.Content("~/Scripts.app/DTS/v3/filepond-plugin-pdf-preview.esm.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Scripts.app/DTS/v3/filepond-plugin-pdf-preview.esm.min.js")"></script>*@
+@*<script src="https://unpkg.com/pdf-lib"></script>
+<script src="https://unpkg.com/mammoth/mammoth.browser.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>*@
+@*<script type="text/javascript" src="@Url.Content("~/Scripts.app/DTS/v3/filepond-plugin-pdf-preview.min.js")"></script>*@

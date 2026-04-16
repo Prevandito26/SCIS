@@ -1,0 +1,820 @@
+@*<link type="text/css" rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css" />*@
+@*<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />*@
+<script type="text/javascript" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+
+<script src="~/Content/ESM/Script/ViewRequest.js"></script>
+<script>
+    $(document).ready(function () {
+        LoadMaterialType();
+        LoadMaterialCategory();
+        LoadEmployee();
+        LoadItemCategoryGroup();
+        LoadShowExtend();
+        LoadPlantCode();
+        LoadPurchasing();
+        LoadUOM();
+        LoadSMNo();
+        LoadServiceCat()
+        LoadManuf()
+        LoadCEPC();
+        LoadAcct();
+        LoadESKN();
+        function getParameterByName(name, url) {
+            if (!url) url = window.location.href;
+            name = name.replace(/[\[\]]/g, "\\$&");
+            var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+                results = regex.exec(url);
+            if (!results) return null;
+            if (!results[2]) return '';
+            return decodeURIComponent(results[2].replace(/\+/g, " "));
+        }
+        console.log(getParameterByName('RequestNumber'));
+        GetSMDetailForEdit(getParameterByName('RequestNumber'));
+
+        var d = new Date();
+
+        var month = d.getMonth() + 1;
+        var day = d.getDate();
+
+        var output = d.getFullYear() + '/' +
+            (month < 10 ? '0' : '') + month + '/' +
+            (day < 10 ? '0' : '') + day;
+        // $("#txtReqDate").val(output);
+
+
+        var modal = document.getElementById('ExtendModal');
+        var Plantmodal = document.getElementById('PlantModal');
+        var Purchasingmodal = document.getElementById('PurchasingModal');
+        var UOMmodal = document.getElementById('UOMModal');
+        var MMNomodal = document.getElementById('MMNoModal');
+        var Manufmodal = document.getElementById('ManufModal');
+        var Batchmodal = document.getElementById('BatchModal');
+        var CEPCmodal = document.getElementById('CEPCModal');
+        var ESKNmodal = document.getElementById('ESKNModal');
+
+        Manufmodal.style.display = 'none';
+        Batchmodal.style.display = 'none';
+
+        modal.style.display = 'none';
+        MMNomodal.style.display = 'none';
+        Plantmodal.style.display = 'none';
+        Purchasingmodal.style.display = 'none';
+        UOMmodal.style.display = 'none';
+        CEPCmodal.style.display = 'none';
+        ESKNmodal.style.display = 'none';
+
+        $("#btnDraft").click(function () {
+
+            CreateDraftMM();
+
+        });
+        $("#btnUpdateDraft").click(function () {
+
+            UpdateMMRequestDraft();
+
+        });
+        $("#btnUpdateSubmit").click(function () {
+
+            UpdateMMRequestSubmit();
+
+        });
+
+        $("#btnCancel").click(function () {
+
+            open("/ESM/SMRequest", "_Self");
+
+        });
+
+        $("#btnSubmit").click(function () {
+
+            CreateMM();
+
+        });
+        $("#btnShowESKN").click(function () {
+
+            ESKNmodal.style.display = 'block';
+
+        });
+        $("#btnShowExtend").click(function () {
+
+            modal.style.display = 'block';
+
+        });
+        $("#btnShowBatch").click(function () {
+
+            Batchmodal.style.display = 'block';
+
+        });
+        $("#btnShowPlantCode").click(function () {
+            Plantmodal.style.display = 'block';
+        });
+        $("#btnShowManuf").click(function () {
+            Manufmodal.style.display = 'block';
+        });
+        $("#btnShowMMNo").click(function () {
+            MMNomodal.style.display = 'block';
+        });
+        $("#btnShowPurchasingGroup").click(function () {
+            Purchasingmodal.style.display = 'block';
+        });
+        $("#btnShowUOM").click(function () {
+            UOMmodal.style.display = 'block';
+        });
+        $("#btnShowCEPC").click(function () {
+            CEPCmodal.style.display = 'block';
+        });
+        window.onclick = function (event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+            if (event.target == ESKNmodal) {
+                ESKNmodal.style.display = 'none';
+            }
+            if (event.target == MMNomodal) {
+                MMNomodal.style.display = 'none';
+            }
+            if (event.target == Manufmodal) {
+                Manufmodal.style.display = 'none';
+            }
+            if (event.target == Plantmodal) {
+                Plantmodal.style.display = 'none';
+            }
+            if (event.target == Purchasingmodal) {
+                Purchasingmodal.style.display = 'none';
+            }
+            if (event.target == UOMmodal) {
+                UOMmodal.style.display = 'none';
+            }
+            if (event.target == Batchmodal) {
+                Batchmodal.style.display = 'none';
+            }
+            if (event.target == CEPCmodal) {
+                CEPCmodal.style.display = 'none';
+            }
+        }
+    });
+</script>
+
+<style>
+    .select2-selection__rendered {
+        line-height: 34px !important;
+    }
+
+    .select2-container .select2-selection--single {
+        height: 34px !important;
+    }
+
+    .select2-selection__arrow {
+        height: 34px !important;
+    }
+
+    .custom-row-button {
+        padding: 5px;
+        margin: 5px;
+        margin-left: 20em;
+        float: right;
+    }
+
+    .customcol {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+    }
+
+    .custom-left {
+        width: 50%;
+    }
+
+    .custom-up-left {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .custom-form-separate {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+    }
+
+    .custom-form-separate-x {
+        width: 50%;
+    }
+
+    .custom-form-separate-bottom {
+        width: 80%;
+    }
+
+    .custom-up-right {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .custom-right {
+        width: 50%;
+    }
+
+    .Custom-Container {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    ul li {
+        list-style: none;
+    }
+
+    li {
+        padding: 2px;
+    }
+
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.5); /* Dim the background */
+    }
+
+    /* Style for the modal content */
+    .modal-content {
+        background-color: #fff;
+        padding: 20px;
+        width: auto;
+        margin: 100px auto;
+    }
+
+    /* Close button style */
+    .close {
+        float: right;
+        cursor: pointer;
+    }
+</style>
+
+<div id="ExtendModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeModalBtn">&times;</span>
+        <h2>List Extend</h2>
+        <hr />
+        <div class="Table-Content">
+            <table id="tbExtend" class="table table-striped-columns">
+                <th></th>
+                <th>Plant Code</th>
+                <th>Name 1</th>
+                <th>Name 2</th>
+                <th>House Number And Street</th>
+                <th> PostCode</th>
+                <th>City</th>
+                <th>CTR</th>
+                <th>CTR Name</th>
+                <th>RG</th>
+                <th>Descriptions</th>
+                <th>Addresss</th>
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+<div id="PlantModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeModalBtn">&times;</span>
+        <h2>List Plant Modal</h2>
+        <hr />
+        <div class="Table-Content">
+            <table id="tbPlantCode" class="table table-striped-columns">
+                <th></th>
+                <th>Id</th>
+                <th>WERKS</th>
+                <th>NAME1</th>
+                <th>STRAS</th>
+                <th>ORT01</th>
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+
+<div id="PurchasingModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeModalBtn">&times;</span>
+        <h2>List Purchasing Modal</h2>
+        <hr />
+        <div class="Table-Content">
+            <table id="tbPurchasing" class="table table-striped-columns">
+                <th></th>
+                <th>Id</th>
+                <th>EKGRP</th>
+                <th>EKNAM</th>
+
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+
+
+<div id="UOMModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeModalBtn">&times;</span>
+        <h2>List UOM Modal</h2>
+        <hr />
+        <div class="Table-Content">
+            <table id="tbUOM" class="table table-striped-columns">
+                <th></th>
+                <th>Id</th>
+                <th>MSEHI</th>
+                <th>DIMID</th>
+
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+
+
+<div id="MMNoModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeModalBtn">&times;</span>
+        <h2>List MMNo Modal</h2>
+        <hr />
+        <div class="Table-Content">
+            <table id="tbMMNo" class="table table-striped-columns">
+                <th></th>
+                <th>Id</th>
+                <th>MATNR</th>
+                <th>MFRPN</th>
+                <th>XCHPF</th>
+                <th>MEINS</th>
+
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+
+
+<div id="ManufModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeModalBtn">&times;</span>
+        <h2>List Manuf Modal</h2>
+        <hr />
+        <div class="Table-Content">
+            <table id="tbManuf" class="table table-striped-columns">
+                <th></th>
+                <th>Id</th>
+                <th>MATNR</th>
+                <th>MFRPN</th>
+                <th>XCHPF</th>
+                <th>MEINS</th>
+
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+<div id="BatchModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeModalBtn">&times;</span>
+        <h2>List Batch Modal</h2>
+        <hr />
+        <div class="Table-Content">
+            <table id="tbBatch" class="table table-striped-columns">
+                <th></th>
+                <th>Id</th>
+                <th>MATKL</th>
+                <th>Description</th>
+                <th>Category</th>
+
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+
+<div id="CEPCModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeModalBtn">&times;</span>
+        <h2>List CEPC Modal</h2>
+        <hr />
+        <div class="Table-Content">
+            <table id="tbCEPC" class="table table-striped-columns">
+                <th></th>
+                <th>Id</th>
+                <th>PRCTR</th>
+                <th>MCTXT</th>
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+<div id="ESKNModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeModalBtn">&times;</span>
+        <h2>List GL &Aacute; GL Description Modal</h2>
+        <hr />
+        <div class="Table-Content">
+            <table id="tbESKN" class="table table-striped-columns">
+                <th></th>
+                <th>Id</th>
+                <th>SAKTO</th>
+
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+<div class="col-md-12">
+    <div class="box box-warning">
+        <form role="form">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div style="background-color: black; padding: 15px; margin-bottom:20px;">
+                        <strong style="margin-left: 15px; font-size: 12px; color: white;">@ViewData["Title"]</strong>
+                    </div>
+                    <div class="Custom-Container">
+                        <div class="col-lg-4 customcol">
+                            <div class="custom-left">
+                                <ul>
+                                    <li>
+                                        <label> Date of Request</label>
+                                    </li>
+                                    <li><input type="text" id="txtReqDate" readonly placeholder="Select Date of Request" class="form-control" /></li>
+                                    <li>
+                                        <label> Request Number</label>
+                                    </li>
+                                    <li><input type="text" id="txtReqNumber" readonly placeholder="Request Number" class="form-control" /></li>
+                                    <li>
+                                        <label> SN Employee</label>
+                                    </li>
+                                    <li><input type="text" id="txtSNEmployee" readonly placeholder="SN Employee" class="form-control" /></li>
+
+                                    <li>
+                                        <label> Requestor Name</label>
+                                    </li>
+                                    <li><input type="text" id="txtReqName" readonly placeholder="Request Name" class="form-control" /></li>
+                                    <li>
+                                        <label> Requestor Email</label>
+                                    </li>
+                                    <li><input type="text" id="txtEmail" readonly placeholder="Email" class="form-control" /></li>
+                                    <li>
+                                        <label> Business Area</label>
+                                    </li>
+                                    <li><input type="text" id="txtBusinessArea" readonly placeholder="Business Area" class="form-control" /></li>
+                                    <li>
+                                        <label> Approver</label>
+                                    </li>
+                                    <li><input type="text" id="txtApprover" readonly placeholder="Approver" class="form-control" /></li>
+
+                                </ul>
+
+                            </div>
+                            <div class="custom-right">
+                                <ul>
+                                    <li>
+                                        <label> Departemen / Branch</label>
+                                    </li>
+                                    <li><input type="text" readonly id="txtDepartemen" placeholder="Departement / Branch" class="form-control" /></li>
+                                    <li>
+                                        <label> MM Number</label>
+                                        <button id="btnShowMMNo" type="button" class="btn btn-link">Show List</button>
+                                    </li>
+                                    <li><input type="text" id="txtMMNumber" readonly placeholder="MM Number" class="form-control" /></li>
+
+
+                                    <li>
+                                        <label> Plant Code</label>
+                                        <button type="button" id="btnShowPlantCode" class="btn btn-link">Show List</button>
+                                    </li>
+                                    <li>
+                                        <input type="text" readonly id="txtPlantCode" class="form-control" />
+                                    </li>
+                                    <li>
+                                        <label> Purchasing Group</label>
+                                        <button type="button" id="btnShowPurchasingGroup" class="btn btn-link">Show List</button>
+
+                                    </li>
+                                    <li>
+                                        <input type="text" readonly id="txtPurchasingGroup" placeholder="Purchasing Group" class="form-control" />
+                                    </li>
+                                    <li>
+                                        <label> Industry Sector</label>
+                                    </li>
+                                    <li>
+                                        <input type="text" readonly id="txtIndustrySector" class="form-control" />
+                                    </li>
+                                    <li>
+                                        <select id="dpIndustrySector" class="form-control">
+                                            <option></option>
+                                        </select>
+                                    </li>
+                                    <li>
+                                        <label> MM Type</label>
+                                    </li>
+                                    <li>
+                                        <input type="text" readonly id="txtMM" class="form-control" />
+                                    </li>
+                                    <li>
+                                        <select id="dpMMType" class="form-control">
+                                            <option></option>
+                                        </select>
+                                    </li>
+                                </ul>
+                            </div>
+
+
+
+                        </div>
+                        <hr />
+                        <br />
+                        <div class="col-lg-4 customcol">
+                            <div class="custom-up-left">
+                                <div class="custom-form-separate">
+                                    <div class="custom-form-separate-x">
+
+                                        <ul>
+                                            <li>
+                                                <label>Store Location</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" id="txtStoreLocation" readonly class="form-control" />
+                                            </li>
+                                            <li>
+                                                <select id="dpStore" class="form-control">
+                                                    <option></option>
+                                                </select>
+                                            </li>
+                                            <li>
+                                                <label>Authorization Group</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" id="txtAuthorization" readonly class="form-control" placeholder="Authorization Group" />
+                                            </li>
+                                            <li>
+                                                <label>Prod Hierarchy</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" id="txt" class="form-control" placeholder="Prod Hierarchy" />
+                                            </li>
+                                            <li>
+                                                <label>Item Category Group</label>
+                                            </li>
+                                            <li>
+                                                <input readonly type="text" id="txtItemCategoryGrp" class="form-control" placeholder="Item Category Group" />
+                                            </li>
+                                            <li>
+                                                <select id="dpItemCategoryGroup" class="form-control">
+                                                    <option></option>
+                                                </select>
+                                            </li>
+                                            <li>
+                                                <label>Serial No Profile</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" id="txtSerialNoProfile" class="form-control" placeholder="Serial No Profile" />
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="custom-form-separate-x">
+                                        <ul>
+                                            <li>
+                                                <label>MRP Type</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" id="txtMRP" placeholder="MRP Type" class="form-control" />
+                                            </li>
+                                            <li>
+                                                <label>Material Category</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" readonly id="txtMaterialCategory" class="form-control" />
+                                            </li>
+                                            <li>
+
+                                                <select placeholder="Material Category" id="dpMaterialCategory" class="form-control">
+                                                    <option> </option>
+
+                                                </select>
+                                            </li>
+                                            <li>
+                                                <label>UOM</label>
+                                                <button id="btnShowUOM" type="button" class="btn btn-link">Show List</button>
+                                            </li>
+                                            <li>
+                                                <input type="text" readonly id="txtUOM" class="form-control" />
+
+                                            </li>
+                                            <li>
+                                                <label>Material Group</label>
+                                                <button type="button" id="btnShowBatch" class="btn btn-link">Show Link</button>
+                                            </li>
+                                            <li>
+                                                <input type="text" id="txtMaterialGroup" readonly placeholder="Material Group" class="form-control" />
+
+                                            </li>
+                                            <li>
+                                                <label>Manufacture Part Number</label>
+                                                <button type="button" id="btnShowManuf" class="btn btn-link">Show Link</button>
+                                            </li>
+                                            <li>
+                                                <input type="text" id="txtManuf" readonly placeholder="Manufacture Part Number" class="form-control" />
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="custom-form-separate-bottom">
+                                    <ul>
+                                        <li>
+                                            <label>Extend</label>
+                                            <button type="button" id="btnShowExtend" class="btn btn-link">Show List</button>
+                                        </li>
+                                        <li>
+                                            <input type="text" readonly id="txtExtend" class="form-control" />
+                                        </li>
+                                        <li><label>Assign To</label></li>
+                                        <li>
+                                            <input readonly type="text" id="txtApprover" class="form-control" />
+                                        </li>
+                                        <li>
+                                            <label>Valuation Class</label>
+                                        </li>
+                                        <li>
+                                            <input type="text" id="txtValuationClass" placeholder="Manufacture Part Number" class="form-control" />
+                                        </li>
+                                        <li>
+                                            <label>GL</label>
+                                            <button type="button" id="btnShowESKN" class="btn btn-link">Show List</button>
+                                        </li>
+                                        <li>
+                                            <input type="text" readonly id="txtGL" placeholder="GL" class="form-control" />
+                                        </li>
+                                        <li>
+                                            <label>GL Description</label>
+                                        </li>
+                                        <li>
+                                            <input type="text" readonly id="txtGLDesc" placeholder="GL Description" class="form-control" />
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="custom-up-right">
+                                <div class="custom-form-separate">
+                                    <div class="custom-form-separate-x">
+                                        <ul>
+                                            <li>
+                                                <label>Acct Assmt Grp Mat</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" readonly id="txtAcct" class="form-control" />
+                                            </li>
+                                            <li>
+                                                <select id="dpAcct" class="form-control">
+                                                </select>
+                                            </li>
+                                            <li>
+                                                <label>Sales Org</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" id="txtSalesOrg" class="form-control" placeholder="Authorization Group" />
+                                            </li>
+                                            <li>
+                                                <label>Tax Data-ID</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" readonly id="txtTaxData" class="form-control" placeholder="Prod Hierarchy" />
+                                            </li>
+                                            <li>
+                                                <label>Trans.Grp</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" id="txtTransGrp" class="form-control" placeholder="Item Category Group" />
+                                            </li>
+                                            <li>
+                                                <label>Loading Group</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" id="txtLoadingGrp" class="form-control" placeholder="Loading Group" />
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="custom-form-separate-x">
+                                        <ul>
+                                            <li>
+                                                <label>Batch Management</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" readonly id="txtBatch" class="form-control" />
+                                            </li>
+                                            <li>
+                                                <select id="dpBatch" class="form-control">
+                                                    <option value="01">Assign To All Company Code</option>
+                                                    <option value="02"> Not Assign</option>
+
+                                                </select>
+
+                                                @*<input type="radio" name="nameRdBatchYes" class="form-check-input" value="01" id="rdBatchYes" title="Assign To All Company Group" />
+                                                     <label class="form-check-label" for="rdBatchYes">Assign To All Company Code</label>
+                                                    <br />
+                                                     <input type="radio" name="nameRdBatchNo" value="02" class="form-check-input" id="rdBatchNo" title="Not Assign" />
+                                                     <label class="form-check-label" for="rdBatchNo">Not Assign To All Company Code</label>*@
+
+                                            </li>
+                                            <li>
+                                                <label>Distr. Chanel</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" readonly id="txtDistrChanel" class="form-control" placeholder="Authorization Group" />
+                                            </li>
+                                            <li>
+                                                <label>Availability Check</label>
+                                            </li>
+                                            <li>
+                                                <input type="text" id="txtAvailability" class="form-control" placeholder="Prod Hierarchy" />
+                                            </li>
+                                            <li>
+                                                <label>Profit Centre</label>
+                                                <button type="button" id="btnShowCEPC" class="btn btn-link">Show List</button>
+                                            </li>
+                                            <li>
+                                                <input type="text" readonly id="txtProfit" class="form-control" placeholder="Item Category Group" />
+                                            </li>
+
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="custom-form-separate-bottom">
+                                    <ul>
+                                        <li><label>Warehouse Number</label></li>
+                                        <li>
+                                            <input type="text" id="txtWarehouseNumber" class="form-control" placeholder="Loading Group" />
+
+                                        </li>
+                                        <li><label>Purpose</label></li>
+                                        <li>
+                                            <input type="text" id="txtPurpose" class="form-control" placeholder="Loading Group" />
+
+                                        </li>
+                                        <li>
+                                            <label>External Manufacture</label>
+                                        </li>
+                                        <li>
+                                            <input type="text" id="txtExternalManufacturer" placeholder="Manufacture Part Number" class="form-control" />
+                                        </li>
+                                        <li>
+                                            <label>Manterial Description</label>
+                                        </li>
+                                        <li>
+                                            <input type="text" id="txtMaterialDescription" placeholder="GL" class="form-control" />
+                                        </li>
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr />
+                        <div class="custom-upload">
+                            <input type="file" class="form-control" />
+                        </div>
+                        <div class="custom-row-button">
+                            <button type="button" id="btnCancel" class="btn btn-light">Cancel</button>
+                            <button type="button" id="btnUpdateDraft" class="btn btn-primary">Update and Save as Draft</button>
+                            <button type="button" id="btnUpdateSubmit" class="btn btn-success">Update and Submit</button>
+
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,96 @@
+﻿@functions{
+    string lastPath = HttpContext.Current.Request.Url.AbsolutePath.Split('/').LastOrDefault();
+    private string GenerateClassActiveMenu(string path)
+    {
+        if (path.Equals(lastPath)) {
+            return "flex items-center px-3 py-[14px] text-cloudy-120 bg-primary-500 rounded-lg hover:bg-primary-500 hover:text-cloudy-120 group";
+        }
+        else
+        {
+            return "flex items-center px-3 py-[14px] text-cloudy-90 bg-transparent rounded-lg hover:bg-cloudy-20 hover:text-cloudy-120 group";
+        }
+    }
+
+    private string GenerateClassActiveMenuColorIcon(string path)
+    {
+        if (path.Equals(lastPath))
+        {
+            return "text-cloudy-120 group-hover:text-cloudy-120";
+        }
+        else
+        {
+            return "text-gray-60";
+        }
+    }
+}
+<!-- sidebar  -->
+<aside id="sidebar_menu-id" class="fixed top-0 left-0 z-40 w-[353px] h-screen pt-24 transition-transform -translate-x-full bg-cloudy-10 border-r border-cloudy-30 md:translate-x-0" aria-label="Sidebar">
+
+    <div class="bg-cloudy-10">
+        <div class="flex items-center justify-between px-8 pt-3">
+            <h3 class="font-roboto_condensed text-xl font-bold text-black">Superadmin Settings</h3>
+            <button onclick="toggleSidebarMenu()" class="flex md:hidden">
+                <img src="/Images/InvoiceWarehouse/images/icons/close-outline.svg" alt="close outline">
+            </button>
+        </div>
+    </div>
+
+    <hr class="my-4 border-b border-cloudy-30">
+
+    <div class="relative">
+        <div class="h-full px-8 pb-4 overflow-y-auto bg-cloudy-10">
+            <ul class="space-y-4 text-base font-medium">
+                <li>
+                    <a href="/InvoiceWarehouse/AuthorizationLimit" class="@(GenerateClassActiveMenu("AuthorizationLimit"))">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" class="@(GenerateClassActiveMenuColorIcon("AuthorizationLimit"))">
+                            <path d="M2 17L12 22L22 17M2 12L12 17L22 12M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span class="ms-3">Authorization Limit</span>
+                    </a>
+                </li>
+                @*<li>
+                    <a href="/InvoiceWarehouse/ApprovalPermission" class="@(GenerateClassActiveMenu("ApprovalPermission"))">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" class="@(GenerateClassActiveMenuColorIcon("ApprovalPermission"))">
+                            <path d="M18 20V10M12 20V4M6 20V14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span class="ms-3">Approval Permission</span>
+                    </a>
+                </li>*@
+                <li>
+                    <a href="/InvoiceWarehouse/EmailAutomation" class="@(GenerateClassActiveMenu("EmailAutomation"))">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" class="@(GenerateClassActiveMenuColorIcon("EmailAutomation"))">
+                            <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13M16 3.13C16.8604 3.3503 17.623 3.8507 18.1676 4.55231C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89317 18.7122 8.75608 18.1676 9.45769C17.623 10.1593 16.8604 10.6597 16 10.88M13 7C13 9.20914 11.2091 11 9 11C6.79086 11 5 9.20914 5 7C5 4.79086 6.79086 3 9 3C11.2091 3 13 4.79086 13 7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span class="ms-3">Email Automation & Template</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="absolute bottom-0 left-0 justify-center hidden w-full px-4 pb-8 md:flex">
+        <button class="relative flex justify-between w-full rounded pt-6 border-t border-cloudy-140 focus:ring-0 focus:outline-none" aria-expanded="false" data-dropdown-toggle="dropdown-user"
+                onclick="openDropdown(event, 'dropdown-user', 'bottom-start', 'absolute', false)">
+            <div class="flex items-center gap-4">
+                <div class="relative">
+                    <img class="w-8 h-8 rounded-full object-cover flex-shrink-0" src="/Images/InvoiceWarehouse/images/PROFILE.svg" alt="user photo">
+                    <img src="/Images/InvoiceWarehouse/images/BadgeStatus 1.1.png" class="absolute h-3 w-3 bottom-0 right-0" alt="badge status">
+                </div>
+                <div class="hidden flex-col items-start justify-start md:flex" role="none">
+                    <p class="block text-sm font-medium" role="none">
+                        Abisha Ilham
+                    </p>
+                    <p class="block text-xs font-normal text-cloudy-70 truncate" role="none">
+                        Super Admin
+                    </p>
+                </div>
+            </div>
+            <div class="">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 20 20" fill="none">
+                    <path d="M7.5 17.5H4.16667C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333V4.16667C2.5 3.72464 2.67559 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5H7.5M13.3333 14.1667L17.5 10M17.5 10L13.3333 5.83333M17.5 10H7.5" stroke="#667085" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+        </button>
+    </div>
+
+</aside>

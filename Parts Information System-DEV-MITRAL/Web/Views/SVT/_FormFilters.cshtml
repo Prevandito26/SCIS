@@ -1,0 +1,120 @@
+@model App.Web.Models.SVT.FiltersModel
+
+@using (Html.BeginForm(null, null, FormMethod.Post, new { @id = "filters-form" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="row">
+        <div class="mb-3 col-lg-6 col-xl-2 col-12 mb-0">
+            @Html.LabelFor(model => model.Area, htmlAttributes: new { @class = "form-label" })
+            @*@Html.DropDownList("Area", null, new { @onchange = "callAreaChangefunc(this.value)", @class = "form-select required", placeholder = "Area" })*@
+            @*<select class="js-example-basic-multiple area" multiple="multiple" name="Area" id="Area" onchange="callAreaChangefunc(this.value)" style="width: 200px;">
+                <option value="R">Batu Hijau</option>
+                <option value="Z">Central Services</option>
+                <option value="B">East Indonesia</option>
+                <option value="D">Engineering Service</option>
+                <option value="A">J A V A</option>
+                <option value="G">Northern Kalimantan</option>
+                <option value="H">Southern Kalimantan</option>
+                <option value="F">Sumatera</option>
+                <option value="C">Tembagapura</option>
+            </select>*@
+            <select id="Area" name="Area" multiple="multiple" onchange="callAreaChangefunc(this.value)">
+                <option value="R">Batu Hijau</option>
+                <option value="Z">Central Services</option>
+                <option value="B">East Indonesia</option>
+                <option value="D">Engineering Service</option>
+                <option value="A">J A V A</option>
+                <option value="G">Northern Kalimantan</option>
+                <option value="H">Southern Kalimantan</option>
+                <option value="F">Sumatera</option>
+                <option value="C">Tembagapura</option>
+            </select>
+        </div>
+        <div class="mb-3 col-lg-6 col-xl-3 col-12 mb-0">
+            @Html.LabelFor(model => model.Region, htmlAttributes: new { @class = "form-label" })
+            @*@Html.DropDownList("Region", null, new { @id = "regionoptions", @onchange = "callRegionChangefunc(this.value)", @class = "form-select required", placeholder = "Region" })*@
+
+            @*<select class="js-example-basic-multiple region" multiple="multiple" name="Region" id="regionoptions" onchange="callRegionChangefunc(this.value)" style="width: 200px;">
+            </select>*@
+            <select id="regionoptions" name="Region" multiple="multiple" onchange="callRegionChangefunc(this.value)"></select>
+        </div>
+        <div class="mb-3 col-lg-6 col-xl-3 col-12 mb-0">
+            @Html.LabelFor(model => model.Branch, htmlAttributes: new { @class = "form-label" })
+            @*@Html.DropDownList("Branch", null, new { @id = "branchoptions", @class = "form-select required", placeholder = "Branch" })*@
+            @*<select class="js-example-basic-multiple branch" multiple="multiple" name="Branch" id="branchoptions" style="width: 200px;">
+            </select>*@
+            <select multiple="multiple" name="Branch" id="branchoptions">
+            </select>
+        </div>
+        @*<div class="mb-3 col-lg-6 col-xl-2 col-12 mb-0">
+                @Html.LabelFor(model => model.Category, htmlAttributes: new { @class = "form-label" })
+                @Html.DropDownList("Category", null, new { @class = "form-select required", placeholder = "Category" })
+            </div>*@
+        <div class="mb-3 col-lg-6 col-xl-2 col-12 mb-0">
+            @Html.LabelFor(model => model.Year, htmlAttributes: new { @class = "form-label" })
+            @*@Html.DropDownList("Year", null, new { @class = "form-select required", placeholder = "Year" })*@
+            @*<select class="js-example-basic-multiple year" multiple="multiple" name="Year" id="Year" style="width: 200px;">
+            </select>*@
+            <select multiple="multiple" name="Year" id="Year">
+            </select>
+        </div>
+        @*<div class="mb-3 col-lg-6 col-xl-1 col-12 mb-0">
+                @Html.LabelFor(model => model.Year, htmlAttributes: new { @class = "form-label" })
+                @Html.EditorFor(x => x.Year, new { htmlAttributes = new { @class = "form-control date", autocomplete = "off", style = "background:white;", placeholder = "Year" } })
+            </div>*@
+        <div class="mb-3 col-lg-12 col-xl-2 col-12 d-flex align-items-center mb-0">
+            <button class="btn btn-label-warning mt-4 waves-effect" data-repeater-delete="" type="submit">
+                <i class="ti ti-refresh ti-xs me-1"></i>
+                <span class="align-middle">Search</span>
+            </button>
+        </div>
+    </div>
+    @*<div class="row">
+            <div class="form-group col-sm-2">
+                @Html.LabelFor(model => model.Area, htmlAttributes: new { @class = "control-label" })
+                @Html.DropDownList("Area", null, new { @class = "form-control required", placeholder = "Area" })
+            </div>
+            <div class="form-group col-sm-2">
+                @Html.LabelFor(model => model.Region, htmlAttributes: new { @class = "control-label" })
+                @Html.DropDownList("Region", null, new { @class = "form-control required", placeholder = "Region" })
+            </div>
+            <div class="form-group col-sm-2">
+                @Html.LabelFor(model => model.Branch, htmlAttributes: new { @class = "control-label" })
+                @Html.DropDownList("Branch", null, new { @class = "form-control required", placeholder = "Branch" })
+            </div>
+            <div class="form-group col-sm-2">
+                @Html.LabelFor(model => model.Year, htmlAttributes: new { @class = "control-label" })
+                @Html.EditorFor(x => x.Year, new { htmlAttributes = new { @class = "form-control date", autocomplete = "off", style = "background:white;", placeholder = "Year" } })
+            </div>
+            <button type="submit" class="btn btn-warning "><i class="fa fa-refresh"></i> Search</button>
+        </div>*@
+}
+
+<script>
+    $(function () {
+        $('input[name="Year"]').datepicker({ dateFormat: 'yy' });
+        //$('#Area').select2();
+        //$('#regionoptions').select2();
+        //$('#branchoptions').select2();
+
+        $("#Area").multiselect().multiselectfilter();
+        $('#regionoptions').multiselect().multiselectfilter();
+        $('#branchoptions').multiselect().multiselectfilter();
+        $('#Year').multiselect().multiselectfilter();
+
+        let yearNow = new Date().getFullYear();
+        //let items = []
+        //for (let i = 2018; i < yearNow; i++) {
+        //    items.push({ id: i, text: i })
+        //}
+        //$('#Year').html('').select2({
+        //    data: items
+        //});
+        let items = '';
+        for (let i = 2018; i <= yearNow; i++) {
+            items += "<option value='" + i + "'>" + i + "</option>";
+        }
+        $('#Year').html(items);
+        $('#Year').multiselect('refresh');
+    });
+</script>

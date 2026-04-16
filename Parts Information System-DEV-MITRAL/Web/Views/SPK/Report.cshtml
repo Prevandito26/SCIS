@@ -1,0 +1,178 @@
+@{
+    ViewBag.Title = "Report";
+    Layout = "~/Views/Shared/_LayoutSPK.cshtml";
+}
+<input type="hidden" id="AllowRead" value="@ViewBag.AllowRead" />
+<input type="hidden" id="AllowCreate" value="@ViewBag.AllowCreate" />
+<input type="hidden" id="AllowUpdate" value="@ViewBag.AllowUpdate" />
+<input type="hidden" id="AllowDelete" value="@ViewBag.AllowDelete" />
+
+<style>
+    .kpi-row {
+        margin-bottom: 20px;
+    }
+
+    .kpi-card {
+        background: #fff;
+        border-radius: 14px;
+        padding: 18px 16px;
+        box-shadow: 0 4px 16px rgba(0,0,0,.06);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+        min-height: 90px;
+    }
+
+    .kpi-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .kpi-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        color: #fff;
+    }
+
+    .kpi-title {
+        font-size: 13px;
+        color: #6b7280;
+        margin: 0;
+    }
+
+    .kpi-value {
+        font-size: 28px;
+        font-weight: 700;
+        margin: 0;
+        line-height: 1;
+    }
+
+    .kpi-green .kpi-icon {
+        background: #16a34a;
+    }
+
+    .kpi-green {
+        border-left: 6px solid #16a34a;
+    }
+
+    .kpi-red .kpi-icon {
+        background: #dc2626;
+    }
+
+    .kpi-red {
+        border-left: 6px solid #dc2626;
+    }
+
+    .kpi-amber .kpi-icon {
+        background: #f59e0b;
+    }
+
+    .kpi-amber {
+        border-left: 6px solid #f59e0b;
+    }
+
+    .kpi-slate .kpi-icon {
+        background: #64748b;
+    }
+
+    .kpi-slate {
+        border-left: 6px solid #64748b;
+    }
+
+    .chart-toolbar {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin: 10px 0 16px;
+    }
+
+    /* Wrapper tinggi tetap agar canvas tidak memanjang */
+    .chart-wrap {
+        position: relative;
+        width: 100%;
+        height: 380px;
+        max-height: 60vh;
+    }
+
+    #statusChart {
+        width: 100% !important;
+        height: 100% !important;
+        display: block;
+    }
+</style>
+
+<div class="row kpi-row">
+    <div class="col-sm-6 col-md-3">
+        <div class="kpi-card kpi-green">
+            <div class="kpi-left">
+                <div class="kpi-icon"><i class="fa fa-check"></i></div>
+                <div>
+                    <p class="kpi-title">Total Completed</p>
+                    <p class="kpi-value" id="kpi-completed">0</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-md-3">
+        <div class="kpi-card kpi-red">
+            <div class="kpi-left">
+                <div class="kpi-icon"><i class="fa fa-times"></i></div>
+                <div>
+                    <p class="kpi-title">Total Rejected</p>
+                    <p class="kpi-value" id="kpi-rejected">0</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-md-3">
+        <div class="kpi-card kpi-amber">
+            <div class="kpi-left">
+                <div class="kpi-icon"><i class="fa fa-spinner"></i></div>
+                <div>
+                    <p class="kpi-title">Total On Progress</p>
+                    <p class="kpi-value" id="kpi-progress">0</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-md-3">
+        <div class="kpi-card kpi-slate">
+            <div class="kpi-left">
+                <div class="kpi-icon"><i class="fa fa-clock-o"></i></div>
+                <div>
+                    <p class="kpi-title">Outstanding</p>
+                    <p class="kpi-value" id="kpi-outstanding">0</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="chart-toolbar">
+    <label for="chartType" style="margin-right:6px;font-weight:600;">Select Chart Type:</label>
+    <select id="chartType" class="form-control input-sm" style="width:auto;">
+        <option value="doughnut">Donut</option>
+        <option value="pie">Pie</option>
+        <option value="bar">Bar</option>
+    </select>
+</div>
+
+<div class="chart-wrap">
+    <canvas id="statusChart"></canvas>
+</div>
+
+@section scripts{
+    <!-- Pastikan Chart.js ada lebih dulu; kalau file lokal gagal, fallback ke CDN -->
+    <script src="~/Scripts/Chart.bundle.min.js"></script>
+    <script>if (typeof Chart === 'undefined') { document.write('<script src="https://cdn.jsdelivr.net/npm/chart.js@4"><\/script>') }</script>
+
+    <!-- Logika halaman -->
+    <script src="~/Scripts.app/SPK/Report.cshtml.js?v=2"></script>
+}

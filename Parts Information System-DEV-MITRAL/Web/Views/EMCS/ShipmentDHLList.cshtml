@@ -1,0 +1,72 @@
+﻿@{
+    Layout = "~/Views/EMCS/_Layout.cshtml";
+    ViewBag.Title = "Shipment DHL List";
+}
+
+@using System.Web.Mvc
+
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+<style type="text/css">
+    .table-sticky-header .fixed-table-body {
+        max-height: 70vh;
+    }
+
+    .bootstrap-table .fixed-table-container .fixed-table-body .fixed-table-loading {
+        visibility: hidden;
+        opacity: 0;
+    }
+</style>
+@{
+    if (ViewBag.AllowDelete)
+    {
+        <input type="hidden" name="AllowDelete" id="AllowDelete" class="form-control" value="True">
+    }
+
+    if (ViewBag.AllowUpdate)
+    {
+        <input type="hidden" name="AllowUpdate" id="AllowUpdate" class="form-control" value="True">
+    }
+
+}
+<div class="row">
+    <div class="col-md-12">
+        <div class="box box-warning">
+            <form role="form">
+                <div class="box-body">
+
+}
+<div class="!px-8 !pt-8 !pb-2">
+    <div class="flex mb-4 text-sm gap-x-3">
+        <span><a class="hover:underline" href="@Url.Content("~/EMCS/Dashboard")">Dashboard</a></span>
+        <span>|</span>
+        <span class="font-bold">@ViewBag.Title</span>
+    </div>
+    <div class="card">
+        <form role="form">
+            <div class="toolbar">
+                @{
+                    if (ViewBag.AllowCreate)
+                    {
+                        <a class="btn btn-primary" href="/EMCS/ShipmentDhlForm" id="btnCreate">
+                            <i class="fa-solid fa-plus"></i> Add Request AWB
+                        </a>
+                    }
+                }
+                <div id="mySearch" class="search-bar">
+                    <input name="searchText" class="form-control" type="text" placeholder="Search...">
+                </div>
+            </div>
+            <div class="table-responsive table-sticky-header">
+                <table class="table table-bordered table-striped" id="tableShimpentDhl"></table>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section scripts
+
+    {
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/ShipmentDhl.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/Custom.js")"></script>
+
+}

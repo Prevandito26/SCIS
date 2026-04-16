@@ -1,0 +1,165 @@
+@{
+    Layout = "~/Views/EMCS/_Layout.cshtml";
+    ViewBag.Title = "Bl Awb List"; ;
+}
+
+@using System.Web.Mvc
+
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+<style type="text/css">
+    .table-sticky-header .fixed-table-body {
+        max-height: 70vh;
+    }
+
+    .bootstrap-table .fixed-table-container .fixed-table-body .fixed-table-loading {
+        visibility: hidden;
+        opacity: 0;
+    }
+</style>
+@{
+    if (ViewBag.AllowDelete)
+    {
+        <input type="hidden" name="AllowDelete" id="AllowDelete" class="form-control" value="True">
+    }
+
+    if (ViewBag.AllowUpdate)
+    {
+        <input type="hidden" name="AllowUpdate" id="AllowUpdate" class="form-control" value="True">
+    }
+    if (ViewBag.IsImexUser)
+    {
+        <input type="hidden" name="IsImexUser" id="IsImexUser" class="form-control" value=true>
+    }
+    if (ViewBag.IsCKB)
+    {
+        <input type="hidden" name="IsCKB" id="IsCKB" class="form-control" value=true>
+    }
+    else
+    {
+        <input type="hidden" name="IsCKB" id="IsCKB" class="form-control" value=false>
+    }
+}
+
+<div class="!px-8 !pt-8 !pb-2">
+    <div class="flex mb-4 text-sm gap-x-3">
+        <span><a class="hover:underline" href="@Url.Content("~/EMCS/Dashboard")">Dashboard</a></span>
+        <span>|</span>
+        <span class="font-bold">@ViewBag.Title</span>
+    </div>
+    <div class="toolbar">
+        <a class="btn btn-primary" target="_blank" href="/Download/DownloadUserGuide?menuname=BlAwb" style="width: 117.1px;"><i class="fa fa-download" aria-hidden="true"></i>User Guide</a>
+        <div class="search-bar" id="mySearch">
+            <input name="searchText" class="form-control" type="text" placeholder="Search..." />
+        </div>
+        <div id="btnSearch" style="padding-right:2px">
+            <a class="btn btn-secondary" data-toggle="modal" data-target="#modalFilterIndex" href="#" role="button" id="dropdownMenuLink" aria-haspopup="true" aria-expanded="false" data-offset="-310,10">
+                <i class="fa fa-filter" aria-hidden="true" style="margin-right:5px;"></i>
+            </a>
+        </div>
+    </div>
+    <div class="card">
+        <div class="table-responsive table-sticky-header">
+            <table class="table table-bordered" id="tableBlAeb"></table>
+        </div>
+    </div>
+</div>
+
+<!--Modal Advance Search-->
+<div class="modal fade" id="modalFilterIndex" tabindex="-1" role="dialog" aria-labelledby="modalFilterIndex" style="display: none; padding-right: 15px; backdrop-filter: blur(2.5px);" aria-modal="true">
+    <div class="modal-dialog" style="top: 22vh; left: 30vw;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="container" style="margin-top:10px;">
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="Number">Master Number</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="Number" placeholder="Master Number">
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="ClNo">CL No</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="ClNo" placeholder="CL No">
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="AjuNumber">No Aju PEB</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="AjuNumber" placeholder="No Aju PEB">
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="MasterBlDate">Master BL Date</label>
+                        </div>
+                        <div class="col-sm">
+                            <div class="input-group">
+                                <input class="form-control date" id="MasterBlDate" placeholder="Master BL Date">
+                                <div class="input-group-addon cal-MasterBlDate">
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="HouseBlNumber">House BL Number</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="HouseBlNumber" placeholder="House BL Number">
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="HouseBlDate">House BL Date</label>
+                        </div>
+                        <div class="col-sm">
+                            <div class="input-group">
+                                <input class="form-control date" id="HouseBlDate" placeholder="House BL Date">
+                                <div class="input-group-addon cal-HouseBlDate">
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="Publisher">Publisher</label>
+                        </div>
+                        <div class="col-sm">
+                            <input type="text" class="form-control" id="Publisher" placeholder="Publisher">
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                        <div class="col-sm">
+                            <label for="StatusViewByUser">Status</label>
+                        </div>
+                        <div class="col-sm">
+                            <select name="StatusViewByUser" id="StatusViewByUser">
+                                <option value=""></option>
+                                <option value="Waiting for BL or AWB approval">Waiting for BL or AWB approval</option>
+                                <option value="Approval">Approval</option>
+                                <option value="Finish">Finish</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" data-dismiss="modal" onclick="location.reload();">Reset</button>
+                <button class="btn btn-primary" id="btnAdvanceSearch" onclick="searchData()">Apply</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts
+{
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/BLAWBList.cshtml.js")"></script>
+}

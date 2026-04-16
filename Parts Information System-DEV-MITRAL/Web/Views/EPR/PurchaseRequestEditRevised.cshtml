@@ -1,0 +1,760 @@
+<script src="~/Scripts/sweetalert2@11.js"></script>
+<script src="~/Scripts/cleave.min.js"></script>
+<script src="~/Scripts/dropzone.min.js"></script>
+<link rel="stylesheet" href="~/Content/dropzone.min.css" type="text/css" />
+<!-- UPDATE 28 02 2026 -->
+<script src="~/Content/EPR/Script/ViewRequestEditDraft.js?v=@DateTime.Now"></script>
+<script src="~/Scripts/loadingoverlay.min.js" type="text/javascript"></script>
+
+<script>
+    $(document).ready(function () {
+        LoadPRType().then(function() {
+        }).then(function() {
+            $.LoadingOverlay("show");
+            return LoadAccountAssigment();
+        }).then(function() {
+            return LoadPurchasingGroup();
+        }).then(function() {
+            return LoadPlantID();
+        }).then(function() {
+            return LoadPurchasingOrganization();
+        }).then(function() {
+            return LoadValuationClass();
+        }).then(function() {
+            return LoadtemCategory();
+        }).then(function() {
+            return LoadUOM();
+        }).then(function() {
+            //return LoadCostCenter(1, 50, '');
+        }).then(function() {
+            return LoadRTN();
+        }).then(function() {
+            //return LoadServiceNumber(1, 50, '');
+        }).then(function() {
+            //return LoadSourceOfSupply(1, 50, '');
+        }).then(function () {
+            //return LoadAddressPoint(1, 50, '');
+        }).then(function() {
+            $.LoadingOverlay("hide");
+            return LoadPRHeader(@ViewData["PrNumber"]);
+        }).then(function() {
+            var approvalStatus = $('#txtApprovalStatus').val();
+            console.log(approvalStatus);
+            if(approvalStatus === "Waiting For Approval"){
+                $('#btnReminder').show();
+            } else {
+                $('#btnReminder').hide();
+            }
+        });
+
+        $("#txtAuthorizationGroup").val("TU");
+        $("#txtDistrChanel").val("00");
+        $("#txtTaxData").val("5");
+
+
+    });
+</script>
+
+<style>
+    .select2-selection__rendered {
+        line-height: 34px !important;
+    }
+
+    .select2-container .select2-selection--single {
+        height: 34px !important;
+    }
+
+    .select2-selection__arrow {
+        height: 34px !important;
+    }
+
+    .skin-black .form-group {
+        margin-bottom: 15px;
+        !important
+    }
+
+    #serviceFormGroup {
+        display: none;
+    }
+
+    #materialFormGroup {
+        display: none;
+    }
+
+    #quantityServiceFormGroup {
+        display: none;
+    }
+
+    /* //FAIZ FERNANDA */
+    #profitCenterFormGroup,
+    #businessAreaDistFormGroup,
+    #coAreaFormGroup {
+        display: none;
+    }
+</style>
+
+<div class="col-lg-12">
+    <div id="purchaseRequestData" data-purchase-request-url="@Url.Action("PurchaseRequest", "EPR")" style="display: none;"></div>
+    <div id="baseUrlData" data-base-url="@Url.Content("~")" style="display: none;"></div>
+    <div class="box box-warning">
+        <form role="form" id="formpr" enctype="multipart/form-data">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div style="background-color: black; padding: 15px; margin-bottom:20px;">
+                        <strong style="margin-left: 15px; font-size: 12px; color: white;">@ViewData["Title"]</strong>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-xs-12">Request Number</label>
+                            <div class="input-group col-md-9 col-xs-12">
+                                <input class="form-control required" data-val="true" id="RequestNumber" name="RequestNumber" placeholder="Request Number" type="text" value="@ViewData["PrNumber"]" readonly>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-xs-12">SAP Number</label>
+                            <div class="input-group col-md-9 col-xs-12">
+                                <input class="form-control required" data-val="true" id="RequestNumberSAP" name="RequestNumberSAP" placeholder="Request Number" type="text" value="" readonly>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-xs-12">SN Employee&nbsp;<span style="color:red;">*</span></label>
+                            <div class="input-group col-md-9 col-xs-12">
+                                <input class="form-control required" data-val="true" id="txtSNEmployee" name="SNEmployee" placeholder="SN Employee" type="text" value="" readonly>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-xs-12">Request Date</label>
+                            <div class="input-group col-md-9 col-xs-12">
+                                <input class="form-control required" data-val="true" id="txtRequestDate" name="RequestDate" placeholder="Request Date" type="text" value="" readonly>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-xs-12">Requestor&nbsp;<span style="color:red;">*</span></label>
+                            <div class="input-group col-md-9 col-xs-12">
+                                <input class="form-control required" data-val="true" id="txtEmployeeName" name="RequestName" placeholder="Requestor" type="text" value="" readonly>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-xs-12">Email&nbsp;<span style="color:red;">*</span></label>
+                            <div class="input-group col-md-9 col-xs-12">
+                                <input class="form-control required" data-val="true" id="txtEmail" name="Email" placeholder="Email" type="text" value="" readonly>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-xs-12">Departement / Branch</label>
+                            <div class="input-group col-md-9 col-xs-12">
+                                <input class="form-control required" data-val="true" id="txtDepartemen" name="DepartementBranch" placeholder="Departement / Branch" type="text" value="" readonly>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-xs-12">Business Area</label>
+                            <div class="input-group col-md-9 col-xs-12">
+                                <input class="form-control required" data-val="true" id="txtBusinessArea" name="BusinessArea" placeholder="Business Area" type="text" value="" readonly>
+                            </div>
+                        </div>
+                        <div class="form-group" id="EndUser">
+                            <label class="control-label col-md-3 col-xs-12">End User<span style="color:red;">*</span></label>
+                            <div class="input-group col-md-9 col-xs-12">
+                                <select class="form-control required" data-allow-clear="true" id="dpEndUser" name="EndUser" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                    <option value="">-- Please Type to Search --</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-xs-12">PR Type <span style="color:red;">*</span></label>
+                            <div class="input-group col-md-9 col-xs-12">
+                                <select class="js-states form-control select2-hidden-accessible" id="dpPRType" name="PRType" style="width: 0%; height:34;" tabindex="-1" aria-hidden="true">
+                                    <option value="">-- Please Select --</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-xs-12">Customer Data Activity</label>
+                            <div class="input-group col-md-9 col-xs-12">
+                                <input class="form-control required" data-val="true" id="CustomerDataActivity" name="CustomerDataActivity" placeholder="Customer Data Activity" type="text" value="" readonly>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-xs-12">Purchasing Group&nbsp;<span style="color:red;">*</span></label>
+                            <div class="input-group col-md-9 col-xs-12">
+                                <select class="js-states form-control select2-hidden-accessible" id="dpPurchasingGroup" name="PurchasingGroup" style="width: 0%; height:34;" tabindex="-1" aria-hidden="true">
+                                    <option value="">-- Please Select --</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-xs-12">Plant ID <span style="color:red;">*</span></label>
+                            <div class="input-group col-md-9 col-xs-12">
+                                <select class="js-states form-control select2-hidden-accessible" id="dpPlantID" name="PlantID" style="width: 0%; height:34;" tabindex="-1" aria-hidden="true">
+                                    <option value="">-- Please Select --</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-xs-12">Delivery Address</label>
+                            <div class="input-group col-md-9 col-xs-12">
+                                <input class="form-control required" data-val="true" id="DeliveryAddress" name="DeliveryAddress" placeholder="Delivery Address" type="text" value="" readonly>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-xs-12">G/L Account Header&nbsp;</label>
+                            <div class="input-group col-md-9 col-xs-12">
+                                <select class="form-control" data-allow-clear="true" id="dpGLAccountHeader" name="GLAccountHeader" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true" disabled>
+                                    <option value="">-- Please Type to Search --</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-xs-12">Total Line</label>
+                            <div class="input-group col-md-9 col-xs-12">
+                                <input class="form-control required" data-val="true" id="TotalLine" name="TotalLine" placeholder="Total Line" type="text" value="" readonly>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="form-group" style="margin-bottom: 26px;">
+                            <label class="control-label col-md-3 col-xs-12">IFRS16 Contract Number&nbsp;<span id="ifrs16RequiredMark" style="color:red; display:none;">*</span></label>
+                            <div class="input-group col-md-9 col-xs-12">
+                                <input class="form-control required" data-val="true" id="IFRS16ContractNumber" name="IFRS16ContractNumber" placeholder="IFRS16 Contract Number" type="text" value="">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-xs-12" for="PRDescription">PR Description&nbsp;<span style="color:red;">*</span></label>
+                            <div class="input-group col-md-9 col-xs-12">
+                                <textarea class="form-control" id="PRDescription" name="PRDescription" rows="3" placeholder="PR Description"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-xs-12" for="PRPurpose">PR Purpose</label>
+                            <div class="input-group col-md-9 col-xs-12">
+                                <textarea class="form-control" id="PRPurpose" name="PRPurpose" rows="3" placeholder="PR Purpose"></textarea>
+                                <input class="form-control" id="txtApprovalStatus" name="txtApprovalStatus" type="hidden" value="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-12" style="margin-top:20px;">
+                    <div class="bootstrap-table">
+                        <div class="fixed-table-toolbar">
+                            <div class="toolbar">
+                                <div class="form-inline" role="form">
+                                    <div class="form-group" style="margin-left:15px;">
+                                        <a href="#" class="btn btn-warning" id="btnAddLineItem" style="width:100px;">
+                                            <i class="fa fa-plus"></i> Add Line Item
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fixed-table-container" style="padding-left:15px; padding-right:15px; padding-bottom: 15px;">
+                            <div class="fixed-table-header" style="display: none;">
+                                <table></table>
+                            </div>
+                            <div class="fixed-table-body" style="margin-top: 15px;">
+                                <div class="fixed-table-loading" style="top: 42px; color: rgb(255, 0, 0); display: none;"><img class="loadingImg" src="/Content/images/ajax-loading.gif">&nbsp;Loading, please wait...</div>
+                                <table class="table table-bordered table-hover table-striped" id="tableUser">
+                                    <thead>
+                                        <tr>
+                                            <th style="text-align: center;" data-field="no">
+                                                <div class="th-inner ">No.</div>
+                                                <div class="fht-cell"></div>
+                                            </th>
+                                            <th style="text-align: center; width: 180px; " data-field="action">
+                                                <div class="th-inner ">Action</div>
+                                                <div class="fht-cell"></div>
+                                            </th>
+                                            <th style="text-align: center; " data-field="MaterialService">
+                                                <div class="th-inner sortable both">Material/Service</div>
+                                                <div class="fht-cell"></div>
+                                            </th>
+                                            <th style="text-align: center; " data-field="Requestor">
+                                                <div class="th-inner sortable both">Requestor</div>
+                                                <div class="fht-cell"></div>
+                                            </th>
+                                            <th style="text-align: center; " data-field="Description">
+                                                <div class="th-inner ">Description</div>
+                                                <div class="fht-cell"></div>
+                                            </th>
+                                            <th style="text-align: center; " data-field="MaterialServiceGRP">
+                                                <div class="th-inner sortable both">Material/Service GRP</div>
+                                                <div class="fht-cell"></div>
+                                            </th>
+                                            <th style="text-align: center; " data-field="Quantity">
+                                                <div class="th-inner sortable both">Quantity</div>
+                                                <div class="fht-cell"></div>
+                                            </th>
+                                            <th style="text-align: center; " data-field="UnitPrice">
+                                                <div class="th-inner sortable both">Unit Price</div>
+                                                <div class="fht-cell"></div>
+                                            </th>
+                                            <th style="text-align: center; " data-field="GrossPrice">
+                                                <div class="th-inner sortable both">Gross Price</div>
+                                                <div class="fht-cell"></div>
+                                            </th>
+                                            <th style="text-align: center; " data-field="Currency">
+                                                <div class="th-inner sortable both">Currency</div>
+                                                <div class="fht-cell"></div>
+                                            </th>
+                                            <th style="text-align: center; " data-field="GLAccount">
+                                                <div class="th-inner sortable both">GL Account</div>
+                                                <div class="fht-cell"></div>
+                                            </th>
+                                            <th style="text-align: center; " data-field="CostCenter">
+                                                <div class="th-inner sortable both">Cost Center</div>
+                                                <div class="fht-cell"></div>
+                                            </th>
+                                            <th style="text-align: center; " data-field="ValuationClass">
+                                                <div class="th-inner sortable both">Valuation Class</div>
+                                                <div class="fht-cell"></div>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="no-records-found">
+                                            <td colspan="11">
+                                                <span class="noMatches">Data not found ..!</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            @*<div class="fixed-table-footer" style="display: none;">
+                                    <table style="table-layout:fixed">
+                                        <tbody>
+                                            <tr></tr>
+                                        </tbody>
+                                    </table>
+                                </div>*@
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="col-lg-12" style="margin-top: 30px;">
+                    <div style="background-color: black; padding: 15px; margin-bottom:20px;">
+                        <strong style="margin-left: 15px; font-size: 12px; color: white;">Other Information</strong>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-xs-12" for="NoteForInternal">Note For Internal</label>
+                            <div class="input-group col-md-9 col-xs-12">
+                                <textarea class="form-control" id="NoteForInternal" name="NoteForInternal" rows="3" placeholder="Note For Internal"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-xs-12" for="NoteForVendor">Note For Vendor</label>
+                            <div class="input-group col-md-9 col-xs-12">
+                                <textarea class="form-control" id="NoteForVendor" name="NoteForVendor" rows="3" placeholder="Note For Vendor"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <label for="Attachment" class="form-label control-label col-md-3 col-xs-12">Attachment&nbsp;&nbsp;<span style="color:red;">(Max 2 MB)</span></label>
+                            <div class="input-group col-md-3 col-xs-12">
+                                <div class="dropzone" id="fileDropzone" data-dz-autoDiscover="false"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group pull-left" style="padding-left:15px;">
+                    <div class="col-md-12">
+                        <a class="btn btn-warning btn-rotate" id="btnBack" target="_blank" href="/EMM/MMRequestNonTrading" style="min-width:120px;"><i class="fa fa-arrow-circle-left"></i>&nbsp;Direct To E-MM</a>
+                    </div>
+                </div>
+                <div class="form-group pull-right" style="padding-right:15px;">
+                    <div class="col-md-12">
+                        <a class="btn btn-default btn-rotate" id="btnBack" href="@Url.Action("PurchaseRequest", "EPR")" style="min-width:120px;"><i class="fa fa-arrow-circle-left"></i>&nbsp;Back</a>
+                        <a class="btn btn-success" id="btnSubmit" style="min-width:120px;"><i class="fa fa-paper-plane"></i>&nbsp;Modify</a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<div id="myModalPlace" class="modal bd-example-modal-lg" aria-hidden="true" style="overflow:hidden;">
+    <div class="modal-backdrop fade in" style="height: 707px;"></div>
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div id="myModalContent">
+
+                <div class="modal-header">
+                    <button type="button" class="close clear" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 class="modal-title" id="myModalLabel">Add Line Item</h4>
+                </div>
+
+                <form action="#" method="post" novalidate="novalidate">
+                    <div class="modal-body" style="overflow:auto; max-height:580px;">
+                        <div class="col-lg-12" style="border: 1px solid gray;">
+                            <!-- Default input -->
+                            <div class="col-lg-6" style="margin-top:15px;">
+                                <div class="form-group" id="acountAssigmentFormGroup">
+                                    <label class="control-label col-md-3 col-xs-12">Account Assignment&nbsp;<span style="color:red;">*</span></label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <select class="js-states form-control select2-hidden-accessible" id="dpAccountAssigment" name="AccountAssigment" style="width: 0%; height:34;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Select --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">Item Category&nbsp;<span style="color:red;">*</span></label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <select class="js-states form-control select2-hidden-accessible" id="dpItemCategory" name="ItemCategory" style="width: 0%; height:34;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Select --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6" style="margin-top:15px;">
+
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">Valuation Class&nbsp;<span style="color:red;">*</span></label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <input class="form-control required" id="dpValuationClassLabel" name="ValuationClassLabel" type="text" value="" readonly>
+                                        <input class="form-control required" id="dpValuationClass" name="ValuationClass" type="hidden" value="" readonly>
+                                        <span style="color: red; ">* Auto-filled after selecting Material / Service Master</span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">Purchasing Organization&nbsp;<span style="color:red;">*</span></label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <select class="js-states form-control select2-hidden-accessible" id="dpPurchasingOrganization" name="PurchasingOrganization" style="width: 0%; height:34;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Select --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Default input -->
+                        </div>
+
+                        <div class="col-lg-12" style="border: 1px solid gray; margin-top: 10px;">
+                            <!-- Default input -->
+                            <div class="col-lg-6" style="margin-top:15px;">
+                                <div class="form-group" id="serviceFormGroup">
+                                    <label class="control-label col-md-3 col-xs-12">Service Master&nbsp;<span style="color:red;">*</span></label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <select class="form-control" data-allow-clear="true" id="dpServiceNumber" name="ServiceNumber" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Type to Search --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group" id="materialFormGroup">
+                                    <label class="control-label col-md-3 col-xs-12">Material Master&nbsp;<span style="color:red;">*</span></label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <select class="form-control" data-allow-clear="true" id="dpMaterialNumber" name="MaterialNumber" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Type to Search --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">Description</label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <textarea class="form-control" id="DescriptionItem" name="DescriptionItem" rows="2" placeholder="Description" readonly></textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group" id="shortTextFormGroup">
+                                    <label class="control-label col-md-3 col-xs-12">Short Text&nbsp;<span style="color:red;">*</span></label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <input class="form-control required" id="ShortText" name="ShortText" placeholder="Short Text" type="text" value="">
+                                    </div>
+                                </div>
+                                <div class="form-group" id="itemTextFormGroup">
+                                    <label class="control-label col-md-3 col-xs-12">Item Text&nbsp;<span style="color:red;">*</span></label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <input class="form-control required" id="ItemText" name="ItemText" placeholder="Item Text" type="text" value="">
+                                    </div>
+                                </div>
+                                <div class="form-group" id="quantityServiceFormGroup">
+                                    <label class="control-label col-md-3 col-xs-12">Quantity Service</label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <input class="form-control required" data-val="true" id="QuantityService" name="QuantityService" type="number" value="1" readonly>
+                                    </div>
+                                </div>
+                                <div class="form-group" id="activityUnitFormGroup">
+                                    <label class="control-label col-md-3 col-xs-12">AU (Activity Unit)</label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <input class="form-control required" id="ActivityUnit" name="ActivityUnit" type="text" value="" readonly>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">Material Group</label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <input class="form-control required" id="dpMaterialGroupLabel" name="MaterialGroupLabel" type="text" value="" readonly>
+                                        <input class="form-control required" id="dpMaterialGroup" name="MaterialGroup" type="hidden" value="" readonly>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">Delivery Date&nbsp;<span style="color:red;">*</span></label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <input class="form-control required" data-val="true" id="DeliveryDate" name="DeliveryDate" placeholder="Delivery Date" type="date" value="">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">Fixed Vendor</label> <!-- Addel 20260203 -->
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <select class="form-control" data-allow-clear="true" id="dpSourceOfSupply" name="SourceOfSupply" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Select --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group" id="dpPIRForm">
+                                    <label class="control-label col-md-3 col-xs-12">Purchase Info Record</label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <select class="form-control" id="dpPIR" name="PIR" data-allow-clear="true" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Select --</option>
+                                        </select>
+                                    </div>
+                                </div><!-- Tambah Tender Code-->
+                                <div class="form-group" id="dpSCTenderCodeForm">
+                                    <label class="control-label col-md-3 col-xs-12">SC Tender Code</label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <select class="form-control" id="dpSCTenderCode" name="SCTenderCode" data-allow-clear="true" style="width: 0%; height:0%;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Select --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">UOM&nbsp;<span style="color:red;">*</span></label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <select class="js-states form-control select2-hidden-accessible" id="dpUOM" name="UOM" style="width: 0%; height:34;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Select --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">RTN&nbsp;<span style="color:red;">*</span></label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <select class="js-states form-control select2-hidden-accessible" id="dpRTN" name="RTN" style="width: 0%; height:34;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Select --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6" style="margin-top:15px;">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">Currency&nbsp;<span style="color:red;">*</span></label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <select class="js-states form-control select2-hidden-accessible" id="Currency" name="Currency" style="width: 0%; height:34;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Select --</option>
+                                            <option value="USD">USD</option>
+                                            <option value="IDR">IDR</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">Unit Price&nbsp;<span style="color:red;">*</span></label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <input class="form-control required" data-val="true" id="UnitPrice" name="UnitPrice" placeholder="Unit Price" value="">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">Quantity&nbsp;<span style="color:red;">*</span></label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <input class="form-control required" data-val="true" id="Quantity" name="Quantity" placeholder="Quantity" value="">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">Total Price</label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <input class="form-control required" data-val="true" id="TotalPrice" name="TotalPrice" placeholder="Total Price" type="text" value="" readonly>
+                                        <input class="form-control required" id="id" name="id" type="hidden" value="">
+                                        <input class="form-control required" id="index" name="index" type="hidden" value="">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">Address Point</label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <select class="form-control" data-allow-clear="true" id="dpAddressPoint" name="AddressPoint" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Select --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">Delivery Address Point</label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <input class="form-control required" data-val="true" id="DeliveryAddressPoint" name="DeliveryAddressPoint" placeholder="Delivery Address Point" type="text" value="" readonly>
+                                    </div>
+                                </div>
+                                <!-- Tambahan Desfara -->
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">Item Note</label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <input class="form-control required" data-val="true" id="ItemNote" name="ItemNote" placeholder="Item Note" type="text" value="">
+                                    </div>
+                                </div>
+                                <!-- Tambahan Desfara End -->
+                            </div>
+                            <!-- Default input -->
+                        </div>
+                        <div class="col-lg-12" style="border: 1px solid gray; margin-top: 10px">
+                            <div class="col-lg-6" style="margin-top:15px;">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">Cost Center&nbsp;<span style="color:red;">*</span></label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <select class="form-control" id="dpCostCenter" data-allow-clear="true" name="CostCenter" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Type to Search --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">G/L Account&nbsp;<span style="color:red;">*</span></label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <select class="form-control" id="dpGLAccount" name="GLAccount" data-allow-clear="true" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                            <option value="">-- Please Type to Search --</option>
+                                        </select>
+                                        <span style="color: red; ">* Please request to poc@trakindo.co.id if your requested GL is not available.</span>
+                                    </div>
+                                </div>
+                                <div class="form-group" id="businessAreaDistFormGroup">
+                                    <!-- //update 22-02-2025 -->
+                                    <label class="control-label col-md-3 col-xs-12">Business Area&nbsp;<span style="color:red;">*</span></label><!-- //update 22-02-2025 -->
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <!-- //update 22-02-2025 -->
+                                        <select class="form-control required" id="dpBusinessAreaDist" name="BusinessAreaDist" data-allow-clear="true" style="width: 100%; height:0;">
+                                            <!-- //update 22-02-2025 -->
+                                            <option value="">-- Please Type to Search --</option><!-- //update 22-02-2025 -->
+                                        </select><!-- //update 22-02-2025 -->
+                                    </div><!-- //update 22-02-2025 -->
+                                </div><!-- //update 22-02-2025 -->
+                            </div>
+                            <div class="col-lg-6" style="margin-top:15px;">
+                                <div class="form-group" id="orderIOFormGroup">
+                                    <label class="control-label col-md-3 col-xs-12">Order / IO</label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <select class="form-control" id="dpOrderIO" name="OrderIO" data-allow-clear="true" style="width: 0%; height:0;" tabindex="-1" aria-hidden="true">
+                                            <!--Addel 20260209 Order IO -->
+                                            <option value="">-- Please Select --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group" id="WBSFormGroup">
+                                    <label class="control-label col-md-3 col-xs-12">WBS</label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <input class="form-control required" id="dpWBS" name="WBS" placeholder="WBS" type="text" value="">
+                                    </div>
+                                </div>
+                                <!-- //FAIZ FERNANDA -->
+                                <div class="form-group" id="profitCenterFormGroup">
+                                    <!-- //update 22-02-2025 -->
+                                    <label class="control-label col-md-3 col-xs-12">Profit Center&nbsp;<span style="color:red;">*</span></label><!-- //update 22-02-2025 -->
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <!-- //update 22-02-2025 -->
+                                        <select class="form-control required" id="dpProfitCenter" name="ProfitCenter" data-allow-clear="true" style="width: 100%; height:0;">
+                                            <!-- //update 22-02-2025 -->
+                                            <option value="">-- Please Type to Search --</option><!-- //update 22-02-2025 -->
+                                        </select><!-- //update 22-02-2025 -->
+                                    </div><!-- //update 22-02-2025 -->
+                                </div><!-- //update 22-02-2025 -->
+                                <!-- //FAIZ FERNANDA -->
+                                <!-- //FAIZ FERNANDA -->
+                                <div class="form-group" id="coAreaFormGroup">
+                                    <label class="control-label col-md-3 col-xs-12">CO Area&nbsp;<span style="color:red;">*</span></label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <input class="form-control required" id="dpCOArea" name="COArea" placeholder="CO Area" type="text" value="">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-xs-12">Quantity Div&nbsp;<span style="color:red;">*</span></label>
+                                    <div class="input-group col-md-9 col-xs-12">
+                                        <input class="form-control required" data-val="true" id="QuantityDiv" name="QuantityDiv" placeholder="QuantityDiv" value="">
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- 20260317 -->
+                            <div class="row">
+                                <div class="col-md-12 text-right" style="margin-bottom:5px;">
+                                    <!-- End 20260317 -->
+                                    <input type="hidden" class="form-control required" data-val="true" id="TotalItemDist" name="TotalItemDist" placeholder="TotalItemDist" value="0">
+                                    <button type="button" class="btn btn-warning" id="saveItemDist"><i class="fa fa-plus"></i> Add Item Dist</button>
+                                </div>
+                            </div>
+                            <div class="fixed-table-container" style="margin-bottom: 20px">
+                                <div class="fixed-table-header" style="display: none;">
+                                    <table></table>
+                                </div>
+                                <div class="fixed-table-body">
+                                    <div class="fixed-table-loading" style="top: 42px; color: rgb(255, 0, 0); display: none;"><img class="loadingImg" src="/Content/images/ajax-loading.gif">&nbsp;Loading, please wait...</div>
+                                    <table class="table table-bordered table-hover table-striped" id="tableItemDist" style="margin-bottom: 0">
+                                        <thead>
+                                            <tr>
+                                                <th style="text-align: center;" data-field="no">
+                                                    <div class="th-inner ">No.</div>
+                                                    <div class="fht-cell"></div>
+                                                </th>
+                                                <th style="text-align: center;" data-field="no">
+                                                    <div class="th-inner ">Action</div>
+                                                    <div class="fht-cell"></div>
+                                                </th>
+                                                <th style="text-align: center;" data-field="no">
+                                                    <div class="th-inner ">Cost Center</div>
+                                                    <div class="fht-cell"></div>
+                                                </th>
+                                                <th style="text-align: center;" data-field="no">
+                                                    <div class="th-inner ">GL Account</div>
+                                                    <div class="fht-cell"></div>
+                                                </th>
+                                                <!-- //FAIZ FERNANDA -->
+                                                <th style="text-align: center;" data-field="no">
+                                                    <div class="th-inner ">Profit Center</div>
+                                                    <div class="fht-cell"></div>
+                                                </th>
+                                                <!-- //FAIZ FERNANDA -->
+                                                <th style="text-align: center;" data-field="no">
+                                                    <div class="th-inner ">Business Area</div>
+                                                    <div class="fht-cell"></div>
+                                                </th>
+                                                <!-- //FAIZ FERNANDA -->
+                                                <th style="text-align: center;" data-field="no">
+                                                    <div class="th-inner ">CO Area</div>
+                                                    <div class="fht-cell"></div>
+                                                </th>
+                                                <th style="text-align: center;" data-field="no">
+                                                    <div class="th-inner ">WBS</div>
+                                                    <div class="fht-cell"></div>
+                                                </th>
+                                                <th style="text-align: center;" data-field="no">
+                                                    <div class="th-inner ">Order / IO</div>
+                                                    <div class="fht-cell"></div>
+                                                </th>
+                                                <th style="text-align: center;" data-field="no">
+                                                    <div class="th-inner ">Qty Dist</div>
+                                                    <div class="fht-cell"></div>
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr id="noRecordsItemDist" class="no-records-found">
+                                                <td colspan="10">
+                                                    <span class="noMatches">Data not found ..!</span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="nav-tabs-custom nav-justified tabs-style-underline">
+                            <ul class="nav nav-justified nav-tabs "></ul>
+                            <!-- /.tab-content -->
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default clear" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-success" id="saveItem"><i class="fa fa-save"></i> Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/sweetalert2@11.js"></script>
+<script src="~/Scripts/cleave.min.js"></script>

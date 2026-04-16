@@ -1,0 +1,39 @@
+@model App.Data.Domain.Assessments
+
+@{
+    var mode = ViewBag.crudMode;
+}
+
+<div class="modal-header">
+    <h4 class="modal-title" id="myModalLabel">Acknowledge</h4>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.Name)
+    @Html.HiddenFor(model => model.BusinessArea)
+    @Html.HiddenFor(model => model.Category)
+    @Html.HiddenFor(model => model.Type)
+    @Html.HiddenFor(model => model.StartPeriodDate)
+    @Html.HiddenFor(model => model.EndPeriodDate)
+    @Html.HiddenFor(model => model.InitiatedBy)
+
+    <div class="modal-body row g-3">
+        <div>
+            @Html.LabelFor(model => model.AckNotes, new { @class = "control-label" })
+            @Html.TextAreaFor(m => m.AckNotes, new { @class = "form-control", placeholder = "Write notes", @rows = 5 })
+            <div class="form-text" style="color:red;">@Html.ValidationMessageFor(m => m.AckNotes)</div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        @*<span id="progress" class="text-center" style="display: none;">
+                    <img src="@Url.Content("~/Content/images/wait.gif")" alt="wait" />
+                    Wait..
+            </span>*@
+        <button type="button" class="btn btn-label-secondary btn-reset waves-effect" data-bs-dismiss="modal" aria-label="Close">Cancel</button>
+        <button type="submit" class="btn btn-warning me-3 waves-effect waves-light gap-2">Approve</button>
+    </div>
+}

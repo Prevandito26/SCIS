@@ -1,0 +1,25 @@
+@{
+    Layout = "~/Views/SVT/_Layout.cshtml";
+}
+
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-bordered" id="table-email-template"></table>
+    </div>
+</div>
+
+<a data-modal="" href="/SVT/EMailTemplateEdit/1" class="editEMailTemplateRecord" style="display:none;"></a>
+
+<!-- modal placeholder-->
+<div id='myModalPlace' class='modal fade in'>
+    <div class="modal-dialog modal-lg" >
+        <div class="modal-content">
+            <div id='myModalContent'></div>
+        </div>
+    </div>
+</div>
+
+@section scripts
+{
+    <script src="~/Scripts.app/svt/EMailTemplate.js"></script>
+}

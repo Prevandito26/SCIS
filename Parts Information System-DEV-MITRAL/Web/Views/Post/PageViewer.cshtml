@@ -1,0 +1,81 @@
+﻿@using App.Web
+@{
+    string StepName = ViewBag.StepName ?? "confirm";
+    ViewBag.Title = "Quick Search";
+    int unixTimestamp = (int)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1, 0, 0, 0, 0))).TotalSeconds;
+    Layout = "~/Views/Post/_Layout.cshtml";
+    
+}
+@section styles{
+
+    @Styles.Render("~/Content/POST/Pages/QuickSearch.css?_id=" + unixTimestamp)
+
+
+}
+
+
+
+@*<script src="~/Scripts/easyloader.js"></script>
+    <link href="~/Content/easyui.css" rel="stylesheet" />
+    <script type="text/javascript" src="http://www.jeasyui.com/easyui/datagrid-detailview.js"></script>*@
+<div class="container-fluid" style="margin-top:75px;">
+    <!-- Search Panel -->
+    <div class="row justify-content-sm-center">
+        <div style="font-size:16px;margin-bottom:10px;" class="text-center col-md-12"><strong>Search by <span id="search-by-text">PO Number</span></strong></div>
+        <div class="row justify-content-center card-search">
+            <div class="input-group col-md-12">
+                <input type="text" class="form-control" autocomplete="off" style="height: 36px;" id="SearchInput" placeholder="Please Input Key Here" />
+                <input type="datetime" class="form-control" style="height: 36px;" id="SearchInputDate" placeholder="Please Choose Date Here" />
+                <div class="input-group-append">
+                    <button class="btn btn-lg btn-warning dropdown-toggle" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false" style="border-radius: 3px;">
+                        <i class="fa fa-filter"></i>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-right" style="float: right; left: 0px;width:250px;">
+                        <a class="dropdown-item" onclick="setValueTitle('PR Number');" href="javascript:void(0);">PR Number</a>
+                        <div role="separator" class="dropdown-divider"></div>
+                        <a class="dropdown-item" onclick="setValueTitle('PO Number');" href="javascript:void(0);">PO Number</a>
+                        <div role="separator" class="dropdown-divider"></div>
+                        <a class="dropdown-item" onclick="setValueTitle('Requestor By');" href="javascript:void(0);">Requestor</a>
+                        <div role="separator" class="dropdown-divider"></div>
+                        <a class="dropdown-item" onclick="setValueTitle('PO Date');" href="javascript:void(0);">PO Date</a>
+
+                        <div role="separator" class="dropdown-divider"></div>
+                        <a class="dropdown-item" onclick="setValueTitle('Vendor Name');" href="javascript:void(0);">Vendor Name</a>
+
+                    </div>
+                </div>
+                <div>&nbsp;</div>
+                <div class="">
+                    <button class="btn btn-lg btn-warning" type="button" aria-haspopup="true" onclick="SubmitSearch()" id="SubmitSearch" aria-expanded="false" style="line-height:24px;">
+                        <b>Go</b>
+                    </button>
+                </div><!-- /btn-group -->
+            </div><!-- /input-group -->
+        </div>
+    </div><!-- /input-group -->
+    <div class="col-md-12">&nbsp;</div>
+    <!-- End Search Panel -->
+    <!-- Jika Data tidak ditemukkan -->
+    <div class="col-md-12 justify-content-center text-center" id="result-none" style="margin-top:70px;display:none;">
+        <strong style="font-size:18px;">Sorry, We Can't Find Anything, Please Try Again</strong>
+    </div>
+    <div class="col-md-12 justify-content-end right-side" id="showdata" style="display:none">
+        Showing <label id="offset"></label> to <label id="fetch"></label> of <label id="countdata"></label> rows
+        <button onclick="LoadMore()">Load More</button>
+    </div>
+</div>
+<div class="tab-pane">
+    <div class="row">&nbsp;</div>
+    <div id="tblViewer" class="col-xs-12 col-sm-12">
+    </div>
+ 
+</div>
+<style type="text/css">
+    tr.collapse.in {
+        display: table-row;
+    }
+</style>
+@section scripts{
+
+    @Scripts.Render("~/Scripts.app/POST/PageViewer.js?_id=" + unixTimestamp)
+}

@@ -1,0 +1,186 @@
+@{
+    Layout = "~/Views/SVT/_Layout.cshtml";
+}
+
+<style>
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+</style>
+
+<div class="card mb-4">
+    <div class="card-body">
+        @Html.Partial("~/Views/SVT/_FormFilters.cshtml")
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <div>
+            <h5 class="card-title mb-0">Overall SLA</h5>
+            @*<small class="text-muted">Type</small>*@
+        </div>
+    </div>
+    <div class="card-body p-1 center">
+        <h5>Overall SLA</h5>
+        <div id="overall-sla"></div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <div>
+            <h5 class="card-title mb-0">Strategic Vendors</h5>
+            <small class="text-muted">Type</small>
+        </div>
+    </div>
+    @*<h5 class="card-header">Strategic Vendors</h5>*@
+<div class="card-body p-0">
+    @*<table class="table table-bordered" id="table-strategic-vendors"></table>*@
+    @*<hr />*@
+        <div class="row justify-content-md-center">
+            <div class="col-sm-12 col-md-4 col-lg-2 center">
+                <h6>Submission SLA</h6>
+                <div id="submission-sla"></div>
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-2 center">
+                <h6>Approval SLA</h6>
+                <div id="approval-sla"></div>
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-2 center">
+                <h6>Revision SLA</h6>
+                <div id="revision-sla"></div>
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-2 center">
+                <h6>Revision Approval SLA</h6>
+                <div id="revision-approval-sla"></div>
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-2 center">
+                    <h6>Acknowledge SLA</h6>
+                    <div id="acknowledge-sla"></div>
+            </div>
+            <div class="col-sm-2 col-md-4 col-lg-2 center">
+                <h6>VPR SLA</h6>
+                <div id="vpr-sla"></div>
+            </div>
+        </div>
+        <hr />
+        <div class="row">
+            <div class="col-12">
+                <table class="table table-bordered" id="table-strategic-vendors-sla"></table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <div>
+            <h5 class="card-title mb-0">Top 10 Strategic Vendor</h5>
+            <small class="text-muted">Most used by branches</small>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-bordered" id="table-top10"></table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h5 class="card-title mb-0">Vendor Non Active</h5>
+            <small class="text-muted">No transaction in last 3 years</small>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        @*<h3 class="card-title text-bold">Vendor Non Active</h3>*@
+        <div class="table-responsive table-sticky-header">
+            <table class="table table-bordered" id="table-vendors-nonactive"></table>
+        </div>
+    </div>
+</div>
+
+@*<div class="card mb-4 mt-4">
+    <div class="card-header">
+        <div>
+            <h5 class="card-title mb-0">Vendor Visit</h5>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="row col-sm-12" style="padding-left: 20px;">
+            <div class="col-sm-6 center">
+                <h5>Visited Vendor</h5>
+                <div id="visited-vendor"></div>
+            </div>
+            <div class="col-sm-6 center">
+                <h5>Average Score</h5>
+                <div id="average-score"></div>
+            </div>
+        </div>
+    </div>
+</div>*@
+
+
+@*<div class="row">
+            <div class="col-md-12">
+                <div class="box box-warning">
+                    <div class="box-body">
+                        @Html.Partial("~/Views/SVT/_FormFilters.cshtml")
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-warning">
+                <div class="box-body">
+                    <h3 class="card-title text-bold">Strategic Vendors</h3>
+                    <div class="table-responsive table-sticky-header">
+                        <table class="table table-bordered" id="table-strategic-vendors"></table>
+                    </div>
+                    <hr />
+                    <div class="table table-sticky-header">
+                        <table class="table table-bordered" id="table-strategic-vendors-incomplete"></table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-warning">
+                <div class="box-body">
+                    <h3 class="card-title text-bold">Performance Vendors</h3>
+                    <div class="table-responsive table-sticky-header">
+                        <table class="table table-bordered" id="table-performance-vendors"></table>
+                    </div>
+                    <hr />
+                    <div class="table-responsive table-sticky-header" style="width:auto">
+                        <table class="table table-bordered" id="table-performance-vendors-incomplete"></table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-warning">
+                <div class="box-body">
+                    <h3 class="card-title text-bold">Vendor Non Active</h3>
+                    <div class="table-responsive table-sticky-header">
+                        <table class="table table-bordered" id="table-vendors-nonactive"></table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>*@
+
+@section scripts
+{
+    <script src="~/Scripts.app/svt/Report.js"></script>
+}

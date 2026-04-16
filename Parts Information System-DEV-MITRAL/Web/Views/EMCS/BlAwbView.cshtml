@@ -1,0 +1,532 @@
+@model  App.Web.Models.EMCS.BlAwbModel
+@{
+    ViewBag.Title = "View Bl Awb";
+    ViewBag.TypeReq = "NpePeb";
+    ViewBag.IdReq = Model.Request.IdCl;
+    ViewBag.Id = Model.Request.IdCl.ToString();
+    ViewBag.IdStep = Model.Request.IdStep;
+    Layout = "~/Views/EMCS/_Layout.cshtml";
+}
+
+@* @Styles.Render("~/Content/EMCS/SweetAlert/sweetalert2.min.css") *@
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+
+<style type="text/css">
+    .table-sticky-header .fixed-table-body {
+        max-height: 70vh;
+    }
+
+    .bootstrap-table .fixed-table-container .fixed-table-body .fixed-table-loading {
+        visibility: hidden;
+        opacity: 0;
+    }
+</style>
+
+<div class="!px-8 !pt-8 !pb-2">
+    <div>
+        @Html.Partial("~/Views/EMCS/Wizard.cshtml")
+    </div>
+    <div>
+        <div class="tab" role="tabpanel" style="box-shadow:none !important;background:none;">
+            <nav class="tabs tabsNav mb-8 text-base bg-white">
+                <div class="selector"></div>
+                <button type="button" data-target="#invoice" class="tabsNav--item active" role="tab" data-toggle="tab">
+                    <span class="tabsNav--item-label">BL / AWB</span>
+                </button>
+                <button type="button" data-target="#history" class="tabsNav--item" role="tab" data-toggle="tab">
+                    <span class="tabsNav--item-label">Action History</span>
+                </button>
+                <button type="button" data-target="#changehistory" class="tabsNav--item" role="tab" data-toggle="tab">
+                    <span class="tabsNav--item-label">Change History</span>
+                </button>
+                <button type="button" data-target="#problemhistory" class="tabsNav--item" role="tab" data-toggle="tab">
+                    <span class="tabsNav--item-label">Problem History</span>
+                </button>
+            </nav>
+            <div class="card">
+                <div class="tab-content tabs-custom">
+                    <div role="tabpanel" class="tab-pane active" id="invoice">
+                        <form id="FormUploadBlAwb">
+                            @*<div class="card">*@
+                            <div class="p-0">
+                                <div class="table-responsive table-sticky-header">
+                                    <input type="hidden" name="idCargo" id="idCargo" value="@Model.Data.Id" />
+                                    <input type="hidden" id="CargoID" name="CargoID" value="@Model.Data.Id" disabled />
+                                    <table id="tableBlAwbItems" data-toolbar=".toolbar" class="table table-bordered"></table>
+                                </div>
+                            </div>
+                            <div>
+                                <iframe title="File Name Cipl File" id="framePreview" name="framePreview" src="" style="width:100%;height:800px;display:none;"></iframe>
+                            </div>
+
+                            @*</div>*@
+                        </form>
+                    </div>
+
+                    <div role="tabpanel" class="tab-pane" id="history">
+                        <div class="table-responsive table-sticky-header">
+                            <input type="hidden" name="idCargo" id="idCargo" value="@Model.Data.Id" />
+                            <table id="tableCargoHistory" data-toolbar=".toolbar" class="table table-bordered"></table>
+                        </div>
+                    </div>
+
+                    <div role="tabpanel" class="tab-pane" id="changehistory">
+                        <div class="table-responsive table-sticky-header">
+                            <input type="hidden" name="idCargo" id="idCargo" value="@Model.Data.Id" />
+                            <table id="tableBlHistory" data-toolbar=".toolbar" class="table table-bordered"></table>
+                        </div>
+                    </div>
+
+                    <div role="tabpanel" class="tab-pane" id="problemhistory">
+                        <div class="table-responsive table-sticky-header">
+                            <table id="tableBlAwbProblemHistory" data-toolbar=".toolbar" class="table table-bordered"></table>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center !p-6">
+                        <div>
+                            <a onclick="history.back()" class="inline-flex items-center gap-x-2 text-gray-500 hover:text-gray-900" style="cursor: pointer;">
+                                <i class="fa-solid fa-backward-step"></i><span class="font-medium">Back</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id='myModalUploadPreview1' class='modal fade in'>
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title"><i class="fa fa-edit"></i>&nbsp;Preview File Document</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group hidden">
+                    <label class="control-label w-full lg:w-1/3">IdDocument</label>
+                    <div class="input-group w-full lg:w-2/3">
+                        <input type="text" class="form-control" id="IdDocument" name="IdDocument">
+                    </div>
+                </div>
+                <div class="form-group hidden">
+                    <label class="control-label w-full lg:w-1/3">Filename</label>
+                    <div class="input-group w-full lg:w-2/3">
+                        <input type="text" class="form-control" id="Filename" name="Filename">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <iframe title="File Name Cipl File" id="framePreview1" name="framePreview" src="" style="width:100%;height:800px;display:none;"></iframe>
+                    </div>
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="@Url.Content("~/Content/EMCS/DropZone/dropzone.js")"></script>
+@* <script src="@Url.Content("~/Content/EMCS/SweetAlert/sweetalert2.min.js")"></script> *@
+@Scripts.Render("~/Scripts.app/EMCS/function.cshtml.js")
+<script src="@Url.Content("~/Scripts.app/EMCS/transaction/CargoHistory.cshtml.js")"></script>
+@*<script src="@Url.Content("~/Scripts.app/EMCS/mytask/BlAwb.cshtml.js")"></script>*@
+<script>
+        var wizardState = "@ViewBag.WizardData.Progress";
+        var CargoTypeName = "@Model.Data.CargoTypeName";
+</script>
+@section scripts{
+    <script>
+        var $table = $('#tableBlAwbItems');
+        var $tableBlHistory = $('#tableBlHistory');
+        var $AllowDelete = true;
+        var $AllowUpdate = true;
+        $(function () {
+            var blawbcolumns = [
+                {
+                    field: 'Number',
+                    title: 'Master BL/AWB Number',
+                    halign: 'center',
+                    align: 'center',
+                    class: 'text-nowrap',
+                    sortable: true,
+                },
+                {
+                    field: 'MasterBlDate',
+                    title: 'Master Bl Date',
+                    halign: 'center',
+                    align: 'left',
+                    class: 'text-nowrap',
+                    sortable: true,
+                    formatter: function (data, row, index) {
+                        return moment(data).format("DD MMM YYYY");
+                    }
+                },
+                {
+                    field: 'HouseBlNumber',
+                    title: 'House Bl Number',
+                    halign: 'center',
+                    align: 'left',
+                    class: 'text-nowrap',
+                    sortable: true
+                },
+                {
+                    field: 'HouseBlDate',
+                    title: 'House Bl Date',
+                    halign: 'center',
+                    align: 'left',
+                    class: 'text-nowrap',
+                    sortable: true,
+                    formatter: function (data, row, index) {
+                        return moment(data).format("DD MMM YYYY");
+                    }
+                },
+                {
+                    field: 'Publisher',
+                    title: 'Publish',
+                    halign: 'center',
+                    align: 'left',
+                    class: 'text-nowrap',
+                    sortable: true
+                },
+                {
+                    field: 'FileName',
+                    title: 'Attachment',
+                    align: 'center',
+                    valign: 'center',
+                    halign: "center",
+                    class: 'text-nowrap',
+                    sortable: true,
+                    events: operateEventBlAWbUploaded,
+                    formatter: function (data, row) {
+                        var btnUpload = '';
+                        if (row.FileName !== null) {
+                            var btnDownload = "<button class='btn-action btn-blue download' type='button'><i class='fa fa-download'></i></button>";
+                            var btnPreview = "<button class='btn-action btn-amber showDocument' type='button' data-toggle='modal' data-target='#myModalUploadPreview'><i class='fa fa-file-pdf-o'></i></button>";
+                            return ["<div class='btn-group'>", btnUpload, btnDownload, btnPreview, "</div>"].join(' ');
+                        } else {
+                            return [btnUpload].join('-');;
+                        }
+                    },
+                    class: 'text-nowrap'
+                }
+            ]
+
+            $table.bootstrapTable(
+                {
+                    url: "/EMCS/GetBlAwbListByCargo",
+                    columns: blawbcolumns,
+                    cache: false,
+                    pagination: true,
+                    search: false,
+                    striped: true,
+                    clickToSelect: true,
+                    reorderableColumns: true,
+                    toolbar: '.toolbar',
+                    toolbarAlign: 'left',
+                    onClickRow: selectRow,
+                    sidePagination: 'server',
+                    showColumns: true,
+                    showRefresh: true,
+                    smartDisplay: false,
+                    pageSize: '5',
+                    pageList: [5, 10, 25, 50, 100],
+                    loadingFontSize: "16px",
+                    icons: {
+                        paginationSwitchDown: "fa-solid fa-circle-arrow-down",
+                        paginationSwitchUp: "fa-solid fa-circle-arrow-up",
+                        refresh: "fa-solid fa-arrows-rotate",
+                        toggleOff: "fa-solid fa-toggle-off",
+                        toggleOn: "fa-solid fa-toggle-on",
+                        columns: "fa-solid fa-table-columns",
+                        fullscreen: "fa-solid fa-maximize",
+                        detailOpen: "fa-solid fa-plus",
+                        detailClose: "fa-solid fa-minus",
+                    },
+                    paginationPreText: "<i class=\"fa fa-play fa-rotate-180\"></i>",
+                    paginationNextText: "<i class=\"fa fa-play\"></i>",
+                    queryParams: function (params) {
+                        return {
+                            limit: params.limit,
+                            offset: params.offset,
+                            Cargoid: $("#idCargo").val(),
+                            sort: params.sort,
+                            order: params.order,
+                        };
+                    },
+                    responseHandler: function (resp) {
+                        var data = {};
+                        $.map(resp, function (value, key) {
+                            data[value.Key] = value.Value;
+                        });
+                        return data;
+                    },
+                    formatNoMatches: function () {
+                        return '<span class="noMatches">No Data Found</span>';
+                    },
+
+                });
+            var blawbcolumnHistory = [
+                {
+                    field: 'Number',
+                    title: 'Master BL/AWB Number',
+                    halign: 'center',
+                    align: 'center',
+                    class: 'text-nowrap',
+                    sortable: true,
+                },
+                {
+                    field: 'MasterBlDate',
+                    title: 'Master Bl Date',
+                    halign: 'center',
+                    align: 'left',
+                    class: 'text-nowrap',
+                    sortable: true,
+                    formatter: function (data, row, index) {
+                        return moment(data).format("DD MMM YYYY");
+                    }
+                },
+                {
+                    field: 'HouseBlNumber',
+                    title: 'House Bl Number',
+                    halign: 'center',
+                    align: 'left',
+                    class: 'text-nowrap',
+                    sortable: true
+                },
+                {
+                    field: 'HouseBlDate',
+                    title: 'House Bl Date',
+                    halign: 'center',
+                    align: 'left',
+                    class: 'text-nowrap',
+                    sortable: true,
+                    formatter: function (data, row, index) {
+                        return moment(data).format("DD MMM YYYY");
+                    }
+                },
+                {
+                    field: 'Publisher',
+                    title: 'Publish',
+                    halign: 'center',
+                    align: 'left',
+                    class: 'text-nowrap',
+                    sortable: true
+                },
+                {
+                    field: 'Status',
+                    title: 'Status',
+                    halign: 'center',
+                    align: 'left',
+                    class: 'text-nowrap',
+                    sortable: true
+                },
+                {
+                    field: 'FileName',
+                    title: 'Attachment',
+                    align: 'center',
+                    valign: 'center',
+                    halign: "center",
+                    class: 'text-nowrap',
+                    sortable: true,
+                    events: operateEventBlAWbUploadedHisrtory,
+                    formatter: function (data, row) {
+                        var btnUpload = '';
+                        if (row.FileName !== null) {
+                            var btnDownload = "<button class='btn-action btn-blue download' type='button'><i class='fa fa-download'></i></button>";
+                            var btnPreview = "<button class='btn-action btn-amber showDocument' type='button' data-toggle='modal' data-target='#myModalUploadPreview1'><i class='fa fa-file-pdf-o'></i></button>";
+                            return ["<div class='btn-group'>", btnUpload, btnDownload, btnPreview, "</div>"].join(' ');
+                        } else {
+                            return [btnUpload].join('-');;
+                        }
+                    },
+                    class: 'text-nowrap'
+                }
+            ]
+
+            $tableBlHistory.bootstrapTable(
+                {
+                    url: "/EMCS/GetBlAwbListByCargoForSaveAndApprove",
+                    columns: blawbcolumnHistory,
+                    cache: false,
+                    pagination: true,
+                    search: false,
+                    striped: true,
+                    clickToSelect: true,
+                    reorderableColumns: true,
+                    queryParams: function (params) {
+                        return {
+                            limit: params.limit,
+                            offset: params.offset,
+                            Cargoid: $("#idCargo").val(),
+                            sort: params.sort,
+                            order: params.order,
+                        };
+                    },
+                    toolbar: '.toolbar',
+                    toolbarAlign: 'left',
+                    sidePagination: 'server',
+                    showColumns: true,
+                    showRefresh: true,
+                    smartDisplay: false,
+                    pageSize: '5',
+                    loadingFontSize: "16px",
+                    icons: {
+                        paginationSwitchDown: "fa-solid fa-circle-arrow-down",
+                        paginationSwitchUp: "fa-solid fa-circle-arrow-up",
+                        refresh: "fa-solid fa-arrows-rotate",
+                        toggleOff: "fa-solid fa-toggle-off",
+                        toggleOn: "fa-solid fa-toggle-on",
+                        columns: "fa-solid fa-table-columns",
+                        fullscreen: "fa-solid fa-maximize",
+                        detailOpen: "fa-solid fa-plus",
+                        detailClose: "fa-solid fa-minus",
+                    },
+                    paginationPreText: "<i class=\"fa fa-play fa-rotate-180\"></i>",
+                    paginationNextText: "<i class=\"fa fa-play\"></i>",
+                    formatNoMatches: function () {
+                        return '<span class="noMatches">-</span>';
+                    },
+                    responseHandler: function (resp) {
+                        var data = {};
+                        $.map(resp.row, function (value, key) {
+                            data[value.Key] = value.Value;
+                        });
+                        return data;
+                    },
+                    //url: "/EMCS/GetBlAwbListByCargoForSaveAndApprove",
+                    //columns: blawbcolumnHistory,
+                    //cache: false,
+                    //pagination: true,
+                    //search: false,
+                    //striped: true,
+                    //clickToSelect: true,
+                    //reorderableColumns: true,
+                    //toolbar: '.toolbar',
+                    //toolbarAlign: 'left',
+                    //onClickRow: selectRow,
+                    //sidePagination: 'server',
+                    //showColumns: true,
+                    //showRefresh: true,
+                    //smartDisplay: false,
+                    //pageSize: '5',
+                    //queryParams: function (params) {
+                    //    return {
+                    //        limit: params.limit,
+                    //        offset: params.offset,
+                    //        Cargoid: $("#idCargo").val(),
+                    //        sort: params.sort,
+                    //        order: params.order,
+                    //    };
+                    //},
+                    //responseHandler: function (resp) {
+                    //    //var data = {};
+                    //    //$.map(resp, function (value, key) {
+                    //    //    data[value.Key] = value.Value;
+                    //    //});
+                    //    return resp;
+                    //},
+                    //formatNoMatches: function () {
+                    //    return '<span class="noMatches">No Data Found</span>';
+                    //},
+
+                });
+
+            /* $("#mySearch").insertBefore($("[name=refresh]"));*/
+
+        });
+
+        window.operateEventBlAWbUploaded = {
+            'click .download': function (e, value, row) {
+                var fileNameWithoutExtension = row.FileName.substring(0, row.FileName.lastIndexOf('.')) || row.FileName;
+                location.href = "/EMCS/BlAWBDocument/" + fileNameWithoutExtension;
+            },
+            'click .showDocument': function (e, value, row) {
+                $('#framePreview').show();
+                document.getElementById('framePreview').src = myApp.fullPath + "Upload/EMCS/BLAWB/" + row.FileName;
+            }
+        };
+        window.operateEventBlAWbUploadedHisrtory = {
+            'click .download': function (e, value, row) {
+                //   location.href = "/EMCS/BlAWBHistoryDocument/" + row.Id;
+                location.href = myApp.fullPath + "Upload/EMCS/BLAWB/" + row.FileName;
+            },
+            'click .showDocument': function (e, value, row) {
+                $('#framePreview1').show();
+                document.getElementById('framePreview1').src = myApp.fullPath + "Upload/EMCS/BLAWB/" + row.FileName;
+            }
+        };
+        function getbyid(row) {
+            $('#BLAWBID').val(row.Id);
+            $('#idCargo').val(row.IdCl);
+        }
+        $("#FormUploadBlAwb").validate({
+            onkeyup: false,
+            errorClass: "error",
+            ignore: ':hidden:not(.do-not-ignore)',
+
+            //put error message behind each form element
+            errorPlacement: function (error, element) {
+                if (element.hasClass("select2") && element.hasClass("input-validation-error")) {
+                    element.next("span").addClass("input-validation-error");
+                } else if (element.hasClass("select2-hidden-accessible")) {
+                    error.insertAfter(element.parent('span.select2'));
+                }
+            },
+            errorElement: 'span',
+            onError: function () {
+                $('.input-group.error').find('.help-block.form-error').each(function () {
+                    $(this).closest('.form-group').addClass('error-class').append($(this));
+                });
+            },
+            highlight: function (element, errorClass, valCargoIDass) {
+                $(element).addClass(errorClass); //.removeClass(errorClass);
+                $(element).closest('.form-group').removeClass('has-success').addClass('has-error');
+            },
+            //When removing make the same adjustments as when adding
+            unhighlight: function (element, errorClass, valCargoIDass) {
+                $(element).removeClass(errorClass); //.addClass(valCargoIDass);
+                $(element).closest('.form-group').removeClass('has-error').addClass('has-success');
+                $(element).next("span").removeClass("input-validation-error");
+            },
+        });
+
+    </script>
+    <script>
+        $(function () {
+            setTimeout(function () {
+                var tabs = $('.tabsNav');
+                var activeItem = tabs.find('.active');
+                var activeWidth = activeItem[0].offsetWidth;
+                $(".selector").css({
+                    "left": activeItem.position.left + "px",
+                    "width": activeWidth + "px"
+                });
+            }, 1500);
+            $(".tabsNav").on("click", "button", function (e) {
+                e.preventDefault();
+                $('.tabsNav button').removeClass("active");
+                $(this).addClass('active');
+                var href = $(this).attr('data-target').slice(1);
+                $('.tab-content .tab-pane').removeClass("active");
+                $('.tab-content #' + href).addClass("active");
+                var __this = this;
+                setTimeout( () => {
+                    var activeWidth = __this.offsetWidth;
+                    var itemPos = $(__this).position();
+                    $(".selector").css({
+                        "left": itemPos.left + "px",
+                        "width": activeWidth + "px"
+                    });
+                }, 100);
+            });
+        });
+    </script>
+}
+

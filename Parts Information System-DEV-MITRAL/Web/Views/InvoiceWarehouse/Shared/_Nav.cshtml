@@ -1,0 +1,194 @@
+﻿@using App.Web
+@{
+    string userName = "", userType = "", userRolesMode = "", controllerName = "", userRoles = "", userRole = "", userId = "";
+    string isAdmin = "false";
+    string isReadOnly = "false";
+    var lastPath = HttpContext.Current.Request.Url.AbsolutePath.Split('/').LastOrDefault();
+    bool isReport = (lastPath == "ReportDashboard" || lastPath == "ReportInvoiceList");
+    string baseUrl = Request.Url.Scheme + "://" + Request.Url.Authority + Request.ApplicationPath.TrimEnd('/') + "/";
+    try
+    {
+        userName = User.Identity.GetEmployeeName();
+        userType = User.Identity.GetUserType();
+        userRolesMode = (User.Identity.GetUserRolesMode() + "").ToLower();
+        //controllerName = HttpContext.Current.Request.RequestContext.RouteData.Values["controller"].ToString().ToLower().Replace("imexdata", "imex");
+
+        //if (userRolesMode.Contains(controllerName + "_read") && !User.IsInRole("Administrator"))
+        //{
+        //    isReadOnly = "true";
+        //}
+
+        //isAdmin = User.IsInRole("Administrator") ? "true" : "false";
+        userRoles = User.Identity.GetUserRoles();
+        if (userRoles.Contains("IW_Vendor"))
+        {
+            userRole = "Vendor Warehouse";
+        }
+        else if (userRoles.Contains("IW_Warehouse_PIC"))
+        {
+            userRole = "Warehouse PIC";
+        }
+        else if (userRoles.Contains("IW_Yard_Leader"))
+        {
+            userRole = "Yard Leader";
+        }
+        else if (userRoles.Contains("IW_Warehouse_Manager"))
+        {
+            userRole = "Warehouse Manager";
+        }
+        else if (userRoles.Contains("IW_Division_Head"))
+        {
+            userRole = "Div. Head";
+        }
+        else if (userRoles.Contains("IW_Chief_BOD"))
+        {
+            userRole = "Chief_BOD";
+        }
+        else if (userRoles.Contains("IW_Finance"))
+        {
+            userRole = "IW_Finance";
+        }
+        else if (userRoles.Contains("IW_Admin"))
+        {
+            userRole = "Super Admin";
+        }
+    }
+    catch { }
+}
+@functions {
+    public static string GetMenuActive(string key)
+    {
+        var lastPath = HttpContext.Current.Request.Url.AbsolutePath.Split('/').LastOrDefault();
+        if (lastPath == key)
+            return "block py-2 border-b border-black text-secondary-900 hover:text-secondary-900 hover:border-black";
+        else
+            return "block py-2 border-b border-transparent text-secondary-500 hover:text-secondary-900 hover:border-black";
+    }
+}
+<!-- navbar  -->
+<nav class="fixed top-0 z-50 w-full bg-white">
+    <div class="px-4 py-3 md:px-8 md:py-6 border-b border-secondary-100">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center justify-start rtl:justify-end">
+                <button data-drawer-target="logo-sidebar" data-drawer-toggle="logo-sidebar" aria-controls="logo-sidebar" type="button" class="hidden items-center me-2 text-sm text-gray-500 rounded-lg hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200">
+                    <span class="sr-only">Open sidebar</span>
+                    <svg class="w-6 h-6" aria-hidden="true" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path clip-rule="evenodd" fill-rule="evenodd" d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 10.5a.75.75 0 01.75-.75h7.5a.75.75 0 010 1.5h-7.5a.75.75 0 01-.75-.75zM2 10a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10z"></path>
+                    </svg>
+                </button>
+                <a href="@baseUrl" class="flex md:me-6">
+                    <img src="~/Images/InvoiceWarehouse/images/trakindoLogo.png" class="w-[112px] h-[30px] md:w-[148px] md:h-10" alt="Trakindo Logo" />
+                </a>
+                @if (userRole != "Super Admin")
+                {
+
+
+                    <ul class="items-center hidden space-x-8 font-medium md:flex" id="nav-item">
+                        @if (isReport)
+                        {
+                            <li>
+                                @Html.ActionLink("Dashboard", "ReportDashboard", "InvoiceWarehouse", new { @class = GetMenuActive("ReportDashboard") })
+                            </li>
+                            <li>
+                                @Html.ActionLink("Invoice List", "ReportInvoiceList", "InvoiceWarehouse", new { @class = GetMenuActive("ReportInvoiceList") })
+                            </li>
+                        }
+                        else
+                        {
+                            <li>
+                                @if (userRole == "IW_Finance")
+                                {
+                                    @Html.ActionLink("Dashboard", "DashboardFinance", "InvoiceWarehouse", new { @class = GetMenuActive("DashboardFinance") })
+                                }
+                                else
+                                {
+                                    @Html.ActionLink("Dashboard", "Home", "InvoiceWarehouse", new { @class = GetMenuActive("Home") })
+                                }
+                            </li>
+                            if (userRole != "Vendor Warehouse" && userRole != "IW_Finance")
+                            {
+                                <li>
+                                    <div class="flex items-center space-x-2">
+                                        @Html.ActionLink("Invoice Request List", "InvoiceRequest", "InvoiceRequest", new { @class = GetMenuActive("InvoiceRequest"), aria_current = "page" })
+                                        <span class="block cursor-pointer" onclick="toggleModalDialog('modal_instruction-id', 'z-60')">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
+                                                <path d="M10.0234 10L10.0234 13.75M10.0234 7.22046V7.1875M2.52344 10C2.52344 5.85786 5.8813 2.5 10.0234 2.5C14.1656 2.5 17.5234 5.85787 17.5234 10C17.5234 14.1421 14.1656 17.5 10.0234 17.5C5.8813 17.5 2.52344 14.1421 2.52344 10Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </li>
+
+                            }
+                        }
+                    </ul>
+                }
+            </div>
+            @if (userRole == "IW_Finance")
+            {
+                userRole = "Finance Warehouse";
+            }
+            <div class="flex items-center">
+                <div class="flex items-center">
+                    <button class="w-auto rounded focus:ring-0 focus:outline-none" aria-expanded="false" data-dropdown-toggle="dropdown-user"
+                            onclick="openDropdown(event, 'dropdown-user', 'bottom-start', 'absolute', false)">
+                        <div class="flex items-center gap-4">
+                            <div class="relative">
+                                <img class="w-8 h-8 rounded-full object-cover flex-shrink-0" src="~/Images/InvoiceWarehouse/images/PROFILE.svg" alt="user photo">
+                                <img src="~/Images/InvoiceWarehouse/images/BadgeStatus 1.1.png" class="absolute h-3 w-3 bottom-0 right-0" alt="badge status">
+                            </div>
+                            <div class="hidden flex-col flex-1 items-start justify-start md:flex" role="none">
+                                <p class="block text-sm font-medium" role="none">
+                                    @userName
+                                </p>
+                                <p class="block text-xs font-normal text-cloudy-70 truncate" role="none">
+                                    @userRole
+                                </p>
+                            </div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 20 20" fill="none" class="hidden md:block">
+                                <path d="M15 12.5L10 7.5L5 12.5" stroke="#BCBDC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="z-60 hidden" id="dropdown-user">
+                        <div class="p-3 w-[180px] md:w-[209px] -mt-[35px] -ml-[11px] md:-mt-[48px] md:-ml-[12px] text-sm font-medium text-black list-none bg-white divide-y divide-cloudy-10 rounded-lg">
+                            <button class="md:w-[185px] rounded w-full focus:ring-0 focus:outline-none" aria-expanded="false" data-dropdown-toggle="dropdown-user"
+                                    onclick="openDropdown(event, 'dropdown-user', 'bottom-start', 'absolute', false)">
+                                <div class="flex w-full items-center gap-4 pb-3">
+                                    <div class="relative">
+                                        <img class="w-8 h-8 rounded-full object-cover flex-shrink-0" src="~/Images/InvoiceWarehouse/images/PROFILE.svg" alt="user photo">
+                                        <img src="~/Images/InvoiceWarehouse/images/BadgeStatus 1.1.png" class="absolute h-3 w-3 bottom-0 right-0" alt="badge status">
+                                    </div>
+                                    <div class="flex flex-1 flex-col items-start justify-start" role="none">
+                                        <p class="block text-sm" role="none">
+                                            @userName
+                                        </p>
+                                        <p class="block text-xs font-normal text-cloudy-70 truncate" role="none">
+                                            @userRole
+                                        </p>
+                                    </div>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 20 20" fill="none" class="hidden rotate-180 md:block">
+                                        <path d="M15 12.5L10 7.5L5 12.5" stroke="#BCBDC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                            </button>
+                            <ul class="space-y-3 pt-3" role="none">
+                                <li>
+                                    <a href="@Url.Action("SignOut", "account")" class="flex items-center gap-4 py-1 text-sm font-semibold text-black hover:underline">
+                                        <img src="~/Images/InvoiceWarehouse/images/icons/round-exit.svg" alt="round exit">
+                                        <span>Log off</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="px-4 pt-2 block md:hidden">
+        <div class="flex justify-between w-full gap-2">
+            <a href="/InvoiceWarehouse/Home" class="flex items-center w-full font-medium text-secondary-900 py-2.5 border-b border-black" aria-current="page">Dashboard</a>
+            <a href="/InvoiceWarehouse/InvoiceRequest?Length=14" class="flex items-center w-full font-medium text-secondary-500 py-2.5 border-transparent ">Invoice Request List</a> 
+        </div>
+    </div>
+</nav>

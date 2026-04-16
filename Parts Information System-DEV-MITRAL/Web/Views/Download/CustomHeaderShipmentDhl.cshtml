@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <script>
+        function subst() {
+            var vars = {};
+            var x = document.location.search.substring(1).split('&');
+            for (var i in x) { var z = x[i].split('=', 2); vars[z[0]] = unescape(z[1]); }
+            var x = ['frompage', 'topage', 'page', 'webpage', 'section', 'subsection', 'subsubsection'];
+
+            var n = document.getElementById("header_document");
+            var m = document.getElementsByClassName("address_document");
+
+            for (var i in x) {
+                var y = document.getElementsByClassName(x[i]);
+                for (var j = 0; j < y.length; ++j) {
+                    y[j].textContent = vars[x[i]];
+                    if (vars['page'] != 1) {
+                        for (var h = 0; h < m.length; ++h) {
+                            m[h].innerHTML = "";
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="../../Content/EMCS/DocumentDownloadHeader.css" rel="stylesheet" />
+    <style>
+        html body {
+            font-family: sans-serif;
+            font-size: 10px;
+            letter-spacing: 0.65ex;
+            font-weight: 100 !important;
+            line-height: 18px;
+            text-rendering: optimizeSpeed;
+        }
+
+        table tr td, th {
+            font-family: sans-serif;
+            font-size: 10px;
+            letter-spacing: 0.65ex;
+            line-height: 18px;
+            text-rendering: optimizeSpeed;
+        }
+    </style>
+</head>
+<body id="header_document" style="margin:0 auto;padding-left:31px;padding-right:23px;" onload="subst()">
+    <table class='table_grid' id="InvSales0" style="width:100%;border-collapse:collapse;">
+        <tr>
+            <td colspan="6">
+                <img src="../../Images/trakindo_logo.jpg" />
+            </td>
+            <td colspan="6" class="border_left border_top border_right border_bottom text_bold header_title" style="font-size:18px">Shipment Receipt</td>
+        </tr>
+    </table>
+</body>
+</html>
+

@@ -1,0 +1,231 @@
+﻿
+@{
+    ViewBag.Title = "InvoiceCKBToSAP";
+    Layout = "~/Views/Post/_Layout.cshtml";
+}
+
+<div id="section-searchParameter" class="page-header row no-gutters py-4" style="margin-top:90px">
+    <div class="col-12 col-sm-4 text-center text-sm-left mb-0">
+        <h3 class="page-title font-weight-bold">
+            Invoice CKB Approval
+        </h3>
+    </div>
+</div>
+<div class="card mb-3">
+    <div class="card-body">
+        <div class="form-row">
+            <div class="form-group col">
+                <label>Shipment Number</label>
+                <input class="form-control" placeholder="Input Shipment Number" id="shipNoText" />
+            </div>
+            <div class="form-group col">
+                <label>Status SAP</label>
+                <select class="form-control select2" name="status" id="select2Status" data-select2-id="select2Status">
+                    <option></option>
+                </select>
+            </div>
+        </div>
+        <div class="form-row mt-3">
+            <div class="form-group col-12">
+                <button type="button" class="btn btn-warning btn-block" onclick="SearchData();">Search</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div>
+    &nbsp;
+</div>
+<div class="row">
+    <div class="col-md-12" id="result-multiple">
+        <table id="table-ckb" class="table table-bordered table-striped" style="background:white;"></table>
+    </div>
+</div>
+<div class="row mt-3 mb-5">
+    <div class="col d-flex justify-content-between">
+        <div></div>
+        <div>
+            <button type="button" class="btn btn-primary" onclick="ProcessToSAP();">Process To SAP</button>
+        </div>
+    </div>
+</div>
+
+<link href="~/Content/POST/bootstrap-table.min.css" rel="stylesheet" />
+<script src="~/Scripts/bootstrap-table.min.js"></script>
+<script>
+    $(document).ready(function () {
+        InitSelect2StatusSAP();
+        InitTableInvCKBApproval();
+    });
+
+
+    function InitSelect2StatusSAP() {
+        var datas = [
+            {
+                id: "0",
+                text: 'Waiting to Process'
+            },
+            {
+                id: "1",
+                text: 'Success'
+            }
+        ];
+
+        $('#select2Status').select2({
+            placeholder: "Status SAP",
+            allowClear: true,
+            data: datas,
+        }).on("select2:select", function (obj) {
+            return;
+        });
+
+        //$("#select2Status + span").addClass("border border-warning");
+    }
+
+    function InitTableInvCKBApproval() {
+
+        $('#table-ckb').bootstrapTable({
+            detailView: false,
+            url: '/Post/GetDataInvoiceCKBToSAP',
+            method: 'post',
+            contentType: 'application/x-www-form-urlencoded',
+            queryParams: function (p) {
+
+                var param = {
+                    "ShipNo": $("#shipNoText").val() ?? "",
+                    "Status": $("#select2Status option:selected").val() ?? "",
+                };
+
+                return {
+                    model: param,
+                };
+            },
+            pagination: true,
+            serverSort: false,
+            responseHandler: function (res) {
+                return res.result;
+            },
+            columns: [
+                {
+                    title: 'Action',
+                    align: 'center',
+                    class: 'text-nowrap',
+                    width: '100',
+                    formatter: function (value, row, index) {
+                        return `
+                                <button class="btn btn-primary btn-sm" onclick="showRow(${row.IdApproval})">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            `;
+                    }
+                },
+                {
+                    title: 'Invoice Number',
+                    field: 'InvoiceNumber',
+                    halign: 'center',
+                    class: 'text-nowrap',
+                    align: 'center',
+                    width: '350'
+                },
+                {
+                    title: 'Faktur Pajak',
+                    field: 'FakturPajak',
+                    halign: 'center',
+                    class: 'text-nowrap',
+                    align: 'center',
+                    width: '350'
+                },
+                {
+                    title: 'Shipment Number',
+                    field: 'ShipmentNumber',
+                    halign: 'center',
+                    class: 'text-nowrap',
+                    align: 'center',
+                    width: '350'
+                },
+                {
+                    title: 'Origin',
+                    field: 'Origin',
+                    halign: 'center',
+                    class: 'text-nowrap',
+                    align: 'center',
+                    width: '350'
+                },
+                {
+                    title: 'Destination',
+                    field: 'Destination',
+                    halign: 'center',
+                    class: 'text-nowrap',
+                    align: 'center',
+                    width: '350'
+                },
+                {
+                    title: 'Service Type',
+                    field: 'ServiceType',
+                    halign: 'center',
+                    class: 'text-nowrap',
+                    align: 'center',
+                    width: '350'
+                },
+                {
+                    title: 'Invoice Amount',
+                    field: 'InvoiceAmount',
+                    halign: 'center',
+                    class: 'text-nowrap',
+                    align: 'center',
+                    width: '350'
+                },
+                {
+                    title: 'Status SAP',
+                    field: 'StatusSAP',
+                    halign: 'center',
+                    class: 'text-nowrap',
+                    align: 'center',
+                    width: '350'
+                },
+                {
+                    title: 'SAP Return',
+                    field: 'SAPReturn',
+                    halign: 'center',
+                    class: 'text-nowrap',
+                    align: 'center',
+                    width: '350'
+                }
+            ]
+        });
+    }
+
+    function showRow(id) {
+        // Bentuk URL menuju controller dan action yang diinginkan
+        const url = `/Post/InvoiceCKBApprovalDetail?id=${id}&code=sap`;
+
+        // Alihkan ke URL tersebut
+        window.location.href = url;
+    }
+
+    function ProcessToSAP() {
+        $.ajax({
+            url: '/Post/ProcessToSAP',
+            type: 'POST',
+            contentType: 'application/json',
+            dataType: 'json',
+            success: function (response) {
+                if (response.status === "SUCCESS") {
+                    $('#table-ckb').bootstrapTable('refreshOptions', {
+                        url: '/Post/GetDataInvoiceCKBToSAP'
+                    });
+
+                    swalSuccess('Success to process!');
+                } else {
+                    alert("Terjadi kesalahan: " + response.result);
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('Terjadi kesalahan:', status, error);
+            }
+        });
+    }
+
+    function SearchData() {
+        $('#table-ckb').bootstrapTable("refresh");
+    }
+</script>

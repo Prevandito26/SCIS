@@ -1,0 +1,119 @@
+﻿@using App.Web
+@{
+    string Role = "";
+    Role = User.Identity.GetUserRoles();
+
+    // string isHO = Role.Substring(Role.Length - 4, 4);
+}
+
+<div class="modal fade" id="modalFormCKB" role="dialog" aria-labelledby="myModalLabel"
+     >
+    <div class="modal-dialog modal-lg" role="document" style="max-width: 90%;">
+        <div class="modal-content">
+            <div class="modal-header text-left">
+                <h4 class="modal-title w-100 font-weight-bold">Deliver To CKB</h4>
+                <button type="button" class="close" aria-label="Close" onclick="HideModalCKB();">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @if (Role.Contains("POSTEXPEDITOR") || Role.Contains("POSTBRANCH") || Role.Contains("E_PR_Requestor") || Role.Contains("E_PR_Approval") || Role.Contains("E_PR_Requestor + E_PR_Approval")) {
+                <div class="modal-body mx-3" style="overflow-x:auto">
+                    <div class="row justify-content-center" style="display:none;" id="data-not-exist">
+                        <h1>Tidak ada data yang tersedia!</h1>
+                    </div>
+                    <div id="history-area"></div>
+                    <button type="button" id="btn-calculate-post" style="display: none;" class="btn-lg btn-warning btn-block text-white mt-3" onclick="CalculateTimeDeliveryPost();">Calculate Time Delivery</button>
+                    <div class="row mt-5" style="display: none;" id="title-summary-post">
+                        <div class="col mt-3">
+                            <h4>Delivery Summary</h4>
+                            <hr class="hr-orange" style="width: 50px;">
+                        </div>
+                    </div>
+                    <div id="summary-area"></div>
+                </div>
+            }
+            else {
+                <div class="modal-body mx-3" style="overflow-x:auto">
+                    <div class="form-row">
+                        <div class="form-group col">
+                            <label>Delivery Point</label>
+                            <select class="form-control select2" name="delPo" id="select2DeliveryPoint" data-select2-id="select2DeliveryPoint"></select>
+                        </div>
+                        <div class="form-group col">
+                            <label>Service Type</label>
+                            <select class="form-control select2" name="serTy" id="select2ServiceType" data-select2-id="select2ServiceType">
+                                <option></option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:20px;">
+                        <table id="table-CKB" class="table table-bordered" style="background:white;">
+                        </table>
+                    </div>
+                    <div class="form-row mt-5">
+                        <div class="form-group col">
+                            <label>End Destination</label>
+                            @*<input type="text" readonly class="form-control border border-warning" id="addNewText">*@
+                            <select class="form-control select2" name="newDest" id="select2AddNewDestination" data-select2-id="select2AddNewDestination">
+                            </select>
+                        </div>
+                        <div class="form-group col">
+                            <label>Items</label>
+                            <select class="form-control select2" name="newItem" id="select2AddNewItem" data-select2-id="select2AddNewItem">
+                                <option></option>
+                            </select>
+                        </div>
+                        <div class="form-group col">
+                            <label>Qty</label>
+                            <input type="text" readonly class="form-control border border-warning" id="addNewQty">
+                        </div>
+                        <div class="form-group col">
+                            <label>&nbsp;</label>
+                            <button type="button" class="btn btn-dark form-control" id="btnAddNewItem" onclick="addNewRow();" style="background-color: #343a40; border-color: #343a40;height: 34px;">Add New Item</button>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <button type="button" id="btn-calculate" class="btn-lg btn-warning btn-block text-white" onclick="CalculateTimeDelivery();">Calculate Time Delivery</button>
+                    </div>
+                    @*<div class="row mt-3" style="display: none;" id="loading-spin">
+                    <div class="col text-center mt-3">
+                        <i class="fa fa-spinner fa-spin fa-fw fa-2x"></i>
+                    </div>
+                </div>*@
+                    <div class="row mt-5" style="display: none;" id="title-summary">
+                        <div class="col mt-3">
+                            <h4>Delivery Summary</h4>
+                            <hr class="hr-orange" style="width: 50px;">
+                        </div>
+                    </div>
+                    <div id="cal-area"></div>
+                    <div id="print-area"></div>
+                </div>
+            }
+            @if (Role.Contains("POSTEXPEDITOR") || Role.Contains("POSTBRANCH") || Role.Contains("E_PR_Requestor") || Role.Contains("E_PR_Approval") || Role.Contains("E_PR_Requestor + E_PR_Approval")) {
+                <div class="modal-footer d-flex justify-content-between">
+                    <button class="btn btn-dark" style="display: none;" id="recal-reroute" onclick="RecalReroute();">Recalculate</button>
+                    <button class="btn btn-success" id="print-ship" onclick="GetDataPrintPostExpeditor();">Print</button>
+                    <div></div>
+                    <div>
+                        <button class="btn btn-danger" id="cancel-modal-reroute" data-dismiss="modal">Cancel</button>
+                        <button class="btn btn-danger" style="display:none;" id="cancel-reroute" onclick="CancelEdit();">Cancel</button>
+                        <button class="btn btn-dark" onclick="EditShipment();" id="edit-reroute">Edit</button>
+                        <button class="btn btn-warning" onclick="SubmitReoute();" id="submit-reroute" style="display: none;" disabled>Submit</button>
+                        <button class="btn btn-warning" onclick="GeneratedShipment('Are you sure want to Generate Shipment?');" id="generated-ship">Generate Shipment</button>
+                    </div>
+                </div>
+            }
+            else {
+                <div class="modal-footer d-flex justify-content-between">
+                    <button class="btn btn-success" onclick="PrintVendor();">Print</button>
+                    <div></div>
+                    <div>
+                        <button class="btn btn-danger" onclick="HideModalCKB();">Cancel</button>
+                        <button type="button" class="btn btn-warning" onclick="SubmitShipment();" id="submit-ship" disabled>Submit Shipment</button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

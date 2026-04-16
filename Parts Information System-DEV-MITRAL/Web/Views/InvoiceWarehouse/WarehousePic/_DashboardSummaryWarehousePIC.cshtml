@@ -1,0 +1,67 @@
+﻿@model App.Web.Models.InvoiceWarehouse.DashboardDocumentViewModel
+@{ 
+    string cureentUserRole = ViewData["CurrentUserRole"].ToString();
+    List<string> roleSpec = new List<string>
+    {
+        "Yard Leader",
+        "Warehouse Manager",
+        "Division Head",
+        "Chief_BOD"
+    };
+
+    string labelTab = roleSpec.Contains(cureentUserRole) ? "Need Approval" : "Need Verification";
+    if (cureentUserRole.Contains("IW_Warehouse_PIC"))
+    {
+        cureentUserRole = "Warehouse PIC";
+    }
+}
+
+<section class="bg-white w-full border-b border-secondary-100 py-[19px]">
+    <div class="max-w-screen-2xl mx-auto px-4 py-0 md:px-7">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-none xl:grid-flow-col gap-6">
+            <!-- Card -->
+            <div class="bg-white border-r border-secondary-100">
+                <div class="flex items-start gap-2 md:gap-3">
+                    <img src="/Images/InvoiceWarehouse/images/icons/time-filled.svg" alt="time filled">
+                    <div class="flex flex-col gap-2 md:gap-3">
+                        <span class="block text-xs text-secondary-500 uppercase md:text-sm">@labelTab</span>
+                        <h1 class="text-[2rem] font-bold t-secondary-900">
+                            <label id="totalNeedVerification">0</label>
+                        </h1>
+                    </div>
+                </div>
+            </div>
+            @*@cureentUserRole*@
+            <!-- Card -->
+            @{
+                if (cureentUserRole == "Warehouse PIC")
+                {
+                    <div class="bg-white border-r border-secondary-100">
+                        <div class="flex items-start gap-2 md:gap-3">
+                            <img src="/Images/InvoiceWarehouse/images/icons/AccessTimeFilled.svg" alt="AccessTimeFilled">
+                            <div class="flex flex-col gap-2 md:gap-3">
+                                <span class="block text-xs text-secondary-500 uppercase md:text-sm">Waiting for Revision</span>
+                                <h1 class="text-[2rem] font-bold t-secondary-900">
+                                    <label id="totalWaitingRevision">0</label>
+                                </h1>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+
+            <!-- Card -->
+            @*<div class="bg-white">
+            <div class="flex items-start gap-2 md:gap-3">
+                <img src="/Images/InvoiceWarehouse/images/icons/round-close.svg" alt="round close">
+                <div class="flex flex-col gap-2 md:gap-3">
+                    <span class="block text-xs text-secondary-500 uppercase md:text-sm">Rejected</span>
+                    <h1 class="text-[2rem] font-bold t-secondary-900">
+                        <label id="totalReject">0</label>
+                    </h1>
+                </div>
+            </div>
+        </div>*@
+        </div>
+    </div>
+</section>

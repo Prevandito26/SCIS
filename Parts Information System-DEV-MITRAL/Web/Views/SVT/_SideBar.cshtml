@@ -1,0 +1,128 @@
+@using App.Web
+@using App.Web.Helper
+@{
+    string role = "SVTSRM";
+    try
+    {
+        role = User.Identity.GetUserRoles();
+    }
+    catch { }
+}
+
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme" data-bg-class="bg-menu-theme" style="touch-action: none; user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);">
+    <div class="app-brand demo " style=" margin-top:20px;margin-bottom:20px;">
+
+        <NavLink href="/" class="app-brand-link">
+            <span class="brand">
+                <img src="@Url.Content("~/Images/trakindo_logo.jpg")" />
+            </span>
+            <span class="brand-small d-none"> <img src="@Url.Content("~/Images/trakindo_logo_small.jpg")" /></span>
+        </NavLink>
+
+        <NavLink href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+            <i class="ti menu-toggle-icon d-none d-xl-block align-middle"></i>
+            <i class="ti ti-x d-block d-xl-none ti-md align-middle"></i>
+        </NavLink>
+    </div>
+
+    <div class="menu-inner-shadow"></div>
+
+    <ul class="menu-inner py-1 ps" onclick="document.querySelector('.navbar-toggler').click()">
+        <!-- Page -->
+        <li class="menu-item">
+            <a href="/SVT/dashboard" class="menu-link">
+                <i class="menu-icon tf-icons ti ti-smart-home"></i>
+                <div data-i18n="Page 1">Dashboard</div>
+            </a>
+        </li>
+        <li class="menu-item">
+            <a href="/SVT/StrategicVendors" class="menu-link">
+                <i class="menu-icon tf-icons ti ti-list-details"></i>
+                <div data-i18n="Page 1">Vendor List</div>
+            </a>
+        </li>
+        <li class="menu-item">
+            <a href="/SVT/PerformanceVendors" class="menu-link">
+                <i class="menu-icon tf-icons ti ti-chart-bar"></i>
+                <div data-i18n="Page 2">Vendor Performance</div>
+            </a>
+        </li>
+        <li class="menu-item">
+            <a href="/SVT/report" class="menu-link">
+                <i class="menu-icon tf-icons ti ti-dashboard"></i>
+                <div data-i18n="Page 2">Report</div>
+            </a>
+        </li>
+
+        @if (role.Contains("Administrator") || role.Contains("SVTSRM"))
+        {
+            <li class="menu-item">
+                <a href="/SVT/ExportRawData" class="menu-link">
+                    <i class="menu-icon tf-icons ti ti-table-export"></i>
+                    <div data-i18n="Page 2">Export Raw Data</div>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="/svt/VendorVisit" class="menu-link">
+                    <i class="menu-icon tf-icons ti ti-map-pin"></i>
+                    <div data-i18n="Page 1">Vendor Visit</div>
+                </a>
+            </li>
+        }
+
+        <li class="menu-item">
+            <a href="/svt/Guidance" class="menu-link">
+                <i class="menu-icon tf-icons ti ti-books"></i>
+                <div data-i18n="Page 1">Guidance</div>
+            </a>
+        </li>
+
+        @if (role.Contains("Administrator"))
+        {
+            @*<li class="menu-item">
+                <a href="/SVT/emaillogs" class="menu-link">
+                    <i class="menu-icon tf-icons ti ti-mail-fast"></i>
+                    <div data-i18n="Page 2">Mail Logs</div>
+                </a>
+            </li>*@
+            <li class="menu-header small">
+                <span class="menu-header-text" data-i18n="Apps &amp; Pages">Data Master</span>
+            </li>
+            <li class="menu-item">
+                <a href="/SVT/branchs" class="menu-link">
+                    <i class="menu-icon tf-icons ti ti-map-2"></i>
+                    <div data-i18n="Page 1">Branch</div>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="/SVT/sites" class="menu-link">
+                    <i class="menu-icon tf-icons ti ti-flag"></i>
+                    <div data-i18n="Page 1">Sites</div>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="/SVT/UserBranchs" class="menu-link">
+                    <i class="menu-icon tf-icons ti ti-users"></i>
+                    <div data-i18n="Page 2">User</div>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="/SVT/EMailTemplate" class="menu-link">
+                    <i class="menu-icon tf-icons ti ti-mail"></i>
+                    <div data-i18n="Page 2">E-Mail Template</div>
+                </a>
+            </li>
+        }
+
+        <li class="menu-item">
+            <div class="border-top border-white my-3 mx-4"></div>
+            <a href="/" class="menu-link">
+                <i class="menu-icon tf-icons ti ti-logout"></i>
+                <div data-i18n="Page 3">Back to SCIS</div>
+            </a>
+        </li>
+        <div class="ps__rail-x" style="left: 0px; bottom: 0px;"><div class="ps__thumb-x" tabindex="0" style="left: 0px; width: 0px;"></div></div>
+        <div class="ps__rail-y" style="top: 0px; right: 4px;"><div class="ps__thumb-y" tabindex="0" style="top: 0px; height: 0px;"></div></div>
+    </ul>
+</aside>
+

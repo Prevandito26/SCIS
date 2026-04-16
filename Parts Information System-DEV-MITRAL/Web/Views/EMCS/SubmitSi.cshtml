@@ -1,0 +1,1012 @@
+﻿@model  App.Web.Models.EMCS.CargoModel
+@{
+    Layout = "~/Views/EMCS/_Layout.cshtml";
+    ViewBag.Title = "Shipping Instruction Form";
+    ViewBag.Id = Model.Data.Id.ToString();
+    ViewBag.IdReq = Model.Data.Id;
+    ViewBag.IdStep = 10017;
+}
+
+@Styles.Render("~/Content/EMCS/Wizard/WizardPoint.css")
+@Styles.Render("~/Content/EMCS/dropzone.css")
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+<style>
+    .error {
+        color: red;
+        font-weight: bold;
+    }
+</style>
+<input type="hidden" name="formType" id="formType" value="ShippingInstructions" />
+
+<div class="!px-8 !pt-8 !pb-2">
+    <div>
+        @Html.Partial("~/Views/EMCS/Wizard.cshtml")
+    </div>
+    <div class="tab" role="tabpanel">
+        <nav class="tabs tabsNav mb-8 text-base bg-white">
+            <div class="selector"></div>
+            <a href="#invoice" class="tabsNav--item active" role="tab" data-toggle="tab"><span class="tabsNav--item-label">Shipping Instruction</span></a>
+            <a href="#history" class="tabsNav--item" role="tab" data-toggle="tab"><span class="tabsNav--item-label">Action History</span></a>
+            <a href="#problemhistory" class="tabsNav--item" role="tab" data-toggle="tab"><span class="tabsNav--item-label">Problem History</span></a>
+            <a href="#documents" class="tabsNav--item" role="tab" data-toggle="tab"><span class="tabsNav--item-label">Documents</span></a>
+        </nav>
+        <div class="tab-content tabs-custom">
+            <div role="tabpanel" class="tab-pane active" id="invoice">
+                <div class="card">
+                    <div class="p-0 text-sm">
+                        <div class="form-horizontal">
+                            <div class="flex gap-x-10 p-6">
+                                <div class="w-full lg:w-1/3">
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Cargo No</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="hidden" class="form-control" id="CargoID" name="CargoID" disabled value="@Model.Data.Id">
+                                            <input type="hidden" class="form-control" id="SiID" name="SiID" disabled value="@Model.DataSi.Id">
+                                            <input type="text" class="form-control" id="noCl" name="noCl" disabled value="@Model.Data.ClNo">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Date</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control" id="dateCl" name="dateCl" value="@Model.Data.CreateDate.ToString("dd MMM yyyy")" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Prepared By</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control" id="preparedCl" name="preparedCl" value="@Model.Data.PreparedBy" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Consignee</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control" id="consigneeCl" name="consigneeCl" value="@Model.Data.Consignee" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Notify Party</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control" id="notifyCl" name="notifyCl" value="@Model.Data.NotifyParty" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Export Type</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control" id="exportType" name="exportType" value="@Model.Data.ExportType" disabled>
+                                        </div>
+                                    </div>
+                                    @*<div class="form-group">
+                                        <label class="w-full lg:w-1/3">Kppbc</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control" id="notifyCl" name="notifyCl" value="@(Model.data.CodeKppbc) - @(Model.data.NameKppbc)" disabled>
+                                        </div>*@
+                                </div>
+                                <div class="w-full lg:w-1/3">
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Category</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control" id="category" name="category" value="@Model.Data.Category" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Incoterms</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control" id="incoterms" name="incoterms" value="@Model.Data.IncotermsDesc" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Shipping Method</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" name="ShippingMethod" class="form-control" value="@Model.Data.ShippingMethod" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Cargo Type</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" name="ShippingMethod" class="form-control" value="@Model.Data.CargoTypeName" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Reference</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <textarea class="form-control" id="Referrence" name="Referrence" disabled rows="3" cols="3">@Model.Data.RefEdo</textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="w-full lg:w-1/3">
+                                    <form method="post" id="FormShippingInstruction">
+                                        <div class="form-group">
+                                            <label class="w-full lg:w-1/3">Special Instruction</label>
+                                            <div class="w-full lg:w-2/3">
+                                                <textarea class="form-control" name="SpecialInstruction" id="SpecialInstruction" required placeholder="Special Instruction" rows="3" cols="3" value="@Model.DataSi.SpecialInstruction"></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="form-group hide">
+                                            <label class="w-full lg:w-1/3">Description</label>
+                                            <div class="w-full lg:w-2/3">
+                                                <textarea class="form-control" name="SiDescription" id="SiDescription" required placeholder="Shipping Instruction Description" rows="3" cols="3">-</textarea>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="w-full lg:w-1/3">Document Required</label>
+                                            <div class="w-full lg:w-2/3">
+                                                <textarea class="form-control" name="SiDocumentRequired" id="SiDocumentRequired" required placeholder="Document Required" rows="3" cols="3" value="@Model.DataSi.DocumentRequired"></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="w-full lg:w-1/3">PIC For BL / AWB</label>
+                                            <div class="w-full lg:w-2/3">
+                                                <select class="js-example-basic-single" name="PicBlAwb" id="PicBlAwb">
+                                                    <option value="IMEX">IMEX</option>
+                                                    <option value="CKB">CKB</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="mt-0 mb-0 separator-border"></div>
+                            <div class="table-responsive table-sticky-header">
+                                <table class="table table-bordered" id="tableCargoView" style="width:100%;"></table>
+                            </div>
+                            <div class="mt-0 !mb-4 separator-border"></div>
+                            <div class="flex gap-x-10 pt-6 px-6">
+                                <div class="w-full lg:w-1/2">
+                                    <div class="form-group">
+                                        <label class="control-label w-full lg:w-1/3">Total Packages</label>
+                                        <div class="input-group w-full lg:w-2/3">
+                                            @if (Model.Data.TotalPackageBy == "CaseNo")
+                                            {
+                                                <div class="w-full lg:w-1/2">
+                                                    <input type="text" class="form-control text-right !rounded-r-none" id="TotalPackage" value="Total Package by CaseNumber" disabled>
+                                                </div>
+                                                <div class="w-full lg:w-1/2">
+                                                    <input type="text" class="form-control text-right !rounded-l-none" id="getcount" disabled>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="w-full lg:w-1/2">
+                                                    <input type="text" class="form-control text-right !rounded-r-none" id="TotalPackage" value="Total Package by Item" disabled>
+                                                </div>
+                                                <div class="w-full lg:w-1/2">
+                                                    <input type="text" class="form-control text-right !rounded-l-none" id="getcount" disabled>
+                                                </div>
+                                            }
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Total Net Weight</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control text-right" id="tonetwegCl" name="togroswegCl" value="" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Stuffing Date (Started)</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input class="form-control" id="startstufCl" name="startstufCl" value="@Model.Data.StuffingDateStarted.Value.ToString("dd MMM yyyy")" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Stuffing Date (Finished)</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input class="form-control" id="finishstufCl" name="finishstufCl" value="@Model.Data.StuffingDateFinished.Value.ToString("dd MMM yyyy")" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Connecting Vessel / Flight Name</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control" id="connectveselCl" name="connectveselCl" value="@Model.Data.ConnectingVesselFlight" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Connecting Vessel / Flight No</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control" id="voyageCl" name="voyagelCl" value="@Model.Data.VoyageConnectingVessel" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Booking Number</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control" id="booknumCl" name="booknumCl" value="@Model.Data.BookingNumber" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Booking Date</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input class="form-control" id="bookdateCl" name="bookdateCl" value="@(Model.Data.BookingDate.HasValue ? Model.Data.BookingDate.Value.ToString("dd MMM yyyy") : "-")" disabled>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="w-full lg:w-1/2">
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Total Gross Weight</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control text-right" id="togroswegCl" name="togroswegCl" value="" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Total Volume</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control text-right" id="tovolumeCl" name="tovolumeCl" value="" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Vessel / Flight Name</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control" id="veselCl" name="veselCl" value="@Model.Data.VesselFlight" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Vessel / Flight No</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control" id="voyageCl" name="voyagelCl" value="@Model.Data.VoyageVesselFlight" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Liner</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control" id="linerCl" name="linerCl" value="@Model.Data.Liner" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Flight / Sailing Schedule (ETD)</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control" id="flightCl" name="flightCl" value="@(Model.Data.SailingSchedule.HasValue ? Model.Data.SailingSchedule.Value.ToString("dd MMM yyyy") : "-")" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Arrival Schedule (ETA)</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input class="form-control" id="arrivalCl" name="arrivalCl" value="@(Model.Data.ArrivalDestination.HasValue ?  Model.Data.ArrivalDestination.Value.ToString("dd MMM yyyy") : "-")" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Port of Loading</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control" id="portloadCl" name="portloadCl" value="@Model.Data.PortOfLoading" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="w-full lg:w-1/3">Port of Discharge / Destination</label>
+                                        <div class="w-full lg:w-2/3">
+                                            <input type="text" class="form-control" id="portDiscCl" name="portDiscCl" value="@Model.Data.PortOfDestination" disabled>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-0 mb-0 separator-border"></div>
+                        <div class="flex justify-between items-center !p-6">
+                            <div>
+                                <a href="~/EMCS/CargoList" class="inline-flex items-center gap-x-2 text-gray-500 hover:text-gray-900">
+                                    <i class="fa-solid fa-backward-step"></i><span class="font-medium">Back</span>
+                                </a>
+                            </div>
+                            <div class="flex gap-x-3">
+                                <button type="button" class="btn hidden" id="btnRevise">
+                                    <i class="fa-solid fa-pen-to-square"></i><span>Need Revise</span>
+                                </button>
+                                <button type="button" class="btn hidden" id="btnReject">
+                                    <i class="fa-solid fa-xmark"></i><span>Reject</span>
+                                </button>
+                                <button type="button" class="btn btn-primary hidden" id="btnApprove">
+                                    <i class="fa-solid fa-paper-plane"></i><span>Approve</span>
+                                </button>
+                                <button type="button" class="btn btn-primary" id="BtnSubmit">
+                                    <i class="fa-solid fa-paper-plane"></i><span>Submit</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div role="tabpanel" class="tab-pane" id="history">
+                <div class="card">
+                    <div class="table-responsive table-sticky-header">
+                        <input type="hidden" name="idCargo" id="idCargo" value="@Model.Data.Id" />
+                        <table id="tableCargoHistory" data-toolbar=".toolbar" class="table table-bordered"></table>
+                    </div>
+                </div>
+            </div>
+
+            <div role="tabpanel" class="tab-pane" id="problemhistory">
+                <div class="card">
+                    <div class="table-responsive table-sticky-header">
+                        <table id="tableCargoProblemHistory" data-toolbar=".toolbar" class="table table-bordered"></table>
+                    </div>
+                </div>
+            </div>
+
+            <div role="tabpanel" class="tab-pane" id="documents">
+                <div class="card">
+                    <div class="table-responsive table-sticky-header">
+                        <table id="tableCargoDocuments" data-toolbar=".toolbar" class="table table-bordered"></table>
+                        <form method="post" id="DocumentCipl">
+                            <table style="width:100%" border="0" class="table table-bordered" id="document-cipl">
+                                <thead>
+                                    <tr>
+                                        <th class="text-white">Name</th>
+                                        <th class="text-white">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="div-mandatory">
+                                                <label class="control-label" id="label-document-SK"><strong>Power of Attorney</strong></label>
+                                                <input type="text" class="hide" name="UrlDocumentSK" id="url-document-SK" required />
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="btn-group">
+                                                <button class="btn-action btn-blue dz-clickable" id="document-SK" type="button" data-toggle="tooltip" title="Upload!"><i class="fa fa-upload"></i></button>
+                                                <a href="#" class="btn-action btn-green DownloadDocument" id="download-document-SK" type="button" target="_blank" data-toggle="tooltip" title="Download!"><i class="fa-solid fa-download"></i></a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="div-mandatory">
+                                                <label class="control-label" id="label-document-SPR"><strong>Letter of Return Import</strong></label>
+                                                <input type="text" class="hide" name="url-document-SPR" id="url-document-SPR" required />
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="btn-group">
+                                                <button class="btn-action btn-blue dz-clickable" id="document-SPR" type="button" data-toggle="tooltip" title="Upload!"><i class="fa fa-upload" aria-hidden="true"></i></button>
+                                                <a href="#" class="btn-action btn-green DownloadDocument" id="download-document-SPR" type="button" target="_blank" data-toggle="Download" title="Hooray!"><i class="fa-solid fa-download"></i></a>
+                                            </div>
+                                            <div id="previews">
+                                                <div id="template" class="template file-row dz-image-preview">
+                                                    <div>
+                                                        <p class="name" data-dz-name=""></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="div-mandatory">
+                                                <label class="control-label" id="label-document-SIES"><strong>Temporary Import Permit</strong></label>
+                                                <input type="text" class="hide" name="url-document-SIES" id="url-document-SIES" required />
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="btn-group">
+                                                <button class="btn-action btn-blue dz-clickable" id="document-SIES" type="button" data-toggle="tooltip" title="Upload!"><i class="fa fa-upload" aria-hidden="true"></i></button>
+                                                <a href="#" class="btn-action btn-green DownloadDocument" id="download-document-SIES" type="button" target="_blank" data-toggle="tooltip" title="Download!"><i class="fa-solid fa-download"></i></a>
+                                            </div>
+                                            <div id="previews">
+                                                <div id="template" class="template file-row dz-image-preview">
+                                                    <div>
+                                                        <p class="name" data-dz-name=""></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="div-mandatory">
+                                                <label class="control-label" id="label-document-SKFB"><strong>Letter of Function of Goods.</strong></label>
+                                                <input type="text" class="hide" name="url-document-SKFB" id="url-document-SKFB" required />
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="btn-group">
+                                                <button class="btn-action btn-blue dz-clickable" id="document-SKFB" type="button"><i class="fa fa-upload" aria-hidden="true" data-toggle="tooltip" title="Upload!"></i></button>
+                                                <a href="#" class="btn-action btn-green DownloadDocument" id="download-document-SKFB" type="button" target="_blank" data-toggle="tooltip" title="Download!"><i class="fa-solid fa-download"></i></a>
+                                            </div>
+                                            <div id="previews">
+                                                <div id="template" class="template file-row dz-image-preview">
+                                                    <div>
+                                                        <p class="name" data-dz-name=""></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div>
+                                                <label class="control-label" id="label-document-LONDG"><strong>Letter of Non Dangerous Goods</strong></label>
+                                                <input type="text" class="hide" name="url-document-LONDG" id="url-document-LONDG" required />
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="btn-group">
+                                                <button class="btn-action btn-blue dz-clickable" id="document-LONDG" type="button"><i class="fa fa-upload" aria-hidden="true" data-toggle="tooltip" title="Upload!"></i></button>
+                                                <a href="#" class="btn-action btn-green DownloadDocument" id="download-document-LONDG" type="button" target="_blank" data-toggle="tooltip" title="Download!"><i class="fa-solid fa-download"></i></a>
+                                            </div>
+                                            <div id="previews">
+                                                <div id="template" class="template file-row dz-image-preview">
+                                                    <div>
+                                                        <p class="name" data-dz-name=""></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div>
+                                                <label class="control-label" id="label-document-MSDS"><strong>MSDS</strong></label>
+                                                <input type="text" class="hide" name="url-document-MSDS" id="url-document-MSDS" required />
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="btn-group">
+                                                <button class="btn-action btn-blue dz-clickable" id="document-MSDS" type="button"><i class="fa fa-upload" aria-hidden="true" data-toggle="tooltip" title="Upload!"></i></button>
+                                                <a href="#" class="btn-action btn-green DownloadDocument" id="download-document-MSDS" type="button" target="_blank" data-toggle="tooltip" title="Download!"><i class="fa-solid fa-download"></i></a>
+                                            </div>
+                                            <div id="previews">
+                                                <div id="template" class="template file-row dz-image-preview">
+                                                    <div>
+                                                        <p class="name" data-dz-name=""></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div>
+                                                <label class="control-label" id="label-document-SD"><strong>Shipment Declaration</strong></label>
+                                                <input type="text" class="hide" name="url-document-SD" id="url-document-SD" required />
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="btn-group">
+                                                <button class="btn-action btn-blue dz-clickable" id="document-SD" type="button"><i class="fa fa-upload" aria-hidden="true" data-toggle="tooltip" title="Upload!"></i></button>
+                                                <a href="#" class="btn-action btn-green DownloadDocument" id="download-document-SD" type="button" target="_blank" data-toggle="tooltip" title="Download!"><i class="fa-solid fa-download"></i></a>
+                                            </div>
+                                            <div id="previews">
+                                                <div id="template" class="template file-row dz-image-preview">
+                                                    <div>
+                                                        <p class="name" data-dz-name=""></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div>
+                                                <label class="control-label" id="label-document-OTHERS"><strong>Others</strong></label>
+                                                <input type="text" class="hide" name="url-document-OTHERS" id="url-document-OTHERS" required />
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="btn-group">
+                                                <button class="btn-action btn-blue dz-clickable" id="document-OTHERS" type="button"><i class="fa fa-upload" aria-hidden="true" data-toggle="tooltip" title="Upload!"></i></button>
+                                                <a href="#" class="btn-action btn-green DownloadDocument" id="download-document-OTHERS" type="button" target="_blank" data-toggle="tooltip" title="Download!"><i class="fa-solid fa-download"></i></a>
+                                            </div>
+                                            <div id="previews">
+                                                <div id="template" class="template file-row dz-image-preview">
+                                                    <div>
+                                                        <p class="name" data-dz-name=""></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr id="tab-document-ckb">
+                                        <td>
+                                            <div>
+                                                <label class="control-label" id="label-document-CKB"><strong>CKB</strong></label>
+                                                <input type="text" class="hide" name="url-document-CKB" id="url-document-CKB" required />
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="btn-group">
+                                                <button class="btn-action btn-blue dz-clickable" id="document-CKB" type="button"><i class="fa fa-upload" aria-hidden="true" data-toggle="tooltip" title="Upload!"></i></button>
+                                                <a href="#" class="btn-action btn-green DownloadDocument" id="download-document-CKB" type="button" target="_blank" data-toggle="tooltip" title="Download!"><i class="fa-solid fa-download"></i></a>
+                                            </div>
+                                            <div id="previews">
+                                                <div id="template" class="template file-row dz-image-preview">
+                                                    <div>
+                                                        <p class="name" data-dz-name=""></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr id="tab-document-inspection-report">
+                                        <td>
+                                            <div>
+                                                <label class="control-label" id="label-document-IR"><strong>Inspection Report</strong></label>
+                                                <input type="text" class="hide" name="url-document-IR" id="url-document-IR" required />
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="btn-group">
+                                                <button class="btn-action btn-blue dz-clickable" id="document-IR" type="button"><i class="fa fa-upload" aria-hidden="true" data-toggle="tooltip" title="Upload!"></i></button>
+                                                <a href="#" class="btn-action btn-green DownloadDocument" id="download-document-IR" type="button" target="_blank" data-toggle="tooltip" title="Download!"><i class="fa-solid fa-download"></i></a>
+                                            </div>
+                                            <div id="previews">
+                                                <div id="template" class="template file-row dz-image-preview">
+                                                    <div>
+                                                        <p class="name" data-dz-name=""></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <input type="hidden" name="name" value="@Model.Data.TotalPackageBy" id="TotalBy" />
+</div>
+
+@* @Styles.Render("~/Content/EMCS/SweetAlert/sweetalert2.min.css") *@
+@section scripts
+{
+    <script>
+        $(function () {
+            setTimeout(function () {
+                var tabs = $('.tabsNav');
+                var activeItem = tabs.find('.tabsNav--item:first-of-type');
+                var activeWidth = activeItem[0].offsetWidth;
+                $(".selector").css({
+                    "left": activeItem.position.left + "px",
+                    "width": activeWidth + "px"
+                });
+                activeItem.addClass('active');
+            }, 1000);
+            $(".tabsNav").on("click", "a", function (e) {
+                e.preventDefault();
+                $('.tabsNav a').removeClass("active");
+                $(this).addClass('active');
+                var href = $(this).attr('href').slice(1);
+                $('.tab-content .tab-pane').removeClass("active");
+                $('.tab-content #' + href).addClass("active");
+                var __this = this;
+                setTimeout( () => {
+                    var activeWidth = __this.offsetWidth;
+                    var itemPos = $(__this).position();
+                    $(".selector").css({
+                        "left": itemPos.left + "px",
+                        "width": activeWidth + "px"
+                    });
+                }, 100);
+            });
+        });
+    </script>
+    @Scripts.Render("~/Scripts.app/EMCS/function.cshtml.js")
+    @Scripts.Render("~/Content/EMCS/DropZone/dropzone.js")
+    <script>
+        var wizardState = "@ViewBag.WizardData.Progress";
+        var CargoTypeName = "@Model.Data.CargoTypeName";
+        $(function () {
+            $('.js-example-basic-single').select2();
+            $('.DownloadDocument').hide();
+
+            var CategoryCipl = $('#category').val();
+            if (CategoryCipl) {
+
+            }
+            var ExportTypeCipl = $('#exportType').val();
+            if (ExportTypeCipl.includes('Temporary')) {
+                $('#label-document-SK, #label-document-SPR, #label-document-SIES, #label-document-SKFB').addClass('error');
+                $('#url-document-SK, #url-document-SPR, #url-document-SIES, #url-document-SKFB').addClass('do-not-ignore');
+            }
+            var CkbCipl = $('#preparedCl').val();
+            if (CkbCipl === 'Non CKB') {
+                $('#label-document-CKB').addClass('error');
+                $('#url-document-CKB').addClass("do-not-ignore");
+            }
+
+            dropzone();
+            GetDocumentSi();
+            var IdCargo = $("#CargoID").val();
+            $.get(myApp.fullPath + "EMCS/GetTotalDataCargo?Id=" + IdCargo + "&selectvalue=" + $('#TotalBy').val(), function (resp) {
+                var data = {};
+                $.map(resp.data, function (value, key) {
+                    data[value.Key] = value.Value;
+                });
+                $("#getcount").val(formatCurrency(data.totalPackage, ".", ",", 2));
+                $("#togroswegCl").val(formatCurrency(data.totalGrossWeight, ".", ",", 2));
+                $("#tonetwegCl").val(formatCurrency(data.totalNetWeight, ".", ",", 2));
+                $("#tovolumeCl").val(data.totalVolume);
+            });
+        })
+
+        $("#DocumentCipl").validate({
+            onkeyup: false,
+            errorClass: "input-validation-error",
+            ignore: ':hidden:not(.do-not-ignore)',
+
+            errorPlacement: function (error, element) {
+                if (element.hasClass("select2") && element.hasClass("input-validation-error")) {
+                    element.next("span").addClass("input-validation-error");
+                }
+                else if (element.hasClass("select2-hidden-accessible")) {
+                    error.insertAfter(element.parent('span.select2'));
+                }
+            },
+            highlight: function (element, errorClass, validClass) {
+                $(element).addClass(errorClass); //.removeClass(errorClass);
+                $(element).closest('.form-group').removeClass('has-success').addClass('has-error');
+            },
+            //When removing make the same adjustments as when adding
+            unhighlight: function (element, errorClass, validClass) {
+                $(element).removeClass(errorClass); //.addClass(validClass);
+                $(element).closest('.form-group').removeClass('has-error').addClass('has-success');
+                $(element).next("span").removeClass("input-validation-error");
+            },
+
+
+        });
+
+        function GetDocumentSi() {
+            $.ajax({
+                url: '/EMCS/GetDocumentSi',
+                type: 'POST',
+                data: {
+                    IdRequest: $('#CargoID').val(),
+                },
+                cache: false,
+                async: false,
+                success: function (data, response) {
+                    $.each(data, function (index, element) {
+                        console.log(element.Tag);
+                        var id_doc = $('#download-document-' + element.Tag).show();
+                        var url_doc = $('#url-document-' + element.Tag).removeClass('do-not-ignore');
+                        var label_doc = $('#label-document-' + element.Tag).removeClass('error');
+                        download(element.FileName, id_doc, url_doc);
+                    });
+                },
+                error: function (e) {
+                    swalfire.error({ title: "ERROR !", body: 'Something went wrong! Fail Update Data' });
+                }
+            })
+        }
+
+        function download(filename, id, url) {
+            id.attr("href", "/Upload/EMCS/SI/" + filename);
+            url.val(filename);
+        }
+
+        function dropzone() {
+            Dropzone.autoDiscover = false;
+            var previewNode = document.querySelector(".template");
+            previewNode.id = "";
+            var previewTemplate = previewNode.parentNode.innerHTML;
+            previewNode.parentNode.removeChild(previewNode);
+
+            $('.dz-clickable').each(function () {
+                var options = $(this).attr('id').split('-');
+                var Name = options[1];
+                $(this).dropzone({
+                    url: '/emcs/UploadDocumentSI',
+                    //paramName: Name,
+                    uploadMultiple: false,
+                    parallelUploads: 1,
+                    clickable: true,
+                    maxFiles: 1,
+                    acceptedFiles: ".jpeg,.jpg,.pdf",
+                    previewTemplate: previewTemplate,
+                    init: function () {
+                        this.on('sending', function (file, xhr, formData) {
+                            formData.append("IdCargo", $('#CargoID').val());
+                            formData.append("NoCargo", $('#noCl').val());
+                            formData.append("TypeDoc", Name);
+                        });
+                        this.on("addedfile", function (file) {
+                            if (this.files.length > 1) {
+                                this.files = this.files.slice(1, 2);
+                            }
+                        });
+                        //this.on("maxfilesexceeded", function (file) {
+                        //    this.removeAllFiles(); this.addFile(file);
+                        //});
+                    },
+
+                    success: function (file, response) {
+                        $('.dz-image-preview').remove();
+                        if (file.status === "success") {
+                            // swalfire.success({ title: "SUCCESS !", body: 'Document Uploaded Successfully!' });
+                            swalfire.success({ title: "SUCCESS !", body: 'Data Has Been Saved' });
+                            $.ajax({
+                                url: '/EMCS/GetDocumentSI',
+                                type: 'POST',
+                                data: {
+                                    IdRequest: $('#CargoID').val(),
+                                    Tag: Name,
+                                    NoCipl: $('#noCl').val()
+                                },
+                                cache: false,
+                                async: false,
+                                success: function (data, response) {
+                                    GetDocumentSi();
+                                },
+                                error: function (e) {
+                                    swalfire.error({ title: "ERROR !", body: 'Something went wrong! Fail Update Data' });
+                                }
+                            })
+
+                        } else {
+                            swalfire.error({ title: "ERROR !", body: 'Error Upload!' });
+                        }
+                    },
+                    complete: function (file, response) {
+                        //location.reload();
+                    },
+                    // Rest of the configuration equal to all dropzones
+                });
+
+            });
+        }
+
+        function getDataCipl() {
+            var IdCargo = $("#CargoID").val();
+            $.get(myApp.fullPath + "EMCS/GetTotalDataCargo/" + IdCargo, function (resp) {
+
+            });
+        }
+        function getTotalData() {
+            var IdCargo = $("#CargoID").val();
+            $.get(myApp.fullPath + "EMCS/GetTotalDataCargo/" + IdCargo, function (resp) {
+                var data = {};
+                $.map(resp, function (value, key) {
+                    data[value.Key] = value.Value;
+                });
+                $("#topackCl").val(formatCurrency(data.totalPackage, ".", ",", 2));
+                $("#togroswegCl").val(formatCurrency(data.totalGrossWeight, ".", ",", 2));
+                $("#tonetwegCl").val(formatCurrency(data.totalNetWeight, ".", ",", 2));
+                $("#tovolumeCl").val(formatCurrency(data.totalVolume, ".", ",", 2));
+            });
+        }
+
+
+        var visible = false;
+        if (CargoTypeName === "Full Container Load") {
+            visible = true;
+        }
+
+        var tableCargoForm = [
+            [{
+                field: "RowNo",
+                title: "NO",
+                rowspan: 2,
+                align: 'center'
+            }, {
+                field: "IdCipl",
+                rowspan: 2,
+                visible: false
+            }, {
+                field: "ContainerNumber",
+                title: "CONTAINER",
+                visible: visible,
+                rowspan: 2,
+                align: 'center',
+                sortable: true
+            }, {
+                field: "IncoTerm",
+                rowspan: 2,
+                visible: false
+            }, {
+                field: "ContainerType",
+                title: "CONTAINER TYPE",
+                visible: visible,
+                rowspan: 2,
+                align: 'center',
+                sortable: true,
+                formatter: function (data, row, index) {
+                    if (data !== "") {
+                        return data;
+                    }
+                    return "-";
+                }
+            }, {
+                field: "CaseNumber",
+                title: "CASE NUMBER",
+                rowspan: 2,
+                align: 'center',
+                sortable: true,
+                formatter: function (data, row, index) {
+                    if (data !== "") {
+                        return data;
+                    }
+                    return "-";
+                }
+            }, {
+                field: "ItemName",
+                title: "ITEM NAME",
+                rowspan: 2,
+                align: 'center',
+                sortable: true,
+                formatter: function (data, row, index) {
+                    if (data !== "") {
+                        return data;
+                    }
+                    return "-";
+                }
+            }, {
+                field: "reference",
+                title: "REFERENCE",
+                colspan: 2,
+                sortable: true,
+                align: 'center'
+            }, {
+                field: "CargoDescription",
+                title: "CARGO DESCRIPTION",
+                rowspan: 2,
+                align: 'center',
+                sortable: true
+            }, {
+                field: "volume",
+                title: "VOLUME",
+                colspan: 3,
+                align: 'center',
+                sortable: true,
+                formatter: currencyFormatter
+            }, {
+                field: "NetWeight",
+                title: "NET WEIGHT (KGS)",
+                rowspan: 2,
+                align: 'center',
+                sortable: true,
+                formatter: currencyFormatter
+            }, {
+                field: "GrossWeight",
+                title: "GROSS WEIGHT (KGS)",
+                rowspan: 2,
+                align: 'center',
+                sortable: true,
+                formatter: currencyFormatter
+            }],
+            [{
+                    field: "EdoNo",
+                    title: "EDI Number #",
+                    align: 'center',
+                    sortable: true
+                }, {
+                    field: "InboundDa",
+                    title: "INBOUND DA #",
+                    halign: 'center',
+                    align: 'left',
+                    sortable: true
+                }, {
+                    field: "Length",
+                    title: "Length",
+                    align: 'center',
+                    sortable: true,
+                    formatter: currencyFormatter
+                }, {
+                    field: "Width",
+                    title: "Width",
+                    align: 'center',
+                    sortable: true,
+                    formatter: currencyFormatter
+                }, {
+                    field: "Height",
+                    title: "Height",
+                    align: 'center',
+                    sortable: true,
+                    formatter: currencyFormatter
+                }
+            ]
+        ]
+
+        $tableCargoForm = $("#tableCargoView");
+        $tableCargoForm.bootstrapTable({
+            columns: tableCargoForm,
+            url: myApp.fullPath + "/EMCS/GetCargoListItem?Id="+$("#CargoID").val(),
+            cache: false,
+            sidePagination: 'server',
+            pagination: true,
+            search: false,
+            //queryParams: function (params) {
+            //    var CargoID = $("#CargoID").val();
+            //    return { "Id": CargoID }
+            //},
+            striped: false,
+            clickToSelect: true,
+            reorderableColumns: true,
+            responseHandler: function (resp) {
+                var data = {};
+                $.map(resp, function (value, key) {
+                    data[value.Key] = value.Value;
+                });
+                return data;
+            },
+            toolbar: '.toolbar',
+            toolbarAlign: 'left',
+            onClickRow: selectRow,
+            showColumns: true,
+            showRefresh: true,
+            smartDisplay: false,
+            pageSize: '10',
+            loadingFontSize: "16px",
+            icons: {
+                paginationSwitchDown: "fa-solid fa-circle-arrow-down",
+                paginationSwitchUp: "fa-solid fa-circle-arrow-up",
+                refresh: "fa-solid fa-arrows-rotate",
+                toggleOff: "fa-solid fa-toggle-off",
+                toggleOn: "fa-solid fa-toggle-on",
+                columns: "fa-solid fa-table-columns",
+                fullscreen: "fa-solid fa-maximize",
+                detailOpen: "fa-solid fa-plus",
+                detailClose: "fa-solid fa-minus",
+            },
+            paginationPreText: "<i class=\"fa fa-play fa-rotate-180\"></i>",
+            paginationNextText: "<i class=\"fa fa-play\"></i>",
+            formatNoMatches: function () {
+                return '<span class="noMatches">No Item Found</span>';
+            },
+
+        });
+    </script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/Wizard/ProgressWizard.js")"></script>
+    @* @Scripts.Render("~/Content/EMCS/SweetAlert/sweetalert2.min.js") *@
+    <script>
+        //checked update submit SI
+        // #region Approve Function
+        function ApproveCargo(data) {
+            $.ajax({
+                url: "/EMCS/TaskSI",
+                type: "POST",
+                data: data,
+                success: function (resp) {
+                    swalfire.success({ 
+                        title: "SUCCESS !", body: 'Data Has Been Confirmed'
+                    }).then((result) => {
+                        window.location.href = "/EMCS/MyTask";
+                    });
+                },
+                error: function (e) {
+                    swalfire.error({ title: "ERROR !", body: 'Something went wrong! Fail Update Data' });
+                }
+            });
+        }
+        // #endregion
+
+        // #region Btn Action Region
+        $("#BtnSubmit").on("click", function () {
+            var formsi = $("#FormShippingInstruction").valid();
+            var document = $('#DocumentCipl').valid();
+
+            if (formsi) {
+                if (!document) {
+                    swalfire.error({ title: "ERROR !", body: 'Please Upload Document Required in Tab Document' });
+                    return false;
+                }
+                swalfire.submit({}).then((result) => {
+                    if (result.value) {
+                        var Id = $("#SiID").val();
+                        var IdCL = $("#CargoID").val();
+                        var Description = $("#SpecialInstruction").val();
+                        var SpecialInstruction = $("#SpecialInstruction").val();
+                        var DocumentRequired = $("#SiDocumentRequired").val();
+                        var PicBlAwb = $('#PicBlAwb').val();
+                        var Type = $('#Type').val();
+                        var data = { Id: Id, IdCL: IdCL, Description: Description, SpecialInstruction: SpecialInstruction, DocumentRequired: DocumentRequired, PicBlAwb: PicBlAwb, ExportType: Type };
+                        ApproveCargo(data);
+                    }
+                    return false;
+                });
+            } else {
+                var cord = ($(".error").offset().top) ? parseInt($(".error").offset().top) - 100 : 0;
+                $('html, body').animate({
+                    scrollTop: cord
+                }, 2000);
+            }
+        });
+
+
+    </script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CargoHistory.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CargoDocuments.cshtml.js")"></script>
+    <script src="@Url.Content("~/Scripts.app/EMCS/transaction/CargoItem.cshtml.js")"></script>
+}

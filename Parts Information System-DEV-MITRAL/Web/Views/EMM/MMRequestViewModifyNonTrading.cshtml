@@ -1,0 +1,555 @@
+@*<link type="text/css" rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css" />*@
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+<script src="~/Scripts/loadingoverlay.min.js" type="text/javascript"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+
+<script src="~/Content/EMM/Script/ViewRequest.js"></script>
+
+<style>
+
+        /*    label{ font-size:15px;}
+    */ .select2-selection__rendered {
+            line-height: 34px !important;
+        }
+
+        .Row-Upload {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .select2-container .select2-selection--single {
+            height: 34px !important;
+        }
+
+        .select2-selection__arrow {
+            height: 34px !important;
+        }
+
+        .custom-row-button {
+            padding: 5px;
+            margin: 5px;
+            margin-left: 20em;
+            float: right;
+        }
+
+        .customcol {
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+        }
+
+        .custom-left {
+            width: 90%;
+            margin-right: 100px;
+        }
+
+        .custom-up-left {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .custom-form-separate {
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+        }
+
+        .custom-form-separate-x {
+            width: 50%;
+        }
+
+        .custom-form-separate-bottom {
+            width: 80%;
+        }
+
+        .custom-up-right {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .custom-right {
+            width: 300em;
+        }
+
+        .Custom-Container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        ul li {
+            list-style: none;
+        }
+
+        li {
+            padding: 2px;
+        }
+
+        .Table-Content {
+            padding: 10px;
+            margin: 10px auto;
+            width: 100%;
+        }
+
+        table {
+            width: 200em;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: scroll;
+            background-color: rgba(0,0,0,0.5); /* Dim the background */
+        }
+
+        .bootstrap-table .table thead > tr > td > th {
+            padding: 10px;
+            margin: 10px;
+            width: 100em;
+        }
+        /* Style for the modal content */
+        .modal-content {
+            background-color: #fff;
+            padding: 20px;
+            width: 30%;
+            margin: 100px auto;
+        }
+
+        input[type=text] {
+            border-bottom: 2px solid black;
+            box-sizing: border-box;
+            border: none;
+            width: 100%;
+            padding: 12px 20px;
+            margin: 8px 0;
+        }
+        /* Close button style */
+        .close {
+            float: right;
+            cursor: pointer;
+        }
+</style>
+
+<div id="Valuationmodal" class="modal">
+    <div class="modal-content">
+        <button type="button" name="closeModalBtns" class="btn btn-danger closeModal">X</button>
+        <h2>List Valuation</h2>
+        <hr />
+        @*<div class="Searching-box">
+                <input type="text" id="txtSearchGL" placeholder="Cari Informasi Untuk Data G/L Account" class="form-control" />
+                <button type="button" id="btnSearchGL" class="btn btn-primary">Search</button>
+            </div>*@
+        <div class="Table-Content">
+            <table id="tbT025T" class="table table-striped-columns">
+                <th></th>
+                <th>Id</th>
+                <th>BKLAS</th>
+                <th>BKBEZ</th>
+
+                <tbody>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+<div class="col-md-12">
+    <div class="box box-warning">
+        <form role="form">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div style="background-color: black; padding: 15px; margin-bottom:20px;">
+                        <strong style="margin-left: 15px; font-size: 12px; color: white;">@ViewData["Title"]</strong>
+                    </div>
+
+                    <div class="customcol">
+                        <div class="custom-left">
+                            <ul>
+                                <li>
+                                    <div class="Bg" style="background-color:rgb(255, 106, 0); color:white; padding:10px;">
+                                        <label> Requestor Information</label>
+                                    </div>
+                                </li>
+                                <li>
+                                    <label> Date of Request : </label>
+                                </li>
+                                <li>
+                                    <input type="text" id="lbReqDated" readonly class="form-control" />
+                                    @*<label id="lbReqDated" class="form-control">10 September 2022</label> </li>*@
+                                    @*<li><input type="text" id="txtReqDate" readonly placeholder="Select Date of Request" class="form-control" /></li>*@
+
+                                <li>
+                                    <label> SN Employee :</label>
+                                </li>
+                                <li>
+                                    <input type="text" id="lbSNEmployee" readonly class="form-control" />
+                                </li>
+                                @*<li><label id="lbSNEmployee">2300002</label> </li>*@
+
+                                <li>
+                                    <label> Requestor Name :</label>
+                                </li>
+                                <li>
+                                    <input type="text" id="lbReqName" readonly class="form-control" />
+                                </li>
+                                @*<li><label id="lbReqName">Cristiano Ronaldo</label> </li>*@
+                                <li>
+                                    <label> Requestor Email :</label>
+                                </li>
+                                <li>
+                                    <input type="text" id="lbReqEmail" readonly class="form-control" />
+                                </li>
+                                @*<li><label id="lbReqEmail">Ronaldo@Gmail.com</label> </li>*@
+                                <li>
+                                    <label> Business Area :</label>
+                                </li>
+                                <li>
+                                    <input type="text" id="lbReqBusiness" readonly class="form-control" />
+                                </li>
+                                @*<li><label id="lbReqBusiness">Administrator</label> </li>*@
+                                <li>
+                                    <label> Departemen / Branch :</label>
+                                </li>
+                                <li>
+                                    <input type="text" id="lbReqDepartmen" readonly class="form-control" />
+                                </li>
+                                @*<li>
+                    <label>Attachment Upload</label>
+                    <div class="Row-Upload">
+                        <input type="file" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.xslx,.xls" title="Upload Size Max 2MB" class="form-control" style="width:250px" id="MMDoc" name="Files" />
+                        <button type="button" title="Upload Size Max 2MB" style="width:250px" id="btnUploadDoc" class="btn btn-dark">Upload File</button>
+
+                    </div>
+                </li>*@
+
+                                @*<li><label id="lbReqDepartmen">Sosial - Ekonomi</label> </li>*@
+
+                                <br />
+                                <li>
+                                    <button type="button" id="btnCancel" style="width:250px" class="btn btn-warning">Back</button>
+
+                                </li>
+
+
+                            </ul>
+                            <div class="custom-row-button">
+
+
+                            </div>
+                        </div>
+                        <div class="custom-right">
+                            <table class="table table-striped-columns">
+                                <tr>
+                                    <td colspan="2">
+
+                                        <div class="Bg" style="background-color:rgb(255, 106, 0); color:white; padding:10px;">
+                                            <label> Current Data</label>
+                                        </div>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>SAP MM Number</td>
+                                    <td><label id="lbSAPMMNumber"></label></td>
+                                </tr>
+                                <tr>
+                                    <td>Request Number</td>
+                                    <td><label id="lbReqNumber"></label></td>
+                                </tr>
+                                <tr>
+                                    <td>Valuation Class</td>
+                                    <td><label id="lbValuation">2300002</label></td>
+                                </tr>
+                                @*<tr>
+                                    <td>Purpose</td>
+                                    <td><label id="lbPurpose">2300002</label></td>
+                                </tr>*@
+                                <tr>
+                                    <td>Material Description</td>
+                                    <td><label id="lbMaterialDescription">2300002</label></td>
+                                </tr>
+                                <tr>
+                                    <td>Additional Description</td>
+                                    <td><label id="lbAdditionalMatDesc">2300002</label></td>
+                                </tr>
+                                <tr>
+                                    <td>Material Category</td>
+                                    <td><label id="lbMaterialCategory">2300002</label></td>
+                                </tr>
+                                <tr>
+                                    <td>Plant Code</td>
+                                    <td><label id="lbPlant">2300002</label></td>
+                                </tr>
+                                <tr>
+                                    <td>Purchasing Group</td>
+                                    <td><label id="lbPurchasing">2300002</label></td>
+                                </tr>
+
+                                <tr>
+                                    <td>UOM</td>
+                                    <td><label id="lbUOM">2300002</label></td>
+                                </tr>
+                                <tr>
+                                    <td>Material Group</td>
+                                    <td><label id="lbMaterialGroup">2300002</label></td>
+                                </tr>
+                                <tr>
+                                    <td>G/L Account</td>
+                                    <td><label id="lbGL">2300002</label></td>
+                                </tr>
+                                <tr>
+                                    <td>G/L Description</td>
+                                    <td><label id="lbGLDesc">2300002</label></td>
+                                </tr>
+                                @*<tr>
+                                    <td>Attachment</td>
+                                    <td>
+                                        <a class="btn btn-link" id="btnDoc"></a>
+                                    </td>
+                                </tr>*@
+                                @*<tr>
+                    <td>
+                        Plant Code
+                    </td>
+                    <td>
+                        <input type="text" id="txts" placeholder="input here" readonly class="form-control" />
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        Plant Code
+                    </td>
+                    <td>
+                        <input type="text" id="txts" placeholder="input here"  class="form-control" />
+                    </td>
+                </tr>*@
+                            </table>
+
+
+
+
+                        </div>
+
+
+                        <div class="custom-right">
+                            <table class="table table-striped-columns">
+                                <tr>
+                                    <td colspan="2">
+
+                                        <div class="Bg" style="background-color:rgb(255, 106, 0); color:white; padding:10px;">
+                                            <label> Modified Data</label>
+                                        </div>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>SAP MM Number</td>
+                                    <td><label id="lbModSAPMMNumber"></label></td>
+                                </tr>
+                                <tr>
+                                    <td>Request Number</td>
+                                    <td><label id="lbModReqNumber"></label></td>
+                                </tr>
+                                <tr>
+                                    <td>Valuation Class</td>
+                                    <td><label id="lbModValuation">2300002</label></td>
+                                </tr>
+                                @*<tr>
+                                    <td>Purpose</td>
+                                    <td><label id="lbModPurpose">2300002</label></td>
+                                </tr>*@
+                                <tr>
+                                    <td>Material Description</td>
+                                    <td><label id="lbModMaterialDescription">2300002</label></td>
+                                </tr>
+                                <tr>
+                                    <td>Additional Description</td>
+                                    <td><label id="lbModAdditionalMatDesc">2300002</label></td>
+                                </tr>
+                                <tr>
+                                    <td>Material Category</td>
+                                    <td><label id="lbModMaterialCategory">2300002</label></td>
+                                </tr>
+                                <tr>
+                                    <td>Plant Code</td>
+                                    <td><label id="lbModPlant">2300002</label></td>
+                                </tr>
+                                <tr>
+                                    <td>Purchasing Group</td>
+                                    <td><label id="lbModPurchasing">2300002</label></td>
+                                </tr>
+
+                                <tr>
+                                    <td>UOM</td>
+                                    <td><label id="lbModUOM">2300002</label></td>
+                                </tr>
+                                <tr>
+                                    <td>Material Group</td>
+                                    <td><label id="lbModMaterialGroup">2300002</label></td>
+                                </tr>
+                                <tr>
+                                    <td>G/L Account</td>
+                                    <td><label id="lbModGL">2300002</label></td>
+                                </tr>
+                                <tr>
+                                    <td>G/L Description</td>
+                                    <td><label id="lbModGLDesc">2300002</label></td>
+                                </tr>
+                                @*<tr>
+                                    <td>Attachment</td>
+                                    <td>
+                                        <a class="btn btn-link" id="btnDoc"></a>
+                                    </td>
+                                </tr>*@
+                                @*<tr>
+                    <td>
+                        Plant Code
+                    </td>
+                    <td>
+                        <input type="text" id="txts" placeholder="input here" readonly class="form-control" />
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        Plant Code
+                    </td>
+                    <td>
+                        <input type="text" id="txts" placeholder="input here"  class="form-control" />
+                    </td>
+                </tr>*@
+                            </table>
+
+
+
+
+                        </div>
+
+                        @*<div class="custom-right">
+            <ul>
+
+                <li>
+                    <label>Valuation Class : </label>
+                </li>
+                <li>
+                <li><label id="lbValuation">2300002</label> </li>
+                </li>
+                <li><label>Purpose :</label></li>
+                <li>
+                <li><label id="lbPurpose">2300002</label> </li>
+
+                </li>
+
+                <li>
+                    <label>Material Description : </label>
+                </li>
+                <li>
+                <li><label id="lbMaterialDescription">2300002</label> </li>
+                </li>
+                <li>
+                    <label> Material / Service Type : </label>
+                </li>
+                <li>
+                <li><label id="lbMMType">2300002</label> </li>
+
+                </li>
+                <li>
+                    <label>Material Category : </label>
+                </li>
+                <li>
+                <li><label id="lbMaterialCategory">2300002</label> </li>
+                </li>
+
+                <li>
+                    <label> Plant Code :</label>
+                <li><label id="lbPlant">2300002</label> </li>
+
+
+                <li>
+                    <label> Purchasing Group :</label>
+
+                </li>
+                <li>
+                <li><label id="lbPurchasing">2300002</label> </li>
+                </li>
+                <li>
+                    <label> Industry Sector : </label>
+                </li>
+                <li>
+                <li><label id="lbIndustrySector">2300002</label> </li>
+                </li>
+
+                <li>
+                    <label>UOM : </label>
+                </li>
+                <li>
+                <li><label id="lbUOM">2300002</label> </li>
+
+                </li>
+                <li>
+                    <label>Material Group : </label>
+                </li>
+                <li>
+                <li><label id="lbMaterialGroup">2300002</label> </li>
+
+                </li>
+
+
+                <li>
+                    <label>GL : </label>
+                </li>
+                <li>
+                <li><label id="lbGL">2300002</label> </li>
+                </li>
+                <li>
+                    <label>GL Description :</label>
+                </li>
+                <li>
+                <li><label id="lbGLDesc">2300002</label> </li>
+                </li>
+            </ul>
+        </div>*@
+
+
+
+                    </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+
+
+        function getParameterByName(name, url) {
+            if (!url) url = window.location.href;
+            name = name.replace(/[\[\]]/g, "\\$&");
+            var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+                results = regex.exec(url);
+            if (!results) return null;
+            if (!results[2]) return '';
+            return decodeURIComponent(results[2].replace(/\+/g, " "));
+        }
+        GetMMDetailForView(getParameterByName('RequestNumber'), getParameterByName('RequestDated'));
+        GetModifiedData(getParameterByName('RequestNumber'));
+
+        $("#btnUploadDoc").click(function () {
+            Upload(getParameterByName('RequestNumber'));
+
+        });
+
+        $("#btnCancel").click(function () {
+            open("/EMM/MMCompletedList", "_self");
+
+        });
+
+
+
+    });
+</script>

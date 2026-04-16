@@ -1,0 +1,99 @@
+@model App.Data.Domain.EmailTemplate
+
+@{
+    var mode = ViewBag.crudMode;
+    var title = mode == "I" ? "Add" : (mode == "U" ? "Update" : "Delete");
+}
+
+<div class="modal-header">
+    <h4 class="modal-title" id="myModalLabel">@title E-Mail Template</h4>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.Name)
+    @Html.HiddenFor(m => m.Variables)
+    @Html.HiddenFor(m => m.Type)
+
+<div class="modal-body row g-3">
+    <div>
+        @Html.LabelFor(model => model.Name, new { @class = "control-label" })
+        @Html.TextBoxFor(m => m.Name, new { @class = "form-control required", placeholder = "Name", disabled = true })
+        <div>@Html.ValidationMessageFor(m => m.Name)</div>
+    </div>
+    <div>
+        @Html.LabelFor(model => model.Subject, new { @class = "control-label" })
+        @Html.TextBoxFor(m => m.Subject, new { @class = "form-control required", placeholder = "Subject"})
+        <div>@Html.ValidationMessageFor(m => m.Subject)</div>
+    </div>
+    @*<div class="form-group">
+            <label class="control-label col-md-3 col-xs-12">Recipient</label>
+            <div class="input-group col-md-9 col-xs-12">
+                @Html.TextBoxFor(m => m.Name, new { @class = "form-control required", placeholder = "Name" })
+                <div>@Html.ValidationMessageFor(m => m.Name)</div>
+            </div>
+        </div>*@
+    <div>
+        @Html.LabelFor(model => model.Message, new { @class = "control-label" })
+        <div class="d-flex my-2">
+            @foreach (var item in Model.Variables.Split(','))
+            {
+                <span class="badge bg-label-success me-1">{{@item}}</span>
+            }
+        </div>
+        @Html.EditorFor(model => model.Message, "RichEditor", new { @class = "form-control required editor", style = "width:99%", placeholder = "Message", required = true })
+        <div>@Html.ValidationMessageFor(m => m.Message)</div>
+    </div>
+
+    @if (Model.Type == "attachment")
+    {
+        <div>
+            @Html.LabelFor(model => model.AttachmentBody, new { @class = "control-label" })
+            <div class="d-flex my-2">
+                @foreach (var item in Model.Variables.Split(','))
+                {
+                    <span class="badge bg-label-success me-1">{{@item}}</span>
+                }
+            </div>
+            @Html.EditorFor(model => model.AttachmentBody, "RichEditor", new { @class = "form-control required editor", style = "width:99%", placeholder = "Attachment Body", required = true })
+            <div>@Html.ValidationMessageFor(m => m.AttachmentBody)</div>
+        </div>
+    }
+
+</div>
+
+
+    <div class="modal-footer">
+        @*<span id="progress" class="text-center" style="display: none;">
+                <img src="@Url.Content("~/Content/images/wait.gif")" alt="wait" />
+                Wait..
+            </span>*@
+        <button type="button" class="btn btn-label-secondary btn-reset waves-effect" data-bs-dismiss="modal" aria-label="Close">Close</button>
+        @if (mode == "I")
+        {
+            <button type="submit" class="btn btn-success me-3 waves-effect waves-light gap-2"><i class="fa fa-save"></i> Save</button>
+        }
+        else if (mode == "U")
+        {
+            <button type="submit" class="btn btn-success me-3 waves-effect waves-light gap-2"><i class="fa fa-save"></i> Update</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-danger me-3 waves-effect waves-light gap-2"><i class="fa fa-save"></i> Delete</button>
+        }
+
+    </div>
+
+    <script>
+        //setInterval(() => {
+        //    let msg = tinyMCE.activeEditor.getContent({ format: 'text' });
+        //    console.log(msg);
+        //    document.getElementById("Message").value = msg;
+        //}, 1000)
+
+    </script>
+
+    @Html.HiddenFor(a => a.Id)
+}

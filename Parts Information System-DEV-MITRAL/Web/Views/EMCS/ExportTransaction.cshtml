@@ -1,0 +1,84 @@
+﻿@{
+    Layout = "~/Views/EMCS/_Layout.cshtml";
+    ViewBag.Title = "Total Export Transaction USD";
+}
+@Styles.Render("~/Content/EMCS/Custom-Style.css")
+
+<div class="!px-8 !pt-8 !pb-2">
+    <div class="flex mb-4 text-sm gap-x-3">
+        <span><a class="hover:underline" href="@Url.Content("~/EMCS/Dashboard")">Dashboard</a></span>
+        <span>|</span>
+        <span class="font-bold">@ViewBag.Title</span>
+    </div>
+    <div class="grid grid-cols-2 gap-6 mb-8">
+        <div class="card mb-6">
+            <form class="form-horizontal" id="form-total-export-monthly">
+                <div class="!p-4">
+                    <div class="flex gap-x-3 text-sm items-end">
+                        <div class="w-full">
+                            @* <label class="block font-semibold text-sm mb-0.5">Start Date</label> *@
+                            <div>
+                                <div class="input-group">
+                                    <input type="text" class="form-control yearpicker" id="date1-total-export-monthly"
+                                           name="dateCipl" placeholder="Year" autocomplete="off">
+                                    <div class="input-group-addon cal-start-date">
+                                        <i class="fa-solid fa-calendar-days"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-end items-end gap-x-2">
+                            <button type="submit" id="btn-total-export-monthly" class="btn btn-primary">
+                                <i class="uil uil-search"></i><span>Filter</span>
+                            </button>
+                            <button id="btn-total-export-monthly-download" class="btn">
+                                <i class="fa fa-file-excel-o" aria-hidden="true"></i><span class="font-medium">Export</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-0 mb-0 separator-border"></div>
+            </form>
+            <div id="container"></div>
+        </div>
+        <div class="card mb-6">
+            <form class="form-horizontal" id="form-total-export-port">
+                <div class="!p-4">
+                    <div class="flex gap-x-3 items-end text-sm">
+                        <div class="w-full">
+                            @* <label class="block font-semibold text-sm">Start Date</label> *@
+                            <div>
+                                <div class="input-group">
+                                    <input type="text" class="form-control yearpicker" id="date1-total-export-port"
+                                           name="dateCipl" placeholder="Year" autocomplete="off">
+                                    <div class="input-group-addon cal-start-date">
+                                        <i class="fa-solid fa-calendar-days"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-end items-end gap-x-2">
+                            <button type="submit" id="btn-export-type" class="btn btn-primary">
+                                <i class="uil uil-search"></i><span>Filter</span>
+                            </button>
+                            <button id="btn-total-export-port-download" class="btn">
+                                <i class="fa fa-file-excel-o" aria-hidden="true"></i><span class="font-medium">Export</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-0 mb-0 separator-border"></div>
+            </form>
+            <div id="container2"></div>
+        </div>
+    </div>
+</div>
+
+@* @Scripts.Render("~/bundles/extention", "~/bundles/bootstrap", "~/bundles/jqueryval") *@
+
+@section Scripts{
+    @Scripts.Render("~/Scripts.app/EMCS/report/ExportTransaction.cshtml.js")
+    @Scripts.Render("~/Scripts.app/EMCS/highcharts/highchart.js")
+    @Scripts.Render("~/Scripts.app/EMCS/highcharts/highcharts-3d.js")
+    @* <script src="@Url.Content("~/Scripts.app/EMCS/Custom.js")"></script> *@
+}

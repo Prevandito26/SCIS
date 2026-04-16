@@ -1,0 +1,232 @@
+﻿@{
+    string StepName = ViewBag.StepName ?? "confirm";
+    ViewBag.Title = "Feedback Performance Form";
+    Layout = null;
+}
+
+
+
+@section styles{
+    @*@Styles.Render("~/Content/POST/Pages/VendorPerformanceReport.css")*@
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+                background: rgb(204,204,204);
+                font-size: 14px;
+                /* font-family: "Arial Narrow", Arial, sans-serif; */
+                font-family:Arial, Helvetica, sans-serif;
+            }
+        page {
+            background: white;
+            display: block;
+            padding: 0 10px;
+            margin: 0 auto;
+            margin-bottom: 0.5cm;
+            box-shadow: 0 0 0.5cm rgba(0,0,0,0.5);
+            }
+        page[size="A4"] {
+            width: 21cm;
+            height: 29.7cm;
+            /* height: 29.7cm;  */
+        }
+        ul {
+            list-style-type: none;
+        }
+        .px-medium{
+            padding: 0 30px;
+        }
+        .detailPerformance{
+            display: flex;
+            justify-content: center;
+        }
+        .signature{
+            display: flex;
+            justify-content: space-around;
+        }
+        .signatureName {
+            display: flex;
+            justify-content: space-around;
+        }
+        .tg  {
+            border-collapse:collapse;
+            border-spacing:0;
+        }
+        .tg td
+        {
+            border-color:black;
+            border-style:solid;
+            border-width:1px;
+            /* font-family:Arial, sans-serif; */
+            /* font-size:12px; */
+            overflow:hidden;
+            padding:5px 8px;
+            word-break:normal;
+        }
+        .tg th
+        {
+            border-color:black;
+            border-style:solid;
+            border-width:1px;
+            /* font-family:Arial, sans-serif; */
+            /* font-size:12px; */
+            font-weight:normal;
+            overflow:hidden;
+            padding:5px 8px;
+            word-break:normal;
+            font-weight: bold;
+        }
+        #tableSentTo
+        {
+            font-weight: bold;
+        }
+        .tg .tg-0lax
+        {
+            text-align:left;
+            vertical-align:top
+        }
+        .dateAndNumberLetter
+        {
+            display: flex;
+            justify-content: space-between;
+        }
+        .listLocation li{
+            color: rgb(110, 110, 110);
+        }
+    </style>
+    <title>Document</title>
+</head>
+    <body>
+        <page size="A4">
+            <div class="headerLocarion">
+                <img src="~/Content/POST/Images/trakindo.png" alt="">
+            </div>
+            <div class="locationHeader">
+                <ul class="listLocation" style="font-size: 14px;">
+                    <li><b>PT Trakindo Utama</b></li>
+                    <li>Gedung TMT 1, 11th – 17th  Floor</li>
+                    <li>Jl. Cilandak KKO No. 1</li>
+                    <li>Jakarta 12560 – Indonesia</li>
+                    <li>Tel. +62 21 782 2373</li>
+                    <li>Fax. +62 21 7822357, 782 2379</li>
+                    <li>Call Center 1500 228</li>
+                    <li>www.trakindo.co.id</li>
+                </ul>
+            </div>
+            <div class="px-medium dateAndNumberLetter">
+                <p>Jakarta, @ViewBag.submitDate</p>
+                <p>POST/TU/LET/SCCP/SNP/(generate when submit)</p>
+            </div>
+            <div class="px-medium detailSentTo">
+                <table id="tableSentTo" class="">
+                    <tbody>
+                        <tr>
+                            <td style="width: 20%;" class="tg-0lax">KEPADA </td>
+                            <td class="tg-0lax"> : @ViewBag.vendorName</td>
+                        </tr>
+                        <tr>
+                            <td class="tg-0lax">DARI</td>
+                            <td class="tg-0lax"> : Supplier & Procurement Manager PT Trakindo Utama – Yussy Yusuf</td>
+                        </tr>
+                        <tr>
+                            <td class="tg-0lax">TEMBUSAN</td>
+                            <td class="tg-0lax"> : SCCP Head – Hendi Gunadi, Sourcing Manager – Triona Tanor, Dodik A  </td>
+                        </tr>
+                        <tr>
+                            <td class="tg-0lax">PERIHAL</td>
+                            <td class="tg-0lax"> : Kinerja Rekanan Periode @ViewBag.periode</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="detailMessage px-medium">
+                <p>
+                    Terima kasih untuk kerjasama yang telah terjalin selama ini, sebagai bagian dari nilai-nilai inti Perusahaan, 
+                    untuk terus berusaha melakukan pengembangan berkelanjutan dengan tujuan menunjang proses pengadaan yang lebih efektif dan efisien, 
+                    serta membina hubungan kerjasama dengan Rekanan yang lebih baik, dengan ini disampaikan hasil evaluasi kinerja Rekanan untuk:
+                </p>
+            </div>
+            <div class="detailPerformance">
+                <p style=" font-size: 16px; font-weight: bold;">Periode: @ViewBag.periode</p>
+            </div>
+            <div class="detailPerformance px-medium">
+                <table class="TablePerformance tg">
+                    <thead>
+                        <tr>
+                            <th style="text-align: center;" class="tg-0lax">Subyek</th>
+                            <th style="text-align: center;" class="tg-0lax">Qty</th>
+                            <th style="text-align: center;" class="tg-0lax">%</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="tg-0lax">Total Order Line Item</td>
+                            <td class="tg-0lax">@ViewBag.totalPerformance</td>
+                            <td class="tg-0lax"></td>
+                        </tr>
+                        <tr>
+                            <td class="tg-0lax">Pengiriman Tepat Waktu</td>
+                            <td class="tg-0lax">@((int)ViewBag.totalGood + (int)ViewBag.totalMeet)</td>
+                            <td class="tg-0lax">@ViewBag.percentageGood</td>
+                        </tr>
+                        <tr>
+                            <td class="tg-0lax">Pengiriman Tidak Tepat Waktu</td>
+                            <td class="tg-0lax">@ViewBag.totalPoor</td>
+                            <td class="tg-0lax">@ViewBag.percentagePoor</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="detailMessage px-medium">
+                <p>
+                    Mohon untuk segera melakukan perbaikan kinerja dan memberikan tanggapan terhadap penilaian di atas 
+                    dengan membuat rencana perbaikan kinerja pada Lampiran paling lambat 30 Agustus 2023. Perbaikan Kinerja 
+                    dikirim ke Djumadih.djumadih@trakindo.co.id dan cc ke poc@trakindo.co.id.
+                </p>
+                <p>
+                    Evaluasi kinerja akan dilakukan setiap bulan dan Surat Perbaikan Kinerja akan kami kirimkan ke 10 Rekanan yang memerlukan perhatian bersama. 
+                    Hasil dari setiap evaluasi kinerja tanpa adanya komitmen perbaikan yang berkelanjutan akan mempengaruhi kerjasama antara 
+                    Perusahaan Bapak/Ibu dan PT Trakindo Utama di masa yang akan datang.
+                </p>
+                <p>
+                    Demikian surat pemberitahuan ini, atas perhatian dan kerjasamanya kami ucapkan terima kasih.
+                </p>
+            </div>
+
+            <div class="signature">
+                <div>
+                    <p>PT Trakindo Utama  </p>
+                    <img width="100" src="~/Content/POST/Images/ttdDjumadih.png" alt="">
+                    @*<p>Expeditor Non Trading </p>
+                    <p><b>Djumadih</b></p>*@
+                </div>
+                <div>
+                    <p>PT Trakindo Utama  </p>
+                    <img width="80" src="~/Content/POST/Images/ttdYussy.png" alt="">
+                    @*<p>Supplier & Procurement Manager</p>
+                    <p><b>Yussy Yusuf</b></p>*@
+                </div>
+            </div>
+            <div class="signatureName">
+                <div>
+                    <p>Expeditor Non Trading </p>
+                    <p><b>Djumadih</b></p>
+                </div>
+                <div>
+                    <p>Supplier & Procurement Manager</p>
+                    <p><b>Yussy Yusuf</b></p>
+                </div>
+            </div>
+            <div class="footerLogo" style="text-align: center;">
+                <img  src="~/Content/POST/Images/advancing.png" alt="">
+            </div>
+        </page>
+    </body>
+</html>
+
+

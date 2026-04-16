@@ -1,0 +1,376 @@
+﻿@model App.Web.Models.InvoiceCKBDetailViewModel
+
+@{
+    ViewBag.Title = "InvoiceCKBApprovalDetail";
+    Layout = "~/Views/Post/_Layout.cshtml";
+}
+
+<style>
+    .hr-orange {
+        border-top: 3px solid #f0c668;
+        margin-top: 0;
+        margin-bottom: 1rem;
+    }
+
+    .text-dark {
+        font-size: 15px;
+    }
+</style>
+
+<div id="section-searchParameter" class="page-header row no-gutters py-4" style="margin-top:90px">
+    <div class="col-12 col-sm-4 text-center text-sm-left mb-0">
+
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col">
+            <span style="font-size: 20px;">Detail</span>
+            <hr class="hr-orange" style="width: 50px;">
+        </div>
+    </div>
+    <div class="row mt-3">
+        <div class="col">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 mb-2">
+                            <span style="font-size: 20px" id="shipNo">@Model.Model.ShipmentNumber</span>
+                        </div>
+                    </div>
+                    <div class="row text-muted">
+                        <div class="col">
+                            <div>Origin</div>
+                            <div class="text-dark">@Model.Model.Origin</div>
+                        </div>
+                        <div class="col">
+                            <div>Destination</div>
+                            <div class="text-dark">@Model.Model.Destination</div>
+                        </div>
+                        <div class="col">
+                            <div>Status</div>
+                            <div class="text-dark">@Model.Model.StatusApproval</div>
+                        </div>
+                    </div>
+                    @{
+                        var cost = Model.Model.Cost;
+                        var formattedCost = String.Format("{0:N}", cost); // Format dengan separator ribuan
+
+                        var amountCKB = Model.Model.CostCKB;
+                        var formattedAmountCKB = String.Format("{0:N}", amountCKB); // Format dengan separator ribuan
+
+                        var diffAmount = Model.Model.DiffAmount;
+                        var formattedDiffAmount = String.Format("{0:N}", diffAmount); // Format dengan separator ribuan
+                    }
+                    <div class="row mt-3 text-muted">
+                        <div class="col">
+                            <div>Estimate Cost POST</div>
+                            <div class="text-dark">Rp. @formattedCost</div>
+                        </div>
+                        <div class="col">
+                            <div>Actual Invoice CKB</div>
+                            <div class="text-dark">Rp. @formattedAmountCKB</div>
+                        </div>
+                        <div class="col">
+                            <div>Diff Amount</div>
+                            <div class="text-dark">Rp. @formattedDiffAmount</div>
+                        </div>
+                    </div>
+                    <div class="row mt-3 text-muted">
+                        <div class="col">
+                            <div>Gross Weight By Vendor</div>
+                            <div class="text-dark">@Model.Model.GrossWeightbyVendor</div>
+                        </div>
+                        <div class="col">
+                            <div>Actual Weight By CKB</div>
+                            <div class="text-dark">@Model.Model.ActualWeightCKB</div>
+                        </div>
+                        <div class="col">
+                            <div>Diff Weight</div>
+                            <div class="text-dark">@Model.Model.DiffWeight</div>
+                        </div>
+                    </div>
+                    @{
+                        var rate = Model.Model.Rate;
+                        var formattedRate = String.Format("{0:N}", rate); // Format dengan separator ribuan
+                    }
+                    <div class="row mt-3 text-muted">
+                        <div class="col">
+                            <div>Rate/Kg</div>
+                            <div class="text-dark">@formattedRate</div>
+                        </div>
+                        <div class="col">
+                            <div>Rate Valid From</div>
+                            <div class="text-dark">@Model.Model.RateValidFrom</div>
+                        </div>
+                        <div class="col">
+                            <div>Rate Valid To</div>
+                            <div class="text-dark">@Model.Model.RateValidTo</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-3">
+                            <span>Service Type</span>
+                        </div>
+                        <div class="col">
+                            <span>@Model.Model.ServiceType</span>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row mt-3 mb-3">
+                        <div class="col-3">
+                            <span>PoD Date</span>
+                        </div>
+                        <div class="col">
+                            <span>@Model.Model.PODDate</span>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row mt-3 mb-3">
+                        <div class="col-3">
+                            <span>Chargeable Weight</span>
+                        </div>
+                        <div class="col">
+                            <span>@Model.Model.ChargeableWeight</span>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row mt-3 mb-3">
+                        <div class="col-3">
+                            <span>References PO Number</span>
+                        </div>
+                        <div class="col">
+                            <span>@Model.Model.PoNumber</span>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row mt-3 mb-3">
+                        <div class="col-3">
+                            <span>Item Description</span>
+                        </div>
+                        <div class="col">
+                            <span>@Model.Model.ItemDescription</span>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row mt-3 mb-3">
+                        <div class="col-3">
+                            <span>PR Number</span>
+                        </div>
+                        <div class="col">
+                            <span>@Model.Model.PRNumber</span>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row mt-3 mb-3">
+                        <div class="col-3">
+                            <span>Cost Center</span>
+                        </div>
+                        <div class="col">
+                            <span>@Model.Model.CostCenter</span>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row mt-3 mb-3">
+                        <div class="col-3">
+                            <span>GLAccount</span>
+                        </div>
+                        <div class="col">
+                            <span>@Model.Model.GLAccount</span>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row mt-3 mb-3">
+                        <div class="col-3">
+                            <span>CKB Invoice Number</span>
+                        </div>
+                        <div class="col">
+                            <span>@Model.Model.CKBInvoiceNumber</span>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row mt-3 mb-3">
+                        <div class="col-3">
+                            <span>Faktur Pajak</span>
+                        </div>
+                        <div class="col">
+                            <span>@Model.Model.FakturPajak</span>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row mt-3 mb-3">
+                        <div class="col-3">
+                            <span>Clearing Number</span>
+                        </div>
+                        <div class="col">
+                            <span>@Model.Model.ClearingNumber</span>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row mt-3 mb-3">
+                        <div class="col-3">
+                            <span>Clearing Date</span>
+                        </div>
+                        <div class="col">
+                            <span>@Model.Model.ClearingDate</span>
+                        </div>
+                    </div>
+                    <hr />
+                    @{
+                        var addCharge = Model.Model.AdditionalCharge;
+                        var formattedaddCharge = String.Format("{0:N}", addCharge); // Format dengan separator ribuan
+
+                        var invAmount = Model.Model.InvoiceAmount;
+                        var formattedInvAmount = String.Format("{0:N}", invAmount); // Format dengan separator ribuan
+
+                        var wht = Model.Model.InvoiceAmountWHT;
+                        var formattedWht = String.Format("{0:N}", wht); // Format dengan separator ribuan
+                    }
+                    <div class="row mt-3 mb-3">
+                        <div class="col-3">
+                            <span>Additional Charges (Packing, etc., if Applicable)</span>
+                        </div>
+                        <div class="col">
+                            <span>Rp. @formattedaddCharge</span>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row mt-3 mb-3">
+                        <div class="col-3">
+                            <span>Invoice Amount</span>
+                        </div>
+                        <div class="col">
+                            <span>Rp. @formattedInvAmount</span>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row mt-3">
+                        <div class="col-3">
+                            <span>Invoice Amount + WHT</span>
+                        </div>
+                        <div class="col">
+                            <span>Rp. @formattedWht</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-3">
+        <div class="col">
+            <span style="font-size: 20px;">Approval History</span>
+            <hr class="hr-orange" style="width: 50px;">
+        </div>
+    </div>
+    <div class="row mt-3">
+        <div class="col">
+            <table id="table-log-appr" class="table table-bordered" style="background:white;"></table>
+        </div>
+    </div>
+    <div class="row mt-3 mb-5">
+        <div class="col d-flex justify-content-between">
+            <div></div>
+            <div>
+                <button type="button" class="btn btn-danger" style="width:100px; height:30px;" onclick="Back();">Back</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link href="~/Content/POST/bootstrap-table.min.css" rel="stylesheet" />
+<script src="~/Scripts/bootstrap-table.min.js"></script>
+<script>
+    $(document).ready(function () {
+        InitTableLogApproval();
+    });
+
+    function Back() {
+        const url = new URL(window.location.href);
+
+        const code = url.searchParams.get('code');
+
+        var href = ''
+
+        if (code === 'sap') {
+            href = `/Post/InvoiceCKBToSAP`;
+        } else {
+            href = `/Post/InvoiceCKBApproval`;
+        }
+
+        window.location.href = href;
+    }
+
+    function InitTableLogApproval() {
+        $('#table-log-appr').bootstrapTable({
+            detailView: false,
+            url: '/Post/GetLogApproval',
+            method: 'post',
+            contentType: 'application/x-www-form-urlencoded',
+            queryParams: function (p) {
+                var shipNo = $('#shipNo').val();
+                var idInv = $('#invId').val();
+
+                var param = {
+                    "ShipNo": '@Model.Model.ShipmentNumber',
+                    "Id": '@Model.Model.InvId',
+                };
+
+                return {
+                    model: param,
+                };
+            },
+            pagination: true,
+            serverSort: false,
+            responseHandler: function (res) {
+                return res.result;
+            },
+            columns: [
+                {
+                    title: 'Employee ID',
+                    field: 'EmpID',
+                    halign: 'center',
+                    class: 'text-nowrap',
+                    align: 'center',
+                    width: '350'
+                },
+                {
+                    title: 'Employee Name',
+                    field: 'EmpName',
+                    halign: 'center',
+                    class: 'text-nowrap',
+                    align: 'center',
+                    width: '350'
+                },
+                {
+                    title: 'Position',
+                    field: 'PositionName',
+                    halign: 'center',
+                    class: 'text-nowrap',
+                    align: 'center',
+                    width: '350'
+                },
+                {
+                    title: 'Status Approval',
+                    field: 'StatusApproval',
+                    halign: 'center',
+                    class: 'text-nowrap',
+                    align: 'center',
+                    width: '350'
+                },
+                {
+                    title: 'Layer',
+                    field: 'StepApproval',
+                    halign: 'center',
+                    class: 'text-nowrap',
+                    align: 'center',
+                    width: '350'
+                }
+            ]
+        });
+    }
+</script>

@@ -1,0 +1,256 @@
+﻿@using App.Web
+@using App.Web.Helper
+@{
+    string userName = "", userType = "", userRolesMode = "", controllerName = "";
+    string isAdmin = "false";
+    string isReadOnly = "false";
+    try
+    {
+        userName = User.Identity.GetEmployeeName();
+        userType = User.Identity.GetUserType();
+        userRolesMode = (User.Identity.GetUserRolesMode() + "").ToLower();
+        controllerName = HttpContext.Current.Request.RequestContext.RouteData.Values["controller"].ToString().ToLower().Replace("imexdata", "imex");
+
+        if (userRolesMode.Contains(controllerName + "_read") && !User.IsInRole("Administrator"))
+        {
+            isReadOnly = "true";
+        }
+
+        isAdmin = User.IsInRole("Administrator") ? "true" : "false";
+    }
+    catch { }
+}
+<!DOCTYPE html>
+<html lang="en"
+      class="light-style layout-navbar-fixed layout-menu-fixed layout-footer-fixed"
+      dir="ltr"
+      data-theme="theme-default"
+      data-template="vertical-menu-template-no-customizer">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv='cache-control' content='no-cache'>
+    <meta http-equiv='expires' content='0'>
+    <meta http-equiv='pragma' content='no-cache'>
+    <title>.:: PT. TRAKINDO UTAMA ::.</title>
+    <link href="favicon.ico" rel="shortcut icon" type="image/x-icon" />
+    <meta content='width=device-width, initial-scale=1, minimum-scale=1.0, maximum-scale=1, user-scalable=no' name='viewport'>
+
+    @*@Styles.Render("~/Content/css");
+        @if (ViewBag.Title == "Quick" || ViewBag.Title == "Advanced")
+        {
+            @Styles.Render("~/Content/css2");
+        }
+        else
+        {
+
+        }*@
+    @Scripts.Render("~/bundles/jquery")
+    @*@Scripts.Render("~/bundles/AppScript")*@
+
+    @Styles.Render("~/Content/strategic-vendor-tools")
+    @Scripts.Render("~/bundles/strategic-vendor-tools")
+
+    <link href='http://fonts.googleapis.com/css?family=Roboto:400,100,100italic,300,300italic,400italic,500,500italic,700,700italic,900italic,900' rel='stylesheet' type='text/css'>
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/fixedcolumns/4.2.2/css/fixedColumns.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-multiselect-widget/1.6/jquery.multiselect.css">
+    <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1/themes/redmond/jquery-ui.css">
+    <link rel="stylesheet" href="https://ehynds.github.io/jquery-ui-multiselect-widget/css/jquery.multiselect.filter.css">
+    <link rel="stylesheet" href="https://ehynds.github.io/jquery-ui-multiselect-widget/css/style.css">
+
+    @*<script src="https://cdn.jsdelivr.net/npm/ag-charts-community/dist/umd/ag-charts-community.js"></script>*@
+    @*<script src="https://cdn.jsdelivr.net/npm/ag-charts-enterprise@10.3.3/dist/umd/ag-charts-enterprise.js?t=1731495898187"></script>*@
+    <script src="~/Scripts/Highcharts-11.2.0/js/highcharts.js"></script>
+    <script src="~/Scripts/Highcharts-11.2.0/js/highcharts-more.js"></script>
+    <script src="~/Scripts/Highcharts-11.2.0/js/accessibility.js"></script>
+    <script src="https://cdn.datatables.net/fixedcolumns/4.2.2/js/dataTables.fixedColumns.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <style>
+        footer {
+            border-top: 5px solid orange;
+            margin: 1px;
+            background-color: #fff;
+        }
+
+            footer a {
+                color: #000000;
+            }
+
+                footer a:hover {
+                    color: #000000;
+                    font-weight: 500;
+                }
+
+        .footer-copyright {
+            background-color: #F8F7FA;
+        }
+
+        .dt-search {
+            display: flex;
+            align-items: center;
+        }
+
+        .dt-buttons {
+            display: inline-flex !important;
+            gap: 0.5rem !important;
+            /*            width: 300px;*/
+        }
+
+        .btn-outline {
+            color: black;
+            border-color: #F6F8FA;
+            background: transparent;
+            border-radius: 6px;
+            border: 1px gray solid;
+            padding: 4px 15px;
+            display: flex;
+            align-items: center;
+            transition: all ease 0.3s;
+        }
+
+            .btn-outline:hover {
+                background: #f8f7fa;
+            }
+
+        thead > tr > th {
+            border-style: none !important;
+            background-color: #1A1D22 !important;
+        }
+
+        tbody > tr > td {
+            background-color: white !important;
+        }
+
+        .dt-layout-row:first-child, .dt-layout-row:last-child {
+            padding: 10px 24px;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        button.ui-multiselect {
+            width: -webkit-fill-available !important;
+            margin-top: 5px;
+            /*        margin-left: 10px;*/
+            margin-right: 10px;
+            min-height: 60%;
+            background: white !important;
+            border: 1px solid #dbdade;
+            color: #6f6b7d !important
+        }
+
+        .ui-widget-header {
+            background: #ff9f43 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay hidden"></div>
+    <div class="layout-wrapper layout-content-navbar">
+        <div class="layout-container">
+            <!-- Sidebar -->
+            @Html.Partial("_SideBar")
+            <!-- / Sidebar -->
+            <!-- Layout container -->
+            <div class="layout-page" style=" margin-top:20px;margin-bottom:20px;">
+                <!-- Navbar -->
+                @Html.Partial("_NavBar")
+                <!-- / Navbar -->
+                <!-- Content wrapper -->
+                <div class="content-wrapper">
+                    <!-- Content -->
+                    <div class="container-xxl flex-grow-1 container-p-y">
+                        @RenderBody()
+                    </div>
+                    <!-- / Content -->
+
+                    <div class="content-backdrop fade"></div>
+
+                    <!-- Footer -->
+                    <footer>
+                        <div class="container-xxl d-flex align-items-center justify-content-between py-3">
+                            <div class="p-4 bg-white">
+                                <img src="@Url.Content("~/Images/SVT/footer-image.png")" width="400px" style="margin-top: 20px;" />
+                            </div>
+                            <div class="d-flex gap-3">
+                                <div>
+                                    <ul class="list-group bg-white">
+                                        <li class="list-group-item">SVL: Strategic Vendor List</li>
+                                        <li class="list-group-item">VPR: Vendor Performance Review</li>
+                                        <li class="list-group-item">PSV: Potential Strategic Vendor</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <ul class="list-group bg-white">
+                                        <li class="list-group-item text-center">VPR Score</li>
+                                        <li class="list-group-item">3.26-4.00: Very Satisfied (A)</li>
+                                        <li class="list-group-item">2.51-3.25: Satisfied (B)</li>
+                                        <li class="list-group-item">1.76-2.50: Unsatisfied (C)</li>
+                                        <li class="list-group-item">1.00-1.75: Unacceptable (D)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="footer-copyright d-flex align-items-center justify-content-between py-3 px-5 flex-md-row flex-column">
+                            <div>
+                                Copyright
+                                ©
+                                <script>
+                                    document.write(new Date().getFullYear());
+                                </script> PT Trakindo Utama. All Rights Reserved
+                            </div>
+
+                        </div>
+                    </footer>
+                    <!-- / Footer -->
+                </div>
+                <!-- Content wrapper -->
+            </div>
+            <!-- / Layout page -->
+        </div>
+
+        <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-multiselect-widget/1.6/jquery.multiselect.min.js"></script>
+        <script src="https://ehynds.github.io/jquery-ui-multiselect-widget/js/widget.min.js"></script>
+
+        <!-- modal placeholder content -->
+        <div id='myModalPlace' class='modal fade'>
+            <div class="overlay modals hidden"></div>
+            <div class="modal-dialog modal-md">
+                <div id="myModalContent" class="modal-content"></div>
+            </div>
+        </div>
+
+    </div>
+    @RenderSection("scripts", required: false)
+    <script>
+        $(document).ready(function () {
+            var defaultRole = $('#roles').text();
+            if (defaultRole.includes(',') && defaultRole.includes('SVT')) {
+                var splitByComa = defaultRole.split(",");
+                var resultRoles = splitByComa.find((item, index) => {
+                    if (item.includes('SVT')) {
+                        return item;
+                    }
+                });
+                $('#roles').text(resultRoles.substring(3));
+            }
+        });
+    </script>
+
+    @if (ViewBag.Message != null)
+    {
+        <script>
+            Swal.fire({title: 'Warning', icon: 'warning', text: '@ViewBag.Message'})
+        </script>
+    }
+</body>
+</html>

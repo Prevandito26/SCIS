@@ -1,0 +1,40 @@
+@using App.Web
+@using App.Web.Helper
+@{
+    Layout = "~/Views/SVT/_Layout.cshtml";
+}
+
+<style>
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+</style>
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-bordered" id="table-strategic-vendors"></table>
+    </div>
+</div>
+
+<!--<a data-modal="" href="/SVT/StraregicVendorsEdit/1" class="editStraregicVendorsRecord" style="display:none;"></a>-->
+<!-- modal placeholder-->
+<!--<div id='myModalPlace' class='modal fade in'>
+    <div class="modal-dialog" style="width:400px">
+        <div class="modal-content">
+            <div id='myModalContent'></div>
+        </div>
+    </div>
+</div>-->
+
+@section scripts
+{
+    @*@if (User.Identity.GetUserRoles().Contains("SVTVisitor"))
+    {
+        <script src="~/Scripts.app/svt/StrategicVendorsVisitor.js"></script>
+    }
+    else
+    {*@
+        <script src="~/Scripts.app/svt/StrategicVendors.js"></script>
+    @*}*@
+}
